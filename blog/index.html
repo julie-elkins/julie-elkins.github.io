@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=f5bd585">
+    <link rel="stylesheet" href="../styles.css?v=writing-nav-20261204">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,8 +39,21 @@
         </div>
       </section>
 
-      <section class="section shell article-list-section">
-        <div class="article-list-card">
+      <div class="writing-content-shell shell">
+        <aside class="context-nav writing-context-nav" aria-label="Writing articles">
+          <p class="context-nav-label">Writing</p>
+          <nav>
+            <a href="#writing-index">All writing</a>
+            <a href="#article-evaluation-design">Designing AI Evaluations That Can Support a Decision</a>
+            <a href="#article-agent-architecture">When Does an Agent Earn Its Keep?</a>
+            <a href="#article-agent-evaluation">When the Benchmark Passes but the Evidence Fails</a>
+            <a href="#article-research-practice">What a Reading List Can Tell Us—and What It Cannot</a>
+          </nav>
+        </aside>
+
+        <div class="writing-content-main">
+      <section class="section article-list-section" id="writing-index">
+        <div class="article-list-card" id="article-evaluation-design">
           <p class="eyebrow">01 · Evaluation design</p>
           <h2>Designing AI Evaluations That Can Support a Decision</h2>
           <p>
@@ -51,7 +64,7 @@
           <a class="text-link" href="designing-ai-evaluations.html">Read the article <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="article-list-card">
+        <div class="article-list-card" id="article-agent-architecture">
           <p class="eyebrow">02 · Agent architecture</p>
           <h2>When Does an Agent Earn Its Keep?</h2>
           <p>
@@ -61,7 +74,7 @@
           <a class="text-link" href="when-does-an-agent-earn-its-keep.html">Read the article <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="article-list-card">
+        <div class="article-list-card" id="article-agent-evaluation">
           <p class="eyebrow">03 · Agent evaluation</p>
           <h2>When the Benchmark Passes but the Evidence Fails</h2>
           <p>
@@ -71,7 +84,7 @@
           <a class="text-link" href="when-the-benchmark-passes.html">Read the article <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="article-list-card">
+        <div class="article-list-card" id="article-research-practice">
           <p class="eyebrow">04 · Research practice</p>
           <h2>What a Reading List Can Tell Us—and What It Cannot</h2>
           <p>
@@ -81,6 +94,8 @@
           <a class="text-link" href="what-a-reading-list-can-tell-us.html">Read the article <span aria-hidden="true">↗</span></a>
         </div>
       </section>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">
