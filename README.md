@@ -62,6 +62,11 @@ facilitator and learner assets, accessibility checks, governance and
 operational support, credits or career pathways, a moderated community, and a
 larger content-management system if the catalog eventually needs one.
 
+`research.html` is the public Research & Evidence review surface. It records
+weekly source discoveries, validation status, bounded decisions, and links to
+the repositories or Trainer Hub resources that changed. It is a curated
+metadata-first page, not an automatic publication feed.
+
 The template catalog includes the strategy-card template, the course lab
 template, and the public review-decisions template. The standards catalog also
 links the public design-guide family and its decision records rather than
