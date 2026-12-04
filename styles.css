@@ -990,9 +990,20 @@ h2 {
 .evidence-list > div {
   display: grid;
   grid-template-columns: 30px 1fr;
-  gap: 14px;
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: start;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+
+.evidence-list > div strong,
+.evidence-list > div p {
+  grid-column: 2;
+}
+
+.evidence-list > div p {
+  margin: 0;
 }
 
 .support-card {
