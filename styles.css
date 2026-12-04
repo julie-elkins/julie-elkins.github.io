@@ -1344,72 +1344,6 @@ h2 {
   background: var(--navy);
 }
 
-.learning-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(340px, 1.2fr);
-  gap: clamp(60px, 10vw, 140px);
-  align-items: start;
-}
-
-.learning-copy h2 {
-  max-width: 530px;
-  margin-bottom: 28px;
-  font-size: clamp(1.9rem, 3vw, 3rem);
-}
-
-.learning-copy p {
-  max-width: 480px;
-  margin-bottom: 34px;
-  color: rgba(255, 255, 255, 0.67);
-}
-
-.learning-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.learning-list {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.learning-item {
-  display: grid;
-  grid-template-columns: 42px 1fr 20px;
-  gap: 20px;
-  align-items: start;
-  padding: 24px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  text-decoration: none;
-}
-
-.learning-item:hover .arrow,
-.learning-item:focus-visible .arrow {
-  color: var(--teal-bright);
-  transform: translate(3px, -3px);
-}
-
-.learning-number {
-  color: var(--teal-bright);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-}
-
-.learning-item strong,
-.learning-item small {
-  display: block;
-}
-
-.learning-item strong {
-  margin-bottom: 5px;
-  font-size: 1.02rem;
-}
-
-.learning-item small {
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.82rem;
-}
-
 .arrow {
   color: rgba(255, 255, 255, 0.5);
   transition: color 160ms ease, transform 160ms ease;
@@ -1671,7 +1605,6 @@ h2 {
   }
 
   .hero,
-  .learning-layout,
   .section-heading,
   .next-card,
   .writing-card,
