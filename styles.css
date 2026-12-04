@@ -1621,7 +1621,6 @@ h2 {
   .hero,
   .learning-layout,
   .section-heading,
-  .hub-content-shell,
   .next-card,
   .writing-card,
   .contact-layout,
@@ -1653,6 +1652,32 @@ h2 {
     gap: 22px;
   }
 
+  .section-intro {
+    max-width: 520px;
+  }
+
+  .next-card {
+    gap: 25px;
+  }
+
+  .hub-contract,
+  .support-card,
+  .community-card,
+  .content-management-card,
+  .hub-next {
+    gap: 32px;
+  }
+
+  .writing-card {
+    gap: 24px;
+  }
+
+  .article-hero-inner {
+    min-height: 470px;
+  }
+}
+
+@media (max-width: 720px) {
   .hub-content-shell {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1677,30 +1702,6 @@ h2 {
   .context-nav a:hover,
   .context-nav a:focus-visible {
     border-color: var(--teal);
-  }
-
-  .section-intro {
-    max-width: 520px;
-  }
-
-  .next-card {
-    gap: 25px;
-  }
-
-  .hub-contract,
-  .support-card,
-  .community-card,
-  .content-management-card,
-  .hub-next {
-    gap: 32px;
-  }
-
-  .writing-card {
-    gap: 24px;
-  }
-
-  .article-hero-inner {
-    min-height: 470px;
   }
 }
 
