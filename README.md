@@ -73,3 +73,8 @@ official learning pathways from developer documentation and records a review
 date for link maintenance. The directory is a navigation aid, not a claim that
 completion of an external course proves learner capability.
 
+Stripe is included as a platform-education example with separate labels for
+public documentation, partner-only or gated training, and internal material
+that was not publicly discoverable. The last label is intentionally cautious:
+absence from public search does not prove employee-only access.
+
