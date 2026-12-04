@@ -38,3 +38,38 @@ headshot supplied for this public site. It must not include private repositories
 employer-specific details, CERTI material, unpublished research, private paths,
 internal screenshots, credentials, or internal logs.
 
+## Trainer resource hub
+
+`trainer-hub.html` is the public trainer-facing catalog. It organizes existing
+course, strategy, design-guide, harness, workshop, and video resources without
+copying their source content into the site. The repositories remain the
+authoritative copies.
+
+Each resource entry should name its audience, use case, expected artifact,
+verification path, revision owner, and limitation. A catalog entry is a
+navigation aid; it is not evidence that a learner completed the work or that a
+training activity caused an outcome.
+
+The hub also describes a delivery baseline for each resource: facilitator
+guidance, learner materials, setup and recovery, assessment or review guidance,
+and a close-out action. It makes trainer metadata, the Prepare → Deliver →
+Follow up workflow, partial-progress evidence, support channels, and a
+lightweight change record visible without duplicating the source material.
+
+The hub also labels future supports as placeholders rather than implying they
+already exist. These include trainer professional development, downloadable
+facilitator and learner assets, accessibility checks, governance and
+operational support, credits or career pathways, a moderated community, and a
+larger content-management system if the catalog eventually needs one.
+
+The template catalog includes the strategy-card template, the course lab
+template, and the public review-decisions template. The standards catalog also
+links the public design-guide family and its decision records rather than
+listing only the general Agent Systems Design Guide.
+
+The hub includes a curated first-party provider directory for OpenAI, Anthropic,
+Google, Microsoft, AWS, Hugging Face, Mistral, xAI, and Meta. It separates
+official learning pathways from developer documentation and records a review
+date for link maintenance. The directory is a navigation aid, not a claim that
+completion of an external course proves learner capability.
+

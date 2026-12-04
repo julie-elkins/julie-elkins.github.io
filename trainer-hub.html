@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A public trainer resource hub for designing, delivering, and improving technical AI learning experiences.">
+    <meta name="theme-color" content="#102b4d">
+    <title>Trainer Resource Hub — Julie Elkins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="hub-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header site-header-solid">
+      <div class="shell header-inner">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#learn">Learn</a>
+          <a href="trainer-hub.html" aria-current="page">Trainer hub</a>
+          <a href="index.html#principles">Principles</a>
+          <a href="blog/">Writing</a>
+          <a href="index.html#connect">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hub-hero">
+        <div class="shell hub-hero-inner">
+          <p class="eyebrow eyebrow-light">Trainer resource hub</p>
+          <h1>A working catalog for technical learning.</h1>
+          <p class="hub-hero-lede">
+            Reusable strategies, course materials, labs, templates, standards,
+            workshops, and examples for turning a technical idea into a learning
+            experience another trainer can deliver.
+          </p>
+          <div class="hub-hero-actions">
+            <a class="button button-primary" href="#resources">Browse resources <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#official-resources">Official learning &amp; docs <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="index.html">Return to portfolio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-proof-strip" aria-label="Trainer workflow">
+        <div class="shell proof-grid">
+          <div>
+            <p class="proof-number">01</p>
+            <p class="proof-label">Plan the learner path</p>
+          </div>
+          <div>
+            <p class="proof-number">02</p>
+            <p class="proof-label">Demonstrate and practice</p>
+          </div>
+          <div>
+            <p class="proof-number">03</p>
+            <p class="proof-label">Verify and adapt</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="start">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Start here</p>
+            <h2>Choose the work you need to do next.</h2>
+          </div>
+          <p class="section-intro">
+            The hub is organized around trainer decisions, not repository names.
+            Open the smallest useful resource first, then follow its links to the
+            implementation or evidence.
+          </p>
+        </div>
+
+        <div class="hub-path-grid">
+          <a class="hub-path-card" href="#resource-strategies">
+            <span class="hub-path-number">01</span>
+            <strong>Plan a learning experience</strong>
+            <span>Audience, outcome, teaching move, accessibility, and evidence.</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="hub-path-card" href="#resource-workshops">
+            <span class="hub-path-number">02</span>
+            <strong>Build a workshop or lab</strong>
+            <span>Demonstrations, failure paths, learner practice, and limits.</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="hub-path-card" href="#resource-standards">
+            <span class="hub-path-number">03</span>
+            <strong>Review quality and evidence</strong>
+            <span>Rubrics, calibration, design decisions, and bounded claims.</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="resources">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Resource catalog</p>
+              <h2>Reusable material, with its limits left visible.</h2>
+            </div>
+            <p class="section-intro">
+              Filter by the kind of support you need. Every entry links to its
+              source repository so the hub does not become a second, conflicting
+              copy of the work.
+            </p>
+          </div>
+
+          <div class="resource-filters" role="group" aria-label="Filter resources">
+            <button class="filter-button is-active" type="button" data-resource-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-resource-filter="strategies" aria-pressed="false">Strategies</button>
+            <button class="filter-button" type="button" data-resource-filter="templates" aria-pressed="false">Templates</button>
+            <button class="filter-button" type="button" data-resource-filter="workshops" aria-pressed="false">Workshops &amp; labs</button>
+            <button class="filter-button" type="button" data-resource-filter="standards" aria-pressed="false">Standards</button>
+            <button class="filter-button" type="button" data-resource-filter="examples" aria-pressed="false">Examples &amp; video</button>
+          </div>
+
+          <div class="resource-grid" aria-live="polite">
+            <article class="resource-card" id="resource-strategies" data-resource-category="strategies">
+              <div class="resource-card-topline">
+                <span class="resource-type">Strategy cards</span>
+                <span class="resource-status">Reusable</span>
+              </div>
+              <h3>AI Teaching Strategies</h3>
+              <p>
+                A collection of teaching moves for audience calibration,
+                demonstration-first instruction, failure-driven labs, feedback,
+                instructor calibration, and learner adoption evidence.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You are planning a lesson, workshop, or video.</dd></div>
+                <div><dt>Leave with</dt><dd>A strategy card and a learner evidence plan.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies" target="_blank" rel="noreferrer">Open strategy repository <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="templates">
+              <div class="resource-card-topline">
+                <span class="resource-type">Template</span>
+                <span class="resource-status">Start here</span>
+              </div>
+              <h3>Strategy Card Template</h3>
+              <p>
+                A compact planning form for naming the audience, teaching problem,
+                facilitator move, learner evidence, feedback loop, accessibility,
+                and responsible-use boundary.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>A technical idea needs a teachable shape.</dd></div>
+                <div><dt>Leave with</dt><dd>A reusable plan another facilitator can inspect.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies/blob/main/STRATEGY_CARD_TEMPLATE.md" target="_blank" rel="noreferrer">Open the template <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="templates">
+              <div class="resource-card-topline">
+                <span class="resource-type">Lab template</span>
+                <span class="resource-status">Reusable</span>
+              </div>
+              <h3>Course Lab Template</h3>
+              <p>
+                A learner-facing structure for defining the outcome, starting
+                state, run command, expected result, evidence, failure path,
+                troubleshooting, boundaries, and extension.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You are turning a technical concept into a runnable lab.</dd></div>
+                <div><dt>Leave with</dt><dd>A bounded lab another learner or trainer can inspect.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/LAB_TEMPLATE.md" target="_blank" rel="noreferrer">Open the lab template <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="templates">
+              <div class="resource-card-topline">
+                <span class="resource-type">Review template</span>
+                <span class="resource-status">Evidence record</span>
+              </div>
+              <h3>Review Decisions Template</h3>
+              <p>
+                A structured record for capturing review decisions, evidence,
+                limitations, and follow-up actions in a public synthetic course
+                or assurance demonstration.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You need a repeatable review record for a course or lab result.</dd></div>
+                <div><dt>Leave with</dt><dd>A decision artifact that makes the evidence boundary visible.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-assurance-harness/blob/main/examples/public-course-demo/review-decisions.template.json" target="_blank" rel="noreferrer">Open the review template <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="templates">
+              <div class="resource-card-topline">
+                <span class="resource-type">Decision template</span>
+                <span class="resource-status">Design review</span>
+              </div>
+              <h3>Design Decision Template</h3>
+              <p>
+                A concise record for documenting the problem, chosen approach,
+                alternatives, rationale, verification, and the cost if the
+                decision is wrong.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>A consequential design choice needs to be reviewable.</dd></div>
+                <div><dt>Leave with</dt><dd>A decision record another trainer or reviewer can challenge.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/DESIGN_DECISION_TEMPLATE.md" target="_blank" rel="noreferrer">Open the decision template <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" id="resource-workshops" data-resource-category="workshops">
+              <div class="resource-card-topline">
+                <span class="resource-type">Course &amp; labs</span>
+                <span class="resource-status">Offline-first</span>
+              </div>
+              <h3>Claude Evaluation Lab</h3>
+              <p>
+                A hands-on path through evaluation design, rubrics, judge validity,
+                trajectories, recovery, and release-oriented assurance using
+                public synthetic cases.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>Learners need to design and inspect an evaluation.</dd></div>
+                <div><dt>Leave with</dt><dd>A runnable lab result and an evidence interpretation.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Open the course lab <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="workshops">
+              <div class="resource-card-topline">
+                <span class="resource-type">Teaching lab</span>
+                <span class="resource-status">Metadata-only</span>
+              </div>
+              <h3>Agent Workflow Teaching Lab</h3>
+              <p>
+                A short demonstration of transport success versus semantic task
+                success, bounded retries, independent breaking checks, trajectory
+                reading, and partial-progress review.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You need a compact trainer demonstration.</dd></div>
+                <div><dt>Leave with</dt><dd>A bounded review record, not a production claim.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-assurance-harness/tree/main/examples/agent-workflow-teaching-lab" target="_blank" rel="noreferrer">Open the teaching lab <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" id="resource-standards" data-resource-category="standards">
+              <div class="resource-card-topline">
+                <span class="resource-type">Design guide</span>
+                <span class="resource-status">Decision support</span>
+              </div>
+              <h3>Agent Systems Design Guide</h3>
+              <p>
+                Reusable patterns for evidence contracts, refusal, negative
+                controls, instructor calibration, shared handoffs, and
+                evidence-to-claim discipline.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You are reviewing a curriculum or enablement design.</dd></div>
+                <div><dt>Leave with</dt><dd>A documented decision, boundary, and verification path.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide" target="_blank" rel="noreferrer">Open the design guide <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" id="resource-design-guides" data-resource-category="standards">
+              <div class="resource-card-topline">
+                <span class="resource-type">Guide library</span>
+                <span class="resource-status">Public reference set</span>
+              </div>
+              <h3>AI Design Guides and Crosswalks</h3>
+              <p>
+                The wider guide family for release decisions, evaluation layers,
+                research design and writing, teaching, memory, operating models,
+                interview preparation, and shared vocabulary.
+              </p>
+              <ul class="guide-links">
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/AGENT_EVALUATION_AND_RELEASE.md" target="_blank" rel="noreferrer">Agent evaluation and release</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/EVALUATION_LAYERS.md" target="_blank" rel="noreferrer">Evaluation layers</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/EVALUATION_RESEARCH_CHECKLIST.md" target="_blank" rel="noreferrer">Evaluation research checklist</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/RESEARCH_DESIGN_GUIDE.md" target="_blank" rel="noreferrer">Research design guide</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/RESEARCH_WRITING_GUIDE.md" target="_blank" rel="noreferrer">Research writing guide</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/STATEFUL_MEMORY_EVALUATION.md" target="_blank" rel="noreferrer">Stateful memory evaluation</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/TEACHING_AND_ADOPTION_PATTERNS.md" target="_blank" rel="noreferrer">Teaching and adoption patterns</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/EVALS_TEAM_CHARTER.md" target="_blank" rel="noreferrer">Evals team charter</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/EVALS_WORKSTREAM_CROSSWALK.md" target="_blank" rel="noreferrer">Evals workstream crosswalk</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/EVALUATION_INTERVIEW_CROSSWALK.md" target="_blank" rel="noreferrer">Evaluation interview crosswalk</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/REPORT_VOCABULARY.md" target="_blank" rel="noreferrer">Evaluation report vocabulary</a></li>
+                <li><a href="https://github.com/julie-elkins/agent-systems-design-guide/tree/main/decisions" target="_blank" rel="noreferrer">Decision record library</a></li>
+              </ul>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide" target="_blank" rel="noreferrer">Open the full guide repository <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="standards">
+              <div class="resource-card-topline">
+                <span class="resource-type">Assurance standard</span>
+                <span class="resource-status">Runnable controls</span>
+              </div>
+              <h3>Agent Assurance Harness</h3>
+              <p>
+                Synthetic controls for evidence, abstention, calibration,
+                reauthorization, trace review, and release gates that a trainer
+                can demonstrate without exposing private data.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>A workshop needs a runnable control path.</dd></div>
+                <div><dt>Leave with</dt><dd>Observable statuses and a clear limitation statement.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Open the harness <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="templates">
+              <div class="resource-card-topline">
+                <span class="resource-type">Crosswalk</span>
+                <span class="resource-status">Planning aid</span>
+              </div>
+              <h3>Course and Video Crosswalks</h3>
+              <p>
+                Maps teaching strategies to course lessons and video planning
+                prompts without treating views, attendance, or completion clicks
+                as proof of learning.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You are adapting one idea across formats.</dd></div>
+                <div><dt>Leave with</dt><dd>A consistent plan for lesson, lab, and video reuse.</dd></div>
+              </dl>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies" target="_blank" rel="noreferrer">Open the crosswalks <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" data-resource-category="examples">
+              <div class="resource-card-topline">
+                <span class="resource-type">Examples &amp; video</span>
+                <span class="resource-status">Walkthroughs</span>
+              </div>
+              <h3>Articles and Video Walkthroughs</h3>
+              <p>
+                Conversational explanations of evaluation design, agent
+                architecture, evidence boundaries, and the decisions behind the
+                public projects.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You need a discussion opener or pre-work.</dd></div>
+                <div><dt>Leave with</dt><dd>A question to test in a lab or design review.</dd></div>
+              </dl>
+              <a class="text-link" href="index.html#writing">Open the writing collection <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://www.youtube.com/@JulieElkins" target="_blank" rel="noreferrer">Open the video channel <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="official-resources">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Official learning and documentation</p>
+              <h2>Use first-party sources when the ecosystem changes.</h2>
+            </div>
+            <p class="section-intro">
+              These links are a curated starting point for trainer preparation,
+              not an endorsement or a complete inventory. Learning pathways and
+              developer documentation are kept separate so a course link is not
+              mistaken for an implementation contract.
+            </p>
+          </div>
+
+          <div class="provider-grid">
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Model provider</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>OpenAI</h3>
+              <p>Academy pathways for builders, leaders, educators, and knowledge workers, paired with first-party API and evaluation documentation.</p>
+              <div class="provider-links">
+                <a href="https://academy.openai.com/" target="_blank" rel="noreferrer">OpenAI Academy</a>
+                <a href="https://academy.openai.com/pages/courses" target="_blank" rel="noreferrer">Academy courses</a>
+                <a href="https://platform.openai.com/docs/guides/evaluation-best-practices" target="_blank" rel="noreferrer">Evaluation best practices</a>
+                <a href="https://platform.openai.com/docs/guides/responses-vs-chat-completions" target="_blank" rel="noreferrer">Responses API guide</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Model provider</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>Anthropic / Claude</h3>
+              <p>Claude Academy and Claude developer resources for API work, prompt engineering, tool use, evaluation, and Claude Code.</p>
+              <div class="provider-links">
+                <a href="https://www.anthropic.com/learn/build-with-claude" target="_blank" rel="noreferrer">Anthropic Academy</a>
+                <a href="https://docs.anthropic.com/en/docs/tool-use" target="_blank" rel="noreferrer">Tool use with Claude</a>
+                <a href="https://docs.anthropic.com/en/docs/build-with-claude/develop-tests" target="_blank" rel="noreferrer">Build evaluations</a>
+                <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noreferrer">Claude Code docs</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Model provider</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>Google Gemini</h3>
+              <p>Gemini API documentation and Google Cloud learning resources for model, agent, and AI application development.</p>
+              <div class="provider-links">
+                <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noreferrer">Gemini API docs</a>
+                <a href="https://ai.google.dev/gemini-api/docs/agents" target="_blank" rel="noreferrer">Gemini agents</a>
+                <a href="https://cloud.google.com/learn/training/machinelearning-ai" target="_blank" rel="noreferrer">Google Cloud AI training</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Learning ecosystem</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>Microsoft</h3>
+              <p>Educator training, professional development, course-delivery preparation, and Microsoft Learn resources for AI instruction.</p>
+              <div class="provider-links">
+                <a href="https://education.microsoft.com/microsoft-innovative-educator-programs/overview" target="_blank" rel="noreferrer">Educator Center</a>
+                <a href="https://learn.microsoft.com/training/educator-center/" target="_blank" rel="noreferrer">Microsoft Learn for Educators</a>
+                <a href="https://learn.microsoft.com/training/modules/prepare-for-course-delivery/" target="_blank" rel="noreferrer">Prepare for course delivery</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Cloud learning</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>AWS</h3>
+              <p>Skill Builder learning plans, hands-on Builder Labs, and Amazon Bedrock documentation for cloud and generative AI delivery.</p>
+              <div class="provider-links">
+                <a href="https://aws.amazon.com/training/digital/" target="_blank" rel="noreferrer">AWS Skill Builder</a>
+                <a href="https://aws.amazon.com/training/digital/aws-builder-labs/" target="_blank" rel="noreferrer">AWS Builder Labs</a>
+                <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html" target="_blank" rel="noreferrer">Amazon Bedrock docs</a>
+                <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html" target="_blank" rel="noreferrer">Bedrock Flows</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Open ecosystem</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>Hugging Face</h3>
+              <p>Hands-on open-source learning for agents, model development, libraries, Spaces, and community-based practice.</p>
+              <div class="provider-links">
+                <a href="https://huggingface.co/learn/agents-course/en/unit0/introduction" target="_blank" rel="noreferrer">AI Agents Course</a>
+                <a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noreferrer">LLM Course</a>
+                <a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/introduction" target="_blank" rel="noreferrer">smolagents</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Model provider</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>Mistral</h3>
+              <p>First-party platform documentation and agent evaluation resources for open and hosted model workflows.</p>
+              <div class="provider-links">
+                <a href="https://docs.mistral.ai/getting-started/platform-overview" target="_blank" rel="noreferrer">Mistral platform docs</a>
+                <a href="https://docs.mistral.ai/studio/observability/evaluations/agents" target="_blank" rel="noreferrer">Agent evaluations</a>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-card-topline">
+                <span class="resource-type">Model provider</span>
+                <span class="resource-status">Reviewed 2026-12-04</span>
+              </div>
+              <h3>xAI and Meta</h3>
+              <p>Additional first-party references for Grok API development and Meta AI/Llama ecosystem resources.</p>
+              <div class="provider-links">
+                <a href="https://docs.x.ai/docs/quickstart" target="_blank" rel="noreferrer">xAI API quickstart</a>
+                <a href="https://ai.meta.com/resources/" target="_blank" rel="noreferrer">Meta AI resources</a>
+                <a href="https://www.llama.com/docs/overview/" target="_blank" rel="noreferrer">Llama documentation</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="provider-note">
+            Review rule: when an official link changes, update the hub link and
+            its review date. Do not turn a provider’s course completion,
+            documentation example, or model result into a claim about learner
+            capability without separate evidence.
+          </p>
+        </div>
+      </section>
+
+      <section class="section shell" id="delivery">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Delivery kit</p>
+            <h2>Make the session usable by the next trainer.</h2>
+          </div>
+          <p class="section-intro">
+            A resource is ready to deliver when a trainer can understand the
+            audience, prepare the environment, run the activity, and recognize
+            useful learner evidence without reverse-engineering the source.
+          </p>
+        </div>
+
+        <div class="delivery-layout">
+          <article class="delivery-panel">
+            <p class="resource-type">Ready-to-deliver baseline</p>
+            <h3>What to include</h3>
+            <ul class="delivery-checklist">
+              <li><span>01</span><div><strong>Facilitator guide</strong><p>Purpose, agenda, prompts, timing, and likely misconceptions.</p></div></li>
+              <li><span>02</span><div><strong>Learner materials</strong><p>Pre-work, instructions, starter files, and an accessible handoff.</p></div></li>
+              <li><span>03</span><div><strong>Setup and recovery</strong><p>Prerequisites, environment checks, failure paths, and reset steps.</p></div></li>
+              <li><span>04</span><div><strong>Assessment or review guide</strong><p>What to inspect, what partial progress looks like, and what does not count as success.</p></div></li>
+              <li><span>05</span><div><strong>Close-out</strong><p>A “take forward” highlight, next action, and feedback prompt.</p></div></li>
+            </ul>
+          </article>
+
+          <article class="delivery-panel">
+            <p class="resource-type">Trainer metadata</p>
+            <h3>Make operating conditions visible.</h3>
+            <p class="delivery-panel-lede">
+              Each detailed resource should expose the conditions that affect
+              delivery. This prevents a short catalog description from being
+              mistaken for a complete lesson plan.
+            </p>
+            <dl class="metadata-list">
+              <div><dt>Audience</dt><dd>Who the resource is for and what they already know.</dd></div>
+              <div><dt>Level</dt><dd>Introductory, intermediate, or advanced.</dd></div>
+              <div><dt>Duration</dt><dd>Preparation time, live time, and optional extension.</dd></div>
+              <div><dt>Format</dt><dd>Self-paced, live, hybrid, or facilitator-led.</dd></div>
+              <div><dt>Access</dt><dd>Tools, accessibility considerations, and public/private boundaries.</dd></div>
+              <div><dt>Review</dt><dd>Owner, status, last reviewed, and what should trigger an update.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="workflow">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Trainer workflow</p>
+              <h2>Prepare → Deliver → Follow up.</h2>
+            </div>
+            <p class="section-intro">
+              The same resource needs different information before, during, and
+              after a session. Keeping those decisions together makes handoffs
+              easier and makes improvement more deliberate.
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <span class="workflow-number">01</span>
+              <h3>Prepare</h3>
+              <p>Confirm the audience, outcome, prerequisites, environment, timing, and accessibility needs.</p>
+              <strong>Check: can the session start without hidden setup?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">02</span>
+              <h3>Deliver</h3>
+              <p>Use the demonstration, practice path, prompts, and failure examples. Mark where learners need support.</p>
+              <strong>Check: what did learners actually do or explain?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">03</span>
+              <h3>Follow up</h3>
+              <p>Record learner evidence, unresolved questions, accessibility issues, and the smallest useful revision.</p>
+              <strong>Check: what should change before the next run?</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="evidence">
+        <div class="evidence-layout">
+          <div>
+            <p class="eyebrow">Assessment and evidence</p>
+            <h2>Show what the learner can do, not only what they clicked.</h2>
+            <p>
+              Completion, attendance, and positive comments can guide follow-up,
+              but they are not by themselves evidence of learning. A trainer
+              should be able to name the observable work, explanation, decision,
+              or artifact that supports the claim.
+            </p>
+          </div>
+          <div class="evidence-list">
+            <div><span>01</span><strong>Expected evidence</strong><p>What should a learner produce, demonstrate, or explain?</p></div>
+            <div><span>02</span><strong>Partial progress</strong><p>What is a meaningful step toward the outcome, and what remains unverified?</p></div>
+            <div><span>03</span><strong>Review boundary</strong><p>What can the trainer conclude, and what would require another test?</p></div>
+            <div><span>04</span><strong>Feedback loop</strong><p>Where should a learner or trainer report confusion, failure, or a useful improvement?</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="change-log">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Working record</p>
+              <h2>See what has been tried and what is changing.</h2>
+            </div>
+            <p class="section-intro">
+              This is a lightweight change record, not a claim of impact. It
+              helps a trainer decide whether a resource is stable enough to use
+              and what to watch during delivery.
+            </p>
+          </div>
+
+          <div class="change-grid">
+            <article class="change-card">
+              <span class="resource-type">Current working set</span>
+              <h3>Recently added</h3>
+              <p>This hub now brings the teaching strategies, course labs, assurance examples, design guidance, and video planning prompts into one trainer-facing path.</p>
+            </article>
+            <article class="change-card">
+              <span class="resource-type">Evidence boundary</span>
+              <h3>What has been tried</h3>
+              <p>Offline-first labs, synthetic cases, explicit limitations, trajectory review, partial-progress analysis, and “take forward” close-outs are the current reusable patterns.</p>
+            </article>
+            <article class="change-card">
+              <span class="resource-type">Next review</span>
+              <h3>What still needs testing</h3>
+              <p>Run the materials with another trainer, record setup friction and learner evidence, then update the source repository rather than creating a second copy here.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="trainer-development">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trainer development</p>
+            <h2>Build facilitation skill through practice and reflection.</h2>
+          </div>
+          <p class="section-intro">
+            The hub can support professional development without pretending that
+            reading a guide makes someone ready to teach. The useful evidence is
+            a prepared session, an observed delivery, and a documented revision.
+          </p>
+        </div>
+
+        <div class="development-grid">
+          <article class="development-card">
+            <span class="resource-type">01 · Prepare</span>
+            <h3>Study and rehearse</h3>
+            <p>Review the audience, outcome, activity, evidence, accessibility needs, and likely failure paths.</p>
+            <strong>Placeholder: trainer preparation worksheet</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">02 · Practice</span>
+            <h3>Co-facilitate and observe</h3>
+            <p>Run a short section with another trainer, compare observations, and record where learners needed support.</p>
+            <strong>Placeholder: observation and co-facilitation guide</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">03 · Improve</span>
+            <h3>Reflect and revise</h3>
+            <p>Separate what happened from what you infer, identify the smallest useful change, and test it in the next run.</p>
+            <strong>Placeholder: trainer reflection record</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="planned-supports">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Planned supports</p>
+              <h2>Make future resources visible without overstating what exists.</h2>
+            </div>
+            <p class="section-intro">
+              These placeholders show the shape of the larger trainer library.
+              They are intentionally marked as planned until the underlying
+              material has been created, reviewed, and linked from its source.
+            </p>
+          </div>
+
+          <div class="planned-grid">
+            <article class="planned-card">
+              <span class="resource-status">Planned</span>
+              <h3>Downloadable trainer assets</h3>
+              <ul>
+                <li>Facilitator guide</li>
+                <li>Slide deck and speaker notes</li>
+                <li>Learner handout or starter files</li>
+                <li>Assessment rubric and answer/review notes</li>
+              </ul>
+              <p>Until these exist, use the linked source repositories and their current documentation.</p>
+            </article>
+            <article class="planned-card">
+              <span class="resource-status">Partially available</span>
+              <h3>Accessibility and inclusion</h3>
+              <ul>
+                <li>Captions, transcripts, alt text, and readable contrast</li>
+                <li>Keyboard, zoom, low-bandwidth, and offline paths</li>
+                <li>Plain-language instructions and flexible participation</li>
+                <li>Accommodation and support contact</li>
+              </ul>
+              <p>Each resource should record which of these checks apply before delivery.</p>
+            </article>
+            <article class="planned-card">
+              <span class="resource-status">Planned</span>
+              <h3>Governance and operations</h3>
+              <ul>
+                <li>Responsible-use and data-boundary checklist</li>
+                <li>Environment, permissions, and reset guidance</li>
+                <li>Version, owner, review date, and change history</li>
+                <li>Incident, failure, and escalation path</li>
+              </ul>
+              <p>Operational support means knowing what to do when the lesson or tool does not behave as expected.</p>
+            </article>
+            <article class="planned-card">
+              <span class="resource-status">Placeholder</span>
+              <h3>Credits and career pathways</h3>
+              <ul>
+                <li>Optional completion or participation recognition</li>
+                <li>Skill or competency mapping</li>
+                <li>Portfolio artifact guidance</li>
+                <li>Career-program or next-learning-path links</li>
+              </ul>
+              <p>No credential or career outcome is promised until a defined program and evidence standard exist.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="hub-contract">
+          <div>
+            <p class="eyebrow">Resource entry contract</p>
+            <h2>Every item should answer the trainer’s next question.</h2>
+          </div>
+          <div class="hub-contract-list">
+            <div><span>01</span><strong>Who is it for?</strong><p>Audience, prerequisites, and access needs.</p></div>
+            <div><span>02</span><strong>When should I use it?</strong><p>Decision, teaching problem, and format.</p></div>
+            <div><span>03</span><strong>What will I have?</strong><p>Artifact, learner evidence, and next action.</p></div>
+            <div><span>04</span><strong>What does it prove?</strong><p>Verification, owner, revision, and limitation.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="support">
+        <div class="support-card">
+          <div>
+            <p class="eyebrow">Support and feedback</p>
+            <h2>Keep the conversation close to the work.</h2>
+          </div>
+          <div>
+            <p>
+              Start with the public channels already in use. A separate
+              community space is not needed until there is a sustained group of
+              learners and trainers who need it.
+            </p>
+            <div class="support-links">
+              <a class="text-link" href="https://github.com/julie-elkins" target="_blank" rel="noreferrer">Discuss a resource on GitHub <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://www.linkedin.com/in/julie-elkins/" target="_blank" rel="noreferrer">Continue the conversation on LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://www.youtube.com/@JulieElkins" target="_blank" rel="noreferrer">See the video walkthroughs <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="community">
+        <div class="shell">
+          <div class="community-card">
+            <div>
+              <p class="eyebrow">Community</p>
+              <h2>Start with a conversation that stays connected to the artifact.</h2>
+            </div>
+            <div>
+              <p>
+                A dedicated Slack or Discord community is a future option, not a
+                current claim. For now, questions and feedback can stay with the
+                public repository, where the resource, issue, and revision can
+                remain connected.
+              </p>
+              <div class="community-status">
+                <span class="resource-status">Current</span>
+                <strong>GitHub discussions, issues, LinkedIn, and video comments</strong>
+              </div>
+              <div class="community-status">
+                <span class="resource-status">Future placeholder</span>
+                <strong>Trainer and learner community space with moderation and participation guidance</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="content-management">
+        <div class="content-management-card">
+          <div>
+            <p class="eyebrow">Content management</p>
+            <h2>Keep the system small until the catalog earns a larger one.</h2>
+          </div>
+          <div>
+            <p>
+              Current approach: a static public index plus source repositories.
+              Future placeholder: a searchable content-management system, or
+              CMS (a database-backed authoring and administration platform), if
+              the number of resources, contributors, and review cycles makes
+              static maintenance unreliable.
+            </p>
+            <p class="content-management-note">
+              A larger system should be justified by measured maintenance pain,
+              not by the appearance of completeness.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark">
+        <div class="shell hub-next">
+          <div>
+            <p class="eyebrow eyebrow-light">Take forward</p>
+            <h2>Make the next trainer’s path easier to see.</h2>
+          </div>
+          <p>
+            This hub is a public working sample: it shows how reusable teaching
+            assets can be organized without pretending that a catalog, a positive
+            comment, or a completed activity proves learning. The repositories
+            remain the detailed source of truth.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>Julie Elkins</span>
+        <span>Evidence, assurance, and learning for AI systems.</span>
+        <span>© <span id="year"></span></span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
