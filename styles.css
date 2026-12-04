@@ -1677,7 +1677,7 @@ h2 {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .hub-content-shell {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1689,9 +1689,8 @@ h2 {
   }
 
   .context-nav nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 8px;
+    display: grid;
+    gap: 2px;
   }
 
   .context-nav a {
