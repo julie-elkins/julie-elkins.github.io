@@ -560,6 +560,64 @@ h2 {
   background: var(--teal);
 }
 
+.hub-content-shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.hub-content-main {
+  min-width: 0;
+}
+
+.hub-content-main > .shell,
+.hub-content-main > .section > .shell {
+  width: 100%;
+}
+
+.context-nav {
+  position: sticky;
+  top: 104px;
+  padding: 22px 0;
+}
+
+.context-nav-label {
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.context-nav nav {
+  display: grid;
+  gap: 2px;
+}
+
+.context-nav a {
+  display: block;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.context-nav a:hover,
+.context-nav a:focus-visible {
+  border-left-color: var(--teal);
+  color: var(--ink);
+  background: rgba(25, 157, 137, 0.07);
+}
+
+.context-nav a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
 .hub-path-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1563,6 +1621,7 @@ h2 {
   .hero,
   .learning-layout,
   .section-heading,
+  .hub-content-shell,
   .next-card,
   .writing-card,
   .contact-layout,
@@ -1592,6 +1651,32 @@ h2 {
 
   .section-heading {
     gap: 22px;
+  }
+
+  .hub-content-shell {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .context-nav {
+    position: static;
+    padding: 24px 20px 0;
+  }
+
+  .context-nav nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .context-nav a {
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+  }
+
+  .context-nav a:hover,
+  .context-nav a:focus-visible {
+    border-color: var(--teal);
   }
 
   .section-intro {
