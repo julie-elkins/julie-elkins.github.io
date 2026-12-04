@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A catalog of Julie Elkins's public work in AI assurance, evaluation, research, infrastructure, and learning.">
+    <meta name="theme-color" content="#102b4d">
+    <title>Work — Julie Elkins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css?v=work-page-20261204">
+  </head>
+  <body class="hub-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header site-header-solid">
+      <div class="shell header-inner">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="work.html" aria-current="page">Work</a>
+          <a href="learn.html">Learn</a>
+          <a href="trainer-hub.html">Trainer hub</a>
+          <a href="research.html">Research &amp; evidence</a>
+          <a href="index.html#principles">Principles</a>
+          <a href="blog/index.html">Writing</a>
+          <a href="index.html#connect">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hub-hero">
+        <div class="shell hub-hero-inner">
+          <p class="eyebrow eyebrow-light">Selected work</p>
+          <h1>Projects built to be read, run, and questioned.</h1>
+          <p class="hub-hero-lede">
+            A working catalog of public systems, labs, benchmarks, research,
+            infrastructure, and learning artifacts for building and evaluating AI
+            systems with evidence and visible limits.
+          </p>
+          <div class="hub-hero-actions">
+            <a class="button button-primary" href="#start">Browse the work <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="research.html">Open research &amp; evidence <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="index.html">Return to portfolio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-proof-strip" aria-label="How the work is organized">
+        <div class="shell proof-grid">
+          <div>
+            <p class="proof-number">01</p>
+            <p class="proof-label">Make the decision visible</p>
+          </div>
+          <div>
+            <p class="proof-number">02</p>
+            <p class="proof-label">Measure what changes</p>
+          </div>
+          <div>
+            <p class="proof-number">03</p>
+            <p class="proof-label">Leave limits inspectable</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="hub-content-shell shell">
+        <aside class="context-nav" aria-label="Work sections">
+          <p class="context-nav-label">On this page</p>
+          <nav>
+            <a href="#start">Start here</a>
+            <a href="#assurance">Agent assurance systems</a>
+            <a href="#benchmarks">Benchmarks &amp; evidence</a>
+            <a href="#labs">Labs &amp; courses</a>
+            <a href="#research">Research</a>
+            <a href="#infrastructure">Infrastructure &amp; reliability</a>
+          </nav>
+        </aside>
+
+        <div class="hub-content-main">
+          <section class="section shell" id="start">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Start here</p>
+                <h2>Choose the kind of evidence you need.</h2>
+              </div>
+              <p class="section-intro">
+                The catalog is organized around the question a project helps answer,
+                not only the repository it lives in. Start with the decision, then
+                inspect the supporting system, study, or lab.
+              </p>
+            </div>
+
+            <div class="hub-path-grid">
+              <a class="hub-path-card" href="#assurance">
+                <span class="hub-path-number">01</span>
+                <strong>Build assurance systems</strong>
+                <span>Make evidence, reauthorization, and release decisions visible in the system.</span>
+                <span class="arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="hub-path-card" href="#benchmarks">
+                <span class="hub-path-number">02</span>
+                <strong>Measure agent behavior</strong>
+                <span>Separate correctness, execution reliability, recovery, and evidence completeness.</span>
+                <span class="arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="hub-path-card" href="#labs">
+                <span class="hub-path-number">03</span>
+                <strong>Learn by running the work</strong>
+                <span>Use labs and courses to connect a design choice to an observable result.</span>
+                <span class="arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="section section-soft" id="assurance">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Agent assurance systems</p>
+                  <h2>Keep the release decision tied to evidence.</h2>
+                </div>
+                <p class="section-intro">
+                  These projects focus on whether a successful-looking run still
+                  supports the decision after the system or its conditions change.
+                </p>
+              </div>
+
+              <div class="project-grid">
+                <article class="project-card project-card-featured">
+                  <div class="project-meta">
+                    <span class="project-index">01</span>
+                    <span class="tag">flagship</span>
+                  </div>
+                  <h3>Agent Assurance Harness</h3>
+                  <p>
+                    A provider-neutral control plane for evidence, abstention,
+                    shadow execution, reauthorization, and release gates for AI agents.
+                  </p>
+                  <div class="project-detail">
+                    <span>What it asks</span>
+                    <strong>Can this evidence still be trusted after the run changes?</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Open repository <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">02</span>
+                    <span class="tag">execution study</span>
+                  </div>
+                  <h3>Harbor Assurance Adapter</h3>
+                  <p>
+                    A public Terminal-Bench study that runs coding agents through
+                    bounded Harbor executions and keeps correctness, reliability,
+                    and evidence completeness separate.
+                  </p>
+                  <div class="project-detail">
+                    <span>Study boundary</span>
+                    <strong>A completion claim is not enough without an inspectable receipt.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/harbor-assurance-adapter" target="_blank" rel="noreferrer">Open the adapter <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/julie-elkins/harbor-assurance-adapter/blob/main/docs/study-summary.md" target="_blank" rel="noreferrer">Read the study summary <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="benchmarks">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Benchmarks &amp; evidence</p>
+                  <h2>Measure the run, not only the final answer.</h2>
+                </div>
+                <p class="section-intro">
+                  These artifacts separate task correctness from execution behavior,
+                  recovery, and the evidence needed to trust the result.
+                </p>
+              </div>
+
+              <div class="project-grid">
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">03</span>
+                    <span class="tag">new benchmark</span>
+                  </div>
+                  <h3>ESAC-Bench</h3>
+                  <p>
+                    A benchmark for testing whether an agent's completion claim is
+                    supported by the execution and evidence it leaves behind.
+                  </p>
+                  <div class="project-detail">
+                    <span>Benchmark question</span>
+                    <strong>Does the receipt support the conclusion?</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/esac-bench" target="_blank" rel="noreferrer">Open the benchmark <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/julie-elkins/esac-bench/blob/main/docs/benchmark-spec.md#recovery-track" target="_blank" rel="noreferrer">Open the Recovery Track <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-soft" id="labs">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Labs &amp; courses</p>
+                  <h2>Learn by running the design.</h2>
+                </div>
+                <p class="section-intro">
+                  These resources turn the design choice into something a learner can
+                  run, inspect, question, and explain.
+                </p>
+              </div>
+
+              <div class="project-grid">
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">04</span>
+                    <span class="tag">platform lab</span>
+                  </div>
+                  <h3>Apple Platform Agent Quality Lab</h3>
+                  <p>
+                    A native macOS lab that evaluates agent responses, tool
+                    trajectories, local-data boundaries, and release decisions.
+                  </p>
+                  <div class="project-detail">
+                    <span>Design lesson</span>
+                    <strong>A platform integration needs evidence for both success and failure.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/apple-platform-agent-quality-lab" target="_blank" rel="noreferrer">Open the platform lab <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">05</span>
+                    <span class="tag">hands-on course</span>
+                  </div>
+                  <h3>LLM &amp; Agent Evaluation Lab</h3>
+                  <p>
+                    A 48-lesson, offline-first course for designing, running, and
+                    interpreting evidence-backed evaluations and production-oriented
+                    security and assurance.
+                  </p>
+                  <div class="project-detail">
+                    <span>Learning outcome</span>
+                    <strong>Connect offline evidence to production-oriented assurance.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Open the course lab <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="research">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Research</p>
+                  <h2>Test what an evaluation actually supports.</h2>
+                </div>
+                <p class="section-intro">
+                  The research work asks whether a harness measures the capability it
+                  claims to measure and keeps calibration boundaries visible.
+                </p>
+              </div>
+
+              <div class="project-grid">
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">06</span>
+                    <span class="tag">research</span>
+                  </div>
+                  <h3>LLM Evaluation Validity</h3>
+                  <p>
+                    A study of whether an evaluation harness measures the capability it
+                    claims to measure, using reliability and psychometric reasoning.
+                  </p>
+                  <div class="project-detail">
+                    <span>Research status</span>
+                    <strong>V1 reviewer calibration is complete; the revised rubric remains open for independent review.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/llm-eval-validity" target="_blank" rel="noreferrer">Read the study <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-soft" id="infrastructure">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Infrastructure &amp; reliability</p>
+                  <h2>Make evidence durable and the controls testable.</h2>
+                </div>
+                <p class="section-intro">
+                  These projects support the evidence layer and study what happens
+                  when the surrounding system changes.
+                </p>
+              </div>
+
+              <div class="project-grid">
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">07</span>
+                    <span class="tag">infrastructure</span>
+                  </div>
+                  <h3>Evidence Ledger</h3>
+                  <p>
+                    A synthetic, auditable evidence pipeline with local and AWS
+                    execution paths for recording what a run did and what can be replayed.
+                  </p>
+                  <div class="project-detail">
+                    <span>Design lesson</span>
+                    <strong>Evidence needs identity, scope, and a history of change.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/evidence-ledger" target="_blank" rel="noreferrer">Inspect the ledger <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">08</span>
+                    <span class="tag">systems lab</span>
+                  </div>
+                  <h3>Production AI Engineering Bridge Lab</h3>
+                  <p>
+                    A synthetic customer-service agent that tests how models, prompts,
+                    retrieval, and tools change the reliability of a production-shaped workflow.
+                  </p>
+                  <div class="project-detail">
+                    <span>Design lesson</span>
+                    <strong>The tool and data boundary can matter more than the prompt.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/Production-AI-Engineering-Bridge-Lab" target="_blank" rel="noreferrer">Open the systems lab <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card">
+                  <div class="project-meta">
+                    <span class="project-index">09</span>
+                    <span class="tag">drift study</span>
+                  </div>
+                  <h3>Driftwood</h3>
+                  <p>
+                    A documentation-drift detector that checks whether a page still
+                    matches the code, with a labelled evaluation harness for the judge.
+                  </p>
+                  <div class="project-detail">
+                    <span>Design lesson</span>
+                    <strong>A control is not trustworthy until its own repeatability is measured.</strong>
+                  </div>
+                  <a class="text-link" href="https://github.com/julie-elkins/driftwood" target="_blank" rel="noreferrer">Inspect the drift study <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <span>Julie Elkins</span>
+        <span>Evidence, assurance, and learning for AI systems.</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
