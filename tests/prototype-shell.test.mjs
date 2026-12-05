@@ -5,6 +5,12 @@ import path from "node:path";
 import test from "node:test";
 
 import { PROTOTYPE_SCENARIOS } from "../agent/prototype-fixtures.js";
+import {
+  formatBoundary,
+  formatFollowUpDomain,
+  formatReasonCode,
+  scenarioAnnouncement,
+} from "../agent/prototype-presentation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -56,6 +62,27 @@ test("offline shell responses expose only approved contract fields", () => {
   }
 });
 
+test("presentation keeps boundary codes understandable and non-authoritative", () => {
+  assert.match(formatBoundary("not_medical_advice"), /not medical advice/i);
+  assert.match(formatBoundary("not_medical_advice"), /code: not_medical_advice/);
+  assert.match(
+    formatFollowUpDomain("assistive_technology"),
+    /category; not a verified referral/i,
+  );
+  assert.match(
+    formatReasonCode("medical_boundary"),
+    /rehabilitation or medical professional/i,
+  );
+  assert.doesNotMatch(
+    formatReasonCode("medical_boundary"),
+    /medical or legal/i,
+  );
+  assert.equal(
+    scenarioAnnouncement(PROTOTYPE_SCENARIOS[4]),
+    "Stopped: needs a professional.",
+  );
+});
+
 test("standalone shell has no external script or stylesheet dependency", async () => {
   const source = await readFile(
     path.join(root, "agent", "prototype-shell.html"),
@@ -66,6 +93,12 @@ test("standalone shell has no external script or stylesheet dependency", async (
   assert.match(source, /styles\.css/);
   assert.match(source, /prototype-shell\.js/);
   assert.match(source, /data-prototype-feedback/);
+  assert.match(source, /data-prototype-show/);
+  assert.match(source, /data-prototype-status/);
+  assert.doesNotMatch(
+    source,
+    /<article[^>]*data-prototype-response[^>]*aria-live=/,
+  );
   assert.match(source, /data-accessibility-review/);
   assert.match(source, /Review gate: blocked/);
   assert.match(source, /data-human-review-packet/);

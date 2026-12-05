@@ -81,8 +81,14 @@ test("packet retains route, design-input, and review-question coverage", () => {
 
   assert.deepEqual(packet.site_routes, SITE_ROUTES);
   assert.deepEqual(packet.design_inputs, DESIGN_INPUT_IDS);
-  assert.equal(packet.review_questions.length, 7);
+  assert.equal(packet.review_questions.length, 8);
   assert.ok(packet.review_questions.every((question) => question.required));
+  assert.match(
+    packet.review_questions.find(
+      (question) => question.question_id === "boundary_language",
+    ).reason,
+    /no unsupported legal-case coverage/i,
+  );
   assert.ok(packet.release_limitations.length >= 4);
 });
 

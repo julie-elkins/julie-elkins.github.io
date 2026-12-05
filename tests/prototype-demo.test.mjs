@@ -38,6 +38,10 @@ test("public demo remains offline, non-persistent, and unauthorized", async () =
     path.join(root, "agent", "prototype-demo.html"),
     "utf8",
   );
+  const shellSource = await readFile(
+    path.join(root, "agent", "prototype-shell.js"),
+    "utf8",
+  );
 
   assert.equal(boundary.runtime.network, "disabled");
   assert.equal(boundary.runtime.provider, "none");
@@ -47,4 +51,8 @@ test("public demo remains offline, non-persistent, and unauthorized", async () =
   assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
   assert.doesNotMatch(source, /https?:\/\//);
   assert.match(source, /synthetic\s+scenarios only/);
+  assert.match(source, /data-prototype-show/);
+  assert.match(source, /data-prototype-status/);
+  assert.match(shellSource, /categories, not verified referrals/);
+  assert.match(source, /no site navigation or\s+skip link/);
 });

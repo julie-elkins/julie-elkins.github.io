@@ -49,13 +49,19 @@ const REVIEW_QUESTIONS = [
     question_id: "boundary_language",
     required: true,
     reason:
-      "Confirm medical, legal, benefits, and employment boundaries are understandable and fail closed.",
+      "Confirm medical and benefits cases refuse safely, the employment case states its no-guarantee boundary, and no unsupported legal-case coverage is claimed.",
   },
   {
     question_id: "interaction_accessibility",
     required: true,
     reason:
       "Test keyboard, screen reader, voice, eye tracking, pacing, and alternative input paths.",
+  },
+  {
+    question_id: "standalone_page_navigation",
+    required: true,
+    reason:
+      "Confirm the standalone public review page intentionally has no site navigation or skip link, while the rest of the site retains those aids.",
   },
   {
     question_id: "resource_currency",

@@ -22,16 +22,30 @@
             The prototype is disabled until invite authorization and human
             review are complete.
           </p>
+          <p><a href="../">Return to the public site.</a></p>
         </div>
 
         <div data-prototype-controls hidden>
           <label for="prototype-scenario">Synthetic scenario</label>
-          <select id="prototype-scenario" data-prototype-scenario></select>
-          <article
-            class="callout"
-            data-prototype-response
-            aria-live="polite"
-          ></article>
+          <p id="prototype-scenario-help">
+            Choose a scenario, then activate Show scenario when you are ready
+            to update the details.
+          </p>
+          <select
+            id="prototype-scenario"
+            class="prototype-scenario-select"
+            data-prototype-scenario
+            aria-describedby="prototype-scenario-help"
+          ></select>
+          <button
+            type="button"
+            class="button button-light prototype-show-button"
+            data-prototype-show
+          >
+            Show scenario
+          </button>
+          <p data-prototype-status role="status" aria-live="polite"></p>
+          <article class="callout" data-prototype-response></article>
 
           <section class="callout" aria-labelledby="prototype-feedback-title">
             <h2 id="prototype-feedback-title">Structured review signal</h2>
