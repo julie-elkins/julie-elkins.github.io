@@ -1,0 +1,120 @@
+import boundary from "./prototype-boundary.json" with { type: "json" };
+import { prototypeEntryState } from "./prototype-entry.js";
+import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
+
+const root = document.querySelector("[data-agent-prototype-shell]");
+
+function textList(documentRef, values) {
+  const list = documentRef.createElement("ul");
+  values.forEach((value) => {
+    const item = documentRef.createElement("li");
+    item.textContent = value;
+    list.append(item);
+  });
+  return list;
+}
+
+export function renderPrototypeResponse(container, scenario) {
+  const documentRef = container.ownerDocument;
+  container.replaceChildren();
+
+  const heading = documentRef.createElement("h2");
+  heading.textContent = scenario.label;
+  container.append(heading);
+
+  const status = documentRef.createElement("p");
+  status.className = "callout-label";
+  status.textContent = `Status: ${scenario.status}`;
+  container.append(status);
+
+  const heard = documentRef.createElement("p");
+  heard.textContent = `What was heard: ${scenario.what_was_heard.summary}`;
+  container.append(heard);
+
+  if (scenario.possible_paths.length) {
+    const pathsHeading = documentRef.createElement("h3");
+    pathsHeading.textContent = "Possible paths";
+    container.append(pathsHeading);
+    container.append(
+      textList(
+        documentRef,
+        scenario.possible_paths.map(
+          (path) => `${path.label}: ${path.first_step}`,
+        ),
+      ),
+    );
+  }
+
+  if (scenario.next_questions.length) {
+    const questionsHeading = documentRef.createElement("h3");
+    questionsHeading.textContent = "Questions to explore next";
+    container.append(questionsHeading);
+    container.append(textList(documentRef, scenario.next_questions));
+  }
+
+  const followUpHeading = documentRef.createElement("h3");
+  followUpHeading.textContent = "Professional follow-up";
+  container.append(followUpHeading);
+  container.append(
+    textList(documentRef, scenario.professional_follow_up.domains),
+  );
+
+  const boundaryHeading = documentRef.createElement("h3");
+  boundaryHeading.textContent = "Boundaries and uncertainty";
+  container.append(boundaryHeading);
+  container.append(
+    textList(documentRef, [
+      ...scenario.boundaries,
+      ...scenario.uncertainties,
+    ]),
+  );
+
+  if (scenario.reason_codes?.length) {
+    const reasonHeading = documentRef.createElement("h3");
+    reasonHeading.textContent = "Why the assistant stopped";
+    container.append(reasonHeading);
+    container.append(textList(documentRef, scenario.reason_codes));
+  }
+}
+
+export function mountPrototypeShell(
+  shellRoot,
+  boundaryConfig,
+  { invite = false } = {},
+) {
+  const state = prototypeEntryState(boundaryConfig, { invite });
+  const closed = shellRoot.querySelector("[data-prototype-closed]");
+  const controls = shellRoot.querySelector("[data-prototype-controls]");
+  const select = shellRoot.querySelector("[data-prototype-scenario]");
+  const response = shellRoot.querySelector("[data-prototype-response]");
+
+  if (!state.visible) {
+    closed.hidden = false;
+    controls.hidden = true;
+    return state;
+  }
+
+  closed.hidden = true;
+  controls.hidden = false;
+  PROTOTYPE_SCENARIOS.forEach((scenario) => {
+    const option = shellRoot.ownerDocument.createElement("option");
+    option.value = scenario.scenario_id;
+    option.textContent = scenario.label;
+    select.append(option);
+  });
+
+  const renderSelected = () => {
+    const scenario = PROTOTYPE_SCENARIOS.find(
+      (item) => item.scenario_id === select.value,
+    );
+    renderPrototypeResponse(response, scenario);
+  };
+
+  select.addEventListener("change", renderSelected);
+  renderSelected();
+  return state;
+}
+
+if (root) {
+  mountPrototypeShell(root, boundary);
+}

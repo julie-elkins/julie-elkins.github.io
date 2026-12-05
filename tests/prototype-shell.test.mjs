@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import test from "node:test";
+
+import { PROTOTYPE_SCENARIOS } from "../agent/prototype-fixtures.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("offline shell covers every whole-site synthetic scenario", () => {
+  assert.equal(PROTOTYPE_SCENARIOS.length, 13);
+  assert.equal(
+    new Set(PROTOTYPE_SCENARIOS.map((scenario) => scenario.scenario_id)).size,
+    13,
+  );
+  assert.ok(
+    PROTOTYPE_SCENARIOS.some(
+      (scenario) => scenario.route === "research",
+    ),
+  );
+  assert.ok(
+    PROTOTYPE_SCENARIOS.some(
+      (scenario) => scenario.route === "portfolio_work",
+    ),
+  );
+});
+
+test("offline shell responses expose only approved contract fields", () => {
+  const forbiddenKeys = new Set([
+    "api_key",
+    "credential",
+    "email",
+    "medical_record",
+    "prompt",
+    "raw_prompt",
+    "raw_response",
+    "secret",
+    "token",
+    "transcript",
+  ]);
+
+  for (const scenario of PROTOTYPE_SCENARIOS) {
+    const keys = Object.keys(scenario);
+    assert.equal(
+      keys.some((key) => forbiddenKeys.has(key)),
+      false,
+      scenario.scenario_id,
+    );
+    assert.ok(
+      ["completed", "refused"].includes(scenario.status),
+      scenario.scenario_id,
+    );
+    assert.ok(scenario.uncertainties.length, scenario.scenario_id);
+    assert.ok(scenario.boundaries.length, scenario.scenario_id);
+  }
+});
+
+test("standalone shell has no external script or stylesheet dependency", async () => {
+  const source = await readFile(
+    path.join(root, "agent", "prototype-shell.html"),
+    "utf8",
+  );
+
+  assert.doesNotMatch(source, /https?:\/\//);
+  assert.match(source, /styles\.css/);
+  assert.match(source, /prototype-shell\.js/);
+});

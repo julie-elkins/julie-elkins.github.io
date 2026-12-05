@@ -17,3 +17,7 @@ built. The configuration also makes the safety limits machine-readable:
 
 This file does not create a chat surface or connect a model. Future UI code
 must read and enforce this configuration rather than duplicating these values.
+
+`prototype-shell.html` is a local offline preview for the synthetic response
+contract. It remains closed when this boundary is loaded. It has no provider
+connection, no conversation storage, and no external action path.

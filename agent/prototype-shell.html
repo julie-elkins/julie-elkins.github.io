@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private pathways prototype</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="section" data-agent-prototype-shell>
+      <div class="shell">
+        <p class="eyebrow">Private prototype</p>
+        <h1>Whole-site pathways assistant</h1>
+        <p>
+          This is an offline synthetic preview. It does not connect to a model,
+          store conversations, or take external actions.
+        </p>
+
+        <div class="callout callout-dark" data-prototype-closed role="status">
+          <h2>Private preview is closed</h2>
+          <p>
+            The prototype is disabled until invite authorization and human
+            review are complete.
+          </p>
+        </div>
+
+        <div data-prototype-controls hidden>
+          <label for="prototype-scenario">Synthetic scenario</label>
+          <select id="prototype-scenario" data-prototype-scenario></select>
+          <article
+            class="callout"
+            data-prototype-response
+            aria-live="polite"
+          ></article>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./prototype-shell.js"></script>
+  </body>
+</html>
