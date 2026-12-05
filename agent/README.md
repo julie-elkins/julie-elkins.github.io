@@ -59,4 +59,7 @@ until the portfolio owner makes a separate decision.
 Its `public_demo` flag allows reviewers to exercise the selector and response
 surface without opening the private prototype. It accepts no free-text
 questions, stores no data, makes no network calls, and does not authorize a
-live assistant or release.
+live assistant or release. The selector presents the whole-site focus areas:
+navigation, learner and trainer development, work pathways, portfolio work,
+research, and access and disability. Access and disability is one route, not
+the scope of the assistant.
