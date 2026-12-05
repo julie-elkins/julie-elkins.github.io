@@ -10,15 +10,17 @@ import {
   formatFollowUpDomain,
   formatReasonCode,
   scenarioAnnouncement,
+  scenarioFocusLabel,
+  sortScenariosForDisplay,
 } from "../agent/prototype-presentation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("offline shell covers every whole-site synthetic scenario", () => {
-  assert.equal(PROTOTYPE_SCENARIOS.length, 13);
+  assert.equal(PROTOTYPE_SCENARIOS.length, 14);
   assert.equal(
     new Set(PROTOTYPE_SCENARIOS.map((scenario) => scenario.scenario_id)).size,
-    13,
+    14,
   );
   assert.ok(
     PROTOTYPE_SCENARIOS.some(
@@ -29,6 +31,18 @@ test("offline shell covers every whole-site synthetic scenario", () => {
     PROTOTYPE_SCENARIOS.some(
       (scenario) => scenario.route === "portfolio_work",
     ),
+  );
+  assert.equal(
+    scenarioFocusLabel(
+      PROTOTYPE_SCENARIOS.find(
+        (scenario) => scenario.scenario_id === "trainer-course-design-review",
+      ),
+    ),
+    "Trainer development",
+  );
+  assert.equal(
+    sortScenariosForDisplay(PROTOTYPE_SCENARIOS)[0].scenario_id,
+    "general-site-navigation",
   );
 });
 

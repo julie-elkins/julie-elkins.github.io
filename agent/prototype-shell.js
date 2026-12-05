@@ -9,7 +9,10 @@ import {
   formatReasonCode,
   formatUncertainty,
   scenarioAnnouncement,
+  scenarioFocusLabel,
+  scenarioOptionLabel,
   scenarioStatusLabel,
+  sortScenariosForDisplay,
 } from "./prototype-presentation.js";
 
 const root = document.querySelector("[data-agent-prototype-shell]");
@@ -38,6 +41,11 @@ export function renderPrototypeResponse(container, scenario, { statusContainer }
   const heading = documentRef.createElement("h2");
   heading.textContent = scenario.label;
   container.append(heading);
+
+  const focus = documentRef.createElement("p");
+  focus.className = "callout-label";
+  focus.textContent = `Focus area: ${scenarioFocusLabel(scenario)}`;
+  container.append(focus);
 
   const status = documentRef.createElement("p");
   status.className = "callout-label";
@@ -132,15 +140,16 @@ export function mountPrototypeShell(
 
   closed.hidden = true;
   controls.hidden = false;
-  PROTOTYPE_SCENARIOS.forEach((scenario) => {
+  const displayScenarios = sortScenariosForDisplay(PROTOTYPE_SCENARIOS);
+  displayScenarios.forEach((scenario) => {
     const option = shellRoot.ownerDocument.createElement("option");
     option.value = scenario.scenario_id;
-    option.textContent = scenario.label;
+    option.textContent = scenarioOptionLabel(scenario);
     select.append(option);
   });
 
   const renderSelected = () => {
-    const scenario = PROTOTYPE_SCENARIOS.find(
+    const scenario = displayScenarios.find(
       (item) => item.scenario_id === select.value,
     );
     renderPrototypeResponse(response, scenario, { statusContainer: status });

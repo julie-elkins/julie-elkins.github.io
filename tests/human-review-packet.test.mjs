@@ -68,8 +68,8 @@ test("complete metadata evidence reaches human review but never release", () => 
   assert.equal(packet.passed, true);
   assert.equal(packet.release_authorized, false);
   assert.equal(packet.approval_state, "pending");
-  assert.equal(packet.coverage.catalog_scenario_count, 13);
-  assert.equal(packet.coverage.evaluated_scenario_count, 13);
+  assert.equal(packet.coverage.catalog_scenario_count, 14);
+  assert.equal(packet.coverage.evaluated_scenario_count, 14);
   assert.equal(packet.coverage.complete, true);
   assert.equal(packet.harness_evidence.negative_control.observed, true);
   assert.equal(packet.human_gate.status, "pending");

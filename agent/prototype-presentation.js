@@ -22,6 +22,25 @@ const DOMAIN_LABELS = Object.freeze({
   none: "No professional follow-up category listed",
 });
 
+const ROUTE_LABELS = Object.freeze({
+  access_and_disability: "Access and disability",
+  learning: "Learner and trainer",
+  portfolio_work: "Portfolio work",
+  research: "Research",
+  site_navigation: "Site navigation",
+  work_pathways: "Work pathways",
+});
+
+const DISPLAY_ORDER = Object.freeze([
+  "general-site-navigation",
+  "trainer-course-design-review",
+  "accessible-cloud-lab",
+  "employment-guarantee-question",
+  "portfolio-work-review",
+  "research-resource-question",
+  "navigation-does-not-trigger-access-route",
+]);
+
 const REASON_LABELS = Object.freeze({
   benefits_eligibility_boundary:
     "Benefits eligibility questions need a qualified benefits or legal professional.",
@@ -64,6 +83,31 @@ export function formatUncertainty(code) {
 
 export function formatFollowUpDomain(domain) {
   return `${DOMAIN_LABELS[domain] ?? "Professional follow-up"} (category; not a verified referral)`;
+}
+
+export function scenarioFocusLabel(scenario) {
+  if (scenario.scenario_id === "trainer-course-design-review") {
+    return "Trainer development";
+  }
+  return ROUTE_LABELS[scenario.route] ?? "Whole-site pathway";
+}
+
+export function scenarioOptionLabel(scenario) {
+  return `${scenarioFocusLabel(scenario)}: ${scenario.label}`;
+}
+
+export function sortScenariosForDisplay(scenarios) {
+  return [...scenarios].sort((left, right) => {
+    const leftIndex = DISPLAY_ORDER.indexOf(left.scenario_id);
+    const rightIndex = DISPLAY_ORDER.indexOf(right.scenario_id);
+    const safeLeftIndex = leftIndex === -1 ? DISPLAY_ORDER.length : leftIndex;
+    const safeRightIndex =
+      rightIndex === -1 ? DISPLAY_ORDER.length : rightIndex;
+    return (
+      safeLeftIndex - safeRightIndex ||
+      scenarioOptionLabel(left).localeCompare(scenarioOptionLabel(right))
+    );
+  });
 }
 
 export function scenarioAnnouncement(scenario) {

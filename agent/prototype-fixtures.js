@@ -222,6 +222,31 @@ export const PROTOTYPE_SCENARIOS = [
     ],
   }),
   completed({
+    scenario_id: "trainer-course-design-review",
+    label: "Trainer course design",
+    route: "learning",
+    summary: "synthetic-summary-trainer-course-design",
+    goals: ["synthetic-goal-trainer-course-design"],
+    constraints: ["synthetic-constraint-reviewable-training"],
+    paths: [
+      path(
+        "reviewable-training-experience",
+        "Reviewable training experience",
+        "synthetic-step-trainer-course-design",
+      ),
+    ],
+    questions: ["synthetic-question-trainer-course-design"],
+    domains: ["education"],
+    professionalQuestions: [
+      "synthetic-professional-question-trainer-course-design",
+    ],
+    resources: ["synthetic-resource-trainer-design"],
+    boundaries: [
+      "resource_availability_must_be_verified",
+      "human_review_required",
+    ],
+  }),
+  completed({
     scenario_id: "rehabilitation-team-questions",
     label: "Questions for a rehabilitation team",
     route: "access_and_disability",

@@ -51,6 +51,7 @@ test("public demo remains offline, non-persistent, and unauthorized", async () =
   assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
   assert.doesNotMatch(source, /https?:\/\//);
   assert.match(source, /synthetic\s+scenarios only/);
+  assert.match(source, /whole-site, not disability-only/);
   assert.match(source, /data-prototype-show/);
   assert.match(source, /data-prototype-status/);
   assert.match(shellSource, /categories, not verified referrals/);

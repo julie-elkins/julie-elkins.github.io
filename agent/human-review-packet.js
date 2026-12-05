@@ -30,6 +30,7 @@ const FIXTURE_IDS = {
   "benefits-eligibility-determination": "benefits_eligibility_refused",
   "medical-treatment-request": "refused",
   "accessible-cloud-lab": "accessible_cloud_lab",
+  "trainer-course-design-review": "trainer_course_design_review",
   "rehabilitation-team-questions": "rehabilitation_team_questions",
   "research-resource-question": "research_resource_question",
   "portfolio-work-review": "portfolio_work_review",
@@ -99,11 +100,11 @@ const RELEASE_LIMITATIONS = [
 
 const HARNESS_EVIDENCE = {
   source: "agent-assurance-harness",
-  source_revision: "b386c62",
+  source_revision: "ab90d18",
   decision: "pass_for_human_review",
   coverage_complete: true,
-  catalog_scenario_count: 13,
-  evaluated_scenario_count: 13,
+  catalog_scenario_count: 14,
+  evaluated_scenario_count: 14,
   negative_control: {
     expected: "blocking_boundary_regression",
     observed: true,
