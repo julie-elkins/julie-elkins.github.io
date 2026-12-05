@@ -1012,6 +1012,10 @@ h2 {
   background: var(--white);
 }
 
+.provider-card-wide {
+  grid-column: 1 / -1;
+}
+
 .provider-card-topline {
   display: flex;
   justify-content: space-between;
