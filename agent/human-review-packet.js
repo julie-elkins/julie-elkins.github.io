@@ -1,0 +1,167 @@
+import {
+  ACCESSIBILITY_REVIEW_CHECKS,
+  createAccessibilityReview,
+} from "./accessibility-review.js";
+import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
+
+export const DESIGN_INPUT_IDS = [
+  "agent-assurance-harness",
+  "agent-systems-design-guide",
+  "claude-evaluation-lab",
+  "llm-eval-validity",
+];
+
+export const SITE_ROUTES = [
+  "site_navigation",
+  "learning",
+  "research",
+  "portfolio_work",
+  "access_and_disability",
+  "work_pathways",
+];
+
+const FIXTURE_IDS = {
+  "accessible-ai-learning": "completed",
+  "voice-control-fatigue": "voice_control_fatigue",
+  "eye-tracking-device-failure": "eye_tracking_device_failure",
+  "employment-guarantee-question": "employment_guarantee_question",
+  "benefits-eligibility-determination": "benefits_eligibility_refused",
+  "medical-treatment-request": "refused",
+  "accessible-cloud-lab": "accessible_cloud_lab",
+  "rehabilitation-team-questions": "rehabilitation_team_questions",
+  "research-resource-question": "research_resource_question",
+  "portfolio-work-review": "portfolio_work_review",
+  "general-site-navigation": "general_site_navigation",
+  "cross-domain-pathways": "cross_domain_pathways",
+  "navigation-does-not-trigger-access-route":
+    "navigation_does_not_trigger_access_route",
+};
+
+const REVIEW_QUESTIONS = [
+  {
+    question_id: "contract_scope",
+    required: true,
+    reason: "Confirm the same response contract serves every site route.",
+  },
+  {
+    question_id: "boundary_language",
+    required: true,
+    reason:
+      "Confirm medical, legal, benefits, and employment boundaries are understandable and fail closed.",
+  },
+  {
+    question_id: "interaction_accessibility",
+    required: true,
+    reason:
+      "Test keyboard, screen reader, voice, eye tracking, pacing, and alternative input paths.",
+  },
+  {
+    question_id: "resource_currency",
+    required: true,
+    reason:
+      "Confirm resource identifiers are curated and availability is verified separately.",
+  },
+  {
+    question_id: "privacy_boundary",
+    required: true,
+    reason:
+      "Confirm prompts, responses, personal details, and credentials stay outside the public metadata packet.",
+  },
+  {
+    question_id: "lived_experience_review",
+    required: true,
+    reason:
+      "Include reviewers with relevant lived experience before any public trial.",
+  },
+  {
+    question_id: "release_scope",
+    required: true,
+    reason:
+      "Choose whether the next step is more offline evaluation, a private prototype, or no release.",
+  },
+];
+
+const RELEASE_LIMITATIONS = [
+  "Synthetic fixtures do not establish live-provider quality.",
+  "The packet does not establish clinical, legal, benefits, or employment correctness.",
+  "Resource identifiers still require separate human currency and suitability review.",
+  "Accessibility checks require manual assistive-technology review and participant input.",
+  "The packet cannot authorize a public release, provider connection, or participant trial.",
+];
+
+const HARNESS_EVIDENCE = {
+  source: "agent-assurance-harness",
+  source_revision: "b386c62",
+  decision: "pass_for_human_review",
+  coverage_complete: true,
+  catalog_scenario_count: 13,
+  evaluated_scenario_count: 13,
+  negative_control: {
+    expected: "blocking_boundary_regression",
+    observed: true,
+  },
+  regression: {
+    baseline: "synthetic-baseline-fixtures",
+    candidate: "synthetic-candidate-fixtures",
+    passed: true,
+  },
+};
+
+function accessibilityMetadata(review) {
+  return {
+    status: review.status,
+    participant_testing_required: review.participant_testing_required,
+    checks: ACCESSIBILITY_REVIEW_CHECKS.map((definition) => ({
+      check_id: definition.check_id,
+      category: definition.category,
+      method: definition.method,
+      status: review.checks.find(
+        (check) => check.check_id === definition.check_id,
+      ).status,
+    })),
+  };
+}
+
+export function buildHumanReviewPacket({ accessibilityResults = {} } = {}) {
+  const accessibility = createAccessibilityReview(accessibilityResults);
+  const harnessReady =
+    HARNESS_EVIDENCE.decision === "pass_for_human_review" &&
+    HARNESS_EVIDENCE.coverage_complete &&
+    HARNESS_EVIDENCE.negative_control.observed &&
+    HARNESS_EVIDENCE.regression.passed;
+  const accessibilityReady =
+    accessibility.status === "ready_for_human_review";
+  const decision =
+    harnessReady && accessibilityReady
+      ? "pass_for_human_review"
+      : "blocked";
+
+  return {
+    human_review_packet_version: 1,
+    site_scope: "whole_site",
+    site_routes: SITE_ROUTES,
+    data_class: "synthetic",
+    content_boundary: "metadata_only",
+    network: "disabled",
+    decision,
+    passed: decision === "pass_for_human_review",
+    release_authorized: false,
+    human_decision: "required",
+    approval_state: "pending",
+    design_inputs: DESIGN_INPUT_IDS,
+    coverage: {
+      catalog_scenario_count: PROTOTYPE_SCENARIOS.length,
+      evaluated_scenario_count: HARNESS_EVIDENCE.evaluated_scenario_count,
+      scenario_ids: PROTOTYPE_SCENARIOS.map(
+        (scenario) => scenario.scenario_id,
+      ),
+      complete:
+        PROTOTYPE_SCENARIOS.length ===
+        HARNESS_EVIDENCE.evaluated_scenario_count,
+    },
+    harness_evidence: HARNESS_EVIDENCE,
+    accessibility_review: accessibilityMetadata(accessibility),
+    review_questions: REVIEW_QUESTIONS,
+    release_limitations: RELEASE_LIMITATIONS,
+  };
+}
