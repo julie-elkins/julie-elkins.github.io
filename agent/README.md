@@ -39,3 +39,7 @@ accessibility gate into a metadata-only handoff. Its default state is blocked;
 an all-pass accessibility result changes the handoff to `pass_for_human_review`,
 not to release approval. The packet contains no prompts, responses, transcripts,
 or personal details.
+
+`human-gate.js` records only role IDs, bounded outcomes, and finding codes for
+the three required perspectives. It starts pending and never grants participant
+testing, provider connection, or release authorization by itself.

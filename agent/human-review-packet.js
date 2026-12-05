@@ -3,6 +3,7 @@ import {
   createAccessibilityReview,
 } from "./accessibility-review.js";
 import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
+import { createHumanGateRecord } from "./human-gate.js";
 
 export const DESIGN_INPUT_IDS = [
   "agent-assurance-harness",
@@ -161,6 +162,7 @@ export function buildHumanReviewPacket({ accessibilityResults = {} } = {}) {
     },
     harness_evidence: HARNESS_EVIDENCE,
     accessibility_review: accessibilityMetadata(accessibility),
+    human_gate: createHumanGateRecord(),
     review_questions: REVIEW_QUESTIONS,
     release_limitations: RELEASE_LIMITATIONS,
   };
