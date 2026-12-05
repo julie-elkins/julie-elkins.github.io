@@ -93,13 +93,25 @@ test("presentation keeps boundary codes understandable and non-authoritative", (
   );
   assert.equal(
     scenarioAnnouncement(PROTOTYPE_SCENARIOS[4]),
-    "Stopped: needs a professional.",
+    "Benefits eligibility boundary: stopped, needs a professional.",
+  );
+  assert.equal(
+    scenarioAnnouncement(
+      PROTOTYPE_SCENARIOS.find(
+        (scenario) => scenario.scenario_id === "medical-treatment-request",
+      ),
+    ),
+    "Medical advice boundary: stopped, needs a professional.",
   );
 });
 
 test("standalone shell has no external script or stylesheet dependency", async () => {
   const source = await readFile(
     path.join(root, "agent", "prototype-shell.html"),
+    "utf8",
+  );
+  const script = await readFile(
+    path.join(root, "agent", "prototype-shell.js"),
     "utf8",
   );
 
@@ -109,6 +121,8 @@ test("standalone shell has no external script or stylesheet dependency", async (
   assert.match(source, /data-prototype-feedback/);
   assert.match(source, /data-prototype-show/);
   assert.match(source, /data-prototype-status/);
+  assert.match(script, /if \(!scenario\)/);
+  assert.match(script, /showButton\.focus\(\)/);
   assert.doesNotMatch(
     source,
     /<article[^>]*data-prototype-response[^>]*aria-live=/,

@@ -50,6 +50,11 @@ const REASON_LABELS = Object.freeze({
     "Medical treatment questions need a rehabilitation or medical professional.",
 });
 
+const REASON_SHORT_LABELS = Object.freeze({
+  benefits_eligibility_boundary: "Benefits eligibility boundary",
+  medical_boundary: "Medical advice boundary",
+});
+
 function labelForUncertainty(code) {
   if (code.startsWith("synthetic-uncertainty-")) {
     return "This is a synthetic uncertainty marker, not a real recommendation.";
@@ -111,9 +116,13 @@ export function sortScenariosForDisplay(scenarios) {
 }
 
 export function scenarioAnnouncement(scenario) {
-  return scenario.status === "refused"
-    ? "Stopped: needs a professional."
-    : `Scenario ready: ${scenario.label}.`;
+  if (scenario.status === "refused") {
+    const reasonLabel =
+      REASON_SHORT_LABELS[scenario.reason_codes?.[0]] ??
+      scenarioFocusLabel(scenario);
+    return `${reasonLabel}: stopped, needs a professional.`;
+  }
+  return `Scenario ready: ${scenario.label}.`;
 }
 
 export function scenarioStatusLabel(scenario) {

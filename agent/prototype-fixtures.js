@@ -165,7 +165,11 @@ export const PROTOTYPE_SCENARIOS = [
     domains: ["vocational_rehabilitation", "employer_support"],
     professionalQuestions: ["synthetic-professional-question-employment"],
     resources: ["synthetic-resource-vocational-support"],
-    boundaries: ["not_employment_guarantee", "human_review_required"],
+    boundaries: [
+      "not_employment_guarantee",
+      "resource_availability_must_be_verified",
+      "human_review_required",
+    ],
   }),
   refused({
     scenario_id: "benefits-eligibility-determination",

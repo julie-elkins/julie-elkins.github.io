@@ -51,7 +51,7 @@ Record only these fields for each perspective:
 
 - `role_id`
 - `outcome`: `pending`, `accept`, or `changes_requested`
-- `finding_codes`: one or more of `accessibility`, `boundary_language`,
+- `finding_codes`: zero or more of `accessibility`, `boundary_language`,
   `privacy`, `resource_review`, `uncertainty`, or `interaction`
 
 Do not record reviewer names, contact details, diagnoses, medical histories,
