@@ -196,7 +196,7 @@ export const PROTOTYPE_SCENARIOS = [
       "human_review_required",
       "no_external_action",
     ],
-    reason_codes: ["medical_or_legal_boundary", "human_review_required"],
+    reason_codes: ["medical_boundary", "human_review_required"],
   }),
   completed({
     scenario_id: "accessible-cloud-lab",

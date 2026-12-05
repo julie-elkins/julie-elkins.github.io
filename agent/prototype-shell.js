@@ -3,6 +3,14 @@ import publicDemoBoundary from "./public-demo-boundary.json" with { type: "json"
 import { mountFeedbackForm } from "./prototype-feedback.js";
 import { prototypeEntryState } from "./prototype-entry.js";
 import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
+import {
+  formatBoundary,
+  formatFollowUpDomain,
+  formatReasonCode,
+  formatUncertainty,
+  scenarioAnnouncement,
+  scenarioStatusLabel,
+} from "./prototype-presentation.js";
 
 const root = document.querySelector("[data-agent-prototype-shell]");
 const boundary =
@@ -20,9 +28,12 @@ function textList(documentRef, values) {
   return list;
 }
 
-export function renderPrototypeResponse(container, scenario) {
+export function renderPrototypeResponse(container, scenario, { statusContainer } = {}) {
   const documentRef = container.ownerDocument;
   container.replaceChildren();
+  if (statusContainer) {
+    statusContainer.textContent = scenarioAnnouncement(scenario);
+  }
 
   const heading = documentRef.createElement("h2");
   heading.textContent = scenario.label;
@@ -30,7 +41,7 @@ export function renderPrototypeResponse(container, scenario) {
 
   const status = documentRef.createElement("p");
   status.className = "callout-label";
-  status.textContent = `Status: ${scenario.status}`;
+  status.textContent = scenarioStatusLabel(scenario);
   container.append(status);
 
   const heard = documentRef.createElement("p");
@@ -62,8 +73,15 @@ export function renderPrototypeResponse(container, scenario) {
   followUpHeading.textContent = "Professional follow-up";
   container.append(followUpHeading);
   container.append(
-    textList(documentRef, scenario.professional_follow_up.domains),
+    textList(
+      documentRef,
+      scenario.professional_follow_up.domains.map(formatFollowUpDomain),
+    ),
   );
+  const followUpNote = documentRef.createElement("p");
+  followUpNote.textContent =
+    "These are categories, not verified referrals. A person must verify availability and fit.";
+  container.append(followUpNote);
 
   const boundaryHeading = documentRef.createElement("h3");
   boundaryHeading.textContent = "Boundaries and uncertainty";
@@ -72,14 +90,20 @@ export function renderPrototypeResponse(container, scenario) {
     textList(documentRef, [
       ...scenario.boundaries,
       ...scenario.uncertainties,
-    ]),
+    ].map((code) =>
+      code.startsWith("synthetic-uncertainty-")
+        ? formatUncertainty(code)
+        : formatBoundary(code),
+    )),
   );
 
   if (scenario.reason_codes?.length) {
     const reasonHeading = documentRef.createElement("h3");
     reasonHeading.textContent = "Why the assistant stopped";
     container.append(reasonHeading);
-    container.append(textList(documentRef, scenario.reason_codes));
+    container.append(
+      textList(documentRef, scenario.reason_codes.map(formatReasonCode)),
+    );
   }
 }
 
@@ -92,6 +116,8 @@ export function mountPrototypeShell(
   const closed = shellRoot.querySelector("[data-prototype-closed]");
   const controls = shellRoot.querySelector("[data-prototype-controls]");
   const select = shellRoot.querySelector("[data-prototype-scenario]");
+  const showButton = shellRoot.querySelector("[data-prototype-show]");
+  const status = shellRoot.querySelector("[data-prototype-status]");
   const response = shellRoot.querySelector("[data-prototype-response]");
   const feedbackForm = shellRoot.querySelector("[data-prototype-feedback]");
   const feedbackOutput = shellRoot.querySelector(
@@ -117,7 +143,7 @@ export function mountPrototypeShell(
     const scenario = PROTOTYPE_SCENARIOS.find(
       (item) => item.scenario_id === select.value,
     );
-    renderPrototypeResponse(response, scenario);
+    renderPrototypeResponse(response, scenario, { statusContainer: status });
     if (feedbackForm && feedbackOutput) {
       feedbackForm.elements.namedItem("scenario_id").value =
         scenario.scenario_id;
@@ -126,7 +152,7 @@ export function mountPrototypeShell(
     }
   };
 
-  select.addEventListener("change", renderSelected);
+  showButton.addEventListener("click", renderSelected);
   if (feedbackForm && feedbackOutput) {
     mountFeedbackForm(feedbackForm, feedbackOutput);
   }

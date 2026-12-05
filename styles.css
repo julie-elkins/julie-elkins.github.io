@@ -241,6 +241,28 @@ h1 {
   background: var(--white);
 }
 
+.prototype-scenario-select {
+  display: block;
+  width: min(100%, 520px);
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--line);
+  font: inherit;
+}
+
+.prototype-show-button {
+  margin-top: 16px;
+}
+
+.prototype-scenario-select:focus-visible,
+.prototype-show-button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
 .hero-card {
   position: relative;
   padding: 38px;

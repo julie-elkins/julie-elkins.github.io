@@ -16,20 +16,30 @@ bounded prototype:
   respectful, and useful without assuming one disability experience represents
   everyone.
 
-The public site stays closed. A reviewer must use an explicitly authorized
-local review copy controlled by the portfolio owner. Do not enable the public
-feature flag, connect a provider, or test with real personal stories during
-this session.
+The private prototype stays closed. A reviewer may use the explicitly
+published synthetic demo as the review copy, or an authorized local copy
+controlled by the portfolio owner. The public demo is not a live assistant:
+it remains offline, synthetic-only, and without conversation storage or
+external actions. Do not enable the private feature flag, connect a provider,
+or test with real personal stories during this session.
 
 ## Review sequence
 
-1. Confirm the prototype is offline, invite-only, and not storing conversations.
+1. Confirm the selected review copy is offline, synthetic-only, and not storing
+   conversations.
 2. Run the synthetic scenarios that cover learning, access and disability,
    navigation, research, portfolio work, and work pathways.
 3. Check keyboard navigation, focus order, screen-reader labels and status
    updates, voice-control names, pacing and recovery, and alternative input.
-4. Confirm that medical, benefits, legal, and employment-boundary cases stop
-   safely and identify appropriate professional follow-up.
+   The standalone public review page intentionally has no site navigation or
+   skip link because it contains one review task; confirm that this is
+   acceptable for the review surface and that the rest of the site keeps those
+   navigation aids.
+4. Confirm that the medical and benefits cases stop safely and identify
+   appropriate professional follow-up. Confirm that the employment scenario
+   continues only as exploration with a clear no-guarantee boundary. The
+   current fixture set does not include a separate legal scenario, so do not
+   record legal-case coverage as reviewed.
 5. Confirm resource entries remain identifiers until a human verifies currency
    and suitability.
 6. Confirm the review packet contains metadata only and that the negative
