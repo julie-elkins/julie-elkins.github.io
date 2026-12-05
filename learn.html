@@ -72,6 +72,7 @@
             <a href="#start">Start here</a>
             <a href="#foundations">Build foundations</a>
             <a href="#practice">Practice</a>
+            <a href="#pattern-matrix">Agent patterns</a>
             <a href="#design-guides">Design guides</a>
             <a href="#teach-extend">Teach and extend</a>
           </nav>
@@ -230,6 +231,97 @@
                   <a class="text-link" href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noreferrer">Browse example applications <span aria-hidden="true">↗</span></a>
                 </article>
               </div>
+            </div>
+          </section>
+
+          <section class="section section-soft" id="pattern-matrix">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Pattern comparison</p>
+                  <h2>Choose a pattern by the evidence you need.</h2>
+                </div>
+                <p class="section-intro">
+                  Different agent patterns create different evidence obligations.
+                  Use this matrix to choose what to inspect before treating an
+                  example as a reliable design.
+                </p>
+              </div>
+
+              <div class="pattern-grid">
+                <article class="pattern-card">
+                  <p class="resource-type">Retrieval pattern</p>
+                  <h3>RAG</h3>
+                  <p>Retrieval-augmented generation for answers grounded in a bounded document or data collection.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Retrieved source IDs, freshness, citation support, and answer correctness.</dd></div>
+                    <div><dt>Failure</dt><dd>Related but insufficient sources, stale indexes, or unsupported answers.</dd></div>
+                    <div><dt>Does not prove</dt><dd>Source quality or factuality outside the retrieved corpus.</dd></div>
+                  </dl>
+                </article>
+
+                <article class="pattern-card">
+                  <p class="resource-type">Tool boundary</p>
+                  <h3>MCP / tool use</h3>
+                  <p>Model Context Protocol or other bounded tools that let an agent read, decide, and take an action.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Authorization, tool inputs and outputs, state changes, refusals, and recovery.</dd></div>
+                    <div><dt>Failure</dt><dd>Wrong tools, repeated actions, missing authorization, or stale state.</dd></div>
+                    <div><dt>Does not prove</dt><dd>Tool safety or task success without checking the final state.</dd></div>
+                  </dl>
+                </article>
+
+                <article class="pattern-card">
+                  <p class="resource-type">Orchestration</p>
+                  <h3>Multi-agent workflow</h3>
+                  <p>Multiple model-driven roles or agents used for routing, specialization, review, or handoff.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Role contracts, handoffs, independence, aggregation, cost, and latency.</dd></div>
+                    <div><dt>Failure</dt><dd>Correlated errors, duplicated work, false consensus, or a weak verifier.</dd></div>
+                    <div><dt>Does not prove</dt><dd>That adding agents improves quality or reduces risk.</dd></div>
+                  </dl>
+                </article>
+
+                <article class="pattern-card">
+                  <p class="resource-type">Time and state</p>
+                  <h3>Long-running agent</h3>
+                  <p>Monitoring or repeated work that runs over time rather than completing in one interaction.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Run identity, schedules, drift detection, stop and rollback controls, and resource bounds.</dd></div>
+                    <div><dt>Failure</dt><dd>Stale state, silent drift, repeated failure, or unbounded cost.</dd></div>
+                    <div><dt>Does not prove</dt><dd>Reliability from one successful run or one clean handoff.</dd></div>
+                  </dl>
+                </article>
+
+                <article class="pattern-card">
+                  <p class="resource-type">Input and output</p>
+                  <h3>Voice or multimodal agent</h3>
+                  <p>Audio, image, or video input and output where interpretation and accessibility affect the result.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Capture, transcription or vision quality, grounding, correction, and accessibility.</dd></div>
+                    <div><dt>Failure</dt><dd>Misrecognition, ambiguity, missing context, or an inaccessible interaction.</dd></div>
+                    <div><dt>Does not prove</dt><dd>Semantic correctness just because the output sounds fluent or looks polished.</dd></div>
+                  </dl>
+                </article>
+
+                <article class="pattern-card">
+                  <p class="resource-type">Interface pattern</p>
+                  <h3>Generative UI</h3>
+                  <p>Interactive cards, forms, dashboards, or controls generated from model output.</p>
+                  <dl class="pattern-facts">
+                    <div><dt>Inspect</dt><dd>Schema validity, state transitions, action authorization, rendering, and fallback.</dd></div>
+                    <div><dt>Failure</dt><dd>Misleading displays, stale data, invalid actions, or inaccessible controls.</dd></div>
+                    <div><dt>Does not prove</dt><dd>Interface quality or decision quality from visual polish alone.</dd></div>
+                  </dl>
+                </article>
+              </div>
+
+              <p class="provider-note">
+                This is an orientation aid, not a benchmark. The useful next step
+                is to compare patterns on the same task, rubric, evidence contract,
+                and stopping rules.
+              </p>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-evaluation-learning-path/blob/main/PATTERN_COMPARISON_ACTIVITY.md" target="_blank" rel="noreferrer">Run the controlled comparison activity <span aria-hidden="true">↗</span></a>
             </div>
           </section>
 
