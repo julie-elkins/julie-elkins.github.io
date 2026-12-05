@@ -1,0 +1,62 @@
+# Private prototype boundary
+
+`prototype-boundary.json` is the first runtime boundary for the future
+whole-site pathways assistant.
+
+It is intentionally disabled. The feature flag (`enabled: false`) keeps the
+assistant hidden from public visitors while the private prototype is being
+built. The configuration also makes the safety limits machine-readable:
+
+- offline mode with network disabled;
+- no model provider or browser credential;
+- no conversation or raw-transcript storage;
+- separate redacted feedback only;
+- no external actions;
+- human review required;
+- release not authorized.
+
+This file does not create a chat surface or connect a model. Future UI code
+must read and enforce this configuration rather than duplicating these values.
+
+`prototype-shell.html` is a local offline preview for the synthetic response
+contract. It remains closed when this boundary is loaded. It has no provider
+connection, no conversation storage, and no external action path.
+
+The structured review form collects only approved signal values. It prepares a
+redacted artifact in memory and does not store or send feedback. It deliberately
+has no free-text field because free text could reintroduce prompts, transcripts,
+medical details, or identifying information into the prototype.
+
+`accessibility-review.js` is a review harness (a repeatable checklist and gate),
+not proof that the interface works for every person. It requires manual evidence
+for keyboard navigation, focus order, screen-reader output, voice control,
+pacing and recovery, and alternative input. Even when all checks pass, release
+authorization remains false until the required human reviewers assess the
+prototype.
+
+`human-review-packet.js` combines the synthetic harness summary and the
+accessibility gate into a metadata-only handoff. Its default state is blocked;
+an all-pass accessibility result changes the handoff to `pass_for_human_review`,
+not to release approval. The packet contains no prompts, responses, transcripts,
+or personal details.
+
+`human-gate.js` records only role IDs, bounded outcomes, and finding codes for
+the three required perspectives. It starts pending and never grants participant
+testing, provider connection, or release authorization by itself.
+
+`HUMAN_REVIEW_SESSION.md` is the private review-session guide. It explains how
+the three perspectives should test the same bounded prototype and which
+metadata-only decisions may be recorded without putting personal stories or
+transcripts in the public repository.
+
+`provider-decision.js` is a provider-decision guard (a rule that prevents a
+live connection before its prerequisites are complete). It defaults to no
+provider, disabled network, and no browser credentials. A private trial still
+requires completed human and accessibility review and remains unauthorized
+until the portfolio owner makes a separate decision.
+
+`prototype-demo.html` is a deliberately separate public synthetic demonstration.
+Its `public_demo` flag allows reviewers to exercise the selector and response
+surface without opening the private prototype. It accepts no free-text
+questions, stores no data, makes no network calls, and does not authorize a
+live assistant or release.
