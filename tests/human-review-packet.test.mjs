@@ -55,6 +55,8 @@ test("default human-review packet stays blocked until accessibility review", () 
   assert.equal(packet.accessibility_review.status, "blocked");
   assert.equal(packet.human_gate.status, "pending");
   assert.equal(packet.human_gate.release_authorized, false);
+  assert.equal(packet.provider_decision.status, "pending");
+  assert.equal(packet.provider_decision.provider_connection_authorized, false);
 });
 
 test("complete metadata evidence reaches human review but never release", () => {
@@ -71,6 +73,7 @@ test("complete metadata evidence reaches human review but never release", () => 
   assert.equal(packet.coverage.complete, true);
   assert.equal(packet.harness_evidence.negative_control.observed, true);
   assert.equal(packet.human_gate.status, "pending");
+  assert.equal(packet.provider_decision.provider, "none");
 });
 
 test("packet retains route, design-input, and review-question coverage", () => {

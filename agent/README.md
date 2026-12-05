@@ -48,3 +48,9 @@ testing, provider connection, or release authorization by itself.
 the three perspectives should test the same bounded prototype and which
 metadata-only decisions may be recorded without putting personal stories or
 transcripts in the public repository.
+
+`provider-decision.js` is a provider-decision guard (a rule that prevents a
+live connection before its prerequisites are complete). It defaults to no
+provider, disabled network, and no browser credentials. A private trial still
+requires completed human and accessibility review and remains unauthorized
+until the portfolio owner makes a separate decision.

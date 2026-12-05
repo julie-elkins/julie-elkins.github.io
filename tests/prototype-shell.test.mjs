@@ -71,5 +71,7 @@ test("standalone shell has no external script or stylesheet dependency", async (
   assert.match(source, /data-human-review-packet/);
   assert.match(source, /It cannot authorize release/);
   assert.match(source, /Human gate: pending three required review perspectives/);
+  assert.match(source, /Provider decision: not selected/);
+  assert.match(source, /network remains disabled/);
   assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
 });
