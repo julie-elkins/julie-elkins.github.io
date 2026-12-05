@@ -43,3 +43,8 @@ or personal details.
 `human-gate.js` records only role IDs, bounded outcomes, and finding codes for
 the three required perspectives. It starts pending and never grants participant
 testing, provider connection, or release authorization by itself.
+
+`HUMAN_REVIEW_SESSION.md` is the private review-session guide. It explains how
+the three perspectives should test the same bounded prototype and which
+metadata-only decisions may be recorded without putting personal stories or
+transcripts in the public repository.
