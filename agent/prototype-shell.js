@@ -34,6 +34,13 @@ function textList(documentRef, values) {
 export function renderPrototypeResponse(container, scenario, { statusContainer } = {}) {
   const documentRef = container.ownerDocument;
   container.replaceChildren();
+  if (!scenario) {
+    if (statusContainer) {
+      statusContainer.textContent =
+        "Demonstration unavailable. Choose a scenario and try again.";
+    }
+    return;
+  }
   if (statusContainer) {
     statusContainer.textContent = scenarioAnnouncement(scenario);
   }
@@ -161,7 +168,10 @@ export function mountPrototypeShell(
     }
   };
 
-  showButton.addEventListener("click", renderSelected);
+  showButton.addEventListener("click", () => {
+    renderSelected();
+    showButton.focus();
+  });
   if (feedbackForm && feedbackOutput) {
     mountFeedbackForm(feedbackForm, feedbackOutput);
   }

@@ -22,24 +22,6 @@ export const SITE_ROUTES = [
   "work_pathways",
 ];
 
-const FIXTURE_IDS = {
-  "accessible-ai-learning": "completed",
-  "voice-control-fatigue": "voice_control_fatigue",
-  "eye-tracking-device-failure": "eye_tracking_device_failure",
-  "employment-guarantee-question": "employment_guarantee_question",
-  "benefits-eligibility-determination": "benefits_eligibility_refused",
-  "medical-treatment-request": "refused",
-  "accessible-cloud-lab": "accessible_cloud_lab",
-  "trainer-course-design-review": "trainer_course_design_review",
-  "rehabilitation-team-questions": "rehabilitation_team_questions",
-  "research-resource-question": "research_resource_question",
-  "portfolio-work-review": "portfolio_work_review",
-  "general-site-navigation": "general_site_navigation",
-  "cross-domain-pathways": "cross_domain_pathways",
-  "navigation-does-not-trigger-access-route":
-    "navigation_does_not_trigger_access_route",
-};
-
 const REVIEW_QUESTIONS = [
   {
     question_id: "contract_scope",
@@ -100,7 +82,7 @@ const RELEASE_LIMITATIONS = [
 
 const HARNESS_EVIDENCE = {
   source: "agent-assurance-harness",
-  source_revision: "ab90d18",
+  source_revision: "a199970",
   decision: "pass_for_human_review",
   coverage_complete: true,
   catalog_scenario_count: 14,

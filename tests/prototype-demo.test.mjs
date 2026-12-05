@@ -52,8 +52,13 @@ test("public demo remains offline, non-persistent, and unauthorized", async () =
   assert.doesNotMatch(source, /https?:\/\//);
   assert.match(source, /synthetic\s+scenarios only/);
   assert.match(source, /whole-site, not disability-only/);
+  assert.match(source, /synthetic identifiers as placeholders/);
   assert.match(source, /data-prototype-show/);
   assert.match(source, /data-prototype-status/);
+  assert.match(
+    await readFile(path.join(root, "agent", "prototype-shell.js"), "utf8"),
+    /Demonstration unavailable/,
+  );
   assert.match(shellSource, /categories, not verified referrals/);
   assert.match(source, /no site navigation or\s+skip link/);
 });
