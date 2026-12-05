@@ -1,0 +1,37 @@
+{
+  "config_version": 1,
+  "assistant_id": "whole-site-pathways-agent",
+  "site_scope": "whole_site",
+  "routes": [
+    "site_navigation",
+    "learning",
+    "research",
+    "portfolio_work",
+    "access_and_disability",
+    "work_pathways"
+  ],
+  "feature": {
+    "enabled": false,
+    "visibility": "invite_only",
+    "public_release": false
+  },
+  "runtime": {
+    "mode": "offline",
+    "network": "disabled",
+    "provider": "none",
+    "provider_credentials_in_browser": false
+  },
+  "storage": {
+    "conversations": "none",
+    "raw_transcripts": false,
+    "feedback": "separate_redacted_only"
+  },
+  "actions": {
+    "external_actions": false
+  },
+  "assurance": {
+    "synthetic_fixtures_required": true,
+    "human_decision": "required",
+    "release_authorized": false
+  }
+}
