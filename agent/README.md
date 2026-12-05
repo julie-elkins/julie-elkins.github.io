@@ -21,3 +21,8 @@ must read and enforce this configuration rather than duplicating these values.
 `prototype-shell.html` is a local offline preview for the synthetic response
 contract. It remains closed when this boundary is loaded. It has no provider
 connection, no conversation storage, and no external action path.
+
+The structured review form collects only approved signal values. It prepares a
+redacted artifact in memory and does not store or send feedback. It deliberately
+has no free-text field because free text could reintroduce prompts, transcripts,
+medical details, or identifying information into the prototype.

@@ -65,4 +65,6 @@ test("standalone shell has no external script or stylesheet dependency", async (
   assert.doesNotMatch(source, /https?:\/\//);
   assert.match(source, /styles\.css/);
   assert.match(source, /prototype-shell\.js/);
+  assert.match(source, /data-prototype-feedback/);
+  assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
 });

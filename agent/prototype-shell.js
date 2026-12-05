@@ -1,4 +1,5 @@
 import boundary from "./prototype-boundary.json" with { type: "json" };
+import { mountFeedbackForm } from "./prototype-feedback.js";
 import { prototypeEntryState } from "./prototype-entry.js";
 import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
 
@@ -87,6 +88,10 @@ export function mountPrototypeShell(
   const controls = shellRoot.querySelector("[data-prototype-controls]");
   const select = shellRoot.querySelector("[data-prototype-scenario]");
   const response = shellRoot.querySelector("[data-prototype-response]");
+  const feedbackForm = shellRoot.querySelector("[data-prototype-feedback]");
+  const feedbackOutput = shellRoot.querySelector(
+    "[data-prototype-feedback-output]",
+  );
 
   if (!state.visible) {
     closed.hidden = false;
@@ -108,9 +113,14 @@ export function mountPrototypeShell(
       (item) => item.scenario_id === select.value,
     );
     renderPrototypeResponse(response, scenario);
+    feedbackForm.elements.namedItem("scenario_id").value =
+      scenario.scenario_id;
+    feedbackOutput.replaceChildren();
+    delete feedbackOutput.dataset.feedbackArtifact;
   };
 
   select.addEventListener("change", renderSelected);
+  mountFeedbackForm(feedbackForm, feedbackOutput);
   renderSelected();
   return state;
 }
