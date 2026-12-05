@@ -26,3 +26,10 @@ The structured review form collects only approved signal values. It prepares a
 redacted artifact in memory and does not store or send feedback. It deliberately
 has no free-text field because free text could reintroduce prompts, transcripts,
 medical details, or identifying information into the prototype.
+
+`accessibility-review.js` is a review harness (a repeatable checklist and gate),
+not proof that the interface works for every person. It requires manual evidence
+for keyboard navigation, focus order, screen-reader output, voice control,
+pacing and recovery, and alternative input. Even when all checks pass, release
+authorization remains false until the required human reviewers assess the
+prototype.
