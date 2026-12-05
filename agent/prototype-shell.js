@@ -1,9 +1,14 @@
-import boundary from "./prototype-boundary.json" with { type: "json" };
+import privateBoundary from "./prototype-boundary.json" with { type: "json" };
+import publicDemoBoundary from "./public-demo-boundary.json" with { type: "json" };
 import { mountFeedbackForm } from "./prototype-feedback.js";
 import { prototypeEntryState } from "./prototype-entry.js";
 import { PROTOTYPE_SCENARIOS } from "./prototype-fixtures.js";
 
 const root = document.querySelector("[data-agent-prototype-shell]");
+const boundary =
+  root?.dataset.agentPrototypeBoundary === "public-demo"
+    ? publicDemoBoundary
+    : privateBoundary;
 
 function textList(documentRef, values) {
   const list = documentRef.createElement("ul");
@@ -113,14 +118,18 @@ export function mountPrototypeShell(
       (item) => item.scenario_id === select.value,
     );
     renderPrototypeResponse(response, scenario);
-    feedbackForm.elements.namedItem("scenario_id").value =
-      scenario.scenario_id;
-    feedbackOutput.replaceChildren();
-    delete feedbackOutput.dataset.feedbackArtifact;
+    if (feedbackForm && feedbackOutput) {
+      feedbackForm.elements.namedItem("scenario_id").value =
+        scenario.scenario_id;
+      feedbackOutput.replaceChildren();
+      delete feedbackOutput.dataset.feedbackArtifact;
+    }
   };
 
   select.addEventListener("change", renderSelected);
-  mountFeedbackForm(feedbackForm, feedbackOutput);
+  if (feedbackForm && feedbackOutput) {
+    mountFeedbackForm(feedbackForm, feedbackOutput);
+  }
   renderSelected();
   return state;
 }

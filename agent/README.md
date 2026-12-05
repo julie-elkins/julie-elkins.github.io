@@ -54,3 +54,9 @@ live connection before its prerequisites are complete). It defaults to no
 provider, disabled network, and no browser credentials. A private trial still
 requires completed human and accessibility review and remains unauthorized
 until the portfolio owner makes a separate decision.
+
+`prototype-demo.html` is a deliberately separate public synthetic demonstration.
+Its `public_demo` flag allows reviewers to exercise the selector and response
+surface without opening the private prototype. It accepts no free-text
+questions, stores no data, makes no network calls, and does not authorize a
+live assistant or release.

@@ -66,6 +66,23 @@ test("invite-only entry becomes keyboard-reachable only after explicit authoriza
   });
 });
 
+test("public demo visibility is explicit and separate from public release", () => {
+  const publicDemoBoundary = {
+    feature: {
+      enabled: true,
+      visibility: "public_demo",
+      public_demo: true,
+      public_release: false,
+    },
+  };
+
+  assert.deepEqual(prototypeEntryState(publicDemoBoundary), {
+    visible: true,
+    buttonDisabled: false,
+    reason: "public_demo",
+  });
+});
+
 test("home, learning, and trainer pages include the same hidden entry point", async () => {
   const pages = ["index.html", "learn.html", "trainer-hub.html"];
 

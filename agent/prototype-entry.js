@@ -3,12 +3,18 @@ export function prototypeEntryState(boundary, { invite = false } = {}) {
   const enabled = feature.enabled === true;
   const publicRelease = feature.public_release === true;
   const invited = feature.visibility === "invite_only" && invite;
-  const visible = enabled && (publicRelease || invited);
+  const publicDemo =
+    feature.visibility === "public_demo" && feature.public_demo === true;
+  const visible = enabled && (publicRelease || invited || publicDemo);
 
   return {
     visible,
     buttonDisabled: !visible,
-    reason: visible ? "authorized" : "boundary_not_open",
+    reason: visible
+      ? publicDemo
+        ? "public_demo"
+        : "authorized"
+      : "boundary_not_open",
   };
 }
 

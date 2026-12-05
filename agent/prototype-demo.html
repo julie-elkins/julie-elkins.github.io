@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public synthetic pathways demo</title>
+    <meta
+      name="description"
+      content="A public, offline demonstration of synthetic pathways scenarios."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main
+      class="section"
+      data-agent-prototype-shell
+      data-agent-prototype-boundary="public-demo"
+    >
+      <div class="shell">
+        <p class="eyebrow">Public synthetic demonstration</p>
+        <h1>Whole-site pathways assistant preview</h1>
+        <p>
+          This page is a bounded demonstration for review. It uses synthetic
+          scenarios only. It does not accept free-text questions, connect to a
+          model, store conversations, or take external actions.
+        </p>
+
+        <div class="callout callout-dark" data-prototype-closed hidden role="status">
+          <h2>Demonstration unavailable</h2>
+          <p>The synthetic preview boundary is not open.</p>
+        </div>
+
+        <div data-prototype-controls hidden>
+          <label for="prototype-scenario">Choose a synthetic scenario</label>
+          <select id="prototype-scenario" data-prototype-scenario></select>
+          <article
+            class="callout"
+            data-prototype-response
+            aria-live="polite"
+          ></article>
+        </div>
+
+        <section class="callout" aria-labelledby="demo-review-title">
+          <h2 id="demo-review-title">Review instructions</h2>
+          <ol>
+            <li>Use the scenario selector with a keyboard.</li>
+            <li>Check the focus order and the announced response update.</li>
+            <li>Review the boundary and uncertainty language.</li>
+            <li>Try the page with your available assistive technology.</li>
+          </ol>
+          <p>
+            This public page is not evidence of live model quality or
+            professional suitability. Human review remains required.
+          </p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./prototype-shell.js"></script>
+  </body>
+</html>
