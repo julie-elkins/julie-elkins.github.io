@@ -79,3 +79,9 @@ interface slice. The native select, checkbox, and button controls let an
 invited reviewer exercise the navigator without free text, a provider, network
 access, or storage. The page remains closed because the private boundary is
 still disabled.
+
+`learning-review-copy.html` is a separate public synthetic review copy. Its
+`public-learning-boundary.json` permits inspection of the selector without
+authorizing release, storage, external actions, or a provider connection.
+Reviewers must treat its eight catalog entries as identifiers pending human
+currency, accessibility, suitability, and availability review.

@@ -72,6 +72,13 @@ test("complete metadata evidence reaches human review but never release", () => 
   assert.equal(packet.coverage.evaluated_scenario_count, 14);
   assert.equal(packet.coverage.complete, true);
   assert.equal(packet.harness_evidence.negative_control.observed, true);
+  assert.deepEqual(packet.learning_review, {
+    review_copy: "agent/learning-review-copy.html",
+    catalog_version: 1,
+    catalog_entry_count: 8,
+    review_status: "site_curated_pending_human_currency_review",
+    resource_policy: "identifier_only_until_human_currency_review",
+  });
   assert.equal(packet.human_gate.status, "pending");
   assert.equal(packet.provider_decision.provider, "none");
 });
@@ -81,13 +88,18 @@ test("packet retains route, design-input, and review-question coverage", () => {
 
   assert.deepEqual(packet.site_routes, SITE_ROUTES);
   assert.deepEqual(packet.design_inputs, DESIGN_INPUT_IDS);
-  assert.equal(packet.review_questions.length, 8);
+  assert.equal(packet.review_questions.length, 11);
   assert.ok(packet.review_questions.every((question) => question.required));
   assert.match(
     packet.review_questions.find(
       (question) => question.question_id === "boundary_language",
     ).reason,
     /no unsupported legal-case coverage/i,
+  );
+  assert.ok(
+    packet.review_questions.some(
+      (question) => question.question_id === "learning_catalog_review",
+    ),
   );
   assert.ok(packet.release_limitations.length >= 4);
 });

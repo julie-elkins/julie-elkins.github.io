@@ -1,0 +1,30 @@
+{
+  "config_version": 1,
+  "assistant_id": "learning-guide-review-copy",
+  "site_scope": "focused_learning",
+  "feature": {
+    "enabled": true,
+    "visibility": "public_demo",
+    "public_demo": true,
+    "public_release": false
+  },
+  "runtime": {
+    "mode": "offline",
+    "network": "disabled",
+    "provider": "none",
+    "provider_credentials_in_browser": false
+  },
+  "storage": {
+    "conversations": "none",
+    "raw_transcripts": false,
+    "feedback": "none"
+  },
+  "actions": {
+    "external_actions": false
+  },
+  "assurance": {
+    "synthetic_fixtures_required": true,
+    "human_decision": "required",
+    "release_authorized": false
+  }
+}

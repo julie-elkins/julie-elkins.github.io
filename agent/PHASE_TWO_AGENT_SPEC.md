@@ -29,6 +29,10 @@ The private selector preview is `agent/learning-prototype.html` with
 warning visible, and remains closed by `prototype-boundary.json` until the
 required human decisions are complete.
 
+`agent/learning-review-copy.html` is a separate public synthetic review copy
+for inspecting that selector. Its public-demo boundary does not authorize a
+provider, storage, external action, participant trial, or public release.
+
 Secondary routes may hand a person toward portfolio work, research, work
 pathways, navigation, or professional follow-up. They should not turn the
 first runtime into an unsupported expert for every domain.
