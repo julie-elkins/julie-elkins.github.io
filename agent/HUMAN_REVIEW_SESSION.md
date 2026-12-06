@@ -67,6 +67,10 @@ The metadata-only decision record is `agent/human-review-decisions.json`.
 Update it only when a required perspective returns an explicit bounded
 outcome. A recorded `accept` is review evidence, not release authorization.
 
+`agent/LIVED_EXPERIENCE_REVIEW_INVITE.md` is the focused handoff for the
+remaining relevant-lived-experience perspective. It is a draft for the
+portfolio owner to send; it does not itself count as a review decision.
+
 ## Completion rule
 
 The human gate becomes `review_complete` only when all three perspectives
