@@ -17,6 +17,9 @@ cloud architecture, accessibility testing, and trainer development. Access and
 disability remains one supported route in every learning path, not the whole
 scope.
 
+The initial metadata-only catalog is `agent/learning-catalog.json`. It is a
+site-curated starting set, not a verified referral directory.
+
 Secondary routes may hand a person toward portfolio work, research, work
 pathways, navigation, or professional follow-up. They should not turn the
 first runtime into an unsupported expert for every domain.
