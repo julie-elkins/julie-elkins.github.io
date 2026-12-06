@@ -73,3 +73,9 @@ chat, network access, storage, or public release.
 `learning-catalog.json` and `learning-navigator.js` are the first private
 design slice. They select structured learning paths from site-curated metadata
 and keep every resource marked for human currency and suitability review.
+
+`learning-prototype.html` and `learning-prototype.js` add the next private
+interface slice. The native select, checkbox, and button controls let an
+invited reviewer exercise the navigator without free text, a provider, network
+access, or storage. The page remains closed because the private boundary is
+still disabled.
