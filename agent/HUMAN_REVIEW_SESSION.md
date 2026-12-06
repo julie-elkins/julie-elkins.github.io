@@ -63,6 +63,10 @@ Do not record reviewer names, contact details, diagnoses, medical histories,
 personal stories, raw prompts, raw responses, or transcripts in the public
 repository.
 
+The metadata-only decision record is `agent/human-review-decisions.json`.
+Update it only when a required perspective returns an explicit bounded
+outcome. A recorded `accept` is review evidence, not release authorization.
+
 ## Completion rule
 
 The human gate becomes `review_complete` only when all three perspectives

@@ -189,8 +189,8 @@ The work proceeds in this order:
 8. Require a new owner decision before participant testing or public release.
 
 The current state is between steps 2 and 3: the assistive-technology or
-rehabilitation perspective has accepted, while the portfolio-owner and
-relevant lived-experience perspectives remain pending.
+rehabilitation perspective and portfolio owner have accepted, while the
+relevant lived-experience perspective remains pending.
 
 ## Design inputs
 

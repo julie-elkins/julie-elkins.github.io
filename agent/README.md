@@ -85,3 +85,8 @@ still disabled.
 authorizing release, storage, external actions, or a provider connection.
 Reviewers must treat its eight catalog entries as identifiers pending human
 currency, accessibility, suitability, and availability review.
+
+`human-review-decisions.json` records only bounded review outcomes. It now
+records accepts from the portfolio owner and assistive-technology or
+rehabilitation perspective, while relevant lived experience remains pending.
+The file cannot authorize release, participant testing, or provider access.
