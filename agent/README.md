@@ -90,3 +90,7 @@ currency, accessibility, suitability, and availability review.
 records accepts from the portfolio owner and assistive-technology or
 rehabilitation perspective, while relevant lived experience remains pending.
 The file cannot authorize release, participant testing, or provider access.
+
+`LIVED_EXPERIENCE_REVIEW_INVITE.md` is a focused draft for the one remaining
+review perspective. It asks only for bounded outcome and finding categories;
+it does not ask a reviewer to disclose a personal story or medical details.
