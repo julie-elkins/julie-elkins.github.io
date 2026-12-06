@@ -7,7 +7,14 @@ import {
   FOCUS_LABELS,
   REVIEW_STATUS_LABEL,
 } from "./learning-navigator.js";
-import { trackLearningEvent } from "./learning-analytics.js";
+import {
+  classifySiteQuestion,
+  renderSiteNavigatorResult,
+} from "./site-navigator.js";
+import {
+  trackLearningEvent,
+  trackSiteEvent,
+} from "./learning-analytics.js";
 import { prototypeEntryState } from "./prototype-entry.js";
 
 const STARTING_LEVELS = [
@@ -60,7 +67,13 @@ export function renderLearningResponse(
     statusContainer.textContent = `Learning path ready: ${response.what_was_heard.summary}`;
   }
 
-  appendText(documentRef, container, "h2", "Your exploratory learning path");
+  const responseTitle = appendText(
+    documentRef,
+    container,
+    "h2",
+    "Your exploratory learning path",
+  );
+  responseTitle.id = "learning-response-title";
   appendText(
     documentRef,
     container,
@@ -165,6 +178,11 @@ export function mountLearningPrototype(
   const response = root.querySelector("[data-learning-response]");
   const feedback = root.querySelector("[data-learning-feedback]");
   const feedbackOutput = root.querySelector("[data-learning-feedback-output]");
+  const followUp = root.querySelector("[data-learning-follow-up]");
+  const followUpForm = root.querySelector("[data-learning-follow-up-form]");
+  const followUpInput = root.querySelector("[data-learning-follow-up-input]");
+  const followUpStatus = root.querySelector("[data-learning-follow-up-status]");
+  const followUpResult = root.querySelector("[data-learning-follow-up-result]");
 
   if (!state.visible) {
     closed.hidden = false;
@@ -202,6 +220,25 @@ export function mountLearningPrototype(
     });
   });
 
+  followUpForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = classifySiteQuestion(followUpInput.value);
+    renderSiteNavigatorResult(followUpResult, result);
+    followUpStatus.textContent =
+      result.type === "boundary"
+        ? "Follow-up stopped at a safety boundary."
+        : "Follow-up route ready.";
+    trackSiteEvent("Site Navigator: Question Submitted");
+    if (result.type === "boundary") {
+      trackSiteEvent("Site Navigator: Boundary Stopped", {
+        boundary: result.boundary,
+      });
+    } else {
+      trackSiteEvent("Site Navigator: Route Returned", { route: result.route });
+    }
+    followUpInput.focus();
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const selectedConstraints = Array.from(
@@ -220,6 +257,9 @@ export function mountLearningPrototype(
     trackLearningEvent("Learning Guide: Results Rendered");
     if (feedback) {
       feedback.hidden = false;
+    }
+    if (followUp) {
+      followUp.hidden = false;
     }
     form.querySelector('[type="submit"]').focus();
   });

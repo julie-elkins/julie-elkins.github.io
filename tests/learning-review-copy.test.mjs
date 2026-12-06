@@ -26,7 +26,7 @@ test("public learning guide is released without opening the live agent", async (
   assert.equal(boundary.assurance.release_authorized, true);
 });
 
-test("public learning guide has no free-text or external-action path", async () => {
+test("public learning guide has a bounded optional follow-up path", async () => {
   const source = await readFile(
     path.join(root, "agent", "learning-review-copy.html"),
     "utf8",
@@ -38,7 +38,9 @@ test("public learning guide has no free-text or external-action path", async () 
 
   assert.match(source, /data-learning-boundary="public-demo"/);
   assert.match(source, /data-learning-status[^>]+aria-live="polite"/);
-  assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
+  assert.match(source, /data-learning-follow-up-input/);
+  assert.match(source, /maxlength="240"/);
+  assert.match(source, /Find a broader site pathway/);
   assert.match(source, /https:\/\/plausible\.io\/js\/script\.js/);
   assert.doesNotMatch(
     source.replace("https://plausible.io/js/script.js", ""),
@@ -53,6 +55,8 @@ test("public learning guide has no free-text or external-action path", async () 
   assert.match(script, /publicLearningBoundary/);
   assert.match(script, /Learning Guide: Path Generated/);
   assert.match(script, /Learning Guide: Results Rendered/);
+  assert.match(script, /classifySiteQuestion/);
+  assert.match(script, /Site Navigator: Route Returned/);
 });
 
 test("public pages link to the released learning guide", async () => {

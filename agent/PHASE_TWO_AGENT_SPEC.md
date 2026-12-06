@@ -88,8 +88,10 @@ The runtime must not require a diagnosis, medical history, benefits record,
 employment record, or identifying personal details. It must ask only for the
 minimum context needed to choose among reviewed learning materials.
 
-The current public review demo remains selector-based and does not accept this
-input contract. Expanding it to free text is a separate decision.
+The public learning guide remains selector-first. After a path is built, it
+offers an optional short follow-up that uses the provider-free site navigator
+locally; it does not send the question to a provider. A provider-backed
+free-text conversation remains a separate decision.
 
 ## Response contract
 

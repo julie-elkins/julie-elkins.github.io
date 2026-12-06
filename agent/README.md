@@ -84,7 +84,7 @@ still disabled.
 `public-learning-boundary.json` authorizes this narrow, offline release without
 authorizing storage, external actions, or a provider connection. The guide
 uses bounded anonymous aggregate events described by `analytics-policy.json`;
-the policy excludes free text, accessibility selections, medical details,
+the policy excludes follow-up text, accessibility selections, medical details,
 employment details, and personal identifiers. The policy records a $25 monthly
 spend cap, but the cap must also be configured in the analytics provider
 account because site code cannot enforce a billing limit.
@@ -92,6 +92,10 @@ account because site code cannot enforce a billing limit.
 Reviewers must treat its eight catalog entries as identifiers pending human
 currency, accessibility, suitability, and availability review. The whole-site
 live agent remains unreleased.
+
+After a learning path is built, the guide offers an optional 240-character
+follow-up field. It uses the same provider-free site navigator locally; it does
+not send the question to a model or store the text.
 
 `site-navigator.html` is the public provider-free beta. It accepts a short
 question locally, routes it to a reviewed site pathway, and stops at medical,
