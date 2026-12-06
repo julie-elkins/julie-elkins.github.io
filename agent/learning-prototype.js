@@ -66,6 +66,22 @@ export function renderLearningResponse(
     "p",
     "These materials are a site-curated starting point, not verified referrals or a promise of an employment outcome.",
   );
+  const planningSignals = response.what_was_heard.constraints.length
+    ? response.what_was_heard.constraints
+        .map(
+          (constraint) =>
+            CONSTRAINTS.find(([value]) => value === constraint)?.[1] ??
+            constraint,
+        )
+        .join(", ")
+    : "none selected";
+  appendText(
+    documentRef,
+    container,
+    "p",
+    `Planning signals noted: ${planningSignals}.`,
+    "learning-planning-signals",
+  );
 
   const pathHeading = appendText(
     documentRef,

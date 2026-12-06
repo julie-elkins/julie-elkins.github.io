@@ -70,6 +70,7 @@ test("learning response exposes learning evidence and review limits", async () =
   assert.match(script, /Learning outcome/);
   assert.match(script, /Practical artifact/);
   assert.match(script, /Accessibility notes/);
+  assert.match(script, /Planning signals noted/);
   assert.match(script, /not verified referrals/);
   assert.match(navigator, /human currency and suitability review/);
 });
