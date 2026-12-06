@@ -11,12 +11,12 @@
       "finding_codes": []
     },
     "relevant_lived_experience": {
-      "outcome": "pending",
+      "outcome": "accept",
       "finding_codes": []
     }
   },
   "human_gate": {
-    "status": "pending",
+    "status": "review_complete",
     "participant_testing_authorized": false,
     "provider_connection_authorized": false,
     "release_authorized": false
