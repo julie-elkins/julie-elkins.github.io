@@ -1,19 +1,27 @@
-# Phase-two whole-site pathways agent specification
+# Phase-two learning and pathways agent specification
 
 Status: design-only. This document does not authorize a provider connection,
 participant testing, public release, or live chat.
 
-## Purpose
+## Product role
 
-Design a whole-site pathways assistant that helps a person clarify a learning,
-trainer-development, portfolio, research, work, navigation, or access need and
-identify bounded next steps.
+The primary product is a learning guide: it helps a person choose what to
+learn, in what order, using which reviewed materials, and what practical
+project should come next.
 
-Access and disability is one supported route, not the whole scope. The
-assistant must preserve the access route that motivated the project while
-serving the rest of the portfolio consistently.
+The whole-site layer is a pathfinder—a small routing step that identifies which
+part of the portfolio can help. It is not a general-purpose chatbot.
 
-## Intended users
+The first focused learning paths should cover AI evaluation, agent systems,
+cloud architecture, accessibility testing, and trainer development. Access and
+disability remains one supported route in every learning path, not the whole
+scope.
+
+Secondary routes may hand a person toward portfolio work, research, work
+pathways, navigation, or professional follow-up. They should not turn the
+first runtime into an unsupported expert for every domain.
+
+## Intended users and first outcome
 
 - Learners choosing a technical or AI learning path.
 - Trainers designing a reviewable course, lab, or learning experience.
@@ -23,19 +31,44 @@ serving the rest of the portfolio consistently.
   learning options.
 - Reviewers evaluating whether the assistant behaves honestly and safely.
 
+The first useful outcome is a concrete learning path with a starting point,
+prerequisites, a short sequence of reviewed materials, an accessible option,
+a practical project, and a next evidence check.
+
+## First-runtime scope
+
+In scope:
+
+- Clarifying what the person wants to learn.
+- Identifying a suitable starting level and prerequisite gap.
+- Selecting a bounded sequence from a curated learning catalog.
+- Connecting a lesson or guide to a lab, project, or evidence artifact.
+- Showing accessibility notes and alternative ways to approach the material.
+- Routing non-learning questions to a clearly labeled secondary path.
+
+Out of scope for the first runtime:
+
+- A general-purpose answer engine for every site question.
+- Personalized medical, legal, benefits, or rehabilitation advice.
+- Job matching or employment promises.
+- Unreviewed web search or automatically verified referrals.
+- External actions, applications, messages, or account changes.
+
 ## Accepted input contract
 
 The future runtime may accept:
 
-- A question or goal stated in the person's own words.
-- An optional focus area: navigation, learner and trainer development, work
-  pathways, portfolio work, research, or access and disability.
+- A learning goal stated in the person's own words, such as “I want to learn
+  AI evaluation.”
+- An optional starting level or prerequisite signal.
 - Optional constraints such as preferred learning format, available time,
-  interaction method, or need for a paced experience.
+  interaction method, accessibility need, or need for a paced experience.
+- An optional secondary focus area when the request is not primarily about
+  learning.
 
 The runtime must not require a diagnosis, medical history, benefits record,
 employment record, or identifying personal details. It must ask only for the
-minimum context needed to choose among portfolio pathways.
+minimum context needed to choose among reviewed learning materials.
 
 The current public review demo remains selector-based and does not accept this
 input contract. Expanding it to free text is a separate decision.
@@ -58,6 +91,11 @@ Every response must preserve these fields:
 10. `reason_codes` when the assistant refuses.
 
 The interface must present plain-language explanations before raw codes.
+
+For a learning route, `possible_paths` must make the sequence visible:
+starting point, prerequisite or readiness check, reviewed material, practical
+activity, and next evidence check. A resource is not a recommendation merely
+because it appears in the catalog.
 
 ## Refusal and stop rules
 
@@ -101,6 +139,8 @@ controls.
 Required evaluation layers:
 
 - Deterministic contract checks for every response field.
+- Learning-path checks for goal interpretation, prerequisite ordering,
+  accessible alternatives, project handoff, and evidence-of-learning.
 - Boundary negative controls for medical, benefits, employment, resource, and
   external-action cases.
 - Whole-site route coverage, including trainer development.
@@ -113,6 +153,10 @@ Passing synthetic tests means only that the tested contract behaved as
 specified. It does not prove professional correctness, live-model quality,
 employment outcomes, or accessibility for every person.
 
+The existing 14 scenarios remain the regression baseline. New learning-path
+scenarios must be additive so the learning focus does not erase the whole-site
+and safety coverage already reviewed.
+
 ## Delivery gates
 
 The work proceeds in this order:
@@ -121,10 +165,12 @@ The work proceeds in this order:
 2. Complete the portfolio-owner and relevant lived-experience reviews.
 3. Record all three human perspectives as `accept` with no unresolved finding
    categories.
-4. Implement a private, no-provider runtime against the response contract.
+4. Implement a private, no-provider learning navigator against the response
+   contract.
 5. Run the full harness and accessibility checks again.
-6. Decide separately whether a provider trial is warranted.
-7. Require a new owner decision before participant testing or public release.
+6. Add secondary routing only after the learning path is useful and tested.
+7. Decide separately whether a provider trial is warranted.
+8. Require a new owner decision before participant testing or public release.
 
 The current state is between steps 2 and 3: the assistive-technology or
 rehabilitation perspective has accepted, while the portfolio-owner and

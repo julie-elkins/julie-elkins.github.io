@@ -64,7 +64,8 @@ navigation, learner and trainer development, work pathways, portfolio work,
 research, and access and disability. Access and disability is one route, not
 the scope of the assistant.
 
-`PHASE_TWO_AGENT_SPEC.md` defines the next design-only phase: accepted inputs,
-the response contract, refusal boundaries, evaluation evidence, and gates
-before any private runtime or provider decision. It does not enable live chat,
-network access, storage, or public release.
+`PHASE_TWO_AGENT_SPEC.md` defines the next design-only phase: a focused
+learning guide behind a small whole-site pathfinder. It specifies accepted
+inputs, the response contract, refusal boundaries, evaluation evidence, and
+gates before any private runtime or provider decision. It does not enable live
+chat, network access, storage, or public release.
