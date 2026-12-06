@@ -24,6 +24,11 @@ The first implementation slice is `agent/learning-navigator.js`. It accepts
 structured focus and constraint fields only; it does not accept free-text
 prompts or connect to a provider.
 
+The private selector preview is `agent/learning-prototype.html` with
+`agent/learning-prototype.js`. It uses native controls, keeps the review
+warning visible, and remains closed by `prototype-boundary.json` until the
+required human decisions are complete.
+
 Secondary routes may hand a person toward portfolio work, research, work
 pathways, navigation, or professional follow-up. They should not turn the
 first runtime into an unsupported expert for every domain.

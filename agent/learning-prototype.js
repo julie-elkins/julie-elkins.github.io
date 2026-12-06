@@ -1,0 +1,183 @@
+import privateBoundary from "./prototype-boundary.json" with { type: "json" };
+import {
+  buildLearningPath,
+  FOCUS_LABELS,
+  REVIEW_STATUS_LABEL,
+} from "./learning-navigator.js";
+import { prototypeEntryState } from "./prototype-entry.js";
+
+const STARTING_LEVELS = [
+  ["not_specified", "I am not sure yet"],
+  ["new_to_topic", "I am new to this topic"],
+  ["some_experience", "I have some experience"],
+  ["ready_to_apply", "I am ready to apply it"],
+];
+
+const CONSTRAINTS = [
+  ["paced", "Paced sessions"],
+  ["keyboard-first", "Keyboard-first interaction"],
+  ["screen-reader-friendly", "Screen-reader-friendly materials"],
+  ["low-bandwidth", "Low-bandwidth option"],
+  ["short-sessions", "Short sessions"],
+];
+
+function appendText(documentRef, parent, elementName, text, className) {
+  const element = documentRef.createElement(elementName);
+  if (className) {
+    element.className = className;
+  }
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function appendList(documentRef, parent, values) {
+  const list = documentRef.createElement("ul");
+  values.forEach((value) => appendText(documentRef, list, "li", value));
+  parent.append(list);
+}
+
+export function renderLearningResponse(
+  container,
+  response,
+  { statusContainer } = {},
+) {
+  const documentRef = container.ownerDocument;
+  container.replaceChildren();
+  if (!response) {
+    if (statusContainer) {
+      statusContainer.textContent =
+        "Learning guide unavailable. Choose the required options and try again.";
+    }
+    return;
+  }
+
+  if (statusContainer) {
+    statusContainer.textContent = `Learning path ready: ${response.what_was_heard.summary}`;
+  }
+
+  appendText(documentRef, container, "h2", "Your exploratory learning path");
+  appendText(
+    documentRef,
+    container,
+    "p",
+    "These materials are a site-curated starting point, not verified referrals or a promise of an employment outcome.",
+  );
+
+  const pathHeading = appendText(
+    documentRef,
+    container,
+    "h3",
+    "Possible sequence",
+  );
+  pathHeading.id = "learning-response-paths";
+  const pathList = documentRef.createElement("ol");
+  pathList.className = "learning-prototype-paths";
+
+  response.possible_paths.forEach((path) => {
+    const item = documentRef.createElement("li");
+    item.className = "learning-prototype-path";
+    appendText(
+      documentRef,
+      item,
+      "h4",
+      `${path.sequence_order}. ${path.label}`,
+    );
+    appendText(documentRef, item, "p", `Start here when: ${path.first_step}`);
+    appendText(documentRef, item, "p", `Learning outcome: ${path.learning_outcome}`);
+    appendText(documentRef, item, "p", `Practical artifact: ${path.practical_artifact}`);
+    appendText(documentRef, item, "p", "Prerequisites");
+    appendList(documentRef, item, path.prerequisites);
+    appendText(documentRef, item, "p", "Accessibility notes");
+    appendList(documentRef, item, path.accessibility_notes);
+    pathList.append(item);
+  });
+  container.append(pathList);
+
+  appendText(documentRef, container, "h3", "Review status");
+  appendText(documentRef, container, "p", REVIEW_STATUS_LABEL);
+  appendText(
+    documentRef,
+    container,
+    "p",
+    "A person must confirm that each resource is current, accessible, suitable, and available before relying on it.",
+  );
+
+  appendText(documentRef, container, "h3", "Questions to explore next");
+  appendList(documentRef, container, response.next_questions);
+}
+
+function addOptions(documentRef, select, options) {
+  options.forEach(([value, label]) => {
+    const option = documentRef.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.append(option);
+  });
+}
+
+function addConstraintOptions(documentRef, container) {
+  CONSTRAINTS.forEach(([value, label]) => {
+    const wrapper = documentRef.createElement("label");
+    const input = documentRef.createElement("input");
+    input.type = "checkbox";
+    input.name = "constraints";
+    input.value = value;
+    wrapper.append(input);
+    wrapper.append(documentRef.createTextNode(` ${label}`));
+    container.append(wrapper);
+  });
+}
+
+export function mountLearningPrototype(
+  root,
+  boundaryConfig,
+  { invite = false } = {},
+) {
+  const state = prototypeEntryState(boundaryConfig, { invite });
+  const closed = root.querySelector("[data-learning-closed]");
+  const controls = root.querySelector("[data-learning-controls]");
+  const form = root.querySelector("[data-learning-form]");
+  const focus = root.querySelector('[name="focus_area"]');
+  const level = root.querySelector('[name="starting_level"]');
+  const constraints = root.querySelector("[data-learning-constraints]");
+  const status = root.querySelector("[data-learning-status]");
+  const response = root.querySelector("[data-learning-response]");
+
+  if (!state.visible) {
+    closed.hidden = false;
+    controls.hidden = true;
+    return state;
+  }
+
+  closed.hidden = true;
+  controls.hidden = false;
+  addOptions(
+    root.ownerDocument,
+    focus,
+    Object.entries(FOCUS_LABELS),
+  );
+  addOptions(root.ownerDocument, level, STARTING_LEVELS);
+  addConstraintOptions(root.ownerDocument, constraints);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selectedConstraints = Array.from(
+      form.querySelectorAll('input[name="constraints"]:checked'),
+    ).map((input) => input.value);
+    const result = buildLearningPath({
+      focus_area: focus.value,
+      starting_level: level.value,
+      constraints: selectedConstraints,
+    });
+    renderLearningResponse(response, result, { statusContainer: status });
+    form.querySelector('[type="submit"]').focus();
+  });
+
+  return state;
+}
+
+const root = document.querySelector("[data-learning-prototype]");
+if (root) {
+  mountLearningPrototype(root, privateBoundary);
+}
