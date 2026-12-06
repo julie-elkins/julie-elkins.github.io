@@ -1,0 +1,24 @@
+{
+  "decision_record_version": 1,
+  "data_class": "metadata_only",
+  "decisions": {
+    "portfolio_owner": {
+      "outcome": "accept",
+      "finding_codes": []
+    },
+    "assistive_technology_or_rehabilitation": {
+      "outcome": "accept",
+      "finding_codes": []
+    },
+    "relevant_lived_experience": {
+      "outcome": "pending",
+      "finding_codes": []
+    }
+  },
+  "human_gate": {
+    "status": "pending",
+    "participant_testing_authorized": false,
+    "provider_connection_authorized": false,
+    "release_authorized": false
+  }
+}
