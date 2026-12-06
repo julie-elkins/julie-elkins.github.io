@@ -9,10 +9,12 @@ project.
 
 ## Why a static site
 
-The first release has no database, server, analytics, or build framework. That
-keeps the site inexpensive to host, easy for a learner to inspect, and easy to
-deploy with GitHub Pages. A later hosted layer can add essays, research-paper
-materials, and interactive demos without changing this public boundary.
+The core site has no database, server, or build framework. The public learning
+guide adds bounded, anonymous aggregate analytics so its usefulness can be
+improved without collecting free text, accessibility selections, or personal
+details. The whole-site live agent still has no provider connection. This keeps
+the site inexpensive to host, easy for a learner to inspect, and easy to deploy
+with GitHub Pages.
 
 ## Local preview
 

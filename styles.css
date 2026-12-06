@@ -261,7 +261,8 @@ h1 {
 .prototype-show-button:focus-visible,
 .learning-prototype-select:focus-visible,
 .learning-prototype-form button:focus-visible,
-.learning-prototype-form input:focus-visible {
+.learning-prototype-form input:focus-visible,
+.learning-prototype-form textarea:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 4px;
 }
@@ -287,6 +288,20 @@ h1 {
   background: var(--white);
   border: 2px solid var(--line);
   font: inherit;
+}
+
+.learning-prototype-form textarea {
+  display: block;
+  width: min(100%, 720px);
+  min-height: 120px;
+  margin-top: 10px;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--line);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
 }
 
 .learning-prototype-fieldset {

@@ -6,7 +6,7 @@ import test from "node:test";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("learning review copy is enabled only as an offline synthetic demo", async () => {
+test("public learning guide is released without opening the live agent", async () => {
   const boundary = JSON.parse(
     await readFile(
       path.join(root, "agent", "public-learning-boundary.json"),
@@ -16,14 +16,17 @@ test("learning review copy is enabled only as an offline synthetic demo", async 
 
   assert.equal(boundary.feature.enabled, true);
   assert.equal(boundary.feature.visibility, "public_demo");
-  assert.equal(boundary.feature.public_release, false);
+  assert.equal(boundary.feature.public_release, true);
   assert.equal(boundary.runtime.network, "disabled");
   assert.equal(boundary.runtime.provider, "none");
   assert.equal(boundary.storage.conversations, "none");
-  assert.equal(boundary.assurance.release_authorized, false);
+  assert.equal(boundary.analytics.provider, "plausible");
+  assert.equal(boundary.analytics.monthly_spend_cap_usd, 25);
+  assert.equal(boundary.assurance.human_decision, "review_complete");
+  assert.equal(boundary.assurance.release_authorized, true);
 });
 
-test("learning review copy has no free-text or external-action path", async () => {
+test("public learning guide has no free-text or external-action path", async () => {
   const source = await readFile(
     path.join(root, "agent", "learning-review-copy.html"),
     "utf8",
@@ -36,10 +39,25 @@ test("learning review copy has no free-text or external-action path", async () =
   assert.match(source, /data-learning-boundary="public-demo"/);
   assert.match(source, /data-learning-status[^>]+aria-live="polite"/);
   assert.doesNotMatch(source, /<textarea\b|contenteditable\s*=/i);
-  assert.doesNotMatch(source, /https?:\/\//);
+  assert.match(source, /https:\/\/plausible\.io\/js\/script\.js/);
+  assert.doesNotMatch(
+    source.replace("https://plausible.io/js/script.js", ""),
+    /https?:\/\//,
+  );
+  assert.match(source, /Anonymous usage measurement/);
+  assert.match(source, /data-learning-feedback/);
   assert.doesNotMatch(
     script,
     /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/,
   );
   assert.match(script, /publicLearningBoundary/);
+  assert.match(script, /Learning Guide: Path Generated/);
+  assert.match(script, /Learning Guide: Results Rendered/);
+});
+
+test("public pages link to the released learning guide", async () => {
+  for (const page of ["index.html", "learn.html", "trainer-hub.html"]) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /href="agent\/learning-review-copy\.html"/);
+  }
 });

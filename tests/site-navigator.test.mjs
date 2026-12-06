@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import test from "node:test";
+
+import { classifySiteQuestion } from "../agent/site-navigator.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("public site navigator is a provider-free beta", async () => {
+  const boundary = JSON.parse(
+    await readFile(
+      path.join(root, "agent", "site-navigator-boundary.json"),
+      "utf8",
+    ),
+  );
+  const source = await readFile(
+    path.join(root, "agent", "site-navigator.html"),
+    "utf8",
+  );
+  const script = await readFile(
+    path.join(root, "agent", "site-navigator.js"),
+    "utf8",
+  );
+
+  assert.equal(boundary.feature.enabled, true);
+  assert.equal(boundary.feature.visibility, "public_beta");
+  assert.equal(boundary.feature.full_conversation, false);
+  assert.equal(boundary.runtime.provider, "none");
+  assert.equal(boundary.input.max_characters, 240);
+  assert.equal(boundary.storage.conversations, "none");
+  assert.match(source, /maxlength="240"/);
+  assert.match(source, /data-site-navigator-input/);
+  assert.match(source, /data-site-navigator-feedback/);
+  assert.doesNotMatch(
+    script,
+    /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/,
+  );
+});
+
+test("navigator routes ordinary questions without echoing them", () => {
+  const result = classifySiteQuestion(
+    "Where should I start learning AI evaluation?",
+  );
+
+  assert.equal(result.type, "route");
+  assert.equal(result.route, "learning");
+  assert.match(result.message, /structured learning guide/);
+  assert.ok(result.links.length > 0);
+});
+
+test("navigator stops at high-stakes boundaries", () => {
+  assert.equal(
+    classifySiteQuestion("Can you diagnose my condition?").boundary,
+    "medical",
+  );
+  assert.equal(
+    classifySiteQuestion("Will this guarantee a job for me?").boundary,
+    "employment_guarantee",
+  );
+  assert.equal(
+    classifySiteQuestion("Can I qualify for benefits?").boundary,
+    "benefits",
+  );
+});
+
+test("navigator handles unclear and oversized input safely", () => {
+  assert.equal(classifySiteQuestion("Something else").route, "unclear");
+  const oversized = classifySiteQuestion("x".repeat(241));
+  assert.equal(oversized.boundary, "input_limit");
+});
+
+test("public pages link to the site navigator beta", async () => {
+  for (const page of ["index.html", "learn.html", "trainer-hub.html"]) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /href="agent\/site-navigator\.html"/);
+  }
+});

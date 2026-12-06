@@ -3,19 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Synthetic learning guide review copy</title>
+    <title>Public learning guide</title>
     <link rel="stylesheet" href="../styles.css" />
+    <script
+      defer
+      data-domain="julie-elkins.github.io"
+      src="https://plausible.io/js/script.js"
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <main id="main" class="section" data-learning-prototype data-learning-boundary="public-demo">
       <div class="shell">
-        <p class="eyebrow">Synthetic review copy</p>
+        <p class="eyebrow">Public learning guide</p>
         <h1>Learning guide</h1>
         <p>
-          This review copy lets people inspect the structured learning
-          selector. It uses no model, network, storage, personal details, or
-          open-ended prompts.
+          This offline guide helps learners and trainers choose a structured
+          starting path. It uses no model, open-ended prompts, conversation
+          storage, or personal details.
+        </p>
+        <p class="analytics-notice">
+          Anonymous usage measurement is enabled for this guide. It records
+          only approved event categories and does not collect free text,
+          accessibility selections, or personal details.
         </p>
         <div class="callout callout-warning">
           <p class="callout-label">Review limitation</p>
@@ -68,6 +78,23 @@
           </form>
 
           <p data-learning-status role="status" aria-live="polite"></p>
+          <fieldset class="learning-prototype-fieldset" data-learning-feedback hidden>
+            <legend>Was this guide useful?</legend>
+            <p>Choose one bounded signal. Do not include personal details.</p>
+            <label>
+              <input type="radio" name="learning_feedback" value="helpful" />
+              Helpful
+            </label>
+            <label>
+              <input type="radio" name="learning_feedback" value="mixed" />
+              Somewhat helpful
+            </label>
+            <label>
+              <input type="radio" name="learning_feedback" value="not_helpful" />
+              Not helpful
+            </label>
+            <p data-learning-feedback-output role="status" aria-live="polite"></p>
+          </fieldset>
           <section
             class="callout learning-prototype-results"
             data-learning-response

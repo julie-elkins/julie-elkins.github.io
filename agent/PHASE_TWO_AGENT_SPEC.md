@@ -1,7 +1,7 @@
 # Phase-two learning and pathways agent specification
 
-Status: design-only. This document does not authorize a provider connection,
-participant testing, public release, or live chat.
+Status: design plus a narrow public learning-guide release. This document does
+not authorize a provider connection, participant testing, or live chat.
 
 ## Product role
 
@@ -29,9 +29,11 @@ The private selector preview is `agent/learning-prototype.html` with
 warning visible, and remains closed by `prototype-boundary.json` until the
 required human decisions are complete.
 
-`agent/learning-review-copy.html` is a separate public synthetic review copy
-for inspecting that selector. Its public-demo boundary does not authorize a
-provider, storage, external action, participant trial, or public release.
+`agent/learning-review-copy.html` is the narrow public learning guide for
+inspecting that selector. Its boundary authorizes only the offline guide and
+its bounded anonymous aggregate event measurement; it does not authorize a
+provider, conversation storage, external action, participant trial, or live
+chat.
 
 Secondary routes may hand a person toward portfolio work, research, work
 pathways, navigation, or professional follow-up. They should not turn the
@@ -132,7 +134,14 @@ It must not sound like a rejection of the person.
 
 ## Privacy and runtime boundaries
 
-Before a separate owner decision authorizes otherwise, the runtime must:
+The learning guide's approved anonymous aggregate analytics may record only
+focus, starting-level, path-count, result-rendered, and bounded helpfulness
+events. It must not record constraint values, free text, medical details,
+employment details, or personal identifiers. The $25 monthly cap must be set
+in the analytics provider account; code validates event shape but cannot
+enforce billing.
+
+Before a separate owner decision authorizes otherwise, the live runtime must:
 
 - Keep provider credentials out of the browser.
 - Keep network access disabled.
@@ -177,7 +186,7 @@ and safety coverage already reviewed.
 
 The work proceeds in this order:
 
-1. Keep the public selector demo offline and synthetic.
+1. Keep the public selector guide offline and synthetic.
 2. Complete the portfolio-owner and relevant lived-experience reviews.
 3. Record all three human perspectives as `accept` with no unresolved finding
    categories.
@@ -186,11 +195,18 @@ The work proceeds in this order:
 5. Run the full harness and accessibility checks again.
 6. Add secondary routing only after the learning path is useful and tested.
 7. Decide separately whether a provider trial is warranted.
-8. Require a new owner decision before participant testing or public release.
+8. Require a new owner decision before participant testing, provider access, or
+live chat.
 
 The three required perspectives have now accepted with no finding categories.
 The human review is complete, but release, participant testing, and provider
 connection remain separate owner decisions.
+
+The public site navigator beta is intentionally narrower than a live
+conversational agent. It accepts a short question locally, chooses a reviewed
+site route, records only bounded aggregate events, and does not send the
+question to a provider. `FULL_CONVERSATION_RELEASE_GATE.md` defines the
+evidence required before a provider-backed conversation is considered.
 
 ## Design inputs
 

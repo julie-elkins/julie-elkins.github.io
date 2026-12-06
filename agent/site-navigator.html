@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public site navigator beta</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script
+      defer
+      data-domain="julie-elkins.github.io"
+      src="https://plausible.io/js/script.js"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-site-navigator>
+      <div class="shell">
+        <p class="eyebrow">Public beta · provider-free</p>
+        <h1>Ask the site navigator</h1>
+        <p>
+          Ask a short question about the site's learning, trainer, portfolio,
+          research, accessibility, or work-pathway resources. This beta routes
+          you to reviewed site material; it is not yet a conversational AI
+          agent.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Important boundary</p>
+          <p>
+            Do not include medical details, benefits records, legal information,
+            employment records, or personal identifiers. The question stays in
+            this page, is not sent to a model, and is not stored.
+          </p>
+        </div>
+        <form class="learning-prototype-form" data-site-navigator-form>
+          <label for="site-navigator-input">What are you trying to find?</label>
+          <textarea
+            id="site-navigator-input"
+            name="site_navigator_question"
+            rows="4"
+            maxlength="240"
+            data-site-navigator-input
+            aria-describedby="site-navigator-help"
+            required
+          ></textarea>
+          <p id="site-navigator-help">
+            Keep it to 240 characters or fewer. For example: “Where should I
+            start learning AI evaluation?”
+          </p>
+          <button class="button button-primary" type="submit">
+            Find a site pathway
+          </button>
+        </form>
+        <p data-site-navigator-status role="status" aria-live="polite"></p>
+        <section
+          class="callout learning-prototype-results"
+          data-site-navigator-result
+          aria-live="polite"
+        ></section>
+        <fieldset
+          class="learning-prototype-fieldset"
+          data-site-navigator-feedback
+          hidden
+        >
+          <legend>Was this navigator useful?</legend>
+          <p>Choose one bounded signal. Do not include personal details.</p>
+          <label>
+            <input type="radio" name="site_navigator_feedback" value="helpful" />
+            Helpful
+          </label>
+          <label>
+            <input type="radio" name="site_navigator_feedback" value="mixed" />
+            Somewhat helpful
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="site_navigator_feedback"
+              value="not_helpful"
+            />
+            Not helpful
+          </label>
+          <p
+            data-site-navigator-feedback-output
+            role="status"
+            aria-live="polite"
+          ></p>
+        </fieldset>
+        <p class="analytics-notice">
+          Anonymous usage measurement records only route, boundary, and bounded
+          helpfulness signals. It does not collect the question text.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="./site-navigator.js"></script>
+  </body>
+</html>
