@@ -77,3 +77,12 @@ test("public pages link to the site navigator beta", async () => {
     assert.match(source, /href="agent\/site-navigator\.html"/);
   }
 });
+
+test("home page presents the navigator as a live beta", async () => {
+  const source = await readFile(path.join(root, "index.html"), "utf8");
+  assert.match(source, /<p class="eyebrow">Live beta<\/p>/);
+  assert.match(source, /Whole-site pathways navigator/);
+  assert.match(source, /Start with the learning guide/);
+  assert.match(source, /provider-backed conversational experience/);
+  assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
+});
