@@ -78,9 +78,45 @@ test("public pages link to the site navigator beta", async () => {
   }
 });
 
+test("site navigation identifies the pathways agent as a live beta tool", async () => {
+  const rootPages = [
+    "index.html",
+    "learn.html",
+    "trainer-hub.html",
+    "research.html",
+    "disability-ai.html",
+    "work.html",
+  ];
+  for (const page of rootPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(
+      source,
+      /class="site-nav-agent" href="agent\/learning-review-copy\.html">Pathways agent <span class="nav-agent-status">live beta<\/span>/,
+    );
+  }
+
+  const blogPages = [
+    "blog/index.html",
+    "blog/designing-ai-evaluations.html",
+    "blog/what-a-reading-list-can-tell-us.html",
+    "blog/when-does-an-agent-earn-its-keep.html",
+    "blog/when-the-benchmark-passes.html",
+  ];
+  for (const page of blogPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(
+      source,
+      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html">Pathways agent <span class="nav-agent-status">live beta<\/span>/,
+    );
+  }
+});
+
 test("home page presents the navigator as a live beta", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
-  assert.match(source, /<p class="eyebrow">Live beta<\/p>/);
+  assert.match(
+    source,
+    /<p class="eyebrow"><span class="agent-section-badge">Agent \/ tool<\/span> Live beta<\/p>/,
+  );
   assert.match(source, /Whole-site pathways navigator/);
   assert.match(source, /Start with the learning guide/);
   assert.match(source, /provider-backed conversational experience/);
