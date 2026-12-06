@@ -69,3 +69,7 @@ learning guide behind a small whole-site pathfinder. It specifies accepted
 inputs, the response contract, refusal boundaries, evaluation evidence, and
 gates before any private runtime or provider decision. It does not enable live
 chat, network access, storage, or public release.
+
+`learning-catalog.json` and `learning-navigator.js` are the first private
+design slice. They select structured learning paths from site-curated metadata
+and keep every resource marked for human currency and suitability review.
