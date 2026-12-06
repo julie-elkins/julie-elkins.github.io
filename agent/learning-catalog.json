@@ -1,0 +1,170 @@
+{
+  "catalog_version": 1,
+  "status": "design_only",
+  "resource_policy": "identifier_only_until_human_currency_review",
+  "source_pages": [
+    "learn.html",
+    "trainer-hub.html"
+  ],
+  "entries": [
+    {
+      "resource_id": "agent-evaluation-learning-path",
+      "title": "Agent Evaluation Learning Path",
+      "url": "https://github.com/julie-elkins/agent-evaluation-learning-path",
+      "focus_areas": [
+        "ai_evaluation",
+        "assurance"
+      ],
+      "sequence_order": 1,
+      "use_when": "The learner needs concepts and checks before choosing an implementation.",
+      "learning_outcome": "Build vocabulary and work through evaluation, evidence, recovery, and decision boundaries in dependency order.",
+      "prerequisites": [
+        "No technical prerequisite is asserted by this catalog."
+      ],
+      "practical_artifact": "A sequence of lessons and checks to work through.",
+      "accessibility_notes": [
+        "Confirm the current repository materials and any linked media meet the learner's access needs."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "claude-evaluation-lab",
+      "title": "LLM and Agent Evaluation Lab",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab",
+      "focus_areas": [
+        "ai_evaluation",
+        "assurance"
+      ],
+      "sequence_order": 2,
+      "use_when": "The learner wants guided practice moving from offline evidence toward production-oriented assurance.",
+      "learning_outcome": "Inspect a structured course lab and make a bounded evaluation decision.",
+      "prerequisites": [
+        "Agent Evaluation Learning Path is recommended."
+      ],
+      "practical_artifact": "A runnable lab and a bounded evaluation decision.",
+      "accessibility_notes": [
+        "Use the lab's documented interaction paths and verify that the local environment is usable with the learner's input method."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "evaluation-engineer-capstone",
+      "title": "Evaluation Engineer Capstone",
+      "url": "https://github.com/julie-elkins/agent-evaluation-learning-path/blob/main/CAPSTONE.md",
+      "focus_areas": [
+        "ai_evaluation",
+        "assurance"
+      ],
+      "sequence_order": 3,
+      "use_when": "The learner is ready to defend an evaluation decision.",
+      "learning_outcome": "Turn statistics, judge behavior, retrieval, recovery, and evidence into a bounded recommendation.",
+      "prerequisites": [
+        "Evaluation foundations and at least one practice lab are recommended."
+      ],
+      "practical_artifact": "A capstone artifact with explicit evidence and limits.",
+      "accessibility_notes": [
+        "Break the capstone into reviewable steps and offer an equivalent non-time-sensitive path where needed."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "claude-architect-lab",
+      "title": "Claude Architect Lab",
+      "url": "https://github.com/julie-elkins/claude-architect-lab",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems"
+      ],
+      "sequence_order": 2,
+      "use_when": "The learner wants to connect architecture choices to hands-on practice.",
+      "learning_outcome": "Make model routing, tools, state, and controls visible through an architecture exercise.",
+      "prerequisites": [
+        "Basic agent-system vocabulary is recommended."
+      ],
+      "practical_artifact": "A provider-specific architecture exercise and review point.",
+      "accessibility_notes": [
+        "Verify the lab environment, command-line steps, and diagrams can be used with the learner's interaction method."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "agent-systems-design-guide",
+      "title": "Agent Systems Design Guide",
+      "url": "https://github.com/julie-elkins/agent-systems-design-guide",
+      "focus_areas": [
+        "agent_systems",
+        "assurance"
+      ],
+      "sequence_order": 2,
+      "use_when": "The learner needs a reviewable explanation of a multi-step agent system.",
+      "learning_outcome": "Connect orchestration, evidence, controls, and review to observable behavior.",
+      "prerequisites": [
+        "A concrete agent example or lab is recommended."
+      ],
+      "practical_artifact": "A design explanation tied to observable behavior.",
+      "accessibility_notes": [
+        "Use the guide in short sections and identify equivalent text descriptions for diagrams or examples."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "mcp-server-design-guide",
+      "title": "MCP Server Design Guide",
+      "url": "https://github.com/julie-elkins/mcp-server-design-guide",
+      "focus_areas": [
+        "agent_systems",
+        "tool_boundaries"
+      ],
+      "sequence_order": 3,
+      "use_when": "The learner is designing or reviewing a tool boundary.",
+      "learning_outcome": "Reason about input validation, failure handling, state, observability, and safe deletion.",
+      "prerequisites": [
+        "Agent-system fundamentals are recommended."
+      ],
+      "practical_artifact": "A tool contract that another person can inspect.",
+      "accessibility_notes": [
+        "Confirm code examples, diagrams, and terminal instructions have an accessible reading path."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "ai-teaching-strategies",
+      "title": "AI Teaching Strategies",
+      "url": "https://github.com/julie-elkins/ai-teaching-strategies",
+      "focus_areas": [
+        "trainer_development"
+      ],
+      "sequence_order": 1,
+      "use_when": "The learner is designing a course, lab, workshop, or video.",
+      "learning_outcome": "Turn technical ideas into observable, evidence-backed learner paths.",
+      "prerequisites": [
+        "A technical topic or learning outcome to teach."
+      ],
+      "practical_artifact": "A teachable path with learner evidence and boundaries.",
+      "accessibility_notes": [
+        "Include captions, transcripts, readable materials, paced activities, and alternative input options in the teaching plan."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "accessibility-standard",
+      "title": "Accessibility Standard for Training",
+      "url": "https://julie-elkins.github.io/trainer-hub.html#accessibility-standard",
+      "focus_areas": [
+        "accessibility_testing",
+        "trainer_development"
+      ],
+      "sequence_order": 1,
+      "use_when": "The learner is making a course, lab, video, or repository usable by more learners.",
+      "learning_outcome": "Apply an accessibility review to teaching materials and record barriers and revisions.",
+      "prerequisites": [
+        "No technical prerequisite is asserted by this catalog."
+      ],
+      "practical_artifact": "An accessibility review checklist and smallest useful revision.",
+      "accessibility_notes": [
+        "This entry is itself a site page; verify the current page with the relevant assistive technology before relying on it."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    }
+  ]
+}
