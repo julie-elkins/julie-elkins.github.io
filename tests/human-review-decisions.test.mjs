@@ -8,7 +8,7 @@ import { createHumanGateRecord } from "../agent/human-gate.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("human review decisions record owner and assistive-technology accepts", async () => {
+test("human review decisions record all three accepts", async () => {
   const decisions = JSON.parse(
     await readFile(
       path.join(root, "agent", "human-review-decisions.json"),
@@ -18,7 +18,7 @@ test("human review decisions record owner and assistive-technology accepts", asy
   const gate = createHumanGateRecord(decisions.decisions);
 
   assert.equal(decisions.data_class, "metadata_only");
-  assert.equal(gate.status, "pending");
+  assert.equal(gate.status, "review_complete");
   assert.equal(
     gate.perspectives.find(
       (perspective) => perspective.role_id === "portfolio_owner",
@@ -36,7 +36,7 @@ test("human review decisions record owner and assistive-technology accepts", asy
     gate.perspectives.find(
       (perspective) => perspective.role_id === "relevant_lived_experience",
     ).outcome,
-    "pending",
+    "accept",
   );
 });
 

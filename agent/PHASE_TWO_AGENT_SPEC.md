@@ -188,9 +188,9 @@ The work proceeds in this order:
 7. Decide separately whether a provider trial is warranted.
 8. Require a new owner decision before participant testing or public release.
 
-The current state is between steps 2 and 3: the assistive-technology or
-rehabilitation perspective and portfolio owner have accepted, while the
-relevant lived-experience perspective remains pending.
+The three required perspectives have now accepted with no finding categories.
+The human review is complete, but release, participant testing, and provider
+connection remain separate owner decisions.
 
 ## Design inputs
 
