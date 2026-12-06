@@ -20,6 +20,10 @@ scope.
 The initial metadata-only catalog is `agent/learning-catalog.json`. It is a
 site-curated starting set, not a verified referral directory.
 
+The first implementation slice is `agent/learning-navigator.js`. It accepts
+structured focus and constraint fields only; it does not accept free-text
+prompts or connect to a provider.
+
 Secondary routes may hand a person toward portfolio work, research, work
 pathways, navigation, or professional follow-up. They should not turn the
 first runtime into an unsupported expert for every domain.
