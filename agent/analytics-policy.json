@@ -1,0 +1,54 @@
+{
+  "policy_version": 1,
+  "provider": "plausible",
+  "site_domain": "julie-elkins.github.io",
+  "monthly_spend_cap_usd": 25,
+  "tracking_mode": "anonymous_aggregate_events",
+  "persistent_identifiers": false,
+  "cookies": false,
+  "raw_event_storage": false,
+  "allowed_events": [
+    "Learning Guide: Focus Selected",
+    "Learning Guide: Level Selected",
+    "Learning Guide: Path Generated",
+    "Learning Guide: Results Rendered",
+    "Learning Guide: Feedback",
+    "Site Navigator: Question Submitted",
+    "Site Navigator: Route Returned",
+    "Site Navigator: Boundary Stopped",
+    "Site Navigator: Feedback"
+  ],
+  "allowed_properties": {
+    "Learning Guide: Focus Selected": [
+      "focus_area"
+    ],
+    "Learning Guide: Level Selected": [
+      "starting_level"
+    ],
+    "Learning Guide: Path Generated": [
+      "focus_area",
+      "path_count"
+    ],
+    "Learning Guide: Results Rendered": [],
+    "Learning Guide: Feedback": [
+      "signal"
+    ],
+    "Site Navigator: Question Submitted": [],
+    "Site Navigator: Route Returned": [
+      "route"
+    ],
+    "Site Navigator: Boundary Stopped": [
+      "boundary"
+    ],
+    "Site Navigator: Feedback": [
+      "signal"
+    ]
+  },
+  "excluded_inputs": [
+    "free_text",
+    "planning_constraint_values",
+    "medical_details",
+    "employment_details",
+    "personal_identifiers"
+  ]
+}

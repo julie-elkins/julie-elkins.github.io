@@ -80,11 +80,25 @@ invited reviewer exercise the navigator without free text, a provider, network
 access, or storage. The page remains closed because the private boundary is
 still disabled.
 
-`learning-review-copy.html` is a separate public synthetic review copy. Its
-`public-learning-boundary.json` permits inspection of the selector without
-authorizing release, storage, external actions, or a provider connection.
+`learning-review-copy.html` is the public learning guide. Its
+`public-learning-boundary.json` authorizes this narrow, offline release without
+authorizing storage, external actions, or a provider connection. The guide
+uses bounded anonymous aggregate events described by `analytics-policy.json`;
+the policy excludes free text, accessibility selections, medical details,
+employment details, and personal identifiers. The policy records a $25 monthly
+spend cap, but the cap must also be configured in the analytics provider
+account because site code cannot enforce a billing limit.
+
 Reviewers must treat its eight catalog entries as identifiers pending human
-currency, accessibility, suitability, and availability review.
+currency, accessibility, suitability, and availability review. The whole-site
+live agent remains unreleased.
+
+`site-navigator.html` is the public provider-free beta. It accepts a short
+question locally, routes it to a reviewed site pathway, and stops at medical,
+benefits, legal, employment-guarantee, and input-boundary cases. It does not
+send questions to a model or store transcripts.
+`FULL_CONVERSATION_RELEASE_GATE.md` defines the evidence required before
+replacing this navigator with a provider-backed conversational agent.
 
 `human-review-decisions.json` records only bounded review outcomes. It now
 records accepts from the portfolio owner and assistive-technology or

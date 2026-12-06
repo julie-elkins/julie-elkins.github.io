@@ -6,7 +6,7 @@
     "enabled": true,
     "visibility": "public_demo",
     "public_demo": true,
-    "public_release": false
+    "public_release": true
   },
   "runtime": {
     "mode": "offline",
@@ -22,9 +22,17 @@
   "actions": {
     "external_actions": false
   },
+  "analytics": {
+    "provider": "plausible",
+    "mode": "anonymous_aggregate_events",
+    "monthly_spend_cap_usd": 25,
+    "cookies": false,
+    "persistent_identifiers": false,
+    "raw_event_storage": false
+  },
   "assurance": {
     "synthetic_fixtures_required": true,
-    "human_decision": "required",
-    "release_authorized": false
+    "human_decision": "review_complete",
+    "release_authorized": true
   }
 }

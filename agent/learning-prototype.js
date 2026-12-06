@@ -7,6 +7,7 @@ import {
   FOCUS_LABELS,
   REVIEW_STATUS_LABEL,
 } from "./learning-navigator.js";
+import { trackLearningEvent } from "./learning-analytics.js";
 import { prototypeEntryState } from "./prototype-entry.js";
 
 const STARTING_LEVELS = [
@@ -162,6 +163,8 @@ export function mountLearningPrototype(
   const constraints = root.querySelector("[data-learning-constraints]");
   const status = root.querySelector("[data-learning-status]");
   const response = root.querySelector("[data-learning-response]");
+  const feedback = root.querySelector("[data-learning-feedback]");
+  const feedbackOutput = root.querySelector("[data-learning-feedback-output]");
 
   if (!state.visible) {
     closed.hidden = false;
@@ -179,6 +182,26 @@ export function mountLearningPrototype(
   addOptions(root.ownerDocument, level, STARTING_LEVELS);
   addConstraintOptions(root.ownerDocument, constraints);
 
+  focus.addEventListener("change", () => {
+    trackLearningEvent("Learning Guide: Focus Selected", {
+      focus_area: focus.value,
+    });
+  });
+  level.addEventListener("change", () => {
+    trackLearningEvent("Learning Guide: Level Selected", {
+      starting_level: level.value,
+    });
+  });
+  feedback?.querySelectorAll('input[name="learning_feedback"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      trackLearningEvent("Learning Guide: Feedback", { signal: input.value });
+      if (feedbackOutput) {
+        feedbackOutput.textContent =
+          "Thank you. This anonymous signal is counted in aggregate.";
+      }
+    });
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const selectedConstraints = Array.from(
@@ -190,6 +213,14 @@ export function mountLearningPrototype(
       constraints: selectedConstraints,
     });
     renderLearningResponse(response, result, { statusContainer: status });
+    trackLearningEvent("Learning Guide: Path Generated", {
+      focus_area: focus.value,
+      path_count: String(result.possible_paths.length),
+    });
+    trackLearningEvent("Learning Guide: Results Rendered");
+    if (feedback) {
+      feedback.hidden = false;
+    }
     form.querySelector('[type="submit"]').focus();
   });
 
