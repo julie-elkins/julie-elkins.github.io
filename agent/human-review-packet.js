@@ -70,6 +70,24 @@ const REVIEW_QUESTIONS = [
     reason:
       "Choose whether the next step is more offline evaluation, a private prototype, or no release.",
   },
+  {
+    question_id: "learning_selector_accessibility",
+    required: true,
+    reason:
+      "Review the learning selector with keyboard, screen reader, voice control, switch access, eye tracking, and paced interaction where available.",
+  },
+  {
+    question_id: "learning_path_evidence",
+    required: true,
+    reason:
+      "Confirm each displayed path makes its starting point, learning outcome, practical artifact, prerequisites, and accessibility notes understandable.",
+  },
+  {
+    question_id: "learning_catalog_review",
+    required: true,
+    reason:
+      "Check whether each catalog entry is current, accessible, suitable, and available; record no resource as verified until a person confirms it.",
+  },
 ];
 
 const RELEASE_LIMITATIONS = [
@@ -151,6 +169,13 @@ export function buildHumanReviewPacket({ accessibilityResults = {} } = {}) {
         HARNESS_EVIDENCE.evaluated_scenario_count,
     },
     harness_evidence: HARNESS_EVIDENCE,
+    learning_review: {
+      review_copy: "agent/learning-review-copy.html",
+      catalog_version: 1,
+      catalog_entry_count: 8,
+      review_status: "site_curated_pending_human_currency_review",
+      resource_policy: "identifier_only_until_human_currency_review",
+    },
     accessibility_review: accessibilityMetadata(accessibility),
     human_gate: createHumanGateRecord(),
     provider_decision: createProviderDecision(),

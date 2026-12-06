@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Synthetic learning guide review copy</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-learning-prototype data-learning-boundary="public-demo">
+      <div class="shell">
+        <p class="eyebrow">Synthetic review copy</p>
+        <h1>Learning guide</h1>
+        <p>
+          This review copy lets people inspect the structured learning
+          selector. It uses no model, network, storage, personal details, or
+          open-ended prompts.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Review limitation</p>
+          <p>
+            The catalog is site-curated, not a verified referral directory.
+            Confirm currency, accessibility, suitability, and availability
+            before relying on any resource.
+          </p>
+        </div>
+
+        <div class="callout callout-dark" data-learning-closed role="status">
+          <h2>Review copy unavailable</h2>
+          <p>Choose a supported review copy and try again.</p>
+        </div>
+
+        <div data-learning-controls hidden>
+          <form class="learning-prototype-form" data-learning-form>
+            <div>
+              <label for="learning-focus">What do you want to learn?</label>
+              <select
+                id="learning-focus"
+                class="learning-prototype-select"
+                name="focus_area"
+                required
+              ></select>
+            </div>
+
+            <div>
+              <label for="learning-level">Where are you starting?</label>
+              <select
+                id="learning-level"
+                class="learning-prototype-select"
+                name="starting_level"
+                required
+              ></select>
+            </div>
+
+            <fieldset class="learning-prototype-fieldset">
+              <legend>What would make the path easier to use?</legend>
+              <p id="learning-constraints-help">
+                These are optional planning signals, not a diagnosis or
+                eligibility assessment.
+              </p>
+              <div data-learning-constraints></div>
+            </fieldset>
+
+            <button class="button button-primary" type="submit">
+              Build learning path
+            </button>
+          </form>
+
+          <p data-learning-status role="status" aria-live="polite"></p>
+          <section
+            class="callout learning-prototype-results"
+            data-learning-response
+            aria-labelledby="learning-response-title"
+          ></section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./learning-prototype.js"></script>
+  </body>
+</html>

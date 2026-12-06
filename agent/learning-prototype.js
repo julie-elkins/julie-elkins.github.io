@@ -1,4 +1,7 @@
 import privateBoundary from "./prototype-boundary.json" with { type: "json" };
+import publicLearningBoundary from "./public-learning-boundary.json" with {
+  type: "json",
+};
 import {
   buildLearningPath,
   FOCUS_LABELS,
@@ -179,5 +182,9 @@ export function mountLearningPrototype(
 
 const root = document.querySelector("[data-learning-prototype]");
 if (root) {
-  mountLearningPrototype(root, privateBoundary);
+  const boundary =
+    root.dataset.learningBoundary === "public-demo"
+      ? publicLearningBoundary
+      : privateBoundary;
+  mountLearningPrototype(root, boundary);
 }
