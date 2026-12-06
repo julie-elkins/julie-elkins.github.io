@@ -19,12 +19,13 @@
         <h1>Learning guide</h1>
         <p>
           This offline guide helps learners and trainers choose a structured
-          starting path. It uses no model, open-ended prompts, conversation
-          storage, or personal details.
+          starting path. It uses no model or conversation storage. After you
+          build a path, an optional short follow-up can route you to broader
+          site material.
         </p>
         <p class="analytics-notice">
           Anonymous usage measurement is enabled for this guide. It records
-          only approved event categories and does not collect free text,
+          only approved event categories and does not collect follow-up text,
           accessibility selections, or personal details.
         </p>
         <div class="callout callout-warning">
@@ -78,6 +79,50 @@
           </form>
 
           <p data-learning-status role="status" aria-live="polite"></p>
+          <section
+            class="callout learning-prototype-results"
+            data-learning-response
+            aria-labelledby="learning-response-title"
+          ></section>
+          <section class="callout learning-follow-up" data-learning-follow-up hidden>
+            <h2>Need help with something broader?</h2>
+            <p>
+              Start with the learning path above. If you still need help
+              finding another part of the site, ask a short follow-up question.
+              It stays on this page and is not sent to a model.
+            </p>
+            <form class="learning-prototype-form" data-learning-follow-up-form>
+              <label for="learning-follow-up-input">
+                What would you like to find next?
+              </label>
+              <textarea
+                id="learning-follow-up-input"
+                name="learning_follow_up"
+                rows="4"
+                maxlength="240"
+                data-learning-follow-up-input
+                aria-describedby="learning-follow-up-help"
+              ></textarea>
+              <p id="learning-follow-up-help">
+                Keep it to 240 characters or fewer. Do not include medical
+                details, benefits records, legal information, or personal
+                identifiers.
+              </p>
+              <button class="button button-secondary" type="submit">
+                Find a broader site pathway
+              </button>
+            </form>
+            <p
+              data-learning-follow-up-status
+              role="status"
+              aria-live="polite"
+            ></p>
+            <section
+              class="callout learning-prototype-results"
+              data-learning-follow-up-result
+              aria-live="polite"
+            ></section>
+          </section>
           <fieldset class="learning-prototype-fieldset" data-learning-feedback hidden>
             <legend>Was this guide useful?</legend>
             <p>Choose one bounded signal. Do not include personal details.</p>
@@ -95,11 +140,6 @@
             </label>
             <p data-learning-feedback-output role="status" aria-live="polite"></p>
           </fieldset>
-          <section
-            class="callout learning-prototype-results"
-            data-learning-response
-            aria-labelledby="learning-response-title"
-          ></section>
         </div>
       </div>
     </main>
