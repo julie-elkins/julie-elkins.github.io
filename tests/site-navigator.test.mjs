@@ -122,3 +122,17 @@ test("home page presents the navigator as a live beta", async () => {
   assert.match(source, /provider-backed conversational experience/);
   assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
 });
+
+test("learning, trainer, and access pages present the agent as available", async () => {
+  for (const page of ["learn.html", "trainer-hub.html", "disability-ai.html"]) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(
+      source,
+      /<span class="agent-section-badge">Agent \/ tool<\/span> Live beta/,
+    );
+    assert.match(source, /Available now/);
+    assert.match(source, /agent\/learning-review-copy\.html/);
+    assert.match(source, /agent\/site-navigator\.html/);
+    assert.doesNotMatch(source, /coming soon/i);
+  }
+});
