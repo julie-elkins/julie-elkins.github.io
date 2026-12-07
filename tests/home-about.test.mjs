@@ -24,8 +24,7 @@ test("Home stays focused on orientation and entry points", async () => {
   assert.match(source, /id="pathways-agent"/);
   assert.match(source, /class="proof-strip proof-strip-featured"/);
   assert.doesNotMatch(source, /class="hero-card"/);
-  assert.match(source, /class="hero-question-inline"/);
-  assert.match(source, /Can we rely on this result\?/);
+  assert.doesNotMatch(source, /Can we rely on this result\?/);
 
   const audiencesPosition = source.indexOf('id="audiences"');
   const explorePosition = source.indexOf('id="explore"');
@@ -36,11 +35,20 @@ test("Home stays focused on orientation and entry points", async () => {
   const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(styles, /font-size: 0\.64rem;/);
   assert.match(styles, /font-size: clamp\(1\.35rem, 2\.5vw, 2\.2rem\);/);
+  assert.match(styles, /\.assurance-prompt\s*\{/);
   assert.match(styles, /--rose:\s*#e58ca8;/);
-  assert.match(styles, /\.hero-question-inline \.card-topline\s*\{[\s\S]*?color:\s*var\(--rose\);/);
-  assert.match(styles, /\.hero-question-inline \.status-dot\s*\{[\s\S]*?background:\s*var\(--rose\);/);
+  assert.match(styles, /\.assurance-prompt \.card-topline\s*\{[\s\S]*?color:\s*var\(--rose\);/);
+  assert.match(styles, /\.assurance-prompt \.status-dot\s*\{[\s\S]*?background:\s*var\(--rose\);/);
   assert.match(styles, /\.proof-strip-featured\s*\{/);
   assert.match(styles, /\.proof-number\s*\{[\s\S]*?border-radius:\s*50%;/);
+});
+
+test("Work page places the assurance question with assurance systems", async () => {
+  const source = await readFile(path.join(root, "work.html"), "utf8");
+
+  assert.match(source, /id="assurance"/);
+  assert.match(source, /class="assurance-prompt"/);
+  assert.match(source, /Can we rely on this result\?/);
 });
 
 test("Principles navigation points to the authoritative About section", async () => {
@@ -73,10 +81,12 @@ test("main tabs use the shared highlighted proof strip", async () => {
   ]) {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(source, /proof-strip-featured/);
+    assert.match(source, /class="proof-panel"/);
     assert.match(source, /class="proof-intro"/);
     assert.match(source, /class="proof-kicker-mark" aria-hidden="true">✦<\/span>/);
     assert.match(source, /class="proof-kicker-title">Design principles<\/span>/);
-    assert.match(source, /class="proof-description"> — The choices behind how I build, teach, and review\.<\/span>/);
+    assert.match(source, /class="proof-tip-label">Elkins tip:<\/span>/);
+    assert.match(source, /class="proof-description"><span class="proof-tip-label">Elkins tip:<\/span>/);
     assert.match(source, /Design principles/);
   }
 });

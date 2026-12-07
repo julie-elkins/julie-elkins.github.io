@@ -227,7 +227,7 @@ main[data-site-navigator] > .shell {
 }
 
 .hero-copy {
-  max-width: none;
+  max-width: 760px;
 }
 
 .hero h1 {
@@ -301,16 +301,24 @@ h1 {
   font-size: clamp(1.05rem, 1.8vw, 1.28rem);
 }
 
-.hero-question-inline {
+.assurance-prompt {
   display: grid;
-  grid-template-columns: minmax(190px, 0.28fr) minmax(0, 1fr);
+  grid-template-columns: minmax(190px, 0.3fr) minmax(0, 1fr);
   gap: 28px;
   align-items: center;
-  max-width: 1060px;
-  margin-bottom: 34px;
+  margin: 34px 0 40px;
   padding: 22px 0;
-  border-top: 1px solid rgba(130, 216, 206, 0.42);
-  border-bottom: 1px solid rgba(130, 216, 206, 0.42);
+  border-top: 1px solid rgba(47, 112, 123, 0.36);
+  border-bottom: 1px solid rgba(47, 112, 123, 0.36);
+}
+
+.assurance-prompt .card-topline {
+  color: var(--rose);
+}
+
+.assurance-prompt .status-dot {
+  background: var(--rose);
+  box-shadow: 0 0 0 5px rgba(229, 140, 168, 0.16);
 }
 
 .hero-actions {
@@ -651,7 +659,7 @@ h1 {
 
 .hero-question {
   margin: 0;
-  color: var(--white);
+  color: var(--ink);
   font-size: clamp(1.35rem, 2.5vw, 2.2rem);
   font-weight: 600;
   letter-spacing: -0.06em;
@@ -671,8 +679,13 @@ h1 {
     var(--paper);
 }
 
+.proof-panel {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.34);
+}
+
 .proof-intro {
-  padding: 22px 0 18px;
+  padding: 22px 24px 18px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -710,12 +723,23 @@ h1 {
 }
 
 .proof-description {
-  margin-left: 10px;
+  max-width: 780px;
+  margin: 10px 0 0;
   color: var(--ink-soft);
   font-family: var(--sans);
   font-size: 0.9rem;
+  line-height: 1.5;
   letter-spacing: normal;
   text-transform: none;
+}
+
+.proof-tip-label {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .proof-grid {
@@ -725,12 +749,12 @@ h1 {
 
 .proof-grid > div {
   position: relative;
-  padding: 25px 0;
+  padding: 25px 24px;
   border-right: 1px solid var(--line);
 }
 
 .proof-grid > div:not(:first-child) {
-  padding-left: 30px;
+  padding-left: 24px;
 }
 
 .proof-grid > div:last-child {
@@ -2825,7 +2849,7 @@ h2 {
     gap: 22px;
   }
 
-  .hero-question-inline {
+  .assurance-prompt {
     grid-template-columns: 1fr;
     gap: 8px;
   }
@@ -2969,7 +2993,7 @@ h2 {
 
   .proof-grid > div,
   .proof-grid > div:not(:first-child) {
-    padding: 18px 0;
+    padding: 18px 20px;
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   }
