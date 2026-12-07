@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Training Coach evaluation report</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-training-coach-evaluation>
+      <div class="shell">
+        <p class="eyebrow">AI Training Coach Prototype · evaluation</p>
+        <h1>Offline evaluation report</h1>
+        <p>
+          These are synthetic cases. They test routing, citation presence,
+          unsupported-question refusal, misconception handling, and human
+          escalation. They do not establish live model quality.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Release limitation</p>
+          <p>
+            A passing offline suite does not authorize a provider connection,
+            production use, or a release decision. A future live phase needs
+            separate backend controls and human review.
+          </p>
+        </div>
+        <section class="callout" data-evaluation-summary aria-live="polite"></section>
+        <div class="coach-table-wrap">
+          <table class="coach-eval-table">
+            <caption>Case-level results</caption>
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Type</th>
+                <th scope="col">Expected route</th>
+                <th scope="col">Actual route</th>
+                <th scope="col">Human review</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody data-evaluation-results></tbody>
+          </table>
+        </div>
+        <p>
+          <a href="./training-coach.html">Return to the AI Training Coach Prototype</a>
+        </p>
+      </div>
+    </main>
+    <script type="module" src="./training-coach-evaluation.js"></script>
+  </body>
+</html>
