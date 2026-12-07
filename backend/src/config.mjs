@@ -37,6 +37,12 @@ export function readConfig(env = process.env) {
       10,
       1,
     ),
+    maxRateLimitKeys: integerFromEnv(
+      env,
+      "COACH_MAX_RATE_LIMIT_KEYS",
+      1000,
+      1,
+    ),
     monthlyBudgetCents: integerFromEnv(
       env,
       "COACH_MONTHLY_BUDGET_CENTS",

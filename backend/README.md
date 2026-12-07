@@ -48,6 +48,11 @@ does not browse arbitrary URLs or send raw source bodies. Provider output is
 parsed and validated against the response contract; invalid output fails
 closed.
 
+The request limiter uses a bounded in-memory key set. Its default ceiling is
+1,000 active address keys; when that ceiling is reached, new keys are refused
+until expired buckets are removed. This is a local safety control, not a
+replacement for a production proxy or distributed rate limiter.
+
 ## Required gates before a private live trial
 
 1. Complete the human review checkpoint for the offline prototype.
@@ -62,3 +67,11 @@ closed.
 
 Passing the automated tests does not authorize a live provider connection or
 public release.
+
+## Design-guide review
+
+The implementation is checked against the shared contract, evaluation, state,
+security, and delivery guidance in
+[`DESIGN_GUIDE_CHECKLIST.md`](DESIGN_GUIDE_CHECKLIST.md). This backend is an
+HTTP boundary, so MCP protocol-specific checks and multi-agent orchestration
+checks are recorded as not applicable rather than claimed as complete.

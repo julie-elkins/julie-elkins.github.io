@@ -30,6 +30,7 @@ function config(overrides = {}) {
     maxBodyBytes: 4096,
     maxQuestionCharacters: 280,
     requestsPerMinute: 10,
+    maxRateLimitKeys: 1000,
     monthlyBudgetCents: 100,
     requestReserveCents: 25,
     providerTimeoutMs: 100,
@@ -60,6 +61,19 @@ test("health exposes bounded public configuration", async () => {
       provider_credentials_configured: false,
     });
   });
+});
+
+test("telemetry and routing use the URL path, not the query string", async () => {
+  const logs = [];
+  await withServer(
+    { config: config(), logger: (line) => logs.push(line) },
+    async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/healthz?token=must-not-be-logged`);
+      assert.equal(response.status, 200);
+      assert.equal(logs.some((line) => line.includes("must-not-be-logged")), false);
+      assert.equal(logs.some((line) => line.includes('"endpoint":"/healthz"')), true);
+    },
+  );
 });
 
 test("offline endpoint returns the existing cited contract without a provider call", async () => {

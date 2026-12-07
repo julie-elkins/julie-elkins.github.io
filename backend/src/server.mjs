@@ -10,16 +10,25 @@ import {
 } from "./provider.mjs";
 
 class RateLimiter {
-  constructor(limit, now = () => Date.now()) {
+  constructor(limit, maxKeys, now = () => Date.now()) {
     this.limit = limit;
+    this.maxKeys = maxKeys;
     this.now = now;
     this.buckets = new Map();
   }
 
   allow(key) {
     const now = this.now();
+    for (const [bucketKey, bucket] of this.buckets) {
+      if (now - bucket.startedAt >= 60_000) {
+        this.buckets.delete(bucketKey);
+      }
+    }
     const current = this.buckets.get(key);
     if (!current || now - current.startedAt >= 60_000) {
+      if (!current && this.buckets.size >= this.maxKeys) {
+        return false;
+      }
       this.buckets.set(key, { startedAt: now, count: 1 });
       return true;
     }
@@ -113,7 +122,10 @@ export function createCoachServer({
   fetchImpl = globalThis.fetch,
   logger = console.log,
 } = {}) {
-  const rateLimiter = new RateLimiter(config.requestsPerMinute);
+  const rateLimiter = new RateLimiter(
+    config.requestsPerMinute,
+    config.maxRateLimitKeys,
+  );
   const budget = new BudgetGuard(
     config.monthlyBudgetCents,
     config.requestReserveCents,
@@ -128,7 +140,10 @@ export function createCoachServer({
   return createServer(async (request, response) => {
     const startedAt = Date.now();
     const requestId = randomUUID();
-    const endpoint = request.url ?? "/";
+    const endpoint = new URL(
+      request.url ?? "/",
+      "http://localhost",
+    ).pathname;
     const commonEvent = {
       event: "training_coach_request",
       request_id: requestId,
