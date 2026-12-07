@@ -34,7 +34,7 @@ test("public pages request the current palette stylesheet version", async () => 
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /styles\.css\?v=ask-elkins-nav-20261207/,
+      /styles\.css\?v=home-workflow-20261207/,
       page,
     );
   }

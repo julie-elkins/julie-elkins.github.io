@@ -415,6 +415,10 @@ main[data-site-navigator] > .shell {
   color: var(--teal-bright);
 }
 
+.home-contact-kicker {
+  color: var(--rose);
+}
+
 h1,
 h2,
 h3,
@@ -1061,6 +1065,10 @@ h2 {
   margin-top: 32px;
   font-size: 1.45rem;
   letter-spacing: -0.04em;
+}
+
+.home-route-card[href="#connect"] strong {
+  color: var(--rose);
 }
 
 .home-route-card p {
@@ -2925,6 +2933,36 @@ h2 {
 
 .about-content-main .section-copy {
   max-width: 760px;
+}
+
+.about-page .section-kicker {
+  margin-bottom: 18px;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-page #professional-throughline .section-kicker,
+.about-page #evidence .section-kicker {
+  color: var(--gold);
+}
+
+.about-page #trust-practice .section-kicker,
+.about-page #boundaries .section-kicker {
+  color: var(--rose);
+}
+
+.about-page .section-copy h2 {
+  max-width: 680px;
+  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
+}
+
+.about-page .section-copy > p {
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.72;
 }
 
 .about-content-main blockquote {
