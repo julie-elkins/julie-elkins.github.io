@@ -38,6 +38,12 @@ The current decision record is
 public release unauthorized until a person reviews the evidence and records a
 bounded next decision.
 
+The private-trial preparation is documented in
+[`PRIVATE_TRIAL_RUNBOOK.md`](PRIVATE_TRIAL_RUNBOOK.md). The local
+`live-preflight` command checks configuration without contacting a provider or
+printing credential values; it does not verify hosting, secret-store, network,
+alarm, or rollback evidence.
+
 ## Explicit live-trial configuration
 
 Live mode is not enabled by this repository. For the recommended direct

@@ -9,7 +9,7 @@ participant data.
 - Reviewed base revision: `4ee82e4b64e43f31d3082b764dd56b167915c0ee`
 - Candidate revision: `working tree; not yet committed`
 - Scope: `backend/`
-- Decision: `pending_human_review`
+- Decision: `private_provider_trial_planned`
 - Provider connection authorized: `false`
 - Public release authorized: `false`
 - Participant testing authorized: `false`
@@ -28,6 +28,8 @@ establish live-model quality or authorize a provider connection.
 - Escalation requires human review and is marked `not_evaluated`.
 - Sixteen synthetic claim probes cover every approved source record, with one
   source-supported boundary and one selected overclaim per source.
+- `PRIVATE_TRIAL_RUNBOOK.md` defines the private-hosting, secret, access,
+  budget, telemetry, alarm, rollback, and bounded-trial evidence still needed.
 - Request size, rate, budget, timeout, kill-switch, access-token, and telemetry
   controls are covered by backend tests.
 - The static portfolio has no provider credential or browser persistence path.
@@ -68,8 +70,8 @@ semantic citation review.
 
 ## Sign-off record
 
-- Reviewer: `pending`
-- Review date: `pending`
-- Selected decision: `pending`
-- Required changes: `pending`
+- Reviewer: `Julie Elkins`
+- Review date: `2026-12-07`
+- Selected decision: `private_provider_trial`
+- Required changes: `PRIVATE_TRIAL_RUNBOOK.md` controls and deployment evidence
 - Exact deployment revision, if any: `not_selected`
