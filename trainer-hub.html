@@ -69,9 +69,11 @@
           <p class="context-nav-label">On this page</p>
           <nav>
             <a href="#start">Start here</a>
+            <a href="#pathways-agent">Pathways agent</a>
             <a href="#resources">Resource catalog</a>
             <a href="#official-resources">Official learning &amp; docs</a>
             <a href="#delivery">Delivery kit</a>
+            <a href="#accessibility-standard">Accessibility standard</a>
             <a href="#workflow">Trainer workflow</a>
             <a href="#evidence">Assessment &amp; evidence</a>
             <a href="#change-log">Working record</a>
@@ -85,6 +87,38 @@
         </aside>
 
         <div class="hub-content-main">
+      <section class="section section-soft" id="pathways-agent">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">In development</p>
+              <h2>Whole-site learning &amp; pathways agent — coming soon.</h2>
+            </div>
+            <p class="section-intro">
+              A guided assistant for connecting training design, accessible
+              learning, evaluation, and possible work pathways.
+            </p>
+          </div>
+          <div class="callout callout-dark">
+            <p class="callout-label">What it will do</p>
+            <h3>Make the next training decision easier to inspect.</h3>
+            <p>
+              The agent will help trainers and learners find relevant resources,
+              identify accessibility questions, and keep assumptions,
+              uncertainty, and professional follow-up visible.
+            </p>
+            <p>
+              It will not diagnose, determine benefits eligibility, provide legal
+              advice, or promise employment. The first version is being evaluated
+              with synthetic scenarios in the
+              <a href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Agent Assurance Harness</a>
+              before any public chat experience is considered.
+            </p>
+            <p><a class="text-link" href="disability-ai.html#pathways-agent">See the access and disability pathway details <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </section>
+
       <section class="section shell" id="start">
         <div class="section-heading">
           <div>
@@ -339,6 +373,32 @@
               </ul>
               <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies/blob/main/strategies/source-to-lesson-gap-filling.md" target="_blank" rel="noreferrer">Open the teaching strategy <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/AI_EVIDENCE_DISCOVERY_VALIDATION.md#source-to-lesson-transformation" target="_blank" rel="noreferrer">Read the evidence boundary <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="resource-card" id="resource-customer-proxy" data-resource-category="workshops">
+              <div class="resource-card-topline">
+                <span class="resource-type">Capstone pattern</span>
+                <span class="resource-status">Synthetic</span>
+              </div>
+              <h3>Customer-Proxy Build and Defense</h3>
+              <p>
+                A public-safe way to move from a boot camp exercise to a
+                stakeholder-facing build: use a fictional brief, visible
+                constraints, a change request, evidence review, and a final
+                defense.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You want realistic trade-offs without live customer access.</dd></div>
+                <div><dt>Leave with</dt><dd>A build record, change record, review boundary, and defense memo.</dd></div>
+              </dl>
+              <ul class="guide-links">
+                <li>Keep the stakeholder, learner, reviewer, coach, and evaluator roles distinct.</li>
+                <li>Require positive, ambiguous, unanswerable or stale, and high-impact cases.</li>
+                <li>State what the exercise does not prove about production or customer impact.</li>
+              </ul>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-evaluation-learning-path/blob/main/CUSTOMER_PROXY_BUILD_AND_DEFENSE.md" target="_blank" rel="noreferrer">Open the learner case <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies/blob/main/strategies/customer-proxy-build-and-defense.md" target="_blank" rel="noreferrer">Open the teaching strategy <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/decisions/customer-proxy-build-and-defense.md" target="_blank" rel="noreferrer">Open the design decision <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="resource-card" id="resource-design-guides" data-resource-category="standards">
@@ -641,6 +701,66 @@
               <div><dt>Review</dt><dd>Owner, status, last reviewed, and what should trigger an update.</dd></div>
             </dl>
           </article>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="accessibility-standard">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Accessible training standard</p>
+              <h2>Make access part of the training contract.</h2>
+            </div>
+            <p class="section-intro">
+              Accessibility is not a final polish step. It is part of how a
+              course, lab, design guide, or public repository tells learners
+              what they can expect and how they can participate.
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <span class="workflow-number">01</span>
+              <h3>Before delivery</h3>
+              <p>State the audience, prerequisites, tools, duration, access needs, captions or transcript plan, and an equivalent way to reach the learning outcome.</p>
+              <strong>Check: can the learner prepare without hidden barriers?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">02</span>
+              <h3>During the activity</h3>
+              <p>Support keyboard access, readable instructions, screen-reader use, flexible pacing, clear errors, and alternatives to mouse-only, audio-only, color-only, or timed steps.</p>
+              <strong>Check: can the learner demonstrate the same skill another way?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">03</span>
+              <h3>After delivery</h3>
+              <p>Record what was tested, what learners produced, which barriers appeared, what remains unknown, and the smallest revision to try next.</p>
+              <strong>Check: did the evidence support the learning claim?</strong>
+            </article>
+          </div>
+
+          <div class="callout callout-dark">
+            <p class="callout-label">Julie Elkins training</p>
+            <h3>AI evaluation · assurance · learning for real technical work.</h3>
+            <p>
+              This is the working standard for Julie’s courses, labs, design
+              guides, and public repositories. The topics can include AI
+              evaluation, cloud architecture, agent systems, cybersecurity,
+              accessibility testing, and trainer development. The promise is a
+              reviewable learning path—not a claim that every learner or every
+              tool will have the same needs.
+            </p>
+            <p>
+              For YouTube training, apply the same contract to the video:
+              reviewed captions, spoken descriptions of important visuals,
+              readable on-screen text, chapter timestamps, and a transcript or
+              structured summary with links.
+            </p>
+            <p>
+              The reusable repository version is
+              <a href="ACCESSIBILITY.md">available here</a>.
+            </p>
+          </div>
         </div>
       </section>
 
