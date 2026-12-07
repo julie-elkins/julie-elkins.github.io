@@ -64,6 +64,15 @@ facilitator and learner assets, accessibility checks, governance and
 operational support, credits or career pathways, a moderated community, and a
 larger content-management system if the catalog eventually needs one.
 
+## Video library
+
+`videos.html` is the curated video library. It selects public recordings by
+learning question, date, and related repository or learning path rather than
+mirroring the complete YouTube channel. Each entry includes a short text
+summary so playback is not the only way to choose a resource. Captions and
+transcript availability remain a per-video check because those supports can
+change on the hosting platform.
+
 `research.html` is the public Research & Evidence review surface. It records
 weekly source discoveries, validation status, bounded decisions, selected links
 to research papers and articles, and links to the repositories or Trainer Hub

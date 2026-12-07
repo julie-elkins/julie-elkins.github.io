@@ -14,6 +14,25 @@ const ROUTES = [
     ],
   },
   {
+    id: "videos",
+    label: "Video library",
+    keywords: [
+      "video",
+      "videos",
+      "walkthrough",
+      "recording",
+      "brain bite",
+      "watch",
+    ],
+    description:
+      "Browse selected technical walkthroughs, then follow the related repository or learning path to inspect the evidence.",
+    links: [
+      ["Video library", "../videos.html"],
+      ["Learning page", "../learn.html"],
+      ["Trainer hub", "../trainer-hub.html"],
+    ],
+  },
+  {
     id: "trainer",
     label: "Trainer resources",
     keywords: [
@@ -185,9 +204,10 @@ export function classifySiteQuestion(question) {
       route: "unclear",
       label: "Choose a site pathway",
       message:
-        "I could not confidently choose one pathway. Start with learning, trainer resources, accessibility, work pathways, portfolio projects, or research.",
+        "I could not confidently choose one pathway. Start with learning, videos, trainer resources, accessibility, work pathways, portfolio projects, or research.",
       links: [
         ["Public learning guide", "./learning-review-copy.html"],
+        ["Video library", "../videos.html"],
         ["Trainer hub", "../trainer-hub.html"],
         ["Portfolio home", "../index.html"],
       ],

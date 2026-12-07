@@ -50,6 +50,19 @@ test("navigator routes ordinary questions without echoing them", () => {
   assert.ok(result.links.length > 0);
 });
 
+test("navigator routes video questions to the curated video library", () => {
+  const result = classifySiteQuestion(
+    "Do you have a video walkthrough about AI evaluation?",
+  );
+
+  assert.equal(result.route, "videos");
+  assert.ok(
+    result.links.some(([label, href]) =>
+      label === "Video library" && href.endsWith("/videos.html"),
+    ),
+  );
+});
+
 test("navigator routes trainer growth and intake questions to the new resources", () => {
   const progression = classifySiteQuestion(
     "How do I move from creating training content to becoming a curriculum developer?",
@@ -96,9 +109,42 @@ test("navigator handles unclear and oversized input safely", () => {
 });
 
 test("public pages link to the site navigator beta", async () => {
-  for (const page of ["index.html", "learn.html", "trainer-hub.html"]) {
+  for (const page of [
+    "index.html",
+    "learn.html",
+    "trainer-hub.html",
+    "videos.html",
+  ]) {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(source, /href="agent\/site-navigator\.html"/);
+  }
+});
+
+test("site navigation exposes the curated video library", async () => {
+  const rootPages = [
+    "index.html",
+    "learn.html",
+    "trainer-hub.html",
+    "videos.html",
+    "research.html",
+    "disability-ai.html",
+    "work.html",
+  ];
+  for (const page of rootPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /href="videos\.html"/);
+  }
+
+  const blogPages = [
+    "blog/index.html",
+    "blog/designing-ai-evaluations.html",
+    "blog/what-a-reading-list-can-tell-us.html",
+    "blog/when-does-an-agent-earn-its-keep.html",
+    "blog/when-the-benchmark-passes.html",
+  ];
+  for (const page of blogPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /href="\.\.\/videos\.html">Videos<\/a>/);
   }
 });
 
@@ -107,6 +153,7 @@ test("site navigation identifies the pathways agent as a live beta tool", async 
     "index.html",
     "learn.html",
     "trainer-hub.html",
+    "videos.html",
     "research.html",
     "disability-ai.html",
     "work.html",
