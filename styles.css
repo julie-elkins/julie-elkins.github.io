@@ -74,10 +74,10 @@ a {
 
 .site-nav {
   display: flex;
-  gap: 30px;
+  gap: 24px;
   padding-right: 14px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -158,6 +158,19 @@ a {
   font-size: 0.76rem;
 }
 
+.agent-page-nav .button-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: transparent;
+}
+
+.agent-page-nav .button-secondary:hover,
+.agent-page-nav .button-secondary:focus-visible {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: var(--paper-deep);
+}
+
 main[data-learning-prototype],
 main[data-site-navigator] {
   position: relative;
@@ -168,9 +181,9 @@ main[data-learning-prototype]::before,
 main[data-site-navigator]::before {
   position: absolute;
   z-index: 0;
-  top: 52px;
-  right: clamp(-52px, 4vw, 64px);
-  width: clamp(180px, 25vw, 300px);
+  top: 190px;
+  right: clamp(-28px, 3vw, 40px);
+  width: clamp(170px, 21vw, 250px);
   aspect-ratio: 1;
   content: "";
   background: url("assets/ask-elkins-mark.svg") center / contain no-repeat;
@@ -635,7 +648,7 @@ h1 {
 .hero-question {
   margin: 74px 0 64px;
   color: var(--white);
-  font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.15vw, 1.9rem);
   font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1.04;
@@ -676,12 +689,19 @@ h1 {
   background: var(--paper);
 }
 
+.proof-strip-featured {
+  background:
+    linear-gradient(90deg, rgba(130, 216, 206, 0.15), transparent 72%),
+    var(--paper);
+}
+
 .proof-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
 
 .proof-grid > div {
+  position: relative;
   padding: 25px 0;
   border-right: 1px solid var(--line);
 }
@@ -700,8 +720,16 @@ h1 {
 }
 
 .proof-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   margin-bottom: 6px;
   color: var(--teal);
+  border: 1px solid rgba(47, 112, 123, 0.45);
+  border-radius: 50%;
+  background: rgba(130, 216, 206, 0.18);
   font-family: var(--mono);
   font-size: 0.75rem;
 }
@@ -2874,9 +2902,9 @@ h2 {
 
   main[data-learning-prototype]::before,
   main[data-site-navigator]::before {
-    top: 20px;
+    top: 170px;
     right: -28px;
-    width: 150px;
+    width: 140px;
     opacity: 0.08;
   }
 
@@ -2914,7 +2942,7 @@ h2 {
 
   .hero-question {
     margin: 52px 0 48px;
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
 
   .proof-grid {
