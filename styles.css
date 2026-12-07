@@ -948,7 +948,7 @@ h1 {
 h2 {
   max-width: 720px;
   margin-bottom: 0;
-  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
   font-weight: 700;
 }
 
@@ -1670,16 +1670,17 @@ h2 {
 }
 
 .video-library-section + .video-library-section {
-  margin-top: 86px;
+  margin-top: 68px;
 }
 
 .video-section-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(280px, 1fr);
-  gap: 40px;
-  align-items: end;
-  margin-bottom: 26px;
-  padding-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(100%, 760px);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1691,6 +1692,11 @@ h2 {
   max-width: 640px;
   margin-bottom: 0;
   font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.video-page .hub-content-main > .section {
+  padding-top: clamp(72px, 8vw, 112px);
+  padding-bottom: clamp(72px, 8vw, 112px);
 }
 
 .video-grid {
@@ -2822,7 +2828,7 @@ h2 {
 .about-profile-copy h1 {
   max-width: 650px;
   margin-bottom: 30px;
-  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-size: clamp(3rem, 5vw, 5rem);
 }
 
 .about-profile-lede {
