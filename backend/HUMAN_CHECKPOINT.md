@@ -7,7 +7,7 @@ participant data.
 ## Current decision
 
 - Reviewed base revision: `1ef3779dad42ada1917dac6453fb645dd830da46`
-- Candidate revision: `working tree; not yet committed`
+- Candidate revision: `0479bb6`
 - Scope: `backend/`
 - Decision: `pending_human_review`
 - Provider connection authorized: `false`
