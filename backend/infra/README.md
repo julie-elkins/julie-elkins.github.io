@@ -3,6 +3,11 @@
 This directory contains infrastructure code for a future private trial. It is
 not a deployment instruction and it does not authorize live model calls.
 
+`artifacts.yaml` is a separate, encrypted, versioned bucket stack used only
+to hold the packaged Lambda artifact. It is intentionally separate from the
+runtime stack so the runtime can be reviewed and replaced without coupling it
+to the build artifact's lifecycle.
+
 ## What the template creates
 
 The CloudFormation template describes:
