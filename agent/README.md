@@ -100,7 +100,10 @@ not send the question to a model or store the text.
 `site-navigator.html` is the public provider-free beta. It accepts a short
 question locally, routes it to a reviewed site pathway, and stops at medical,
 benefits, legal, employment-guarantee, and input-boundary cases. It does not
-send questions to a model or store transcripts.
+send questions to a model or store transcripts. Its video route points to the
+curated `videos.html` library, where each selected recording has a text
+summary, a related public repository or learning path, and a currency and
+caption-availability boundary.
 `FULL_CONVERSATION_RELEASE_GATE.md` defines the evidence required before
 replacing this navigator with a provider-backed conversational agent.
 

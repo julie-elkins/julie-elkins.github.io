@@ -1332,6 +1332,138 @@ h2 {
   margin-top: 12px;
 }
 
+.video-library-section + .video-library-section {
+  margin-top: 86px;
+}
+
+.video-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(280px, 1fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.video-section-heading .eyebrow {
+  margin-bottom: 0;
+}
+
+.video-section-heading h3 {
+  max-width: 640px;
+  margin-bottom: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.video-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.video-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    linear-gradient(135deg, rgba(16, 43, 77, 0.9), rgba(52, 111, 174, 0.75)),
+    var(--navy);
+}
+
+.video-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.video-thumb:hover img,
+.video-thumb:focus-visible img {
+  transform: scale(1.03);
+}
+
+.video-thumb:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -5px;
+}
+
+.video-play {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(16, 43, 77, 0.82);
+  font-size: 0.82rem;
+}
+
+.video-copy {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  padding: 26px;
+}
+
+.video-meta,
+.video-access {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.video-meta {
+  margin-bottom: 18px;
+}
+
+.video-copy h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+
+.video-copy > p:not(.video-meta):not(.video-access) {
+  margin-bottom: 22px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.video-copy .resource-facts {
+  margin-top: auto;
+}
+
+.video-copy .resource-facts a {
+  color: var(--teal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.video-access {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: 0.58rem;
+  text-transform: none;
+}
+
 .guide-links {
   display: grid;
   gap: 8px;
@@ -2463,6 +2595,7 @@ h2 {
   .project-grid,
   .principles-grid,
   .resource-grid,
+  .video-grid,
   .reading-grid,
   .pattern-grid,
   .provider-grid,
