@@ -75,6 +75,8 @@ test("main tabs use the shared highlighted proof strip", async () => {
     assert.match(source, /proof-strip-featured/);
     assert.match(source, /class="proof-intro"/);
     assert.match(source, /class="proof-kicker-mark" aria-hidden="true">✦<\/span>/);
+    assert.match(source, /class="proof-kicker-title">Design principles<\/span>/);
+    assert.match(source, /class="proof-description"> — The choices behind how I build, teach, and review\.<\/span>/);
     assert.match(source, /Design principles/);
   }
 });
