@@ -23,6 +23,9 @@ test("Home stays focused on orientation and entry points", async () => {
   assert.match(source, /id="explore"/);
   assert.match(source, /id="pathways-agent"/);
   assert.match(source, /class="proof-strip proof-strip-featured"/);
+  assert.doesNotMatch(source, /class="hero-card"/);
+  assert.match(source, /class="hero-question-inline"/);
+  assert.match(source, /Can we rely on this result\?/);
 
   const audiencesPosition = source.indexOf('id="audiences"');
   const explorePosition = source.indexOf('id="explore"');
@@ -32,7 +35,7 @@ test("Home stays focused on orientation and entry points", async () => {
 
   const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(styles, /font-size: 0\.64rem;/);
-  assert.match(styles, /font-size: clamp\(1\.25rem, 2\.15vw, 1\.9rem\);/);
+  assert.match(styles, /font-size: clamp\(1\.2rem, 2vw, 1\.7rem\);/);
   assert.match(styles, /\.proof-strip-featured\s*\{/);
   assert.match(styles, /\.proof-number\s*\{[\s\S]*?border-radius:\s*50%;/);
 });
