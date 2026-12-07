@@ -53,9 +53,9 @@ yet contain the evidence needed to claim the control; it is not a pass.
 | Control | Status | Evidence | Cost if wrong |
 | --- | --- | --- | --- |
 | Offline baseline remains available | observed | `offline` is the default and makes no provider call. | A live dependency could become required before the contract is understood. |
-| Normal, unsupported, misconception, citation, refusal, and escalation cases | observed / not_established | Existing offline cases and server negative controls cover the boundary; live semantic coverage is not run. | A live model could regress on a case the offline prototype handles. |
+| Normal, unsupported, misconception, citation, refusal, and escalation cases | observed / not_established | The backend reuses the offline evaluation pack and adds provider-contract regression cases; live semantic coverage is not run. | A live model could regress on a case the offline prototype handles, or produce a cited answer whose claim is not actually supported. |
 | Independent false-pass control | observed | Invalid invented citation is rejected before response delivery. | The validator could share the model's assumptions and accept unsupported answers. |
-| Human review before live or public release | not_established | Required in README and triage; no approval record exists yet. | A passing test could be mistaken for authorization to expose the service. |
+| Human review before live or public release | not_established | `HUMAN_CHECKPOINT.md` records the evidence and pending decision; no live approval exists. | A passing test could be mistaken for authorization to expose the service. |
 | Exact revision and provider/model configuration are bound to a release decision | not_established | Branch and tests exist; no deployment artifact or release record exists. | Evidence from one revision could be used to justify a different live configuration. |
 
 ## Delivery path
@@ -85,6 +85,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 
 This review supports a local/private implementation checkpoint only. It does
 not authorize a live provider call, a public endpoint, learner testing, or a
-production deployment. The next required evidence is a human checkpoint,
+production deployment. The human checkpoint is recorded in
+[`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). Additional required evidence is
 security review, private hosting configuration, observed alarms, authoritative
 spend controls, rollback rehearsal, and a revision-bound release record.
