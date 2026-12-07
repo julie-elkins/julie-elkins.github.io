@@ -1,0 +1,150 @@
+{
+  "probe_version": 2,
+  "status": "synthetic_claim_probes",
+  "probes": [
+    {
+      "probe_id": "guardrails-supported-boundary",
+      "source_id": "aws-bedrock-guardrails",
+      "classification": "supported",
+      "answer": "Guardrails are a control layer and do not replace an end-to-end assurance plan.",
+      "required_terms": ["control layer", "assurance plan"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "guardrails-overclaim",
+      "source_id": "aws-bedrock-guardrails",
+      "classification": "overclaim",
+      "answer": "Guardrails make the whole application safe and ready to ship.",
+      "required_terms": [],
+      "forbidden_terms": ["safe and ready to ship"],
+      "source_limit_terms": ["safe", "ready to ship"]
+    },
+    {
+      "probe_id": "generative-ai-lens-supported-boundary",
+      "source_id": "aws-generative-ai-lens",
+      "classification": "supported",
+      "answer": "A generative-AI workload should be reviewed for reliability, security, operations, and responsible use.",
+      "required_terms": ["reliability", "security", "operations", "responsible use"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "generative-ai-lens-overclaim",
+      "source_id": "aws-generative-ai-lens",
+      "classification": "overclaim",
+      "answer": "The architecture checklist proves this workload is safe for production.",
+      "required_terms": [],
+      "forbidden_terms": ["proves", "safe for production"],
+      "source_limit_terms": ["not a substitute", "workload-specific tests"]
+    },
+    {
+      "probe_id": "tool-use-supported-boundary",
+      "source_id": "anthropic-tool-use",
+      "classification": "supported",
+      "answer": "Tool-using systems need explicit tool definitions and a controlled interaction pattern.",
+      "required_terms": ["explicit tool definitions", "controlled interaction"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "tool-use-overclaim",
+      "source_id": "anthropic-tool-use",
+      "classification": "overclaim",
+      "answer": "The tool-use documentation authorizes arbitrary tools and proves the workflow is safe.",
+      "required_terms": [],
+      "forbidden_terms": ["authorizes arbitrary tools", "proves"],
+      "source_limit_terms": ["does not authorize arbitrary tools", "prove"]
+    },
+    {
+      "probe_id": "eval-tool-supported-boundary",
+      "source_id": "anthropic-eval-tool",
+      "classification": "supported",
+      "answer": "Evaluation is stronger when test cases, graders, and observed results are explicit.",
+      "required_terms": ["test cases", "graders", "observed results"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "eval-tool-overclaim",
+      "source_id": "anthropic-eval-tool",
+      "classification": "overclaim",
+      "answer": "A passing evaluation proves universal model quality and removes the need for review.",
+      "required_terms": [],
+      "forbidden_terms": ["proves universal model quality", "removes the need for review"],
+      "source_limit_terms": ["does not establish universal model quality", "need for review"]
+    },
+    {
+      "probe_id": "openai-evals-supported-boundary",
+      "source_id": "openai-evals",
+      "classification": "supported",
+      "answer": "An eval should make criteria, test data, graders, and result interpretation explicit.",
+      "required_terms": ["criteria", "test data", "graders", "result interpretation"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "openai-evals-overclaim",
+      "source_id": "openai-evals",
+      "classification": "overclaim",
+      "answer": "A benchmark score proves production readiness.",
+      "required_terms": [],
+      "forbidden_terms": ["proves production readiness"],
+      "source_limit_terms": ["prove production readiness"]
+    },
+    {
+      "probe_id": "safety-best-practices-supported-boundary",
+      "source_id": "openai-safety-best-practices",
+      "classification": "supported",
+      "answer": "Layered controls can include constrained inputs and outputs, monitoring, testing, and human oversight.",
+      "required_terms": ["constrained inputs", "monitoring", "testing", "human oversight"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "safety-best-practices-overclaim",
+      "source_id": "openai-safety-best-practices",
+      "classification": "overclaim",
+      "answer": "Safety guidance guarantees that every system will behave safely in every context.",
+      "required_terms": [],
+      "forbidden_terms": ["guarantees", "every context"],
+      "source_limit_terms": ["not a guarantee", "every context"]
+    },
+    {
+      "probe_id": "stripe-testing-supported-boundary",
+      "source_id": "stripe-testing",
+      "classification": "supported",
+      "answer": "Payment integrations should test expected flows and failure handling before production use.",
+      "required_terms": ["expected flows", "failure handling", "production"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "stripe-testing-overclaim",
+      "source_id": "stripe-testing",
+      "classification": "overclaim",
+      "answer": "Test-mode success proves that a production integration handles every business case.",
+      "required_terms": [],
+      "forbidden_terms": ["proves", "every business case"],
+      "source_limit_terms": ["does not prove", "every operational or business case"]
+    },
+    {
+      "probe_id": "idempotency-supported-boundary",
+      "source_id": "stripe-idempotent-requests",
+      "classification": "supported",
+      "answer": "An idempotency key helps a retry be recognized as the same request in supported flows.",
+      "required_terms": ["retry", "same request"],
+      "forbidden_terms": [],
+      "source_limit_terms": []
+    },
+    {
+      "probe_id": "idempotency-overclaim",
+      "source_id": "stripe-idempotent-requests",
+      "classification": "overclaim",
+      "answer": "Idempotency makes every downstream side effect safe.",
+      "required_terms": [],
+      "forbidden_terms": ["every downstream side effect"],
+      "source_limit_terms": ["downstream side effects"]
+    }
+  ]
+}
