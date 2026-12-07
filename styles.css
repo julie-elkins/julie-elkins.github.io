@@ -7,6 +7,7 @@
   --teal: #2f707b;
   --teal-bright: #82d8ce;
   --rose: #e58ca8;
+  --gold: #c6923e;
   --navy: #102b4d;
   --blue: #b9ddda;
   --white: #ffffff;
@@ -671,22 +672,15 @@ h1 {
 }
 
 .proof-intro {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   padding: 22px 0 18px;
   border-bottom: 1px solid var(--line);
 }
 
-.proof-kicker,
-.proof-description {
+.proof-kicker {
   margin: 0;
 }
 
 .proof-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   color: var(--ink);
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -699,18 +693,29 @@ h1 {
   width: 28px;
   height: 28px;
   place-items: center;
-  color: var(--rose);
-  border: 1px solid rgba(229, 140, 168, 0.58);
+  margin-right: 10px;
+  color: var(--gold);
+  border: 1px solid rgba(198, 146, 62, 0.62);
   border-radius: 50%;
-  background: rgba(229, 140, 168, 0.12);
+  background: rgba(198, 146, 62, 0.12);
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1;
+  vertical-align: middle;
+}
+
+.proof-kicker-title {
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--gold);
 }
 
 .proof-description {
+  margin-left: 10px;
   color: var(--ink-soft);
+  font-family: var(--sans);
   font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .proof-grid {
@@ -2960,12 +2965,6 @@ h2 {
 
   .proof-grid {
     grid-template-columns: 1fr;
-  }
-
-  .proof-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
   }
 
   .proof-grid > div,
