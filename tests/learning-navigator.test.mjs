@@ -81,3 +81,30 @@ test("learning navigator rejects unsupported or free-text input fields", () => {
 test("navigator exposes the catalog review warning as plain language", () => {
   assert.match(REVIEW_STATUS_LABEL, /currency and suitability review/i);
 });
+
+test("trainer development path includes the progression and intake resources", () => {
+  const response = buildLearningPath({
+    focus_area: "trainer_development",
+    starting_level: "new_to_topic",
+  });
+
+  assert.deepEqual(
+    response.possible_paths.map((path) => path.path_id),
+    [
+      "accessibility-standard",
+      "ai-teaching-strategies",
+      "trainer-development-progression",
+      "build-intake-worksheet",
+    ],
+  );
+  assert.ok(
+    response.possible_paths.some((path) =>
+      path.label.includes("Trainer Development Progression"),
+    ),
+  );
+  assert.ok(
+    response.possible_paths.some((path) =>
+      path.label.includes("Build-intake Worksheet"),
+    ),
+  );
+});

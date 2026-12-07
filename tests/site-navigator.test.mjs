@@ -50,6 +50,30 @@ test("navigator routes ordinary questions without echoing them", () => {
   assert.ok(result.links.length > 0);
 });
 
+test("navigator routes trainer growth and intake questions to the new resources", () => {
+  const progression = classifySiteQuestion(
+    "How do I move from creating training content to becoming a curriculum developer?",
+  );
+  assert.equal(progression.route, "trainer");
+  assert.ok(
+    progression.links.some(([label, href]) =>
+      label === "Trainer development pathway" &&
+      href.endsWith("#trainer-development"),
+    ),
+  );
+
+  const intake = classifySiteQuestion(
+    "Where is the build intake worksheet for a training roadmap?",
+  );
+  assert.equal(intake.route, "trainer");
+  assert.ok(
+    intake.links.some(([label, href]) =>
+      label === "Build-intake worksheet" &&
+      href.endsWith("/templates/BUILD_INTAKE_WORKSHEET.md"),
+    ),
+  );
+});
+
 test("navigator stops at high-stakes boundaries", () => {
   assert.equal(
     classifySiteQuestion("Can you diagnose my condition?").boundary,

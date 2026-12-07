@@ -165,6 +165,44 @@
         "This entry is itself a site page; verify the current page with the relevant assistive technology before relying on it."
       ],
       "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "trainer-development-progression",
+      "title": "Trainer Development Progression Path",
+      "url": "https://julie-elkins.github.io/trainer-hub.html#trainer-development",
+      "focus_areas": [
+        "trainer_development"
+      ],
+      "sequence_order": 2,
+      "use_when": "The learner is new to creating training content or wants to grow from facilitation into curriculum development and leadership.",
+      "learning_outcome": "Make trainer growth visible through practice, feedback, increasing scope, and evidence-backed artifacts.",
+      "prerequisites": [
+        "A technical topic, learning outcome, or training activity to work on."
+      ],
+      "practical_artifact": "A progression evidence set: lesson outline, observation record, curriculum map, or roadmap decision matched to the stage being practiced.",
+      "accessibility_notes": [
+        "Use the stage that matches the learner's current scope and provide paced, equivalent ways to demonstrate planning, delivery, and reflection."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "build-intake-worksheet",
+      "title": "Build-intake Worksheet",
+      "url": "https://julie-elkins.github.io/templates/BUILD_INTAKE_WORKSHEET.md",
+      "focus_areas": [
+        "trainer_development"
+      ],
+      "sequence_order": 3,
+      "use_when": "The trainer is planning a course, lab, or training roadmap and needs to clarify scope before the work becomes a commitment.",
+      "learning_outcome": "Turn a training request into a concise intake and triage record that makes existing work, verification, dependencies, sequencing, and the next step visible.",
+      "prerequisites": [
+        "A training request, course idea, lab idea, or roadmap question."
+      ],
+      "practical_artifact": "A completed build-intake worksheet for review and follow-up.",
+      "accessibility_notes": [
+        "The worksheet is plain Markdown and can be copied into an accessible editor; do not include unpublished exam content, personal data, credentials, or private links."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
     }
   ]
 }
