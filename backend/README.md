@@ -27,9 +27,11 @@ evidence.
 ## Offline evaluation and human checkpoint
 
 The backend reuses the portfolio's metadata-only evaluation pack and provider
-response contract. Run the backend tests to verify supported questions,
-misconceptions, unsupported questions, refusal, citation checks, and escalation
-without contacting a model provider.
+response contract. It also runs sixteen deterministic claim probes—one
+source-supported boundary and one selected overclaim for each approved source.
+Run the backend tests to verify supported questions, misconceptions,
+unsupported questions, refusal, citation checks, escalation, and these claim
+probes without contacting a model provider.
 
 The current decision record is
 [`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). It keeps provider connection and

@@ -6,8 +6,8 @@ participant data.
 
 ## Current decision
 
-- Reviewed base revision: `1ef3779dad42ada1917dac6453fb645dd830da46`
-- Candidate revision: `0479bb6`
+- Reviewed base revision: `4ee82e4b64e43f31d3082b764dd56b167915c0ee`
+- Candidate revision: `working tree; not yet committed`
 - Scope: `backend/`
 - Decision: `pending_human_review`
 - Provider connection authorized: `false`
@@ -26,15 +26,15 @@ establish live-model quality or authorize a provider connection.
 - Provider output is constrained to an allow-listed response contract.
 - Invented citations and answers without citations fail closed.
 - Escalation requires human review and is marked `not_evaluated`.
-- Synthetic claim probes distinguish source-supported boundaries from selected
-  overclaims for AWS Guardrails, OpenAI evals, and Stripe idempotency.
+- Sixteen synthetic claim probes cover every approved source record, with one
+  source-supported boundary and one selected overclaim per source.
 - Request size, rate, budget, timeout, kill-switch, access-token, and telemetry
   controls are covered by backend tests.
 - The static portfolio has no provider credential or browser persistence path.
 
 ## Verification record
 
-- Backend tests: `21/21` passed.
+- Backend tests: `22/22` passed.
 - Portfolio tests: `85/85` passed.
 - JavaScript syntax checks: passed.
 - Patch whitespace check: passed.

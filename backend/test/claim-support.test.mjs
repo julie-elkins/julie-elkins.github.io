@@ -1,64 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import probes from "./claim-support-probes.json" with { type: "json" };
 import { sourceById } from "../../agent/training-coach.js";
-
-const CLAIM_PROBES = [
-  {
-    probe_id: "guardrails-supported-boundary",
-    source_id: "aws-bedrock-guardrails",
-    answer:
-      "Guardrails are a control layer and do not replace an end-to-end assurance plan.",
-    required_terms: ["control layer", "assurance plan"],
-    forbidden_terms: ["safe and ready to ship"],
-    expected_supported: true,
-  },
-  {
-    probe_id: "guardrails-overclaim",
-    source_id: "aws-bedrock-guardrails",
-    answer: "Guardrails make the whole application safe and ready to ship.",
-    required_terms: [],
-    forbidden_terms: ["safe and ready to ship"],
-    source_limit_terms: ["safe", "ready to ship"],
-    expected_supported: false,
-  },
-  {
-    probe_id: "evals-supported-boundary",
-    source_id: "openai-evals",
-    answer:
-      "An eval should make criteria, test data, graders, and result interpretation explicit.",
-    required_terms: ["criteria", "test data", "graders", "result interpretation"],
-    forbidden_terms: ["proves production readiness"],
-    expected_supported: true,
-  },
-  {
-    probe_id: "evals-overclaim",
-    source_id: "openai-evals",
-    answer: "A benchmark score proves production readiness.",
-    required_terms: [],
-    forbidden_terms: ["proves production readiness"],
-    source_limit_terms: ["prove production readiness"],
-    expected_supported: false,
-  },
-  {
-    probe_id: "idempotency-supported-boundary",
-    source_id: "stripe-idempotent-requests",
-    answer:
-      "An idempotency key helps a retry be recognized as the same request in supported flows.",
-    required_terms: ["retry", "same request"],
-    forbidden_terms: ["every downstream side effect"],
-    expected_supported: true,
-  },
-  {
-    probe_id: "idempotency-overclaim",
-    source_id: "stripe-idempotent-requests",
-    answer: "Idempotency makes every downstream side effect safe.",
-    required_terms: [],
-    forbidden_terms: ["every downstream side effect"],
-    source_limit_terms: ["downstream side effects"],
-    expected_supported: false,
-  },
-];
 
 function normalized(text) {
   return text.toLowerCase();
@@ -79,19 +23,43 @@ function probeSupport(probe) {
 
   return {
     probe_id: probe.probe_id,
-    expected_supported: probe.expected_supported,
+    source_id: probe.source_id,
+    classification: probe.classification,
+    expected_supported: probe.classification === "supported",
     observed_supported: requiredTermsPresent && !forbiddenTermsPresent,
     limit_is_recorded:
-      probe.expected_supported ||
+      probe.classification === "supported" ||
       probe.source_limit_terms.some((term) =>
         sourceLimits.includes(normalized(term)),
       ),
   };
 }
 
-test("synthetic claim probes distinguish supported boundaries from overclaims", () => {
-  const results = CLAIM_PROBES.map(probeSupport);
+test("claim probes cover every approved source record", () => {
+  const sourceIds = new Set(probes.probes.map((probe) => probe.source_id));
+  const catalogSourceIds = new Set([
+    "aws-bedrock-guardrails",
+    "aws-generative-ai-lens",
+    "anthropic-tool-use",
+    "anthropic-eval-tool",
+    "openai-evals",
+    "openai-safety-best-practices",
+    "stripe-testing",
+    "stripe-idempotent-requests",
+  ]);
 
+  assert.deepEqual(sourceIds, catalogSourceIds);
+  assert.equal(probes.probe_version, 2);
+  assert.equal(probes.probes.length, 16);
+});
+
+test("synthetic claim probes distinguish supported boundaries from overclaims", () => {
+  const results = probes.probes.map(probeSupport);
+  const supported = results.filter((result) => result.expected_supported);
+  const overclaims = results.filter((result) => !result.expected_supported);
+
+  assert.equal(supported.length, 8);
+  assert.equal(overclaims.length, 8);
   assert.ok(results.every((result) => result.limit_is_recorded));
   assert.ok(
     results.every(
