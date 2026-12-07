@@ -136,3 +136,17 @@ test("learning, trainer, and access pages present the agent as available", async
     assert.doesNotMatch(source, /coming soon/i);
   }
 });
+
+test("trainer hub explains build intake without exposing the internal ARB path", async () => {
+  const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
+  assert.match(source, /href="#build-intake-review">Build intake &amp; review<\/a>/);
+  assert.match(source, /id="build-intake-review"/);
+  assert.match(source, /Build intake &amp; architecture review\./);
+  assert.match(source, /course, lab, or\s+training roadmap/);
+  assert.match(source, /This is not a formal Architecture Review Board \(ARB\)/);
+  assert.match(source, /not a new recurring meeting/);
+  assert.doesNotMatch(
+    source,
+    /amazon\.sharepoint\.com\/sites\/AWSCertificationCATSteam/,
+  );
+});
