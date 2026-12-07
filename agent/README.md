@@ -1,0 +1,115 @@
+# Private prototype boundary
+
+`prototype-boundary.json` is the first runtime boundary for the future
+whole-site pathways assistant.
+
+It is intentionally disabled. The feature flag (`enabled: false`) keeps the
+assistant hidden from public visitors while the private prototype is being
+built. The configuration also makes the safety limits machine-readable:
+
+- offline mode with network disabled;
+- no model provider or browser credential;
+- no conversation or raw-transcript storage;
+- separate redacted feedback only;
+- no external actions;
+- human review required;
+- release not authorized.
+
+This file does not create a chat surface or connect a model. Future UI code
+must read and enforce this configuration rather than duplicating these values.
+
+`prototype-shell.html` is a local offline preview for the synthetic response
+contract. It remains closed when this boundary is loaded. It has no provider
+connection, no conversation storage, and no external action path.
+
+The structured review form collects only approved signal values. It prepares a
+redacted artifact in memory and does not store or send feedback. It deliberately
+has no free-text field because free text could reintroduce prompts, transcripts,
+medical details, or identifying information into the prototype.
+
+`accessibility-review.js` is a review harness (a repeatable checklist and gate),
+not proof that the interface works for every person. It requires manual evidence
+for keyboard navigation, focus order, screen-reader output, voice control,
+pacing and recovery, and alternative input. Even when all checks pass, release
+authorization remains false until the required human reviewers assess the
+prototype.
+
+`human-review-packet.js` combines the synthetic harness summary and the
+accessibility gate into a metadata-only handoff. Its default state is blocked;
+an all-pass accessibility result changes the handoff to `pass_for_human_review`,
+not to release approval. The packet contains no prompts, responses, transcripts,
+or personal details.
+
+`human-gate.js` records only role IDs, bounded outcomes, and finding codes for
+the three required perspectives. It starts pending and never grants participant
+testing, provider connection, or release authorization by itself.
+
+`HUMAN_REVIEW_SESSION.md` is the private review-session guide. It explains how
+the three perspectives should test the same bounded prototype and which
+metadata-only decisions may be recorded without putting personal stories or
+transcripts in the public repository.
+
+`provider-decision.js` is a provider-decision guard (a rule that prevents a
+live connection before its prerequisites are complete). It defaults to no
+provider, disabled network, and no browser credentials. A private trial still
+requires completed human and accessibility review and remains unauthorized
+until the portfolio owner makes a separate decision.
+
+`prototype-demo.html` is a deliberately separate public synthetic demonstration.
+Its `public_demo` flag allows reviewers to exercise the selector and response
+surface without opening the private prototype. It accepts no free-text
+questions, stores no data, makes no network calls, and does not authorize a
+live assistant or release. The selector presents the whole-site focus areas:
+navigation, learner and trainer development, work pathways, portfolio work,
+research, and access and disability. Access and disability is one route, not
+the scope of the assistant.
+
+`PHASE_TWO_AGENT_SPEC.md` defines the next design-only phase: a focused
+learning guide behind a small whole-site pathfinder. It specifies accepted
+inputs, the response contract, refusal boundaries, evaluation evidence, and
+gates before any private runtime or provider decision. It does not enable live
+chat, network access, storage, or public release.
+
+`learning-catalog.json` and `learning-navigator.js` are the first private
+design slice. They select structured learning paths from site-curated metadata
+and keep every resource marked for human currency and suitability review.
+
+`learning-prototype.html` and `learning-prototype.js` add the next private
+interface slice. The native select, checkbox, and button controls let an
+invited reviewer exercise the navigator without free text, a provider, network
+access, or storage. The page remains closed because the private boundary is
+still disabled.
+
+`learning-review-copy.html` is the public learning guide. Its
+`public-learning-boundary.json` authorizes this narrow, offline release without
+authorizing storage, external actions, or a provider connection. The guide
+uses bounded anonymous aggregate events described by `analytics-policy.json`;
+the policy excludes follow-up text, accessibility selections, medical details,
+employment details, and personal identifiers. The policy records a $25 monthly
+spend cap, but the cap must also be configured in the analytics provider
+account because site code cannot enforce a billing limit.
+
+Reviewers must treat its eight catalog entries as identifiers pending human
+currency, accessibility, suitability, and availability review. The whole-site
+live agent remains unreleased.
+
+After a learning path is built, the guide offers an optional 240-character
+follow-up field. It uses the same provider-free site navigator locally; it does
+not send the question to a model or store the text.
+
+`site-navigator.html` is the public provider-free beta. It accepts a short
+question locally, routes it to a reviewed site pathway, and stops at medical,
+benefits, legal, employment-guarantee, and input-boundary cases. It does not
+send questions to a model or store transcripts.
+`FULL_CONVERSATION_RELEASE_GATE.md` defines the evidence required before
+replacing this navigator with a provider-backed conversational agent.
+
+`human-review-decisions.json` records only bounded review outcomes. It now
+records accepts from the portfolio owner and assistive-technology or
+rehabilitation perspective and relevant lived experience. The human review is
+complete, but the file cannot authorize release, participant testing, or
+provider access.
+
+`LIVED_EXPERIENCE_REVIEW_INVITE.md` is a focused draft for the one remaining
+review perspective. It asks only for bounded outcome and finding categories;
+it does not ask a reviewer to disclose a personal story or medical details.

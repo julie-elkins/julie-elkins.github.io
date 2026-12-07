@@ -39,10 +39,30 @@ const ROUTES = [
   {
     id: "trainer",
     label: "Trainer resources",
-    keywords: ["trainer", "teach", "teaching", "instructor", "facilitator"],
+    keywords: [
+      "trainer",
+      "teach",
+      "teaching",
+      "instructor",
+      "facilitator",
+      "curriculum",
+      "curriculum developer",
+      "content creator",
+      "training roadmap",
+      "build intake",
+      "intake",
+      "triage",
+      "architecture review",
+      "arb",
+    ],
     description:
-      "Explore course labs, design guides, review templates, and trainer resources.",
-    links: [["Trainer hub", "../trainer-hub.html"]],
+      "Explore trainer development stages, course labs, design guides, review templates, and the build-intake worksheet.",
+    links: [
+      ["Trainer development pathway", "../trainer-hub.html#trainer-development"],
+      ["Build intake and architecture review", "../trainer-hub.html#build-intake-review"],
+      ["Build-intake worksheet", "../templates/BUILD_INTAKE_WORKSHEET.md"],
+      ["Trainer hub", "../trainer-hub.html"],
+    ],
   },
   {
     id: "accessibility",

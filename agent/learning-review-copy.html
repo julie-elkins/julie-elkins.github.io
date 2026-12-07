@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public learning guide</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script
+      defer
+      data-domain="julie-elkins.github.io"
+      src="https://plausible.io/js/script.js"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-learning-prototype data-learning-boundary="public-demo">
+      <div class="shell">
+        <p class="eyebrow">Public learning guide</p>
+        <h1>Learning guide</h1>
+        <p>
+          This offline guide helps learners and trainers choose a structured
+          starting path. It uses no model or conversation storage. After you
+          build a path, an optional short follow-up can route you to broader
+          site material.
+        </p>
+        <p class="analytics-notice">
+          Anonymous usage measurement is enabled for this guide. It records
+          only approved event categories and does not collect follow-up text,
+          accessibility selections, or personal details.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Review limitation</p>
+          <p>
+            The catalog is site-curated, not a verified referral directory.
+            Confirm currency, accessibility, suitability, and availability
+            before relying on any resource.
+          </p>
+        </div>
+
+        <div class="callout callout-dark" data-learning-closed role="status">
+          <h2>Review copy unavailable</h2>
+          <p>Choose a supported review copy and try again.</p>
+        </div>
+
+        <div data-learning-controls hidden>
+          <form class="learning-prototype-form" data-learning-form>
+            <div>
+              <label for="learning-focus">What do you want to learn?</label>
+              <select
+                id="learning-focus"
+                class="learning-prototype-select"
+                name="focus_area"
+                required
+              ></select>
+            </div>
+
+            <div>
+              <label for="learning-level">Where are you starting?</label>
+              <select
+                id="learning-level"
+                class="learning-prototype-select"
+                name="starting_level"
+                required
+              ></select>
+            </div>
+
+            <fieldset class="learning-prototype-fieldset">
+              <legend>What would make the path easier to use?</legend>
+              <p id="learning-constraints-help">
+                These are optional planning signals, not a diagnosis or
+                eligibility assessment.
+              </p>
+              <div data-learning-constraints></div>
+            </fieldset>
+
+            <button class="button button-primary" type="submit">
+              Build learning path
+            </button>
+          </form>
+
+          <p data-learning-status role="status" aria-live="polite"></p>
+          <section
+            class="callout learning-prototype-results"
+            data-learning-response
+            aria-labelledby="learning-response-title"
+          ></section>
+          <section class="callout learning-follow-up" data-learning-follow-up hidden>
+            <h2>Need help with something broader?</h2>
+            <p>
+              Start with the learning path above. If you still need help
+              finding another part of the site, ask a short follow-up question.
+              It stays on this page and is not sent to a model.
+            </p>
+            <form class="learning-prototype-form" data-learning-follow-up-form>
+              <label for="learning-follow-up-input">
+                What would you like to find next?
+              </label>
+              <textarea
+                id="learning-follow-up-input"
+                name="learning_follow_up"
+                rows="4"
+                maxlength="240"
+                data-learning-follow-up-input
+                aria-describedby="learning-follow-up-help"
+              ></textarea>
+              <p id="learning-follow-up-help">
+                Keep it to 240 characters or fewer. Do not include medical
+                details, benefits records, legal information, or personal
+                identifiers.
+              </p>
+              <button class="button button-secondary" type="submit">
+                Find a broader site pathway
+              </button>
+            </form>
+            <p
+              data-learning-follow-up-status
+              role="status"
+              aria-live="polite"
+            ></p>
+            <section
+              class="callout learning-prototype-results"
+              data-learning-follow-up-result
+              aria-live="polite"
+            ></section>
+          </section>
+          <fieldset class="learning-prototype-fieldset" data-learning-feedback hidden>
+            <legend>Was this guide useful?</legend>
+            <p>Choose one bounded signal. Do not include personal details.</p>
+            <label>
+              <input type="radio" name="learning_feedback" value="helpful" />
+              Helpful
+            </label>
+            <label>
+              <input type="radio" name="learning_feedback" value="mixed" />
+              Somewhat helpful
+            </label>
+            <label>
+              <input type="radio" name="learning_feedback" value="not_helpful" />
+              Not helpful
+            </label>
+            <p data-learning-feedback-output role="status" aria-live="polite"></p>
+          </fieldset>
+        </div>
+      </div>
+    </main>
+    <script
+      type="module"
+      src="./learning-prototype.js?v=20261206-follow-up"
+    ></script>
+  </body>
+</html>

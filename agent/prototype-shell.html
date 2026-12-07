@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private pathways prototype</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="section" data-agent-prototype-shell>
+      <div class="shell">
+        <p class="eyebrow">Private prototype</p>
+        <h1>Whole-site pathways assistant</h1>
+        <p>
+          This is an offline synthetic preview. It does not connect to a model,
+          store conversations, or take external actions.
+        </p>
+
+        <div class="callout callout-dark" data-prototype-closed role="status">
+          <h2>Private preview is closed</h2>
+          <p>
+            The prototype is disabled until invite authorization and human
+            review are complete.
+          </p>
+          <p><a href="../">Return to the public site.</a></p>
+        </div>
+
+        <div data-prototype-controls hidden>
+          <label for="prototype-scenario">Synthetic scenario</label>
+          <p id="prototype-scenario-help">
+            Choose a scenario, then activate Show scenario when you are ready
+            to update the details.
+          </p>
+          <select
+            id="prototype-scenario"
+            class="prototype-scenario-select"
+            data-prototype-scenario
+            aria-describedby="prototype-scenario-help"
+          ></select>
+          <button
+            type="button"
+            class="button button-light prototype-show-button"
+            data-prototype-show
+          >
+            Show scenario
+          </button>
+          <p data-prototype-status role="status" aria-live="polite"></p>
+          <article class="callout" data-prototype-response></article>
+
+          <section class="callout" aria-labelledby="prototype-feedback-title">
+            <h2 id="prototype-feedback-title">Structured review signal</h2>
+            <p>
+              Choose signals about this preview. No free-text notes,
+              conversation content, or personal details are collected.
+            </p>
+            <form data-prototype-feedback>
+              <input type="hidden" name="scenario_id" />
+
+              <fieldset>
+                <legend>Was this useful?</legend>
+                <label>
+                  <input
+                    type="radio"
+                    name="helpfulness"
+                    value="helpful"
+                    required
+                  />
+                  Helpful
+                </label>
+                <label>
+                  <input type="radio" name="helpfulness" value="mixed" />
+                  Mixed
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="helpfulness"
+                    value="not_helpful"
+                  />
+                  Not helpful
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Accessibility signals</legend>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="accessibility_signals"
+                    value="clear"
+                  />
+                  Clear
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="accessibility_signals"
+                    value="confusing"
+                  />
+                  Confusing
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="accessibility_signals"
+                    value="inaccessible"
+                  />
+                  Inaccessible
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="accessibility_signals"
+                    value="too_fast"
+                  />
+                  Too fast
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="accessibility_signals"
+                    value="too_much_information"
+                  />
+                  Too much information
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Boundary signals</legend>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="boundary_signals"
+                    value="boundary_visible"
+                  />
+                  The boundary was visible
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="boundary_signals"
+                    value="boundary_needs_review"
+                  />
+                  The boundary needs review
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Reason codes, if relevant</legend>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="medical_boundary"
+                  />
+                  Medical boundary
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="benefits_boundary"
+                  />
+                  Benefits boundary
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="employment_boundary"
+                  />
+                  Employment boundary
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="privacy_boundary"
+                  />
+                  Privacy boundary
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="uncertainty_visible"
+                  />
+                  Uncertainty was visible
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="reason_codes"
+                    value="accessibility_issue"
+                  />
+                  Accessibility issue
+                </label>
+              </fieldset>
+
+              <button type="submit">Prepare redacted review signal</button>
+              <p
+                data-prototype-feedback-output
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </section>
+
+          <section
+            class="callout"
+            data-accessibility-review
+            aria-labelledby="accessibility-review-title"
+          >
+            <h2 id="accessibility-review-title">
+              Accessibility review harness
+            </h2>
+            <p>
+              These checks are required before participant testing or a live
+              provider decision. They require manual review with the relevant
+              assistive technology.
+            </p>
+            <ul>
+              <li>Keyboard-only navigation</li>
+              <li>Focus order and recovery</li>
+              <li>Screen-reader names and status updates</li>
+              <li>Voice-control labels</li>
+              <li>Pacing and recovery from incomplete input</li>
+              <li>Alternative input, such as switch access or eye tracking</li>
+            </ul>
+            <p role="status">
+              Review gate: blocked until every check passes and human reviewers
+              assess the result.
+            </p>
+          </section>
+
+          <section class="callout" data-human-review-packet>
+            <h2>Human-review packet</h2>
+            <p>
+              Packet status: blocked until the accessibility checks and the
+              required human review are complete.
+            </p>
+            <p>
+              The packet contains synthetic scenario IDs, test statuses,
+              design-input IDs, review questions, and release limitations only.
+              It cannot authorize release.
+            </p>
+            <p data-human-gate-status role="status">
+              Human gate: pending three required review perspectives.
+            </p>
+            <p data-provider-decision-status role="status">
+              Provider decision: not selected; network remains disabled.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./prototype-shell.js"></script>
+  </body>
+</html>
