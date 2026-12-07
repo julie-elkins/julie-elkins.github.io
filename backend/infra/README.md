@@ -39,6 +39,15 @@ The artifact must preserve the repository-root layout because the backend
 imports the public-safe training-coach records from `agent/`. The handler is
 therefore `backend/src/lambda.handler`, not `src/lambda.handler`.
 
+Build the artifact with:
+
+```text
+bash backend/infra/package-lambda.sh /tmp/ai-training-coach.zip
+```
+
+The package includes a root `package.json` that marks the `.js` source records
+as ES modules. It contains no credentials and no unpublished material.
+
 ## Validation
 
 Use a CloudFormation change set and pre-deployment validation before creating
