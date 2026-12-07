@@ -163,7 +163,7 @@ test("site navigation exposes the curated video library", async () => {
   }
 });
 
-test("site navigation identifies Ask Elkins as a live beta tool", async () => {
+test("site navigation identifies Ask Elkins as a beta tool", async () => {
   const rootPages = [
     "index.html",
     "learn.html",
@@ -177,7 +177,7 @@ test("site navigation identifies Ask Elkins as a live beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="agent\/learning-review-copy\.html">Ask Elkins <span class="nav-agent-status">live beta<\/span>/,
+      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">beta<\/span>/,
     );
   }
 
@@ -192,12 +192,12 @@ test("site navigation identifies Ask Elkins as a live beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html">Ask Elkins <span class="nav-agent-status">live beta<\/span>/,
+      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">beta<\/span>/,
     );
   }
 });
 
-test("home page presents the navigator as a live beta", async () => {
+test("home page presents the navigator as a beta", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
   const mark = await readFile(
     path.join(root, "assets", "ask-elkins-mark.svg"),
@@ -205,12 +205,18 @@ test("home page presents the navigator as a live beta", async () => {
   );
   assert.match(
     source,
-    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Live beta<\/p>/,
+    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Beta<\/p>/,
   );
   assert.match(source, /Ask Elkins — Find a safer next step/);
   assert.match(source, /assets\/ask-elkins-mark\.svg/);
+  assert.match(
+    source,
+    /<a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
+  );
   assert.match(mark, /#e58ca8/);
   assert.match(mark, /heart/);
+  assert.match(mark, /M64 98/);
+  assert.doesNotMatch(mark, /M84 96/);
   assert.match(source, /Start with the learning guide/);
   assert.match(source, /provider-backed conversational experience/);
   assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
@@ -221,16 +227,21 @@ test("learning, trainer, and access pages present the agent as available", async
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /<span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Live beta/,
+      /<span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Beta/,
     );
     assert.match(source, /Available now/);
     assert.match(source, /agent\/learning-review-copy\.html/);
     assert.match(source, /agent\/site-navigator\.html/);
+    assert.match(
+      source,
+      /<a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
+    );
     assert.doesNotMatch(source, /coming soon/i);
   }
 });
 
 test("Ask Elkins public pages provide return navigation", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
   const learningGuide = await readFile(
     path.join(root, "agent", "learning-review-copy.html"),
     "utf8",
@@ -242,11 +253,19 @@ test("Ask Elkins public pages provide return navigation", async () => {
 
   for (const source of [learningGuide, siteGuide]) {
     assert.match(source, /class="agent-page-nav"/);
+    assert.match(
+      source,
+      /<a class="agent-page-brand" href="\.\.\/index\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
+    );
     assert.match(source, /href="\.\.\/index\.html">← Home<\/a>/);
     assert.match(source, /href="\.\.\/learn\.html">Learn<\/a>/);
     assert.match(source, /href="\.\.\/trainer-hub\.html">Trainer Hub<\/a>/);
     assert.match(source, /assets\/ask-elkins-mark\.svg/);
   }
+
+  assert.match(styles, /main\[data-learning-prototype\]::before/);
+  assert.match(styles, /main\[data-site-navigator\]::before/);
+  assert.match(styles, /background: url\("assets\/ask-elkins-mark\.svg"\)/);
 });
 
 test("trainer hub explains build intake without exposing the internal ARB path", async () => {
