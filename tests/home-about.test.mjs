@@ -35,7 +35,10 @@ test("Home stays focused on orientation and entry points", async () => {
 
   const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(styles, /font-size: 0\.64rem;/);
-  assert.match(styles, /font-size: clamp\(1\.2rem, 2vw, 1\.7rem\);/);
+  assert.match(styles, /font-size: clamp\(1\.35rem, 2\.5vw, 2\.2rem\);/);
+  assert.match(styles, /--rose:\s*#e58ca8;/);
+  assert.match(styles, /\.hero-question-inline \.card-topline\s*\{[\s\S]*?color:\s*var\(--rose\);/);
+  assert.match(styles, /\.hero-question-inline \.status-dot\s*\{[\s\S]*?background:\s*var\(--rose\);/);
   assert.match(styles, /\.proof-strip-featured\s*\{/);
   assert.match(styles, /\.proof-number\s*\{[\s\S]*?border-radius:\s*50%;/);
 });
