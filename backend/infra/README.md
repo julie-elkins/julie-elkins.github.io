@@ -1,0 +1,42 @@
+# AWS serverless deployment skeleton
+
+This directory contains infrastructure code for a future private trial. It is
+not a deployment instruction and it does not authorize live model calls.
+
+## What the template creates
+
+The CloudFormation template describes:
+
+- a dedicated VPC with two private subnets and no NAT gateway;
+- a Bedrock runtime interface endpoint;
+- a Lambda function running the offline coach;
+- an API Gateway HTTP API with exact-origin CORS;
+- a Cognito user pool with software-token MFA for named reviewers;
+- metadata-only log groups with 14-day retention;
+- disabled-by-default alarms and optional budget/email parameters.
+
+The API routes require a Cognito JWT. There is no unauthenticated route.
+That is private by authentication, not a network-private API; a later phase may
+add a VPN if the reviewer group requires network-level isolation.
+
+## Deliberate safety boundaries
+
+- The Lambda environment is fixed to `COACH_BACKEND_MODE=offline`.
+- `COACH_LIVE_TRIAL_AUTHORIZED` is fixed to `false`.
+- The execution role has log permissions only.
+- No Bedrock model-invocation permission is granted yet.
+- No provider key, access token, email address, or user is stored in the
+  repository.
+- The template requires a packaged Lambda artifact in S3 at deployment time;
+  this phase does not create or upload that artifact.
+
+The artifact must preserve the repository-root layout because the backend
+imports the public-safe training-coach records from `agent/`. The handler is
+therefore `backend/src/lambda.handler`, not `src/lambda.handler`.
+
+## Validation
+
+Use a CloudFormation change set and pre-deployment validation before creating
+anything. Do not deploy the template until the exact model, reviewer
+authentication flow, alarm recipient, budget recipient, and live-trial
+decision are recorded in the human checkpoint.
