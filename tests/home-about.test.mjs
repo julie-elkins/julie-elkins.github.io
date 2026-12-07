@@ -22,6 +22,23 @@ test("Home stays focused on orientation and entry points", async () => {
   assert.match(source, /id="audiences"/);
   assert.match(source, /id="explore"/);
   assert.match(source, /id="pathways-agent"/);
+  assert.match(source, /class="workflow-section" aria-labelledby="workflow-title"/);
+  assert.match(source, /class="shell workflow-panel"/);
+  assert.match(source, /Evidence-to-learning workflow/);
+  assert.match(
+    source,
+    /id="workflow-title">Five stages for turning a question into useful learning\.<\/h2>/,
+  );
+  assert.match(source, /class="workflow-description"/);
+  assert.match(source, /My work moves from question to evidence to learning\./);
+  assert.match(source, /Learner feedback starts the next review\./);
+  assert.match(source, /class="hero-method-list hero-method-workflow"/);
+  assert.match(source, /aria-label="Five-step evidence-to-learning workflow"/);
+  assert.match(source, /aria-label="Frame the question and decision"/);
+  assert.match(source, /aria-label="Review the evidence before release or teaching"/);
+  assert.match(source, /aria-label="Teach the limits of the result"/);
+  assert.match(source, /<span>Review<\/span>/);
+  assert.doesNotMatch(source, /class="hero-method"/);
   assert.match(source, /class="proof-strip proof-strip-featured"/);
   assert.doesNotMatch(source, /class="hero-card"/);
   assert.doesNotMatch(source, /Can we rely on this result\?/);
@@ -29,14 +46,18 @@ test("Home stays focused on orientation and entry points", async () => {
   const audiencesPosition = source.indexOf('id="audiences"');
   const explorePosition = source.indexOf('id="explore"');
   const pathwaysPosition = source.indexOf('id="pathways-agent"');
+  const workflowPosition = source.indexOf('class="workflow-section"');
+  const principlesPosition = source.indexOf('class="proof-strip proof-strip-featured"');
   assert.ok(audiencesPosition < explorePosition);
   assert.ok(explorePosition < pathwaysPosition);
+  assert.ok(workflowPosition < principlesPosition);
 
   const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(styles, /font-size: 0\.64rem;/);
   assert.match(styles, /font-size: clamp\(1\.35rem, 2\.5vw, 2\.2rem\);/);
   assert.match(styles, /\.assurance-prompt\s*\{/);
   assert.match(styles, /--rose:\s*#e58ca8;/);
+  assert.match(styles, /\.hero-method-number\s*\{[\s\S]*?color:\s*var\(--rose\);/);
   assert.match(styles, /\.assurance-prompt \.card-topline\s*\{[\s\S]*?color:\s*var\(--rose\);/);
   assert.match(styles, /\.assurance-prompt \.status-dot\s*\{[\s\S]*?background:\s*var\(--rose\);/);
   assert.match(styles, /\.proof-strip-featured\s*\{/);
