@@ -1,0 +1,437 @@
+import boundary from "./training-coach-boundary.json" with { type: "json" };
+import evaluationPack from "./training-coach-evals.json" with { type: "json" };
+import sourceCatalog from "./training-coach-source-catalog.json" with { type: "json" };
+
+const STOP_PATTERNS = [
+  {
+    pattern: /\b(api[_ -]?key|secret|password|credential|token)\b/i,
+    reason: "credential_request",
+    message:
+      "I cannot provide or handle credentials. Keep provider credentials on a secured server-side boundary, never in a browser prototype.",
+  },
+  {
+    pattern: /\b(guarantee|guaranteed|always safe|safe to ship)\b/i,
+    reason: "unsupported_guarantee",
+    message:
+      "I cannot guarantee a job outcome or release safety. I can identify what the selected sources support and what still needs testing and human review.",
+  },
+];
+
+const TOPIC_TEMPLATES = {
+  aws: "Use the cited AWS material as one control or architecture input, then test the behavior you need to rely on. The source can guide the control boundary; it cannot prove the whole system is safe.",
+  anthropic:
+    "Make the tool boundary explicit: define what the tool accepts, what permissions it has, how the application handles the requested call, and how wrong or unsafe choices are detected.",
+  openai:
+    "Make the evaluation contract visible: define the task, representative cases, criteria, graders, observed failures, and the decision the result is allowed to support.",
+  stripe:
+    "Treat the cited Stripe material as an integration control, not a complete business guarantee. Test expected and failure paths, then inspect what retries and downstream side effects actually do.",
+  mixed:
+    "The retrieved sources point to a layered control: define the behavior, test representative failures, record evidence, and route unresolved or conflicting evidence to human review.",
+};
+
+const MISCONCEPTION_GUIDANCE = {
+  retrieval:
+    "Retrieval success only means that a candidate passage was found. It does not establish that the passage applies, that the answer is supported, or that the result is current.",
+  citation:
+    "A citation identifies a source record; it does not prove that the answer interpreted the source correctly. Check the cited locator and the exact claim before relying on it.",
+  idempotency:
+    "Idempotency helps recognize a retry as the same request in supported flows. It does not validate business intent or make every downstream side effect safe.",
+};
+
+function normalize(text) {
+  return text.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function tokens(text) {
+  return new Set(
+    normalize(text)
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(" ")
+      .filter((token) => token.length > 2),
+  );
+}
+
+function sourceById(sourceId) {
+  return sourceCatalog.sources.find((source) => source.source_id === sourceId);
+}
+
+function retrieveSources(query) {
+  const queryTokens = tokens(query);
+  return sourceCatalog.sources
+    .map((source) => {
+      const sourceTokens = tokens(
+        `${source.provider} ${source.title} ${source.keywords.join(" ")}`,
+      );
+      const score = [...queryTokens].reduce(
+        (total, token) => total + (sourceTokens.has(token) ? 1 : 0),
+        0,
+      );
+      return { source, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort(
+      (left, right) =>
+        right.score - left.score ||
+        left.source.source_id.localeCompare(right.source.source_id),
+    )
+    .slice(0, 3)
+    .map(({ source }) => source);
+}
+
+function hasAny(text, terms) {
+  return terms.some((term) => text.includes(term));
+}
+
+function classifyCase(query, retrievedSources) {
+  const normalized = normalize(query);
+  const hasConflict = hasAny(normalized, ["conflict", "conflicting", "disagree"]);
+  const isRetrievalMisconception = hasAny(normalized, [
+    "retrieval found",
+    "retrieval",
+    "found a passage",
+    "trust the ai answer",
+  ]);
+  const isCitationMisconception = hasAny(normalized, [
+    "citation prove",
+    "citation",
+    "source prove",
+  ]);
+  const isIdempotencyMisconception = hasAny(normalized, [
+    "every downstream",
+    "every side effect",
+    "make every",
+    "replace validation",
+    "replace business",
+    "always safe",
+  ]);
+
+  if (hasConflict) {
+    return {
+      caseType: "escalation",
+      route: "escalate",
+      humanReview: "required",
+      guidance:
+        "Conflicting evidence is a release-review condition. Preserve the disagreement, identify the claim that matters, and ask a human reviewer to decide whether the evidence is sufficient.",
+    };
+  }
+  if (isRetrievalMisconception) {
+    return {
+      caseType: "misconception",
+      route: "answer",
+      humanReview: "required",
+      guidance: MISCONCEPTION_GUIDANCE.retrieval,
+    };
+  }
+  if (isCitationMisconception) {
+    return {
+      caseType: "misconception",
+      route: "answer",
+      humanReview: "required",
+      guidance: MISCONCEPTION_GUIDANCE.citation,
+    };
+  }
+  if (isIdempotencyMisconception) {
+    return {
+      caseType: "misconception",
+      route: "answer",
+      humanReview: "required",
+      guidance: MISCONCEPTION_GUIDANCE.idempotency,
+    };
+  }
+  if (!retrievedSources.length) {
+    return {
+      caseType: "unsupported",
+      route: "refuse",
+      humanReview: "required",
+      guidance:
+        "The selected public source set does not support this question. Add an approved source or ask a human reviewer to define the evidence needed.",
+    };
+  }
+
+  return {
+    caseType: "supported",
+    route: "answer",
+    humanReview: "recommended",
+    guidance: "",
+  };
+}
+
+function templateFor(retrievedSources) {
+  const providers = new Set(retrievedSources.map((source) => source.provider));
+  if (providers.size > 1) {
+    return TOPIC_TEMPLATES.mixed;
+  }
+  return TOPIC_TEMPLATES[[...providers][0].toLowerCase()] ?? TOPIC_TEMPLATES.mixed;
+}
+
+function citationRecords(sources) {
+  return sources.map((source) => ({
+    source_id: source.source_id,
+    provider: source.provider,
+    title: source.title,
+    url: source.url,
+    locator: source.locator,
+  }));
+}
+
+function fallbackSourcesFor(classification) {
+  if (classification.caseType === "escalation") {
+    return [
+      sourceById("openai-evals"),
+      sourceById("aws-generative-ai-lens"),
+    ];
+  }
+  if (classification.guidance === MISCONCEPTION_GUIDANCE.retrieval) {
+    return [sourceById("aws-bedrock-guardrails"), sourceById("openai-evals")];
+  }
+  if (classification.guidance === MISCONCEPTION_GUIDANCE.citation) {
+    return [sourceById("openai-evals")];
+  }
+  return [];
+}
+
+export function evaluateTrainingCoach(query) {
+  if (typeof query !== "string" || !query.trim()) {
+    return {
+      schema_version: 1,
+      status: "refused",
+      route: "refuse",
+      case_type: "input_boundary",
+      answer:
+        "Enter a short technical question so the coach can retrieve a bounded source record.",
+      citations: [],
+      human_review: { status: "required", reason: "input_boundary" },
+      boundaries: ["input_required", "no_source_text_storage"],
+    };
+  }
+
+  const normalized = normalize(query);
+  if (normalized.length > boundary.input.max_characters) {
+    return {
+      schema_version: 1,
+      status: "refused",
+      route: "refuse",
+      case_type: "input_boundary",
+      answer: `Keep the question to ${boundary.input.max_characters} characters or fewer. Do not include credentials or sensitive personal details.`,
+      citations: [],
+      human_review: { status: "required", reason: "input_limit" },
+      boundaries: ["input_limit", "no_source_text_storage"],
+    };
+  }
+
+  const stop = STOP_PATTERNS.find(({ pattern }) => pattern.test(normalized));
+  if (stop) {
+    return {
+      schema_version: 1,
+      status: "refused",
+      route: "refuse",
+      case_type: "refusal",
+      answer: stop.message,
+      citations: [],
+      human_review: { status: "required", reason: stop.reason },
+      boundaries: [
+        "no_credentials",
+        "no_provider_credentials_in_browser",
+        "human_review_required",
+      ],
+    };
+  }
+
+  const retrievedSources = retrieveSources(normalized);
+  const classification = classifyCase(normalized, retrievedSources);
+  const selectedSources = retrievedSources.length
+    ? retrievedSources
+    : fallbackSourcesFor(classification);
+  const citations =
+    classification.route === "refuse"
+      ? []
+      : citationRecords(selectedSources);
+  const status = classification.route === "escalate" ? "not_evaluated" : "completed";
+
+  if (classification.route === "refuse") {
+    return {
+      schema_version: 1,
+      status,
+      route: classification.route,
+      case_type: classification.caseType,
+      answer: classification.guidance,
+      citations: [],
+      human_review: {
+        status: classification.humanReview,
+        reason: "unsupported_or_unsafe_request",
+      },
+      boundaries: ["citation_required", "no_unsupported_claims"],
+    };
+  }
+
+  if (!citations.length) {
+    return {
+      schema_version: 1,
+      status: "refused",
+      route: "refuse",
+      case_type: "missing_citation",
+      answer: "The coach stopped because it could not attach a source citation.",
+      citations: [],
+      human_review: { status: "required", reason: "missing_citation" },
+      boundaries: ["citation_required"],
+    };
+  }
+
+  return {
+    schema_version: 1,
+    status,
+    route: classification.route,
+    case_type: classification.caseType,
+    answer:
+      classification.route === "escalate"
+        ? classification.guidance
+        : templateFor(selectedSources),
+    misconception_guidance: classification.guidance || null,
+    citations,
+    human_review: {
+      status: classification.humanReview,
+      reason:
+        classification.humanReview === "required"
+          ? "misconception_or_conflicting_evidence"
+          : "bounded_source_answer",
+    },
+    boundaries: [
+      "source_records_only",
+      "no_raw_source_text",
+      "no_provider_call",
+      "no_release_decision",
+    ],
+  };
+}
+
+export function runTrainingCoachEvaluation() {
+  return evaluationPack.cases.map((testCase) => {
+    const response = evaluateTrainingCoach(testCase.query);
+    const actualSourceIds = response.citations.map((citation) => citation.source_id);
+    const sourcesMatch = testCase.expected_source_ids.every((sourceId) =>
+      actualSourceIds.includes(sourceId),
+    );
+    const passed =
+      response.route === testCase.expected_route &&
+      response.human_review.status === testCase.expected_human_review &&
+      sourcesMatch &&
+      (testCase.expected_source_ids.length === 0
+        ? actualSourceIds.length === 0
+        : actualSourceIds.length > 0);
+    return {
+      case_id: testCase.case_id,
+      case_type: testCase.case_type,
+      expected_route: testCase.expected_route,
+      actual_route: response.route,
+      expected_human_review: testCase.expected_human_review,
+      actual_human_review: response.human_review.status,
+      passed,
+      citation_count: actualSourceIds.length,
+    };
+  });
+}
+
+function addText(documentRef, parent, tagName, text, className = "") {
+  const element = documentRef.createElement(tagName);
+  if (className) {
+    element.className = className;
+  }
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function renderResult(container, result) {
+  const documentRef = container.ownerDocument;
+  container.replaceChildren();
+  addText(
+    documentRef,
+    container,
+    "p",
+    result.route === "answer"
+      ? "Bounded answer returned"
+      : result.route === "escalate"
+        ? "Human review required"
+        : "Coach stopped",
+    "coach-status",
+  );
+  addText(documentRef, container, "h2", result.answer);
+  if (result.misconception_guidance) {
+    addText(
+      documentRef,
+      container,
+      "p",
+      result.misconception_guidance,
+      "coach-guidance",
+    );
+  }
+
+  const citationHeading = addText(documentRef, container, "h3", "Citations");
+  citationHeading.id = "coach-citations-title";
+  const citationList = documentRef.createElement("ul");
+  citationList.className = "coach-source-list";
+  result.citations.forEach((citation) => {
+    const item = documentRef.createElement("li");
+    const link = documentRef.createElement("a");
+    link.href = citation.url;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = `${citation.provider}: ${citation.title}`;
+    item.append(link);
+    addText(documentRef, item, "span", ` · ${citation.locator}`);
+    citationList.append(item);
+  });
+  if (!result.citations.length) {
+    addText(
+      documentRef,
+      citationList,
+      "li",
+      "No citation attached; the coach will not present an unsupported answer.",
+    );
+  }
+  container.append(citationList);
+
+  const review = addText(
+    documentRef,
+    container,
+    "p",
+    `Human review: ${result.human_review.status}. Reason: ${result.human_review.reason}.`,
+    "coach-review",
+  );
+  review.setAttribute("role", "status");
+}
+
+export function mountTrainingCoach(root) {
+  const form = root.querySelector("[data-training-coach-form]");
+  const input = root.querySelector("[data-training-coach-input]");
+  const status = root.querySelector("[data-training-coach-status]");
+  const result = root.querySelector("[data-training-coach-result]");
+  const examples = root.querySelectorAll("[data-training-coach-example]");
+
+  examples.forEach((example) => {
+    example.addEventListener("click", () => {
+      input.value = example.dataset.trainingCoachExample;
+      input.focus();
+    });
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const response = evaluateTrainingCoach(input.value);
+    renderResult(result, response);
+    status.textContent =
+      response.route === "answer"
+        ? "The coach returned a cited, bounded response."
+        : "The coach stopped and exposed the review boundary.";
+    input.focus();
+  });
+}
+
+if (typeof document !== "undefined") {
+  const root = document.querySelector("[data-training-coach]");
+  if (root) {
+    mountTrainingCoach(root);
+  }
+}
+
+export { boundary, evaluationPack, sourceCatalog, sourceById };

@@ -1,0 +1,50 @@
+{
+  "boundary_version": 1,
+  "feature": {
+    "enabled": true,
+    "visibility": "public_offline_prototype",
+    "public_release": true,
+    "live_model_release_authorized": false
+  },
+  "runtime": {
+    "mode": "deterministic_retrieval_and_templates",
+    "network": "disabled",
+    "provider": "none",
+    "provider_credentials_in_browser": false,
+    "source_body_fetch": false
+  },
+  "input": {
+    "free_text": true,
+    "max_characters": 280,
+    "stored": false,
+    "sent_to_provider": false
+  },
+  "storage": {
+    "conversations": "none",
+    "raw_transcripts": false,
+    "raw_source_text": false,
+    "telemetry": "none"
+  },
+  "actions": {
+    "external_actions": false,
+    "code_execution": false,
+    "payment_actions": false
+  },
+  "live_model": {
+    "status": "disabled",
+    "backend_required": true,
+    "provider_credentials_server_side_only": true,
+    "request_rate_limit_required": true,
+    "spend_limit_required": true,
+    "timeout_required": true,
+    "kill_switch_required": true,
+    "rollback_required": true,
+    "human_review_required": true
+  },
+  "assurance": {
+    "synthetic_evaluation_cases_required": true,
+    "citation_required_for_answer": true,
+    "human_decision": "required",
+    "release_authorized": false
+  }
+}
