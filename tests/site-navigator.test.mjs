@@ -30,6 +30,7 @@ test("public site navigator is a provider-free beta", async () => {
   assert.equal(boundary.runtime.provider, "none");
   assert.equal(boundary.input.max_characters, 240);
   assert.equal(boundary.storage.conversations, "none");
+  assert.match(source, /<title>Ask Elkins — Site Guide<\/title>/);
   assert.match(source, /maxlength="240"/);
   assert.match(source, /data-site-navigator-input/);
   assert.match(source, /data-site-navigator-feedback/);
@@ -162,7 +163,7 @@ test("site navigation exposes the curated video library", async () => {
   }
 });
 
-test("site navigation identifies the pathways agent as a live beta tool", async () => {
+test("site navigation identifies Ask Elkins as a live beta tool", async () => {
   const rootPages = [
     "index.html",
     "learn.html",
@@ -176,7 +177,7 @@ test("site navigation identifies the pathways agent as a live beta tool", async 
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="agent\/learning-review-copy\.html">Pathways agent <span class="nav-agent-status">live beta<\/span>/,
+      /class="site-nav-agent" href="agent\/learning-review-copy\.html">Ask Elkins <span class="nav-agent-status">live beta<\/span>/,
     );
   }
 
@@ -191,18 +192,25 @@ test("site navigation identifies the pathways agent as a live beta tool", async 
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html">Pathways agent <span class="nav-agent-status">live beta<\/span>/,
+      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html">Ask Elkins <span class="nav-agent-status">live beta<\/span>/,
     );
   }
 });
 
 test("home page presents the navigator as a live beta", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
+  const mark = await readFile(
+    path.join(root, "assets", "ask-elkins-mark.svg"),
+    "utf8",
+  );
   assert.match(
     source,
-    /<p class="eyebrow"><span class="agent-section-badge">Agent \/ tool<\/span> Live beta<\/p>/,
+    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Live beta<\/p>/,
   );
-  assert.match(source, /Whole-site pathways navigator/);
+  assert.match(source, /Ask Elkins — Find a safer next step/);
+  assert.match(source, /assets\/ask-elkins-mark\.svg/);
+  assert.match(mark, /#e58ca8/);
+  assert.match(mark, /heart/);
   assert.match(source, /Start with the learning guide/);
   assert.match(source, /provider-backed conversational experience/);
   assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
@@ -213,12 +221,31 @@ test("learning, trainer, and access pages present the agent as available", async
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /<span class="agent-section-badge">Agent \/ tool<\/span> Live beta/,
+      /<span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Live beta/,
     );
     assert.match(source, /Available now/);
     assert.match(source, /agent\/learning-review-copy\.html/);
     assert.match(source, /agent\/site-navigator\.html/);
     assert.doesNotMatch(source, /coming soon/i);
+  }
+});
+
+test("Ask Elkins public pages provide return navigation", async () => {
+  const learningGuide = await readFile(
+    path.join(root, "agent", "learning-review-copy.html"),
+    "utf8",
+  );
+  const siteGuide = await readFile(
+    path.join(root, "agent", "site-navigator.html"),
+    "utf8",
+  );
+
+  for (const source of [learningGuide, siteGuide]) {
+    assert.match(source, /class="agent-page-nav"/);
+    assert.match(source, /href="\.\.\/index\.html">← Home<\/a>/);
+    assert.match(source, /href="\.\.\/learn\.html">Learn<\/a>/);
+    assert.match(source, /href="\.\.\/trainer-hub\.html">Trainer Hub<\/a>/);
+    assert.match(source, /assets\/ask-elkins-mark\.svg/);
   }
 });
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Ask Elkins guide mark</title>
+  <desc id="desc">A friendly robot guide with a pink bow, rosy cheeks, and a teal compass with a heart on its chest.</desc>
+  <circle cx="64" cy="64" r="58" fill="#e7f3f0"/>
+  <path d="M64 12v12" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="64" cy="9" r="5" fill="#e58ca8"/>
+  <rect x="24" y="26" width="80" height="65" rx="20" fill="#102b4d"/>
+  <rect x="31" y="33" width="66" height="51" rx="15" fill="#fbf8f1"/>
+  <path d="m38 32 9-7 1 12Z" fill="#e58ca8"/>
+  <path d="m38 32-9-7-1 12Z" fill="#e58ca8"/>
+  <circle cx="38" cy="32" r="3" fill="#fbf8f1"/>
+  <circle cx="50" cy="57" r="7" fill="#2f707b"/>
+  <circle cx="78" cy="57" r="7" fill="#2f707b"/>
+  <circle cx="42" cy="68" r="4" fill="#e58ca8" opacity=".78"/>
+  <circle cx="86" cy="68" r="4" fill="#e58ca8" opacity=".78"/>
+  <path d="M49 72c8 7 22 7 30 0" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="5"/>
+  <path d="M24 51h-8M104 51h8" fill="none" stroke="#102b4d" stroke-linecap="round" stroke-width="6"/>
+  <path d="M39 91v17h50V91" fill="#102b4d"/>
+  <circle cx="64" cy="100" r="13" fill="#82d8ce"/>
+  <path d="m64 89 4 11-4 11-4-11Z" fill="#2f707b"/>
+  <path d="m53 100 11-4 11 4-11 4Z" fill="#fbf8f1"/>
+  <path d="M84 96c-2-3-7-2-7 2 0 4 7 8 7 8s7-4 7-8c0-4-5-5-7-2Z" fill="#e58ca8"/>
+</svg>

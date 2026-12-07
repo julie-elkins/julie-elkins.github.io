@@ -36,6 +36,7 @@ test("public learning guide has a bounded optional follow-up path", async () => 
     "utf8",
   );
 
+  assert.match(source, /<title>Ask Elkins — Learning Guide<\/title>/);
   assert.match(source, /data-learning-boundary="public-demo"/);
   assert.match(source, /data-learning-status[^>]+aria-live="polite"/);
   assert.match(source, /data-learning-follow-up-input/);
