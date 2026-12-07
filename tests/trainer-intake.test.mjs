@@ -30,3 +30,17 @@ test("build-intake worksheet is public-safe and reusable", async () => {
   assert.match(source, /Do not paste unpublished exam content/);
   assert.doesNotMatch(source, /amazon\.sharepoint\.com/);
 });
+
+test("trainer development includes an evidence-based progression path", async () => {
+  const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
+  assert.match(source, /Growth pathway/);
+  assert.match(source, /New content creator/);
+  assert.match(source, /Technical trainer/);
+  assert.match(source, /Curriculum developer/);
+  assert.match(source, /Senior curriculum developer/);
+  assert.match(source, /Curriculum lead/);
+  assert.match(source, /do not copy and paste it/);
+  assert.match(source, /your own voice/);
+  assert.match(source, /voice grows/);
+  assert.match(source, /not on time served or a title alone/);
+});
