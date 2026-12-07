@@ -37,7 +37,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 | Provider output fails closed | observed | Invalid route, review state, citation, and empty-answer tests. | Fluent but unsupported output could reach a learner. |
 | Request body and question are bounded | observed | Configured byte and character limits with rejection tests. | An oversized request could increase cost or exhaust runtime resources. |
 | Rate limiter memory is bounded | observed | Expired bucket pruning and configured active-key ceiling. | An attacker could grow process memory with many source addresses. |
-| Cloud account, secret store, retention, alarms, and network policy are verified | not_established | No deployment exists in this change. | A correct local boundary could be deployed with public exposure or unobserved failure. |
+| Cloud account, secret store, retention, alarms, and network policy are verified | not_established | `PRIVATE_TRIAL_RUNBOOK.md` names the required evidence; no deployment exists in this change. | A correct local boundary could be deployed with public exposure or unobserved failure. |
 
 ## State, deletion, and recovery
 
