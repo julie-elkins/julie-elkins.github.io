@@ -26,7 +26,8 @@ evidence.
 
 ## Explicit live-trial configuration
 
-Live mode is not enabled by this repository. A private deployment may set:
+Live mode is not enabled by this repository. For the recommended direct
+Anthropic trial, a private deployment may set:
 
 ```text
 COACH_BACKEND_MODE=live
@@ -36,9 +37,11 @@ ANTHROPIC_API_KEY=<server-side secret>
 COACH_ACCESS_TOKEN=<private server-to-server access token>
 ```
 
-The key and access token must come from the deployment secret store. They must
-never be placed in the static site, browser JavaScript, HTML, Git history, or
-logs.
+The key, model choice, and access token must come from the deployment
+configuration and secret store. They must never be placed in the static site,
+browser JavaScript, HTML, Git history, or logs. The repository's example uses
+`claude-sonnet-5-5` only as a deployment placeholder; the owner must verify the
+model is available and appropriate before enabling a trial.
 
 The adapter sends only the question and approved source-record summaries. It
 does not browse arbitrary URLs or send raw source bodies. Provider output is
