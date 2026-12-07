@@ -45,6 +45,7 @@ test("section rhythm uses neutral surfaces and colored dividers", async () => {
 
   assert.match(source, /\.section-soft\s*\{[\s\S]*?background:\s*transparent;/);
   assert.match(source, /\.section-contact\s*\{[\s\S]*?background:\s*transparent;/);
+  assert.match(source, /\.proof-strip-featured\s*\{[\s\S]*?linear-gradient/);
   assert.match(source, /\.hub-proof-strip\s*\{[\s\S]*?border-top:\s*2px solid var\(--teal\);/);
   assert.match(source, /\.hub-content-main > section \+ section,[\s\S]*?border-top:\s*1px solid var\(--teal\);/);
 });

@@ -177,7 +177,7 @@ test("site navigation identifies Ask Elkins as a beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">beta<\/span>/,
+      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">\(beta\)<\/span>/,
     );
   }
 
@@ -192,7 +192,7 @@ test("site navigation identifies Ask Elkins as a beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">beta<\/span>/,
+      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">\(beta\)<\/span>/,
     );
   }
 });
@@ -205,7 +205,7 @@ test("home page presents the navigator as a beta", async () => {
   );
   assert.match(
     source,
-    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Beta<\/p>/,
+    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> \(beta\)<\/p>/,
   );
   assert.match(source, /Ask Elkins — Find a safer next step/);
   assert.match(source, /assets\/ask-elkins-mark\.svg/);
@@ -227,7 +227,7 @@ test("learning, trainer, and access pages present the agent as available", async
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /<span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> Beta/,
+      /<span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> \(beta\)/,
     );
     assert.match(source, /Available now/);
     assert.match(source, /agent\/learning-review-copy\.html/);
@@ -237,6 +237,18 @@ test("learning, trainer, and access pages present the agent as available", async
       /<a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
     );
     assert.doesNotMatch(source, /coming soon/i);
+  }
+});
+
+test("learning and trainer pages introduce core content before Ask Elkins", async () => {
+  for (const page of ["learn.html", "trainer-hub.html"]) {
+    const source = await readFile(path.join(root, page), "utf8");
+    const startPosition = source.indexOf('id="start"');
+    const pathwaysPosition = source.indexOf('id="pathways-agent"');
+
+    assert.ok(startPosition >= 0);
+    assert.ok(pathwaysPosition >= 0);
+    assert.ok(startPosition < pathwaysPosition);
   }
 });
 
@@ -266,6 +278,11 @@ test("Ask Elkins public pages provide return navigation", async () => {
   assert.match(styles, /main\[data-learning-prototype\]::before/);
   assert.match(styles, /main\[data-site-navigator\]::before/);
   assert.match(styles, /background: url\("assets\/ask-elkins-mark\.svg"\)/);
+  assert.match(
+    styles,
+    /\.agent-page-nav \.button-secondary \{[\s\S]*?color: var\(--ink\);/,
+  );
+  assert.match(styles, /top: 190px;/);
 });
 
 test("trainer hub explains build intake without exposing the internal ARB path", async () => {
