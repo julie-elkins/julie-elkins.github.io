@@ -40,6 +40,14 @@ headshot supplied for this public site. It must not include private repositories
 employer-specific details, CERTI material, unpublished research, private paths,
 internal screenshots, credentials, or internal logs.
 
+## About page
+
+`about.html` is the portfolio's identity anchor. It explains Julie's work across
+AI evaluation, assurance, learning, accessibility, and trainer development,
+then routes readers to the authoritative public work, learning, video, research,
+and trainer pages. It is intentionally concise so it clarifies the portfolio
+without becoming another catalog.
+
 ## Trainer resource hub
 
 `trainer-hub.html` is the public trainer-facing catalog. It organizes existing
