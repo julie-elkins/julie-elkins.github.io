@@ -670,6 +670,49 @@ h1 {
     var(--paper);
 }
 
+.proof-intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.proof-kicker,
+.proof-description {
+  margin: 0;
+}
+
+.proof-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.proof-kicker-mark {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--rose);
+  border: 1px solid rgba(229, 140, 168, 0.58);
+  border-radius: 50%;
+  background: rgba(229, 140, 168, 0.12);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.proof-description {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
 .proof-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2917,6 +2960,12 @@ h2 {
 
   .proof-grid {
     grid-template-columns: 1fr;
+  }
+
+  .proof-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .proof-grid > div,
