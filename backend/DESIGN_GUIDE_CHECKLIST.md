@@ -26,6 +26,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 | Raw question, response, and source bodies stay out of telemetry | observed | Metadata-only logger and privacy test. | Sensitive content could enter logs and broaden the data boundary. |
 | Missing evidence remains visible | observed | `not_evaluated` for escalation and explicit error responses. | A missing provider result could look like a successful answer. |
 | Provider usage/cost evidence is sufficient for production decisions | not_established | Local request reservation exists; durable billing telemetry is not configured. | A live trial could exceed the intended spend without an authoritative stop signal. |
+| Live provider access requires an explicit owner authorization | observed | `COACH_LIVE_TRIAL_AUTHORIZED` defaults to false and the adapter refuses unauthorized live mode. | Credentials or a mode switch could enable provider access before the human and security gates are complete. |
 
 ## Security and source boundary
 
@@ -61,7 +62,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 
 | Control | Status | Evidence | Cost if wrong |
 | --- | --- | --- | --- |
-| CI build and tests are the merge gate | not_established | Local tests pass; required remote status and branch protection are not verified here. | A failing or unreviewed change could reach the deploy path. |
+| CI build and tests are the merge gate | observed / not_established | `.github/workflows/verify.yml` runs both test suites; required remote status and branch protection are not verified here. | A failing or unreviewed change could reach the deploy path. |
 | Second-person ship path | not_established | Local README exists; deployment procedure is intentionally not yet defined. | Shipping could depend on one person's workstation or undocumented access. |
 | Team alert destination and observed alarm | not_established | No deployment alarms exist in this phase. | A failure could be detected only after users report it. |
 | Rollback is named and rehearsed | not_established | Git provides source rollback; runtime rollback has not been executed. | A bad live revision could remain active or leave external state unresolved. |

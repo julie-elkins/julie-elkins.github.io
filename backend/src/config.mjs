@@ -23,6 +23,7 @@ export function readConfig(env = process.env) {
     model: env.ANTHROPIC_MODEL ?? "",
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
+    liveTrialAuthorized: booleanFromEnv(env, "COACH_LIVE_TRIAL_AUTHORIZED"),
     killSwitch: booleanFromEnv(env, "COACH_KILL_SWITCH"),
     maxBodyBytes: integerFromEnv(env, "COACH_MAX_BODY_BYTES", 4096, 256),
     maxQuestionCharacters: integerFromEnv(
@@ -68,9 +69,12 @@ export function publicConfig(config) {
   return {
     mode: config.mode,
     provider: config.mode === "live" ? config.provider : "none",
+    live_trial_authorized:
+      config.mode === "live" && config.liveTrialAuthorized,
     kill_switch: config.killSwitch,
     provider_credentials_configured:
       config.mode === "live" &&
+      config.liveTrialAuthorized &&
       Boolean(config.apiKey) &&
       Boolean(config.model),
   };

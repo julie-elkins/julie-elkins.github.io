@@ -9,6 +9,7 @@ test("Anthropic adapter keeps the key in the server-side header", async () => {
     {
       mode: "live",
       provider: "anthropic",
+      liveTrialAuthorized: true,
       model: "test-model",
       apiKey: "server-only-test-key",
       providerTimeoutMs: 100,

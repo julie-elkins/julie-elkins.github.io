@@ -28,6 +28,9 @@ export function createProviderAdapter(config, fetchImpl = globalThis.fetch) {
   if (config.provider !== "anthropic") {
     throw new ProviderConfigurationError("unsupported_provider");
   }
+  if (!config.liveTrialAuthorized) {
+    throw new ProviderConfigurationError("live_trial_not_authorized");
+  }
   if (!config.apiKey || !config.model) {
     throw new ProviderConfigurationError("provider_credentials_or_model_missing");
   }

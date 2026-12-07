@@ -26,6 +26,7 @@ function config(overrides = {}) {
     model: "",
     apiKey: "",
     accessToken: "",
+    liveTrialAuthorized: false,
     killSwitch: false,
     maxBodyBytes: 4096,
     maxQuestionCharacters: 280,
@@ -57,6 +58,7 @@ test("health exposes bounded public configuration", async () => {
       status: "ok",
       mode: "offline",
       provider: "none",
+      live_trial_authorized: false,
       kill_switch: false,
       provider_credentials_configured: false,
     });
@@ -154,6 +156,7 @@ test("live mode fails closed when credentials or model are missing", async () =>
       config: config({
         mode: "live",
         provider: "anthropic",
+        liveTrialAuthorized: true,
         accessToken: "private-token",
       }),
       logger: () => {},
@@ -170,6 +173,36 @@ test("live mode fails closed when credentials or model are missing", async () =>
   );
 });
 
+test("live mode requires explicit trial authorization", async () => {
+  let calls = 0;
+  await withServer(
+    {
+      config: config({
+        mode: "live",
+        provider: "anthropic",
+        model: "test-model",
+        apiKey: "test-key",
+        accessToken: "private-token",
+      }),
+      fetchImpl: async () => {
+        calls += 1;
+        throw new Error("provider_must_not_be_called");
+      },
+      logger: () => {},
+    },
+    async (baseUrl) => {
+      const response = await post(
+        baseUrl,
+        { question: "What is an eval?" },
+        { authorization: "Bearer private-token" },
+      );
+      assert.equal(response.status, 503);
+      assert.equal((await response.json()).error, "provider_not_ready");
+      assert.equal(calls, 0);
+    },
+  );
+});
+
 test("live mode requires the private access token before calling a provider", async () => {
   let calls = 0;
   await withServer(
@@ -180,6 +213,7 @@ test("live mode requires the private access token before calling a provider", as
         model: "test-model",
         apiKey: "test-key",
         accessToken: "private-token",
+        liveTrialAuthorized: true,
       }),
       fetchImpl: async () => {
         calls += 1;
@@ -232,6 +266,7 @@ test("invalid provider citations fail closed", async () => {
         model: "test-model",
         apiKey: "test-key",
         accessToken: "private-token",
+        liveTrialAuthorized: true,
       }),
       fetchImpl: async () =>
         new Response(
@@ -274,6 +309,7 @@ test("monthly budget reservation blocks the next live request", async () => {
         model: "test-model",
         apiKey: "test-key",
         accessToken: "private-token",
+        liveTrialAuthorized: true,
         monthlyBudgetCents: 25,
         requestReserveCents: 25,
       }),

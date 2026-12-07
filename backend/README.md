@@ -31,6 +31,7 @@ Anthropic trial, a private deployment may set:
 
 ```text
 COACH_BACKEND_MODE=live
+COACH_LIVE_TRIAL_AUTHORIZED=true
 MODEL_PROVIDER=anthropic
 ANTHROPIC_MODEL=<explicitly selected model>
 ANTHROPIC_API_KEY=<server-side secret>
@@ -42,6 +43,11 @@ configuration and secret store. They must never be placed in the static site,
 browser JavaScript, HTML, Git history, or logs. The repository's example uses
 `claude-sonnet-5-5` only as a deployment placeholder; the owner must verify the
 model is available and appropriate before enabling a trial.
+
+`COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It must
+remain `false` until the human checkpoint, security review, private hosting
+decision, and exact revision decision are recorded. Credentials alone cannot
+enable the provider.
 
 The adapter sends only the question and approved source-record summaries. It
 does not browse arbitrary URLs or send raw source bodies. Provider output is
