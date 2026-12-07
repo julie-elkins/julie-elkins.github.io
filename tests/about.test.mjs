@@ -23,7 +23,7 @@ test("About page gives the portfolio a concise professional identity", async () 
   assert.match(source, /id="evidence"/);
   assert.match(source, /id="boundaries"/);
   assert.match(source, /Trust is earned by making the work inspectable/);
-  assert.match(source, /Pathways agent/);
+  assert.match(source, /Ask Elkins/);
   assert.match(source, /do not diagnose medical\s+conditions/);
   assert.doesNotMatch(source, /amazon\.sharepoint\.com|\/Users\/|private-prototype/);
 });
