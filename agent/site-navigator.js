@@ -3,6 +3,29 @@ import { trackSiteEvent } from "./learning-analytics.js";
 
 const ROUTES = [
   {
+    id: "training_coach",
+    label: "AI Training Coach",
+    keywords: [
+      "training coach",
+      "coach",
+      "citation",
+      "misconception",
+      "retrieval",
+      "aws",
+      "claude",
+      "anthropic",
+      "openai",
+      "stripe",
+      "debugging",
+    ],
+    description:
+      "Try the offline AI Training Coach prototype for cited technical explanations, refusal behavior, and human-review escalation.",
+    links: [
+      ["AI Training Coach Prototype", "./training-coach.html"],
+      ["Synthetic evaluation report", "./training-coach-evaluation.html"],
+    ],
+  },
+  {
     id: "learning",
     label: "Learning resources",
     keywords: ["learn", "course", "lab", "study", "skill", "training"],
@@ -206,6 +229,7 @@ export function classifySiteQuestion(question) {
       message:
         "I could not confidently choose one pathway. Start with learning, videos, trainer resources, accessibility, work pathways, portfolio projects, or research.",
       links: [
+        ["AI Training Coach Prototype", "./training-coach.html"],
         ["Public learning guide", "./learning-review-copy.html"],
         ["Video library", "../videos.html"],
         ["Trainer hub", "../trainer-hub.html"],

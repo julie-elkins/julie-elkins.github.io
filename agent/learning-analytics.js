@@ -19,6 +19,7 @@ const ALLOWED_PROPERTY_VALUES = {
   path_count: new Set(["1", "2", "3", "4", "5", "6", "7", "8"]),
   signal: new Set(["helpful", "mixed", "not_helpful"]),
   route: new Set([
+    "training_coach",
     "learning",
     "trainer",
     "accessibility",
