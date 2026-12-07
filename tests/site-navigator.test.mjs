@@ -50,6 +50,18 @@ test("navigator routes ordinary questions without echoing them", () => {
   assert.ok(result.links.length > 0);
 });
 
+test("navigator routes About questions to the portfolio profile", () => {
+  const result = classifySiteQuestion("Can I read about Julie's background?");
+
+  assert.equal(result.type, "route");
+  assert.equal(result.route, "about");
+  assert.ok(
+    result.links.some(([label, href]) =>
+      label === "About Julie" && href.endsWith("/about.html"),
+    ),
+  );
+});
+
 test("navigator routes video questions to the curated video library", () => {
   const result = classifySiteQuestion(
     "Do you have a video walkthrough about AI evaluation?",
@@ -111,6 +123,7 @@ test("navigator handles unclear and oversized input safely", () => {
 test("public pages link to the site navigator beta", async () => {
   for (const page of [
     "index.html",
+    "about.html",
     "learn.html",
     "trainer-hub.html",
     "videos.html",
@@ -123,6 +136,7 @@ test("public pages link to the site navigator beta", async () => {
 test("site navigation exposes the curated video library", async () => {
   const rootPages = [
     "index.html",
+    "about.html",
     "learn.html",
     "trainer-hub.html",
     "videos.html",

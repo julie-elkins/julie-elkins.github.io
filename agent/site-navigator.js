@@ -3,6 +3,25 @@ import { trackSiteEvent } from "./learning-analytics.js";
 
 const ROUTES = [
   {
+    id: "about",
+    label: "About Julie",
+    keywords: [
+      "about julie",
+      "who is julie",
+      "julie background",
+      "professional background",
+      "working style",
+      "approach",
+    ],
+    description:
+      "Read the concise portfolio profile explaining Julie's work across AI evaluation, assurance, learning, accessibility, and trainer development.",
+    links: [
+      ["About Julie", "../about.html"],
+      ["Portfolio home", "../index.html"],
+      ["Current work", "../work.html"],
+    ],
+  },
+  {
     id: "training_coach",
     label: "AI Training Coach",
     keywords: [
