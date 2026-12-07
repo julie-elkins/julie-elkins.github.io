@@ -34,8 +34,17 @@ test("public pages request the current palette stylesheet version", async () => 
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /styles\.css\?v=restrained-palette-20261207/,
+      /styles\.css\?v=neutral-sections-20261207/,
       page,
     );
   }
+});
+
+test("section rhythm uses neutral surfaces and colored dividers", async () => {
+  const source = await readFile(path.join(root, "styles.css"), "utf8");
+
+  assert.match(source, /\.section-soft\s*\{[\s\S]*?background:\s*transparent;/);
+  assert.match(source, /\.section-contact\s*\{[\s\S]*?background:\s*transparent;/);
+  assert.match(source, /\.hub-proof-strip\s*\{[\s\S]*?border-top:\s*2px solid var\(--teal\);/);
+  assert.match(source, /\.hub-content-main > section \+ section,[\s\S]*?border-top:\s*1px solid var\(--teal\);/);
 });
