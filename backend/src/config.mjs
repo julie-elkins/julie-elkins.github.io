@@ -14,15 +14,20 @@ export function readConfig(env = process.env) {
   const mode = env.COACH_BACKEND_MODE ?? "offline";
   const provider = env.MODEL_PROVIDER ?? "none";
   const accessToken = env.COACH_ACCESS_TOKEN ?? "";
+  const authMode = env.COACH_AUTH_MODE ?? "access_token";
 
   return {
     host: env.HOST ?? "127.0.0.1",
     port: integerFromEnv(env, "PORT", 8787, 1),
+    region: env.AWS_REGION ?? "us-east-2",
     mode: mode === "live" ? "live" : "offline",
     provider,
-    model: env.ANTHROPIC_MODEL ?? "",
+    model: env.BEDROCK_MODEL_ID || env.ANTHROPIC_MODEL || "",
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
+    authMode,
+    bedrockIamAuthorized: booleanFromEnv(env, "COACH_BEDROCK_IAM_AUTHORIZED"),
+    budgetLedgerTableName: env.COACH_BUDGET_LEDGER_TABLE_NAME ?? "",
     liveTrialAuthorized: booleanFromEnv(env, "COACH_LIVE_TRIAL_AUTHORIZED"),
     killSwitch: booleanFromEnv(env, "COACH_KILL_SWITCH"),
     maxBodyBytes: integerFromEnv(env, "COACH_MAX_BODY_BYTES", 4096, 256),
@@ -66,16 +71,20 @@ export function readConfig(env = process.env) {
 }
 
 export function publicConfig(config) {
+  const providerCredentialsConfigured =
+    config.mode === "live" &&
+    config.liveTrialAuthorized &&
+    Boolean(config.model) &&
+    (config.provider === "bedrock"
+      ? config.bedrockIamAuthorized
+      : Boolean(config.apiKey));
+
   return {
     mode: config.mode,
     provider: config.mode === "live" ? config.provider : "none",
     live_trial_authorized:
       config.mode === "live" && config.liveTrialAuthorized,
     kill_switch: config.killSwitch,
-    provider_credentials_configured:
-      config.mode === "live" &&
-      config.liveTrialAuthorized &&
-      Boolean(config.apiKey) &&
-      Boolean(config.model),
+    provider_credentials_configured: providerCredentialsConfigured,
   };
 }

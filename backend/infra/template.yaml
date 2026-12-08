@@ -36,10 +36,57 @@ Parameters:
     Type: String
     Default: NONE
     Description: Optional alarm recipient. Use NONE to create no subscription.
+  BackendMode:
+    Type: String
+    Default: offline
+    AllowedValues:
+      - offline
+      - live
+    Description: Runtime mode. Keep offline until the private-trial checkpoint is complete.
+  ModelProvider:
+    Type: String
+    Default: none
+    AllowedValues:
+      - none
+      - bedrock
+      - anthropic
+    Description: Provider adapter selected for the runtime.
+  BedrockModelId:
+    Type: String
+    Default: NONE
+    Description: Exact Bedrock foundation-model ID. Use NONE unless Bedrock is selected.
+  LiveTrialAuthorized:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "false"
+      - "true"
+    Description: Explicit owner authorization for a private provider trial.
+  AuthMode:
+    Type: String
+    Default: gateway_jwt
+    AllowedValues:
+      - gateway_jwt
+      - access_token
+    Description: Authentication boundary used by the backend.
+  BudgetLedgerTableName:
+    Type: String
+    Default: NONE
+    Description: Optional DynamoDB table for durable monthly request reservations.
 
 Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
   HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, NONE]]
+  HasBedrockModel: !Not [!Equals [!Ref BedrockModelId, NONE]]
+  HasBudgetLedger: !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
+  EnableLiveTrial: !Equals [!Ref LiveTrialAuthorized, "true"]
+  EnableBedrockPermission: !And
+    - !Equals [!Ref BackendMode, live]
+    - !Equals [!Ref ModelProvider, bedrock]
+    - !Equals [!Ref LiveTrialAuthorized, "true"]
+  EnableBudgetLedgerPolicy: !And
+    - !Equals [!Ref LiveTrialAuthorized, "true"]
+    - !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
 
 Resources:
   CoachVpc:
@@ -202,6 +249,30 @@ Resources:
       Domain: !Sub ${ProjectName}-${AWS::AccountId}
       UserPoolId: !Ref CoachUserPool
 
+  BudgetLedger:
+    Condition: HasBudgetLedger
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Ref BudgetLedgerTableName
+      AttributeDefinitions:
+        - AttributeName: budget_key
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: budget_key
+          KeyType: HASH
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: DataClass
+          Value: metadata-only
+        - Key: Purpose
+          Value: training-coach-budget-ledger
+
   CoachApi:
     Type: AWS::ApiGatewayV2::Api
     Properties:
@@ -281,6 +352,36 @@ Resources:
         - Key: LiveProvider
           Value: disabled
 
+  BedrockInvokePolicy:
+    Condition: EnableBedrockPermission
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: !Sub ${ProjectName}-bedrock-invoke
+      Roles:
+        - !Ref CoachFunctionRole
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - bedrock:InvokeModel
+            Resource: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+
+  BudgetLedgerPolicy:
+    Condition: EnableBudgetLedgerPolicy
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: !Sub ${ProjectName}-budget-ledger
+      Roles:
+        - !Ref CoachFunctionRole
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - dynamodb:UpdateItem
+            Resource: !GetAtt BudgetLedger.Arn
+
   CoachFunction:
     Type: AWS::Lambda::Function
     DependsOn:
@@ -304,9 +405,13 @@ Resources:
           - !Ref PrivateSubnetB
       Environment:
         Variables:
-          COACH_BACKEND_MODE: offline
-          MODEL_PROVIDER: none
-          COACH_LIVE_TRIAL_AUTHORIZED: "false"
+          COACH_BACKEND_MODE: !Ref BackendMode
+          MODEL_PROVIDER: !Ref ModelProvider
+          BEDROCK_MODEL_ID: !If [HasBedrockModel, !Ref BedrockModelId, ""]
+          COACH_AUTH_MODE: !Ref AuthMode
+          COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
+          COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
+          COACH_LIVE_TRIAL_AUTHORIZED: !Ref LiveTrialAuthorized
           COACH_KILL_SWITCH: "false"
           COACH_MAX_BODY_BYTES: "4096"
           COACH_MAX_QUESTION_CHARACTERS: "280"

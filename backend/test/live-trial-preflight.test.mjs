@@ -10,6 +10,9 @@ function config(overrides = {}) {
     model: "",
     apiKey: "",
     accessToken: "",
+    authMode: "access_token",
+    bedrockIamAuthorized: false,
+    budgetLedgerTableName: "",
     liveTrialAuthorized: false,
     killSwitch: false,
     monthlyBudgetCents: 500,
@@ -63,4 +66,38 @@ test("preflight accepts bounded live configuration without making a network call
   assert.deepEqual(result.issues, []);
   assert.ok(Object.values(result.checks).every(Boolean));
   assert.equal(result.credential_values_exposed, false);
+});
+
+test("preflight accepts Bedrock IAM configuration with a durable ledger", () => {
+  const result = evaluateLiveTrialConfig(
+    config({
+      mode: "live",
+      provider: "bedrock",
+      model: "approved-bedrock-model",
+      authMode: "gateway_jwt",
+      bedrockIamAuthorized: true,
+      budgetLedgerTableName: "ai-training-coach-budget",
+      liveTrialAuthorized: true,
+    }),
+  );
+
+  assert.equal(result.ready, true);
+  assert.deepEqual(result.issues, []);
+  assert.equal(result.checks.api_key_configured, true);
+  assert.equal(result.credential_values_exposed, false);
+});
+
+test("preflight blocks Bedrock without durable IAM and budget controls", () => {
+  const result = evaluateLiveTrialConfig(
+    config({
+      mode: "live",
+      provider: "bedrock",
+      model: "approved-bedrock-model",
+      liveTrialAuthorized: true,
+    }),
+  );
+
+  assert.equal(result.ready, false);
+  assert.ok(result.issues.includes("bedrock_iam_authorization_missing"));
+  assert.ok(result.issues.includes("durable_budget_ledger_missing"));
 });

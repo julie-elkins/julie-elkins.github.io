@@ -14,23 +14,7 @@ export class ProviderRequestError extends Error {
   }
 }
 
-export function createProviderAdapter(config, fetchImpl = globalThis.fetch) {
-  if (config.mode !== "live") {
-    return {
-      enabled: false,
-      provider: "none",
-      async generate() {
-        throw new ProviderConfigurationError("provider_disabled");
-      },
-    };
-  }
-
-  if (config.provider !== "anthropic") {
-    throw new ProviderConfigurationError("unsupported_provider");
-  }
-  if (!config.liveTrialAuthorized) {
-    throw new ProviderConfigurationError("live_trial_not_authorized");
-  }
+function createAnthropicAdapter(config, fetchImpl) {
   if (!config.apiKey || !config.model) {
     throw new ProviderConfigurationError("provider_credentials_or_model_missing");
   }
@@ -100,4 +84,106 @@ export function createProviderAdapter(config, fetchImpl = globalThis.fetch) {
       }
     },
   };
+}
+
+async function defaultBedrockSend({ input, region, signal }) {
+  const { BedrockRuntimeClient, ConverseCommand } = await import(
+    "@aws-sdk/client-bedrock-runtime"
+  );
+  const client = new BedrockRuntimeClient({ region });
+  return client.send(new ConverseCommand(input), { abortSignal: signal });
+}
+
+function createBedrockAdapter(config, bedrockSendImpl = defaultBedrockSend) {
+  if (!config.model || !config.bedrockIamAuthorized) {
+    throw new ProviderConfigurationError(
+      "bedrock_model_or_iam_authorization_missing",
+    );
+  }
+
+  return {
+    enabled: true,
+    provider: "bedrock",
+    async generate({ question, sources }) {
+      const controller = new AbortController();
+      const timeout = setTimeout(
+        () => controller.abort(),
+        config.providerTimeoutMs,
+      );
+
+      try {
+        const payload = await bedrockSendImpl({
+          region: config.region,
+          signal: controller.signal,
+          input: {
+            modelId: config.model,
+            system: [
+              {
+                text:
+                  "You are a bounded technical training coach. Never claim that a source proves more than its evidence summary supports. Return only the requested JSON.",
+              },
+            ],
+            messages: [
+              {
+                role: "user",
+                content: [{ text: providerPrompt(question, sources) }],
+              },
+            ],
+            inferenceConfig: {
+              maxTokens: 500,
+              temperature: 0,
+            },
+          },
+        });
+        const text = payload?.output?.message?.content?.find(
+          (part) => typeof part?.text === "string",
+        )?.text;
+        if (!text) {
+          throw new ProviderRequestError("provider_text_missing");
+        }
+        return {
+          response: providerResponseFromText(text, sources),
+          usage: {
+            input_tokens: payload?.usage?.inputTokens ?? null,
+            output_tokens: payload?.usage?.outputTokens ?? null,
+          },
+        };
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          throw new ProviderRequestError("provider_timeout");
+        }
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    },
+  };
+}
+
+export function createProviderAdapter(
+  config,
+  fetchImpl = globalThis.fetch,
+  dependencies = {},
+) {
+  if (config.mode !== "live") {
+    return {
+      enabled: false,
+      provider: "none",
+      async generate() {
+        throw new ProviderConfigurationError("provider_disabled");
+      },
+    };
+  }
+
+  if (!["anthropic", "bedrock"].includes(config.provider)) {
+    throw new ProviderConfigurationError("unsupported_provider");
+  }
+  if (!config.liveTrialAuthorized) {
+    throw new ProviderConfigurationError("live_trial_not_authorized");
+  }
+
+  if (config.provider === "bedrock") {
+    return createBedrockAdapter(config, dependencies.bedrockSendImpl);
+  }
+  return createAnthropicAdapter(config, fetchImpl);
 }

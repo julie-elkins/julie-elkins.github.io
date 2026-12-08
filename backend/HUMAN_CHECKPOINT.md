@@ -14,6 +14,10 @@ participant data.
 - Public release authorized: `false`
 - Participant testing authorized: `false`
 - Network mode: `offline`
+- Provider preparation path: Claude through Amazon Bedrock
+- Exact Bedrock model: `not selected`
+- Durable budget ledger: implemented in preparation branch, not deployed for
+  live use
 
 The backend remains offline because a passing synthetic evaluation does not
 establish live-model quality or authorize a provider connection.
@@ -33,6 +37,10 @@ establish live-model quality or authorize a provider connection.
 - Request size, rate, budget, timeout, kill-switch, access-token, and telemetry
   controls are covered by backend tests.
 - The static portfolio has no provider credential or browser persistence path.
+- The Bedrock adapter uses IAM authorization and does not require a provider
+  API key.
+- The durable budget guard records month-scoped request reservations without
+  storing questions, responses, or source bodies.
 
 ## Verification record
 
@@ -52,6 +60,8 @@ establish live-model quality or authorize a provider connection.
   judge for arbitrary live-model prose.
 - Production hosting, secret storage, TLS, network policy, alarms, durable cost
   telemetry, distributed rate limiting, and rollback rehearsal.
+- The exact Bedrock model, model access approval, and live deployment
+  configuration.
 - Live-model performance, learner usefulness, or accessibility with a provider
   connected.
 
