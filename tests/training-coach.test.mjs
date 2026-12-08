@@ -97,12 +97,18 @@ test("coach page uses only the bounded public backend", async () => {
     path.join(root, "agent", "training-coach.html"),
     "utf8",
   );
+  const mark = await readFile(
+    path.join(root, "assets", "training-coach-mark.svg"),
+    "utf8",
+  );
   const script = await readFile(
     path.join(root, "agent", "training-coach.js"),
     "utf8",
   );
 
+  assert.match(mark, /AI Training Coach concept mark/);
   assert.match(page, /AI Training Coach Prototype/);
+  assert.match(page, /training-coach-mark\.svg/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
   assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AI Training Coach concept mark</title>
+  <desc id="desc">A technical learning card with citation lines and a shield showing human review.</desc>
+  <circle cx="64" cy="64" r="58" fill="#e7f3f0"/>
+  <path d="M64 12v12" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="64" cy="9" r="5" fill="#e58ca8"/>
+  <rect x="23" y="25" width="82" height="70" rx="13" fill="#102b4d"/>
+  <rect x="31" y="33" width="66" height="55" rx="7" fill="#fbf8f1"/>
+  <rect x="31" y="33" width="66" height="13" rx="7" fill="#82d8ce"/>
+  <circle cx="40" cy="39.5" r="2.4" fill="#102b4d"/>
+  <circle cx="48" cy="39.5" r="2.4" fill="#102b4d"/>
+  <circle cx="56" cy="39.5" r="2.4" fill="#102b4d"/>
+  <path d="M41 57h35M41 66h42M41 75h25" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="5"/>
+  <path d="m80 52 6 6 10-12" fill="none" stroke="#e58ca8" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M24 52h-8M104 52h8" fill="none" stroke="#102b4d" stroke-linecap="round" stroke-width="6"/>
+  <path d="M39 95v12h50V95" fill="#102b4d"/>
+  <path d="M64 89 82 96v10c0 9-7 14-18 18-11-4-18-9-18-18V96Z" fill="#82d8ce" stroke="#102b4d" stroke-width="4"/>
+  <path d="m55 105 6 6 12-14" fill="none" stroke="#102b4d" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>
