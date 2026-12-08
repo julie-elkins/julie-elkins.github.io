@@ -208,7 +208,8 @@ main[data-site-navigator] > .shell {
   position: relative;
   z-index: 0;
   display: grid;
-  grid-template-columns: minmax(0, 760px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.58fr);
+  gap: clamp(40px, 7vw, 104px);
   align-content: center;
   width: 100%;
   max-width: none;
@@ -243,6 +244,78 @@ main[data-site-navigator] > .shell {
 .hero-copy,
 .hero .hero-copy {
   width: min(760px, 100%);
+}
+
+.hero-agent-visual {
+  align-self: center;
+  max-width: 360px;
+  padding: 26px;
+  border: 1px solid rgba(130, 216, 206, 0.42);
+  background: rgba(16, 43, 77, 0.38);
+}
+
+.hero-agent-visual-kicker {
+  margin-bottom: 18px;
+  color: var(--teal-bright);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-agent-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-agent-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+
+.hero-agent-card:hover,
+.hero-agent-card:focus-visible {
+  border-color: var(--teal-bright);
+  background: rgba(130, 216, 206, 0.12);
+}
+
+.hero-agent-card:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 3px;
+}
+
+.hero-agent-card img {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 5px;
+}
+
+.hero-agent-card span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-agent-card small {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.hero-agent-visual-note {
+  margin-top: 18px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .workflow-section {
