@@ -32,7 +32,7 @@ add a VPN if the reviewer group requires network-level isolation.
 - The Lambda security group permits HTTPS only to the Bedrock endpoint and
   DNS queries only to the VPC resolver at `10.42.0.2`.
 - The Bedrock endpoint policy permits only the Lambda role to invoke the
-  selected foundation-model ARN.
+  selected inference-profile and destination foundation-model ARNs.
 - No Bedrock model-invocation permission is granted yet.
 - The direct Lambda network diagnostic is disabled by default and never sends a
   model request. When temporarily enabled, it checks only DNS resolution and
@@ -63,8 +63,10 @@ The live-trial parameters are deliberately separate from artifact packaging:
 - `LiveTrialAuthorized=false` keeps provider calls disabled.
 - `BudgetLedgerTableName` must name a durable DynamoDB reservation ledger before
   a Bedrock trial can pass preflight.
-- `BedrockModelId` must be the exact owner-selected model before a live change
-  set is considered.
+- `BedrockModelId` must be the exact owner-selected model or inference-profile
+  ID before a live change set is considered.
+- `BedrockAuthorizedResourceArns` must list the inference-profile ARN and all
+  destination foundation-model ARNs returned by the profile lookup.
 - `NetworkDiagnosticEnabled=true` is a temporary diagnostic switch for a
   direct owner-controlled Lambda invocation. It does not grant Bedrock
   permission or enable live mode.

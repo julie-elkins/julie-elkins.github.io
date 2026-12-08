@@ -15,6 +15,13 @@ export function readConfig(env = process.env) {
   const provider = env.MODEL_PROVIDER ?? "none";
   const accessToken = env.COACH_ACCESS_TOKEN ?? "";
   const authMode = env.COACH_AUTH_MODE ?? "access_token";
+  const bedrockAuthorizedResourceArns = (
+    env.COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS ?? ""
+  )
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .filter((value) => value !== "NONE");
 
   return {
     host: env.HOST ?? "127.0.0.1",
@@ -23,6 +30,7 @@ export function readConfig(env = process.env) {
     mode: mode === "live" ? "live" : "offline",
     provider,
     model: env.BEDROCK_MODEL_ID || env.ANTHROPIC_MODEL || "",
+    bedrockAuthorizedResourceArns,
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
     authMode,

@@ -54,7 +54,11 @@ Parameters:
   BedrockModelId:
     Type: String
     Default: NONE
-    Description: Exact Bedrock foundation-model ID. Use NONE unless Bedrock is selected.
+    Description: Exact Bedrock model or inference-profile ID. Use NONE unless Bedrock is selected.
+  BedrockAuthorizedResourceArns:
+    Type: CommaDelimitedList
+    Default: NONE
+    Description: Profile and destination foundation-model ARNs authorized for Bedrock.
   LiveTrialAuthorized:
     Type: String
     Default: "false"
@@ -85,12 +89,15 @@ Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
   HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, NONE]]
   HasBedrockModel: !Not [!Equals [!Ref BedrockModelId, NONE]]
+  HasBedrockAuthorizedResources: !Not
+    - !Equals [!Join [",", !Ref BedrockAuthorizedResourceArns], NONE]
   HasBudgetLedger: !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
   EnableLiveTrial: !Equals [!Ref LiveTrialAuthorized, "true"]
   EnableBedrockPermission: !And
     - !Equals [!Ref BackendMode, live]
     - !Equals [!Ref ModelProvider, bedrock]
     - !Equals [!Ref LiveTrialAuthorized, "true"]
+    - !Condition HasBedrockAuthorizedResources
   EnableBudgetLedgerPolicy: !And
     - !Equals [!Ref LiveTrialAuthorized, "true"]
     - !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
@@ -236,8 +243,7 @@ Resources:
               AWS: !GetAtt CoachFunctionRole.Arn
             Action:
               - bedrock:InvokeModel
-            Resource:
-              - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+            Resource: !Ref BedrockAuthorizedResourceArns
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-bedrock-runtime
@@ -400,7 +406,7 @@ Resources:
           - Effect: Allow
             Action:
               - bedrock:InvokeModel
-            Resource: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+            Resource: !Ref BedrockAuthorizedResourceArns
 
   BudgetLedgerPolicy:
     Condition: EnableBudgetLedgerPolicy
@@ -443,6 +449,7 @@ Resources:
           COACH_BACKEND_MODE: !Ref BackendMode
           MODEL_PROVIDER: !Ref ModelProvider
           BEDROCK_MODEL_ID: !If [HasBedrockModel, !Ref BedrockModelId, ""]
+          COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS: !Join [",", !Ref BedrockAuthorizedResourceArns]
           COACH_AUTH_MODE: !Ref AuthMode
           COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
           COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
