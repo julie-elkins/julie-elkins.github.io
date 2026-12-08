@@ -10,15 +10,28 @@ test("Roles page explains customer-facing technical role fit", async () => {
   const source = await readFile(path.join(root, "roles.html"), "utf8");
 
   assert.match(source, /<title>Roles — Julie Elkins<\/title>/);
+  assert.match(source, /Technical Trainer \/ Developer Educator/);
+  assert.match(source, /Technical Enablement/);
   assert.match(source, /Forward Deployed Engineer/);
   assert.match(source, /Solutions Architect/);
   assert.match(source, /Solutions Engineer/);
-  assert.match(source, /AI Evaluation and Technical Enablement/);
+  assert.match(source, /Developer Advocate/);
+  assert.match(source, /AI Evaluation and Assurance/);
   assert.match(
     source,
     /ai-design-guides\/blob\/main\/templates\/customer-discovery-and-solution-working-session\.md/,
   );
   assert.match(source, /href="roles\.html" aria-current="page">Roles<\/a>/);
+
+  const roleMap = source.slice(source.indexOf('<section class="section" id="roles">'));
+  assert.ok(
+    roleMap.indexOf("Technical Trainer / Developer Educator") <
+      roleMap.indexOf("Forward Deployed Engineer"),
+  );
+  assert.ok(
+    roleMap.indexOf("Technical Enablement") <
+      roleMap.indexOf("Solutions Architect"),
+  );
 });
 
 test("Primary site pages link to the roles tab", async () => {
