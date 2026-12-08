@@ -121,3 +121,11 @@ it does not ask a reviewer to disclose a personal story or medical details.
 the private model-backed trial. It records the deployed boundary, live route
 observations, and design changes without exposing raw questions, responses,
 credentials, or transcripts. It does not authorize public release.
+
+The public curriculum-update workflow records a source revision, maps changed
+areas to affected learning objects, and keeps publication unauthorized until
+human review. Its autonomy-platform example is synthetic and does not fetch
+live documentation or use proprietary product content. The standalone
+[AI Training Coach repository](https://github.com/julie-elkins/ai-training-coach)
+contains the runnable contract and the compiled
+[C++ debugging lab](https://github.com/julie-elkins/ai-training-coach/tree/main/labs/cpp-debugging).
