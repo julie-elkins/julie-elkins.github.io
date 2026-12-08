@@ -98,6 +98,10 @@ Parameters:
       - "false"
       - "true"
     Description: Temporary owner-controlled DNS/TLS diagnostic. Never enables model calls.
+  DynamoDbPrefixListId:
+    Type: String
+    Default: NONE
+    Description: Regional AWS-managed DynamoDB prefix-list ID used for least-privilege Lambda egress.
 
 Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
@@ -106,6 +110,10 @@ Conditions:
   HasBedrockAuthorizedResources: !Not
     - !Equals [!Join [",", !Ref BedrockAuthorizedResourceArns], NONE]
   HasBudgetLedger: !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
+  HasDynamoDbPrefixList: !Not [!Equals [!Ref DynamoDbPrefixListId, NONE]]
+  EnableDynamoDbEgress: !And
+    - !Condition HasBudgetLedger
+    - !Condition HasDynamoDbPrefixList
   EnableBedrockPermission: !And
     - !Equals [!Ref BackendMode, live]
     - !Equals [!Ref ModelProvider, bedrock]
@@ -173,7 +181,7 @@ Resources:
   CoachLambdaSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Lambda egress only to the Bedrock interface endpoint.
+      GroupDescription: Lambda egress only to private Bedrock, DynamoDB, and VPC DNS paths.
       VpcId: !Ref CoachVpc
       SecurityGroupEgress: []
       Tags:
@@ -217,6 +225,16 @@ Resources:
       FromPort: 53
       ToPort: 53
       CidrIp: 10.42.0.2/32
+
+  CoachLambdaToDynamoDbEgress:
+    Condition: EnableDynamoDbEgress
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref CoachLambdaSecurityGroup
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      DestinationPrefixListId: !Ref DynamoDbPrefixListId
 
   BedrockFromCoachIngress:
     Type: AWS::EC2::SecurityGroupIngress

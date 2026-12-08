@@ -34,7 +34,8 @@ add a VPN if the reviewer group requires network-level isolation.
 - The execution role has log permissions only until the live change set adds
   the exact Bedrock invocation policy.
 - The Lambda security group permits HTTPS only to the Bedrock endpoint and
-  DNS queries only to the VPC resolver at `10.42.0.2`.
+  the regional DynamoDB service prefix list, plus DNS queries only to the VPC
+  resolver at `10.42.0.2`.
 - The budget ledger uses a DynamoDB gateway endpoint on the private route table,
   so reservation metadata stays on the AWS network without requiring a NAT
   gateway or public egress.
@@ -75,6 +76,9 @@ The live-trial parameters are deliberately separate from artifact packaging:
   pilot's $10 reservation ceiling and conservative 20-request allowance.
 - `ApprovedSourceProviders=AWS` keeps the first live prompt context inside the
   AWS documentation records.
+- `DynamoDbPrefixListId` must be the AWS-managed DynamoDB prefix-list ID for
+  the deployment region when the durable budget ledger is enabled. This keeps
+  the ledger route private without allowing general HTTPS egress.
 - `BedrockModelId` must be the exact owner-selected model or inference-profile
   ID before a live change set is considered.
 - `BedrockAuthorizedResourceArns` must list the inference-profile ARN and all

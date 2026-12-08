@@ -65,6 +65,7 @@ COACH_BEDROCK_IAM_AUTHORIZED=true
 COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS=<profile ARN>,<destination foundation-model ARN>,...
 COACH_BUDGET_LEDGER_TABLE_NAME=<durable ledger table>
 COACH_APPROVED_SOURCE_PROVIDERS=AWS
+DYNAMODB_PREFIX_LIST_ID=<regional AWS-managed DynamoDB prefix-list ID>
 ```
 
 Bedrock uses the Lambda execution role rather than a provider API key. The

@@ -34,6 +34,7 @@ async function dynamoUpdateItem({
   );
   const { NodeHttpHandler } = await import("@smithy/node-http-handler");
   const client = new DynamoDBClient({
+    maxAttempts: 1,
     requestHandler: new NodeHttpHandler({
       connectionTimeout: 3_000,
       socketTimeout: 5_000,
