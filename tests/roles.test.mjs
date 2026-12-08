@@ -25,6 +25,22 @@ test("Roles page explains customer-facing technical role fit", async () => {
     source,
     /ai-design-guides\/blob\/main\/templates\/README\.md/,
   );
+  assert.match(
+    source,
+    /ai-design-guides\/blob\/main\/templates\/architecture-decision-record\.md/,
+  );
+  assert.match(
+    source,
+    /ai-design-guides\/blob\/main\/templates\/architecture-review-readiness\.md/,
+  );
+  assert.match(
+    source,
+    /ai-design-guides\/blob\/main\/templates\/technical-validation-and-poc-plan\.md/,
+  );
+  assert.match(
+    source,
+    /ai-design-guides\/blob\/main\/templates\/technical-workshop-and-enablement-plan\.md/,
+  );
   assert.match(source, /href="roles\.html" aria-current="page">Roles<\/a>/);
 
   const roleMap = source.slice(source.indexOf('<section class="section" id="roles">'));
