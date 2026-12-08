@@ -77,8 +77,9 @@ The live-trial parameters are deliberately separate from artifact packaging:
   a Bedrock trial can pass preflight.
 - `MonthlyBudgetCents=1000` and `RequestReserveCents=50` implement the first
   pilot's $10 reservation ceiling and conservative 20-request allowance.
-- `ApprovedSourceProviders=AWS` keeps the first live prompt context inside the
-  AWS documentation records.
+- `ApprovedSourceProviders=AWS,Anthropic,OpenAI,Stripe` allows the live prompt
+  context to use only the reviewed source records for those four providers.
+  This is an evidence allowlist, not permission to call those providers.
 - `DynamoDbPrefixListId` must be the AWS-managed DynamoDB prefix-list ID for
   the deployment region when the durable budget ledger is enabled. This keeps
   the ledger route private without allowing general HTTPS egress.

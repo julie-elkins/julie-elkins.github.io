@@ -98,7 +98,13 @@ function retrieveSources(query) {
   }
 
   const selectedSources = providers.size
-    ? scoredSources.filter(({ score }) => score === scoredSources[0].score)
+    ? [...providers].flatMap((provider) => {
+        const providerSources = scoredSources.filter(
+          ({ source }) => source.provider === provider,
+        );
+        const highestScore = providerSources[0]?.score ?? 0;
+        return providerSources.filter(({ score }) => score === highestScore);
+      })
     : scoredSources.slice(0, 3);
   return selectedSources.map(({ source }) => source);
 }

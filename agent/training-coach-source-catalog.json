@@ -1,5 +1,5 @@
 {
-  "catalog_version": 1,
+  "catalog_version": 2,
   "status": "reviewed_source_records",
   "body_storage": "none",
   "sources": [
@@ -36,9 +36,9 @@
     {
       "source_id": "anthropic-tool-use",
       "provider": "Anthropic",
-      "title": "Tool use overview",
-      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
-      "locator": "Anthropic documentation · Agents and tools · Tool use",
+      "title": "Tool use with Claude",
+      "url": "https://docs.anthropic.com/en/docs/tool-use",
+      "locator": "Claude Platform Docs · Tool use with Claude",
       "keywords": ["anthropic", "claude", "tool", "tools", "agent", "schema", "permission"],
       "evidence_summary": "Tool-using systems need explicit tool definitions and a controlled interaction pattern so the application can inspect and execute requested tool calls.",
       "does_not_support": "Tool use documentation does not authorize arbitrary tools or prove that a particular workflow is safe."
@@ -46,9 +46,9 @@
     {
       "source_id": "anthropic-eval-tool",
       "provider": "Anthropic",
-      "title": "Evaluation tool",
-      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool",
-      "locator": "Anthropic documentation · Test and evaluate · Evaluation tool",
+      "title": "Define success criteria and build evaluations",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/develop-tests",
+      "locator": "Claude Platform Docs · Define success criteria and build evaluations",
       "keywords": ["anthropic", "claude", "eval", "evaluation", "test", "grader", "dataset"],
       "evidence_summary": "Evaluation work is stronger when test cases, graders, and observed results are explicit enough to inspect and compare.",
       "does_not_support": "A passing evaluation result does not establish universal model quality or remove the need for review."
@@ -56,12 +56,12 @@
     {
       "source_id": "openai-evals",
       "provider": "OpenAI",
-      "title": "Evals guide",
+      "title": "Migrate from OpenAI Evals",
       "url": "https://developers.openai.com/api/docs/guides/evals",
-      "locator": "OpenAI API documentation · Evals",
+      "locator": "OpenAI Developers · Migrate from OpenAI Evals",
       "keywords": ["openai", "eval", "evaluation", "grader", "test", "dataset", "criteria"],
-      "evidence_summary": "Evals should make criteria, test data, graders, and result interpretation explicit so teams can investigate failure patterns rather than rely on one score.",
-      "does_not_support": "A benchmark score alone does not prove production readiness or evaluator validity."
+      "evidence_summary": "OpenAI's current guidance says the Evals API and dashboard have shut down and recommends recreating evaluations with explicit cases, graders, prompts, model settings, and individual-result inspection.",
+      "does_not_support": "Migration guidance does not prove production readiness, evaluator validity, or that a replacement evaluation tool is equivalent to the retired service."
     },
     {
       "source_id": "openai-safety-best-practices",

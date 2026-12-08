@@ -17,6 +17,18 @@ test("live source context can be narrowed to AWS records", () => {
   assert.ok(awsSources.every((source) => source.provider === "AWS"));
 });
 
+test("live source context can use the reviewed multi-provider allowlist", () => {
+  const sources = sourceContextFor(
+    "What should a useful OpenAI eval make visible?",
+    ["AWS", "Anthropic", "OpenAI", "Stripe"],
+  );
+
+  assert.ok(sources.some((source) => source.source_id === "openai-evals"));
+  assert.ok(sources.every((source) =>
+    ["AWS", "Anthropic", "OpenAI", "Stripe"].includes(source.provider),
+  ));
+});
+
 function providerText(value) {
   return JSON.stringify(value);
 }
