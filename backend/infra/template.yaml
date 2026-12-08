@@ -261,6 +261,27 @@ Resources:
         - Key: Name
           Value: !Sub ${ProjectName}-bedrock-runtime
 
+  DynamoDbGatewayEndpoint:
+    Condition: HasBudgetLedger
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action:
+              - dynamodb:UpdateItem
+            Resource: !GetAtt BudgetLedger.Arn
+      RouteTableIds:
+        - !Ref PrivateRouteTable
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.dynamodb
+      VpcEndpointType: Gateway
+      VpcId: !Ref CoachVpc
+      Tags:
+        - Key: Name
+          Value: !Sub ${ProjectName}-dynamodb
+
   CoachUserPool:
     Type: AWS::Cognito::UserPool
     Properties:

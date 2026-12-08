@@ -15,6 +15,7 @@ The CloudFormation template describes:
 
 - a dedicated VPC with two private subnets and no NAT gateway;
 - a Bedrock runtime interface endpoint;
+- a conditional DynamoDB gateway endpoint for the metadata-only budget ledger;
 - a Lambda function running the offline coach by default, with a separately
   gated Bedrock path;
 - an API Gateway HTTP API with exact-origin CORS;
@@ -34,6 +35,9 @@ add a VPN if the reviewer group requires network-level isolation.
   the exact Bedrock invocation policy.
 - The Lambda security group permits HTTPS only to the Bedrock endpoint and
   DNS queries only to the VPC resolver at `10.42.0.2`.
+- The budget ledger uses a DynamoDB gateway endpoint on the private route table,
+  so reservation metadata stays on the AWS network without requiring a NAT
+  gateway or public egress.
 - The Bedrock endpoint policy permits only the Lambda role to invoke the
   selected inference-profile and destination foundation-model ARNs.
 - No Bedrock model-invocation permission is granted by the default
