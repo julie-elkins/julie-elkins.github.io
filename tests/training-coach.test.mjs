@@ -25,7 +25,7 @@ test("training coach is public, offline, and not live-model authorized", () => {
 
 test("source catalog contains only reviewed official source records", () => {
   assert.equal(sourceCatalog.body_storage, "none");
-  assert.equal(sourceCatalog.sources.length, 8);
+  assert.equal(sourceCatalog.sources.length, 10);
   assert.ok(
     sourceCatalog.sources.every((source) => {
       const url = new URL(source.url);
@@ -82,11 +82,11 @@ test("unsupported and unsafe questions refuse without citations", () => {
 
 test("synthetic evaluation suite passes its expected route and review checks", () => {
   const results = runTrainingCoachEvaluation();
-  assert.equal(results.length, 12);
+  assert.equal(results.length, 13);
   assert.ok(results.every((result) => result.passed), JSON.stringify(results));
 });
 
-test("coach page has no browser provider or persistence path", async () => {
+test("coach page uses only the bounded public backend", async () => {
   const page = await readFile(
     path.join(root, "agent", "training-coach.html"),
     "utf8",
@@ -97,8 +97,31 @@ test("coach page has no browser provider or persistence path", async () => {
   );
 
   assert.match(page, /AI Training Coach Prototype/);
-  assert.match(page, /official AWS, Anthropic, OpenAI, and Stripe/);
+  assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
+  assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
   assert.match(page, /Short C\+\+ debugging lab/);
-  assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/);
+  assert.match(script, /fetch\s*\(/);
+  assert.doesNotMatch(
+    script,
+    /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|localStorage|sessionStorage|XMLHttpRequest/,
+  );
+});
+
+test("portfolio exposes the agent build guide and its claim boundary", async () => {
+  const guide = await readFile(
+    path.join(root, "agent", "building-an-ai-agent.html"),
+    "utf8",
+  );
+  const coach = await readFile(
+    path.join(root, "agent", "training-coach.html"),
+    "utf8",
+  );
+  const home = await readFile(path.join(root, "index.html"), "utf8");
+
+  assert.match(guide, /Build the boundary before the agent/);
+  assert.match(guide, /human approval remains\s+separate/i);
+  assert.match(guide, /agent-systems-design-guide\/blob\/main\/BUILDING_AN_AI_AGENT\.md/);
+  assert.match(coach, /building-an-ai-agent\.html/);
+  assert.match(home, /building-an-ai-agent\.html/);
 });
