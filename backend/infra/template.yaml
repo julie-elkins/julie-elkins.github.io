@@ -173,6 +173,24 @@ Resources:
       ToPort: 443
       DestinationSecurityGroupId: !Ref BedrockEndpointSecurityGroup
 
+  CoachLambdaToVpcDnsUdpEgress:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref CoachLambdaSecurityGroup
+      IpProtocol: udp
+      FromPort: 53
+      ToPort: 53
+      CidrIp: 10.42.0.2/32
+
+  CoachLambdaToVpcDnsTcpEgress:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref CoachLambdaSecurityGroup
+      IpProtocol: tcp
+      FromPort: 53
+      ToPort: 53
+      CidrIp: 10.42.0.2/32
+
   BedrockFromCoachIngress:
     Type: AWS::EC2::SecurityGroupIngress
     Properties:
