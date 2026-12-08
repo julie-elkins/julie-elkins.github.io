@@ -111,6 +111,8 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /training-coach-mark\.svg/);
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
+  assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
+  assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
