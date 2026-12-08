@@ -181,7 +181,7 @@ Resources:
   CoachLambdaSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Lambda egress only to private Bedrock, DynamoDB, and VPC DNS paths.
+      GroupDescription: Lambda egress only to the Bedrock interface endpoint.
       VpcId: !Ref CoachVpc
       SecurityGroupEgress: []
       Tags:
