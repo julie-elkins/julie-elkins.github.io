@@ -1,20 +1,28 @@
-const REQUIRED_PROVIDER = "anthropic";
+const SUPPORTED_PROVIDERS = new Set(["anthropic", "bedrock"]);
 
 export function evaluateLiveTrialConfig(config) {
   const issues = [];
+  const isBedrock = config.provider === "bedrock";
   const checks = {
     mode_live: config.mode === "live",
     owner_authorization: config.liveTrialAuthorized === true,
-    supported_provider: config.provider === REQUIRED_PROVIDER,
+    supported_provider: SUPPORTED_PROVIDERS.has(config.provider),
     model_configured: Boolean(config.model),
-    api_key_configured: Boolean(config.apiKey),
-    access_token_configured: Boolean(config.accessToken),
+    api_key_configured: isBedrock ? true : Boolean(config.apiKey),
+    bedrock_iam_authorized: isBedrock
+      ? config.bedrockIamAuthorized === true
+      : true,
+    access_boundary_configured:
+      config.authMode === "gateway_jwt" || Boolean(config.accessToken),
     budget_configured:
       Number.isInteger(config.monthlyBudgetCents) &&
       config.monthlyBudgetCents > 0 &&
       Number.isInteger(config.requestReserveCents) &&
       config.requestReserveCents > 0 &&
       config.requestReserveCents <= config.monthlyBudgetCents,
+    durable_budget_ledger_configured: isBedrock
+      ? Boolean(config.budgetLedgerTableName)
+      : true,
     rate_limit_configured:
       Number.isInteger(config.requestsPerMinute) &&
       config.requestsPerMinute > 0 &&
@@ -31,8 +39,16 @@ export function evaluateLiveTrialConfig(config) {
   if (!checks.supported_provider) issues.push("unsupported_provider");
   if (!checks.model_configured) issues.push("provider_model_missing");
   if (!checks.api_key_configured) issues.push("provider_api_key_missing");
-  if (!checks.access_token_configured) issues.push("private_access_token_missing");
+  if (!checks.bedrock_iam_authorized) {
+    issues.push("bedrock_iam_authorization_missing");
+  }
+  if (!checks.access_boundary_configured) {
+    issues.push("private_auth_boundary_missing");
+  }
   if (!checks.budget_configured) issues.push("budget_not_bounded");
+  if (!checks.durable_budget_ledger_configured) {
+    issues.push("durable_budget_ledger_missing");
+  }
   if (!checks.rate_limit_configured) issues.push("rate_limit_not_bounded");
   if (!checks.timeout_configured) issues.push("provider_timeout_not_bounded");
   if (!checks.kill_switch_disabled) issues.push("kill_switch_enabled");

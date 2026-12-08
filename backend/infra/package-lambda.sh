@@ -19,5 +19,6 @@ cp "$repo_root/agent/training-coach-boundary.json" "$staging_dir/agent/"
 cp "$repo_root/agent/training-coach-evals.json" "$staging_dir/agent/"
 cp "$repo_root/agent/training-coach-source-catalog.json" "$staging_dir/agent/"
 
+(cd "$staging_dir" && npm install --omit=dev --ignore-scripts --no-package-lock)
 mkdir -p "$(dirname "$output_path")"
-(cd "$staging_dir" && zip -qr "$output_path" package.json backend agent)
+(cd "$staging_dir" && zip -qr "$output_path" package.json node_modules backend agent)

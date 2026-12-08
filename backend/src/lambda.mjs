@@ -24,6 +24,9 @@ function requestFromEvent(event) {
   request.socket = {
     remoteAddress: http.sourceIp ?? "unknown",
   };
+  request.gatewayAuthorized = Boolean(
+    event.requestContext?.authorizer?.jwt?.claims?.sub,
+  );
 
   return request;
 }

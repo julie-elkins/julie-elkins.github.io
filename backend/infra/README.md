@@ -32,8 +32,9 @@ add a VPN if the reviewer group requires network-level isolation.
 - No Bedrock model-invocation permission is granted yet.
 - No provider key, access token, email address, or user is stored in the
   repository.
-- The template requires a packaged Lambda artifact in S3 at deployment time;
-  this phase does not create or upload that artifact.
+- The template requires a packaged Lambda artifact in S3 at deployment time.
+  The package includes the AWS SDK clients needed for the optional Bedrock and
+  durable-budget paths, but the default parameters keep both paths disabled.
 
 The artifact must preserve the repository-root layout because the backend
 imports the public-safe training-coach records from `agent/`. The handler is
@@ -46,7 +47,17 @@ bash backend/infra/package-lambda.sh /tmp/ai-training-coach.zip
 ```
 
 The package includes a root `package.json` that marks the `.js` source records
-as ES modules. It contains no credentials and no unpublished material.
+as ES modules and pins the direct AWS SDK client versions. It contains no
+credentials and no unpublished material.
+
+The live-trial parameters are deliberately separate from artifact packaging:
+
+- `BackendMode=offline` and `ModelProvider=none` remain the defaults.
+- `LiveTrialAuthorized=false` keeps provider calls disabled.
+- `BudgetLedgerTableName` must name a durable DynamoDB reservation ledger before
+  a Bedrock trial can pass preflight.
+- `BedrockModelId` must be the exact owner-selected model before a live change
+  set is considered.
 
 ## Validation
 

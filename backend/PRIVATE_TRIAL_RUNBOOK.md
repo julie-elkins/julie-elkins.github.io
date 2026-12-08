@@ -27,16 +27,19 @@ These controls must be evidenced before the first provider call:
 
 1. **Private hosting:** use a hosting account and network path selected by the
    owner; the service must not have an unauthenticated public route.
-2. **Secret storage:** inject `ANTHROPIC_API_KEY` and `COACH_ACCESS_TOKEN` from
-   the host's secret store. Never place them in Git, `.env` files, browser
-   code, command history, or logs.
-3. **Authentication:** require the server-to-server bearer token before the
-   backend can call the provider.
+2. **Provider authorization:** for the recommended Bedrock path, grant only
+   `bedrock:InvokeModel` on the exact selected model to the Lambda role. Do not
+   create or request a provider API key. The legacy Anthropic path, if ever
+   selected, requires a server-side secret store and must never place the key
+   in Git, `.env` files, browser code, command history, or logs.
+3. **Authentication:** require the API Gateway JWT boundary in the Lambda
+   adapter before the backend can call the provider. The reviewer token is not
+   a provider credential.
 4. **Transport:** use TLS at the private boundary and do not enable broad
    browser CORS.
-5. **Spend:** configure an authoritative provider/account budget in addition
-   to the local request reservation. The local reservation is a guard, not a
-   billing system.
+5. **Spend:** configure an authoritative account budget in addition to the
+   DynamoDB-backed monthly request reservation. The reservation ledger is a
+   durable guard, not a billing system.
 6. **Rate and input limits:** retain the bounded body, question, rate, active
    key, timeout, and monthly budget settings.
 7. **Kill switch:** verify that setting `COACH_KILL_SWITCH=true` prevents a
@@ -60,9 +63,10 @@ npm run live-preflight
 ```
 
 `live-preflight` makes no network call and prints only boolean checks and stable
-issue codes. It must pass only after the deployment injects the approved model,
-server-side credentials, private access token, explicit owner authorization,
-bounded budget, bounded rate limit, timeout, and disabled kill switch.
+issue codes. For Bedrock it must pass only after the deployment binds the
+approved model, IAM permission, API Gateway JWT boundary, durable budget
+ledger, explicit owner authorization, bounded budget, bounded rate limit,
+timeout, and disabled kill switch.
 
 A passing preflight does not prove that the network is private, the secret store
 is correct, the alarms fire, or the provider's answers are accurate. Those
@@ -72,7 +76,7 @@ require deployment evidence and human review.
 
 1. Bind the deployed artifact to its exact Git revision.
 2. Confirm the static site remains provider-free.
-3. Use only the 16 synthetic claim probes and approved public technical
+3. Use only the synthetic claim probes and approved public technical
    questions.
 4. Keep each output in the private review process; do not publish transcripts.
 5. Review route, citation identity, claim support, refusal, escalation, latency,

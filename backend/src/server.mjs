@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 
 import { readConfig, publicConfig } from "./config.mjs";
+import { createBudgetGuard } from "./budget.mjs";
 import { offlineResponse, sourceContextFor, validateQuestion } from "./policy.mjs";
 import {
   createProviderAdapter,
@@ -40,25 +41,6 @@ class RateLimiter {
   }
 }
 
-class BudgetGuard {
-  constructor(monthlyBudgetCents, requestReserveCents) {
-    this.monthlyBudgetCents = monthlyBudgetCents;
-    this.requestReserveCents = requestReserveCents;
-    this.reservedCents = 0;
-  }
-
-  reserve() {
-    if (
-      this.reservedCents + this.requestReserveCents >
-      this.monthlyBudgetCents
-    ) {
-      return false;
-    }
-    this.reservedCents += this.requestReserveCents;
-    return true;
-  }
-}
-
 function writeJson(response, statusCode, body) {
   const payload = JSON.stringify(body);
   response.writeHead(statusCode, {
@@ -76,6 +58,9 @@ function requestAddress(request) {
 function authorized(request, config) {
   if (config.mode !== "live") {
     return true;
+  }
+  if (config.authMode === "gateway_jwt") {
+    return request.gatewayAuthorized === true;
   }
   if (!config.accessToken) {
     return false;
@@ -120,19 +105,18 @@ function logEvent(logger, event) {
 export function createCoachServer({
   config = readConfig(),
   fetchImpl = globalThis.fetch,
+  bedrockSendImpl,
+  budgetDependencies = {},
   logger = console.log,
 } = {}) {
   const rateLimiter = new RateLimiter(
     config.requestsPerMinute,
     config.maxRateLimitKeys,
   );
-  const budget = new BudgetGuard(
-    config.monthlyBudgetCents,
-    config.requestReserveCents,
-  );
+  const budget = createBudgetGuard(config, budgetDependencies);
   let provider;
   try {
-    provider = createProviderAdapter(config, fetchImpl);
+    provider = createProviderAdapter(config, fetchImpl, { bedrockSendImpl });
   } catch (error) {
     provider = error;
   }
@@ -256,7 +240,7 @@ export function createCoachServer({
       );
       return;
     }
-    if (!budget.reserve()) {
+    if (!(await budget.reserve())) {
       finish(
         429,
         { error: "monthly_budget_exhausted", request_id: requestId },
