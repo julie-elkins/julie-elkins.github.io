@@ -13,14 +13,20 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("training coach is public, offline, and not live-model authorized", () => {
+test("training coach uses a bounded live backend without browser credentials", () => {
   assert.equal(boundary.feature.enabled, true);
-  assert.equal(boundary.runtime.network, "disabled");
-  assert.equal(boundary.runtime.provider, "none");
+  assert.equal(
+    boundary.feature.visibility,
+    "public_bounded_live_with_offline_fallback",
+  );
+  assert.equal(boundary.runtime.network, "public_backend_only");
+  assert.equal(boundary.runtime.provider, "bedrock");
   assert.equal(boundary.runtime.provider_credentials_in_browser, false);
-  assert.equal(boundary.live_model.status, "disabled");
+  assert.equal(boundary.input.sent_to_provider, true);
+  assert.equal(boundary.storage.telemetry, "metadata_only");
+  assert.equal(boundary.live_model.status, "enabled_for_bounded_public_trial");
   assert.equal(boundary.live_model.backend_required, true);
-  assert.equal(boundary.feature.live_model_release_authorized, false);
+  assert.equal(boundary.feature.live_model_release_authorized, true);
 });
 
 test("source catalog contains only reviewed official source records", () => {
@@ -100,6 +106,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
   assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
+  assert.match(page, /Ask the training coach/);
   assert.match(page, /Short C\+\+ debugging lab/);
   assert.match(script, /fetch\s*\(/);
   assert.doesNotMatch(

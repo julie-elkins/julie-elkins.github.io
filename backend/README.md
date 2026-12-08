@@ -2,9 +2,10 @@
 
 This is the server-side boundary for the AI Training Coach. It contains a
 Cognito-protected private reviewer route and an optional bounded public learner
-route. The backend is deliberately offline by default and sends only approved
-source-record summaries to the selected provider; it does not fetch
-documentation at request time.
+route. Local development is deliberately offline by default. The deployed
+public learner route uses a reviewed server-side provider configuration and
+sends only approved source-record summaries to the selected provider; it does
+not fetch documentation at request time.
 
 ## Local dry run
 
@@ -36,9 +37,9 @@ unsupported questions, refusal, citation checks, escalation, and these claim
 probes without contacting a model provider.
 
 The current decision record is
-[`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). It keeps provider connection and
-public release unauthorized until a person reviews the evidence and records a
-bounded next decision.
+[`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). It authorizes only the bounded
+public learner trial; it does not authorize unrestricted public model access,
+automatic release decisions, or production readiness.
 
 The private-trial preparation is documented in
 [`PRIVATE_TRIAL_RUNBOOK.md`](PRIVATE_TRIAL_RUNBOOK.md). The local
@@ -48,10 +49,10 @@ alarm, or rollback evidence.
 
 The AWS deployment boundary is documented in
 [`infra/README.md`](infra/README.md). It describes a dedicated VPC, Lambda,
-API Gateway JWT authorization, Cognito MFA, and a Bedrock interface endpoint,
-with live mode and public learner access still disabled by default. Model
-permission and the public route are enabled only by an explicit reviewed
-change set.
+API Gateway JWT authorization for the private route, Cognito MFA, and a
+Bedrock interface endpoint. The bounded public learner route is enabled only
+by an explicit reviewed change set; the private reviewer route remains
+authenticated.
 
 The public learner release procedure is documented in
 [`PUBLIC_LEARNER_RUNBOOK.md`](PUBLIC_LEARNER_RUNBOOK.md). It keeps public
@@ -80,14 +81,13 @@ table, and authorization flags must come from the
 CloudFormation change set. They must never be placed in the static site,
 browser JavaScript, HTML, Git history, or logs.
 
-The live source scope is AWS documentation records only for this first pilot.
-The broader catalog remains available to offline evaluation and later
-provider-specific trials.
+The live source scope is the approved AWS, Anthropic, OpenAI, and Stripe
+documentation records. The catalog is still fixed at deployment time; the
+backend does not browse arbitrary URLs.
 
-`COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It must
-remain `false` until the human checkpoint, security review, private hosting
-decision, and exact revision decision are recorded. Credentials alone cannot
-enable the provider.
+`COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It is
+enabled only for the reviewed bounded trial configuration. Credentials alone
+cannot enable the provider, and the static portfolio never receives them.
 
 The adapter sends only the question and approved source-record summaries. It
 does not browse arbitrary URLs or send raw source bodies. Provider output is

@@ -22,11 +22,10 @@
         <div class="callout callout-warning">
           <p class="callout-label">Release boundary</p>
           <p>
-            The trial was limited to a named reviewer, an authenticated
-            backend, approved source records, a $10 monthly reservation
-            ceiling, and human review. Public learner traffic uses a separate
-            route, quota, and reservation bucket; neither surface makes
-            automatic release decisions.
+            The bounded trial uses an authenticated reviewer route and a
+            separate public learner route, quota, and reservation bucket. The
+            public bucket is capped at $40 per month inside a $50 account
+            budget. Neither surface makes automatic release decisions.
           </p>
         </div>
 
@@ -161,8 +160,9 @@
             </li>
             <li>
               <strong>Live testing is evidence, not approval.</strong>
-              The smoke matrix demonstrated route and contract behavior. It did
-              not establish production readiness or authorize public release.
+              The smoke matrix demonstrated route and contract behavior for a
+              bounded learner trial. It did not establish production readiness
+              or authorize unrestricted public access.
             </li>
           </ol>
         </section>

@@ -1,4 +1,4 @@
-# Human checkpoint: private live-trial readiness
+# Human checkpoint: bounded public learner trial
 
 This is a metadata-only decision record for the AI Training Coach backend. It
 does not contain prompts, model responses, source bodies, credentials, or
@@ -6,25 +6,27 @@ participant data.
 
 ## Current decision
 
-- Reviewed base revision: `4ee82e4b64e43f31d3082b764dd56b167915c0ee`
-- Candidate revision: `working tree; not yet committed`
-- Scope: `backend/`
-- Decision: `private_provider_trial_planned`
-- Provider connection authorized: `false`
-- Public release authorized: `false`
-- Participant testing authorized: `false`
-- Network mode: `offline`
+- Portfolio template revision: `b6ee250`
+- Lambda artifact revision: `2a2ffce`
+- Deployed change set: `public-learner-2a2ffce-v4`
+- Scope: bounded public learner route and authenticated private reviewer route
+- Decision: `bounded_public_provider_trial_enabled`
+- Provider connection authorized: `true` for the recorded trial configuration
+- Public release authorized: `true` for bounded learner testing only
+- Participant testing authorized: `true` for bounded public learner use
+- Network mode: `public API Gateway -> Lambda -> private Bedrock endpoint`
 - Provider preparation path: Claude through Amazon Bedrock
 - Exact Bedrock inference profile: `us.anthropic.claude-haiku-4-5-20251001-v1:0`
 - Authorized Bedrock resources: the selected inference-profile ARN plus every
   destination foundation-model ARN returned by the AWS profile lookup
-- Live source scope: AWS documentation records only
-- Monthly provider reservation ceiling: `$10`
-- Durable budget ledger: implemented in preparation branch, not deployed for
-  live use
+- Live source scope: approved AWS, Anthropic, OpenAI, and Stripe documentation records
+- Monthly provider reservation ceiling: `$40` public learner bucket
+- Account budget ceiling: `$50`
+- Durable budget ledger: deployed with a separate `public-YYYY-MM` key prefix
 
-The backend remains offline because a passing synthetic evaluation does not
-establish live-model quality or authorize a provider connection.
+The public route is live only inside the bounded trial. The private reviewer
+route remains authenticated, and a passing synthetic evaluation still does not
+establish live-model quality or production readiness.
 
 ## Evidence to review
 
@@ -45,6 +47,11 @@ establish live-model quality or authorize a provider connection.
   API key.
 - The durable budget guard records month-scoped request reservations without
   storing questions, responses, or source bodies.
+- Change set inspection showed four in-place modifications and one route
+  addition, with no removals or replacements.
+- The public smoke request returned a cited live Bedrock response with
+  `human_review=recommended`; the unauthenticated private-route probe returned
+  HTTP 401.
 
 ## Verification record
 
@@ -62,30 +69,30 @@ establish live-model quality or authorize a provider connection.
   source; citation presence alone is not proof.
 - The claim probes are targeted regression controls, not a general semantic
   judge for arbitrary live-model prose.
-- Production hosting, secret storage, TLS, network policy, alarms, durable cost
-  telemetry, distributed rate limiting, and rollback rehearsal.
-- The exact Bedrock model, model access approval, and live deployment
-  configuration.
+- Authoritative provider-usage reconciliation, observed alarm delivery, and
+  rollback rehearsal.
 - Live-model performance, learner usefulness, or accessibility with a provider
   connected.
 
 ## Human decision options
 
-Choose one after reviewing the evidence:
+Choose one after reviewing the bounded-trial evidence:
 
-1. `more_offline_evaluation`
-2. `private_provider_trial`
-3. `no_live_release`
+1. `pause_public_route`
+2. `continue_bounded_public_trial`
+3. `prepare_production_readiness_review`
 
-Choosing `private_provider_trial` is not permission to expose the service
-publicly. It requires a separate owner decision for the exact deployment,
-private hosting, secret storage, spend ceiling, alarms, rollback path, and
-semantic citation review.
+Choosing `continue_bounded_public_trial` is not permission for unrestricted
+public model access. It requires continued spend, rate, source, refusal, and
+human-review controls.
 
 ## Sign-off record
 
 - Reviewer: `Julie Elkins`
-- Review date: `2026-12-07`
-- Selected decision: `private_provider_trial`
-- Required changes: `PRIVATE_TRIAL_RUNBOOK.md` controls and deployment evidence
-- Exact deployment revision, if any: `not_selected`
+- Review date: `2026-12-08`
+- Selected decision: `continue_bounded_public_trial`
+- Required changes: authoritative spend reconciliation, observed alarm
+  delivery, broader live semantic evaluation, and rollback rehearsal before
+  any production-readiness decision
+- Exact deployment revision: template `b6ee250`, artifact `2a2ffce`, change
+  set `public-learner-2a2ffce-v4`
