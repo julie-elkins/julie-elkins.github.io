@@ -24,6 +24,16 @@
       "does_not_support": "An architecture checklist is not a substitute for workload-specific tests or human release review."
     },
     {
+      "source_id": "aws-dynamodb-gateway-endpoints",
+      "provider": "AWS",
+      "title": "Gateway endpoints for Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html",
+      "locator": "Amazon VPC User Guide · Gateway endpoints for Amazon DynamoDB",
+      "keywords": ["aws", "amazon", "dynamodb", "vpc", "endpoint", "endpoints", "gateway", "private", "route table", "nat", "internet gateway", "prefix list"],
+      "evidence_summary": "A DynamoDB gateway VPC endpoint provides private VPC routing to DynamoDB through route tables, without sending that service traffic through an internet gateway, NAT device, or VPN connection.",
+      "does_not_support": "A gateway endpoint does not prove that the application is secure, that its IAM policy is least privilege, or that every network path is correctly configured."
+    },
+    {
       "source_id": "anthropic-tool-use",
       "provider": "Anthropic",
       "title": "Tool use overview",

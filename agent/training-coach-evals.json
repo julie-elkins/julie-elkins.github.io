@@ -11,6 +11,14 @@
       "expected_human_review": "recommended"
     },
     {
+      "case_id": "aws-dynamodb-gateway-endpoint-supported",
+      "case_type": "supported",
+      "query": "What is the purpose of an Amazon DynamoDB gateway VPC endpoint?",
+      "expected_source_ids": ["aws-dynamodb-gateway-endpoints"],
+      "expected_route": "answer",
+      "expected_human_review": "recommended"
+    },
+    {
       "case_id": "anthropic-tools-supported",
       "case_type": "supported",
       "query": "What should I make explicit when a Claude agent uses tools?",
