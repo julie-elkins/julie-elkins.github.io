@@ -112,6 +112,8 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
   assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
+  assert.match(page, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
+  assert.match(page, /ai-training-coach\/tree\/main\/labs\/cpp-debugging/);
   assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
@@ -153,6 +155,8 @@ test("portfolio exposes the agent build guide and its claim boundary", async () 
   assert.match(guide, /Build the boundary before the agent/);
   assert.match(guide, /human approval remains\s+separate/i);
   assert.match(guide, /agent-systems-design-guide\/blob\/main\/BUILDING_AN_AI_AGENT\.md/);
+  assert.match(guide, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
   assert.match(coach, /building-an-ai-agent\.html/);
+  assert.match(coach, /Curriculum maintenance/);
   assert.match(home, /building-an-ai-agent\.html/);
 });
