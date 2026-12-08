@@ -38,6 +38,13 @@ const MISCONCEPTION_GUIDANCE = {
     "Idempotency helps recognize a retry as the same request in supported flows. It does not validate business intent or make every downstream side effect safe.",
 };
 
+const PROVIDER_ANCHORS = [
+  { provider: "AWS", terms: ["amazon", "aws", "bedrock"] },
+  { provider: "Anthropic", terms: ["anthropic", "claude"] },
+  { provider: "OpenAI", terms: ["openai"] },
+  { provider: "Stripe", terms: ["stripe"] },
+];
+
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -55,9 +62,20 @@ function sourceById(sourceId) {
   return sourceCatalog.sources.find((source) => source.source_id === sourceId);
 }
 
+function anchoredProviders(query) {
+  const queryTokens = tokens(query);
+  return new Set(
+    PROVIDER_ANCHORS
+      .filter(({ terms }) => terms.some((term) => queryTokens.has(term)))
+      .map(({ provider }) => provider),
+  );
+}
+
 function retrieveSources(query) {
   const queryTokens = tokens(query);
-  return sourceCatalog.sources
+  const providers = anchoredProviders(query);
+  const scoredSources = sourceCatalog.sources
+    .filter((source) => !providers.size || providers.has(source.provider))
     .map((source) => {
       const sourceTokens = tokens(
         `${source.provider} ${source.title} ${source.keywords.join(" ")}`,
@@ -73,9 +91,16 @@ function retrieveSources(query) {
       (left, right) =>
         right.score - left.score ||
         left.source.source_id.localeCompare(right.source.source_id),
-    )
-    .slice(0, 3)
-    .map(({ source }) => source);
+    );
+
+  if (!scoredSources.length) {
+    return [];
+  }
+
+  const selectedSources = providers.size
+    ? scoredSources.filter(({ score }) => score === scoredSources[0].score)
+    : scoredSources.slice(0, 3);
+  return selectedSources.map(({ source }) => source);
 }
 
 function hasAny(text, terms) {
@@ -308,9 +333,13 @@ export function runTrainingCoachEvaluation() {
   return evaluationPack.cases.map((testCase) => {
     const response = evaluateTrainingCoach(testCase.query);
     const actualSourceIds = response.citations.map((citation) => citation.source_id);
-    const sourcesMatch = testCase.expected_source_ids.every((sourceId) =>
-      actualSourceIds.includes(sourceId),
-    );
+    const expectedSourceIds = [...testCase.expected_source_ids].sort();
+    const actualSourceIdsSorted = [...actualSourceIds].sort();
+    const sourcesMatch =
+      expectedSourceIds.length === actualSourceIdsSorted.length &&
+      expectedSourceIds.every(
+        (sourceId, index) => sourceId === actualSourceIdsSorted[index],
+      );
     const passed =
       response.route === testCase.expected_route &&
       response.human_review.status === testCase.expected_human_review &&
