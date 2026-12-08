@@ -78,7 +78,10 @@ function retrieveSources(query) {
     .filter((source) => !providers.size || providers.has(source.provider))
     .map((source) => {
       const sourceTokens = tokens(
-        `${source.provider} ${source.title} ${source.keywords.join(" ")}`,
+        `${source.provider} ${
+          source.retrieval_terms?.join(" ") ??
+          `${source.title} ${source.keywords.join(" ")}`
+        }`,
       );
       const score = [...queryTokens].reduce(
         (total, token) => total + (sourceTokens.has(token) ? 1 : 0),
@@ -213,7 +216,7 @@ function fallbackSourcesFor(classification) {
     ];
   }
   if (classification.guidance === MISCONCEPTION_GUIDANCE.retrieval) {
-    return [sourceById("aws-bedrock-guardrails"), sourceById("openai-evals")];
+    return [sourceById("aws-bedrock-rag-evaluation")];
   }
   if (classification.guidance === MISCONCEPTION_GUIDANCE.citation) {
     return [sourceById("openai-evals")];

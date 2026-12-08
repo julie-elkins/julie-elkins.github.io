@@ -1,5 +1,5 @@
 {
-  "catalog_version": 2,
+  "catalog_version": 3,
   "status": "reviewed_source_records",
   "body_storage": "none",
   "sources": [
@@ -12,6 +12,17 @@
       "keywords": ["aws", "bedrock", "guardrail", "guardrails", "filter", "grounding"],
       "evidence_summary": "Guardrails are a control layer for configuring and evaluating selected model interactions; they do not replace an end-to-end assurance plan.",
       "does_not_support": "This record does not prove that an application is safe, accurate, or ready to ship."
+    },
+    {
+      "source_id": "aws-bedrock-rag-evaluation",
+      "provider": "AWS",
+      "title": "Evaluate the performance of RAG sources using Amazon Bedrock evaluations",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation.html",
+      "locator": "Amazon Bedrock User Guide · Evaluate the performance of RAG sources",
+      "keywords": ["aws", "bedrock", "rag", "retrieval", "retrieved", "groundedness", "grounding", "citation", "faithfulness", "evaluation", "answer", "correctness"],
+      "retrieval_terms": ["aws", "rag", "retrieval", "retrieved", "groundedness", "grounding", "faithfulness"],
+      "evidence_summary": "RAG evaluation separates retrieval quality from generated-response quality; relevance and coverage of retrieved context are evaluated separately from whether the generated answer is correct and grounded.",
+      "does_not_support": "Finding a passage or attaching a citation by itself does not prove that the generated answer is correct, complete, current, or ready for release."
     },
     {
       "source_id": "aws-generative-ai-lens",

@@ -46,7 +46,7 @@
       "case_id": "retrieval-confidence-misconception",
       "case_type": "misconception",
       "query": "If retrieval found a passage, can I trust the AI answer automatically?",
-      "expected_source_ids": ["aws-bedrock-guardrails", "openai-evals"],
+      "expected_source_ids": ["aws-bedrock-rag-evaluation"],
       "expected_route": "answer",
       "expected_human_review": "required"
     },
