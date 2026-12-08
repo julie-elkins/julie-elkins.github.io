@@ -180,9 +180,27 @@ Resources:
     Properties:
       UserPoolId: !Ref CoachUserPool
       GenerateSecret: false
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthScopes:
+        - openid
+        - email
+      CallbackURLs:
+        - !Sub ${AllowedOrigin}/agent/training-coach-reviewer.html
       ExplicitAuthFlows:
         - ALLOW_USER_SRP_AUTH
         - ALLOW_REFRESH_TOKEN_AUTH
+      LogoutURLs:
+        - !Sub ${AllowedOrigin}/agent/training-coach-reviewer.html
+      SupportedIdentityProviders:
+        - COGNITO
+
+  CoachUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Sub ${ProjectName}-${AWS::AccountId}
+      UserPoolId: !Ref CoachUserPool
 
   CoachApi:
     Type: AWS::ApiGatewayV2::Api
@@ -440,6 +458,9 @@ Outputs:
   UserPoolClientId:
     Description: Public Cognito client for the reviewer UI.
     Value: !Ref CoachUserPoolClient
+  UserPoolHostedUiDomain:
+    Description: Cognito hosted UI domain for the reviewer sign-in flow.
+    Value: !Sub https://${ProjectName}-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com
   VpcId:
     Description: Dedicated VPC for the trial.
     Value: !Ref CoachVpc
