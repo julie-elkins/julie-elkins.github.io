@@ -14,6 +14,12 @@ function config(overrides = {}) {
     bedrockIamAuthorized: false,
     bedrockAuthorizedResourceArns: [],
     budgetLedgerTableName: "",
+    publicLearnerEnabled: false,
+    publicBudgetLedgerTableName: "",
+    publicMonthlyBudgetCents: 500,
+    publicRequestReserveCents: 25,
+    publicRequestsPerMinute: 2,
+    publicMaxRateLimitKeys: 5000,
     approvedSourceProviders: ["AWS"],
     liveTrialAuthorized: false,
     killSwitch: false,
@@ -129,4 +135,26 @@ test("preflight blocks Bedrock without durable IAM and budget controls", () => {
   assert.ok(result.issues.includes("bedrock_iam_authorization_missing"));
   assert.ok(result.issues.includes("bedrock_authorized_resources_missing"));
   assert.ok(result.issues.includes("durable_budget_ledger_missing"));
+});
+
+test("preflight requires durable controls before enabling public learner access", () => {
+  const result = evaluateLiveTrialConfig(
+    config({
+      mode: "live",
+      provider: "bedrock",
+      model: "approved-bedrock-model",
+      authMode: "gateway_jwt",
+      bedrockIamAuthorized: true,
+      bedrockAuthorizedResourceArns: [
+        "arn:aws:bedrock:us-east-2::foundation-model/approved-bedrock-model",
+      ],
+      budgetLedgerTableName: "ai-training-coach-budget",
+      publicLearnerEnabled: true,
+      publicBudgetLedgerTableName: "",
+      liveTrialAuthorized: true,
+    }),
+  );
+
+  assert.equal(result.ready, false);
+  assert.ok(result.issues.includes("public_durable_budget_ledger_missing"));
 });

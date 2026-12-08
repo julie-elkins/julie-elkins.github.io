@@ -8,25 +8,41 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" class="section" data-training-coach>
+    <main
+      id="main"
+      class="section"
+      data-training-coach
+      data-training-coach-live-endpoint="https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach"
+    >
       <div class="shell">
-        <p class="eyebrow">AI Training Coach Prototype · offline</p>
+        <p class="eyebrow">AI Training Coach · public learner mode</p>
         <h1>Learn from evidence, not confident guesses</h1>
         <p class="coach-lede">
-          Ask a short technical question. This prototype retrieves reviewed
-          source records from official AWS, Anthropic, OpenAI, and Stripe
-          documentation, requires a citation, and stops when the evidence is
-          insufficient.
+          Ask a short technical question while working through Julie's public
+          courses, labs, design guides, and evaluation work. This prototype
+          uses reviewed source records from official AWS, Anthropic, OpenAI, and
+          Stripe documentation, requires a citation, and stops when the
+          evidence is insufficient.
         </p>
 
         <div class="callout callout-warning">
           <p class="callout-label">Important boundary</p>
           <p>
-            This is a deterministic browser prototype, not a live model. It
-            does not fetch documentation, call a provider, store questions, or
-            execute code. A live model-backed version requires a secured
-            server-side backend with rate limits, spend limits, timeout and
-            kill-switch controls, telemetry, rollback, and human approval.
+            The public learner route is bounded and rate-limited. It uses a
+            secured server-side backend for live model calls, keeps provider
+            credentials off this page, applies a monthly spend cutoff, and
+            falls back to the deterministic offline coach when the live route
+            is unavailable. It does not execute code or take external actions.
+          </p>
+        </div>
+
+        <div class="coach-learning-links" aria-label="Learner resources">
+          <p class="eyebrow">Use it with the learning path</p>
+          <p>
+            Start with the <a href="../learn.html">Learner Hub</a>, then use
+            the <a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">LLM &amp; Agent Evaluation Lab</a>
+            and the coach to practice turning evidence into a defendable
+            technical decision.
           </p>
         </div>
 

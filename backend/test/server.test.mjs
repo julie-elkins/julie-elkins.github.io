@@ -27,6 +27,7 @@ function config(overrides = {}) {
     apiKey: "",
     accessToken: "",
     liveTrialAuthorized: false,
+    publicLearnerEnabled: false,
     killSwitch: false,
     maxBodyBytes: 4096,
     maxQuestionCharacters: 280,
@@ -34,6 +35,11 @@ function config(overrides = {}) {
     maxRateLimitKeys: 1000,
     monthlyBudgetCents: 100,
     requestReserveCents: 25,
+    publicBudgetLedgerTableName: "",
+    publicMonthlyBudgetCents: 100,
+    publicRequestReserveCents: 25,
+    publicRequestsPerMinute: 10,
+    publicMaxRateLimitKeys: 1000,
     providerTimeoutMs: 100,
     ...overrides,
   };
@@ -41,6 +47,17 @@ function config(overrides = {}) {
 
 async function post(baseUrl, body, headers = {}) {
   return fetch(`${baseUrl}/v1/training-coach`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...headers,
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function postPath(baseUrl, path, body, headers = {}) {
+  return fetch(`${baseUrl}${path}`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -61,6 +78,7 @@ test("health exposes bounded public configuration", async () => {
       live_trial_authorized: false,
       kill_switch: false,
       provider_credentials_configured: false,
+      public_learner_enabled: false,
     });
   });
 });
@@ -146,6 +164,68 @@ test("rate limit blocks after the configured number of requests", async () => {
       const second = await post(baseUrl, { question: "What is an eval?" });
       assert.equal(first.status, 200);
       assert.equal(second.status, 429);
+    },
+  );
+});
+
+test("public learner route is disabled by default", async () => {
+  await withServer({ config: config(), logger: () => {} }, async (baseUrl) => {
+    const response = await postPath(baseUrl, "/v1/public-training-coach", {
+      question: "What should a useful OpenAI eval make visible?",
+    });
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).error, "not_found");
+  });
+});
+
+test("public learner route uses its own bounded audience and budget", async () => {
+  let calls = 0;
+  await withServer(
+    {
+      config: config({
+        mode: "live",
+        provider: "anthropic",
+        model: "test-model",
+        apiKey: "test-key",
+        liveTrialAuthorized: true,
+        publicLearnerEnabled: true,
+        monthlyBudgetCents: 25,
+        requestReserveCents: 25,
+        publicMonthlyBudgetCents: 25,
+        publicRequestReserveCents: 25,
+      }),
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response(
+          JSON.stringify({
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify({
+                  route: "answer",
+                  answer: "A bounded learner answer.",
+                  citation_source_ids: ["openai-evals"],
+                  human_review: "recommended",
+                }),
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      },
+      logger: () => {},
+    },
+    async (baseUrl) => {
+      const first = await postPath(baseUrl, "/v1/public-training-coach", {
+        question: "What should a useful OpenAI eval make visible?",
+      });
+      const second = await postPath(baseUrl, "/v1/public-training-coach", {
+        question: "What should a useful OpenAI eval make visible?",
+      });
+      assert.equal(first.status, 200);
+      assert.equal(second.status, 429);
+      assert.equal(calls, 1);
+      assert.equal((await first.json()).execution.audience, "public_learner");
     },
   );
 });

@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  No-credential infrastructure skeleton for the private AI Training Coach
-  trial. The template keeps the provider disabled and does not grant Bedrock
-  invocation permission until a model and live-trial decision are recorded.
+  Infrastructure for the AI Training Coach private reviewer and bounded public
+  learner routes. The template keeps the provider disabled and does not grant
+  Bedrock invocation permission until the exact live configuration is recorded.
 
 Parameters:
   ProjectName:
@@ -42,6 +42,33 @@ Parameters:
     Default: 50
     MinValue: 1
     Description: Conservative per-request reservation in cents.
+  PublicLearnerEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "false"
+      - "true"
+    Description: Create the unauthenticated bounded learner route only when explicitly enabled.
+  PublicMonthlyBudgetCents:
+    Type: Number
+    Default: 4000
+    MinValue: 1
+    Description: Public learner application-level reservation ceiling in cents; leave account-budget headroom.
+  PublicRequestReserveCents:
+    Type: Number
+    Default: 25
+    MinValue: 1
+    Description: Conservative public learner reservation per request in cents.
+  PublicRequestsPerMinute:
+    Type: Number
+    Default: 2
+    MinValue: 1
+    Description: Per-source-address public learner request limit enforced by the Lambda boundary.
+  PublicMaxRateLimitKeys:
+    Type: Number
+    Default: 5000
+    MinValue: 1
+    Description: Maximum active public source-address buckets held by one Lambda execution environment.
   AlarmEmail:
     Type: String
     Default: NONE
@@ -122,6 +149,7 @@ Conditions:
   EnableBudgetLedgerPolicy: !And
     - !Equals [!Ref LiveTrialAuthorized, "true"]
     - !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
+  EnablePublicLearner: !Equals [!Ref PublicLearnerEnabled, "true"]
 
 Resources:
   CoachVpc:
@@ -505,7 +533,9 @@ Resources:
           COACH_AUTH_MODE: !Ref AuthMode
           COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
           COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
+          COACH_PUBLIC_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
           COACH_LIVE_TRIAL_AUTHORIZED: !Ref LiveTrialAuthorized
+          COACH_PUBLIC_LEARNER_ENABLED: !Ref PublicLearnerEnabled
           COACH_APPROVED_SOURCE_PROVIDERS: !Join [",", !Ref ApprovedSourceProviders]
           COACH_KILL_SWITCH: "false"
           COACH_MAX_BODY_BYTES: "4096"
@@ -514,6 +544,10 @@ Resources:
           COACH_MAX_RATE_LIMIT_KEYS: "1000"
           COACH_MONTHLY_BUDGET_CENTS: !Ref MonthlyBudgetCents
           COACH_REQUEST_RESERVE_CENTS: !Ref RequestReserveCents
+          COACH_PUBLIC_REQUESTS_PER_MINUTE: !Ref PublicRequestsPerMinute
+          COACH_PUBLIC_MAX_RATE_LIMIT_KEYS: !Ref PublicMaxRateLimitKeys
+          COACH_PUBLIC_MONTHLY_BUDGET_CENTS: !Ref PublicMonthlyBudgetCents
+          COACH_PUBLIC_REQUEST_RESERVE_CENTS: !Ref PublicRequestReserveCents
           COACH_PROVIDER_TIMEOUT_MS: "8000"
           COACH_PROVIDER_CONNECTION_TIMEOUT_MS: "3000"
           COACH_NETWORK_DIAGNOSTIC_ENABLED: !Ref NetworkDiagnosticEnabled
@@ -558,6 +592,15 @@ Resources:
       AuthorizerId: !Ref CoachApiAuthorizer
       Target: !Sub integrations/${CoachIntegration}
 
+  PublicCoachQuestionRoute:
+    Condition: EnablePublicLearner
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref CoachApi
+      RouteKey: POST /v1/public-training-coach
+      AuthorizationType: NONE
+      Target: !Sub integrations/${CoachIntegration}
+
   CoachApiLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
@@ -580,6 +623,10 @@ Resources:
       DefaultRouteSettings:
         ThrottlingBurstLimit: 5
         ThrottlingRateLimit: 1
+      RouteSettings:
+        "POST /v1/public-training-coach":
+          ThrottlingBurstLimit: 2
+          ThrottlingRateLimit: 0.2
 
   AlarmTopic:
     Condition: HasAlarmEmail
@@ -652,8 +699,12 @@ Resources:
 
 Outputs:
   ApiEndpoint:
-    Description: Authenticated API endpoint; no route is unauthenticated.
+    Description: API endpoint for the private reviewer and optional bounded public learner route.
     Value: !GetAtt CoachApi.ApiEndpoint
+  PublicLearnerEndpoint:
+    Condition: EnablePublicLearner
+    Description: Bounded public learner route; no reviewer credentials are accepted here.
+    Value: !Sub ${CoachApi.ApiEndpoint}/v1/public-training-coach
   UserPoolId:
     Description: Cognito user pool for named reviewers.
     Value: !Ref CoachUserPool

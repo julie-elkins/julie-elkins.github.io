@@ -1,9 +1,10 @@
 # AI Training Coach backend boundary
 
-This is the server-side boundary for a private model-backed training coach.
-The static portfolio remains provider-free. The backend is deliberately
-offline by default and sends only approved source-record summaries to the
-selected provider; it does not fetch documentation at request time.
+This is the server-side boundary for the AI Training Coach. It contains a
+Cognito-protected private reviewer route and an optional bounded public learner
+route. The backend is deliberately offline by default and sends only approved
+source-record summaries to the selected provider; it does not fetch
+documentation at request time.
 
 ## Local dry run
 
@@ -48,8 +49,13 @@ alarm, or rollback evidence.
 The AWS deployment boundary is documented in
 [`infra/README.md`](infra/README.md). It describes a dedicated VPC, Lambda,
 API Gateway JWT authorization, Cognito MFA, and a Bedrock interface endpoint,
-with live mode still disabled by default and model permission enabled only by
-an explicit private-trial change set.
+with live mode and public learner access still disabled by default. Model
+permission and the public route are enabled only by an explicit reviewed
+change set.
+
+The public learner release procedure is documented in
+[`PUBLIC_LEARNER_RUNBOOK.md`](PUBLIC_LEARNER_RUNBOOK.md). It keeps public
+traffic on a separate route and budget bucket from the private reviewer.
 
 ## Explicit live-trial configuration
 

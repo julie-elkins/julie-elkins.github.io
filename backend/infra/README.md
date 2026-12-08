@@ -1,8 +1,9 @@
 # AWS serverless deployment skeleton
 
-This directory contains infrastructure code for the private trial. It is not
-a deployment instruction by itself and it does not authorize live model calls;
-the authorization is granted only by the reviewed CloudFormation change set.
+This directory contains infrastructure code for the private reviewer and
+optional public learner route. It is not a deployment instruction by itself
+and it does not authorize live model calls or public access; those decisions
+are granted only by the reviewed CloudFormation change set.
 
 `artifacts.yaml` is a separate, encrypted, versioned bucket stack used only
 to hold the packaged Lambda artifact. It is intentionally separate from the
@@ -18,14 +19,17 @@ The CloudFormation template describes:
 - a conditional DynamoDB gateway endpoint for the metadata-only budget ledger;
 - a Lambda function running the offline coach by default, with a separately
   gated Bedrock path;
-- an API Gateway HTTP API with exact-origin CORS;
+- an API Gateway HTTP API with exact-origin CORS and a conditional public
+  learner route;
 - a Cognito user pool with software-token MFA for named reviewers;
 - metadata-only log groups with 14-day retention;
 - disabled-by-default alarms and optional budget/email parameters.
 
-The API routes require a Cognito JWT. There is no unauthenticated route.
-That is private by authentication, not a network-private API; a later phase may
-add a VPN if the reviewer group requires network-level isolation.
+The private reviewer routes require a Cognito JWT. The public learner route is
+absent unless `PublicLearnerEnabled=true`; when enabled, it has no reviewer
+authentication and is bounded by API Gateway throttling, Lambda source-address
+limits, and a separate durable budget key prefix. That is public by
+authentication, not a network-private API.
 
 ## Deliberate safety boundaries
 
@@ -48,6 +52,8 @@ add a VPN if the reviewer group requires network-level isolation.
   the private TLS handshake, then reports metadata-only results.
 - No provider key, access token, email address, or user is stored in the
   repository.
+- The public learner route accepts only a bounded question and cannot invoke
+  tools, upload files, fetch arbitrary URLs, or take external actions.
 - The template requires a packaged Lambda artifact in S3 at deployment time.
   The package includes the AWS SDK clients needed for the optional Bedrock and
   durable-budget paths, but the default parameters keep both paths disabled.
@@ -77,6 +83,14 @@ The live-trial parameters are deliberately separate from artifact packaging:
   a Bedrock trial can pass preflight.
 - `MonthlyBudgetCents=1000` and `RequestReserveCents=50` implement the first
   pilot's $10 reservation ceiling and conservative 20-request allowance.
+- `PublicLearnerEnabled=true` creates the public route only when the owner has
+  chosen to expose it.
+- `PublicMonthlyBudgetCents=4000` leaves a $10 headroom below the recommended
+  $50 account-level AWS budget. Public reservations use the same DynamoDB
+  table with a `public-YYYY-MM` key prefix.
+- `PublicRequestsPerMinute=2` and `PublicMaxRateLimitKeys=5000` bound the
+  Lambda-side public source-address limiter; API Gateway also applies a
+  `0.2` requests-per-second route throttle with a burst of `2`.
 - `ApprovedSourceProviders=AWS,Anthropic,OpenAI,Stripe` allows the live prompt
   context to use only the reviewed source records for those four providers.
   This is an evidence allowlist, not permission to call those providers.

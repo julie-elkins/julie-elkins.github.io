@@ -6,14 +6,16 @@ yet contain the evidence needed to claim the control; it is not a pass.
 
 ## Scope
 
-- Workflow: private HTTP request to a bounded technical training coach.
+- Workflow: private reviewer or bounded public learner HTTP request to a
+  technical training coach.
 - Intended data: short questions about approved public technical source records.
 - Excluded data: unpublished certification content, candidate data, credentials
   in request bodies, raw source bodies, and arbitrary external URLs.
 - Decision supported now: whether the backend boundary preserves the offline
   prototype's citation, refusal, escalation, and human-review contract.
-- Decision not supported now: public release, production readiness, live model
-  quality, or learner impact.
+- Decision not supported now: unrestricted public release, production
+  readiness, live model quality, or learner impact before the public-route
+  change set is reviewed.
 - Owner: Julie Elkins, with human review required before live enablement.
 
 ## Contract and evidence review
@@ -55,7 +57,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 | Offline baseline remains available | observed | `offline` is the default and makes no provider call. | A live dependency could become required before the contract is understood. |
 | Normal, unsupported, misconception, citation, refusal, and escalation cases | observed / not_established | The backend reuses the offline evaluation pack, adds provider-contract regression cases, and runs 16 targeted claim probes; live semantic coverage is not run. | A live model could regress on a case the offline prototype handles, or produce a cited answer whose claim is not actually supported. |
 | Independent false-pass control | observed | Invalid invented citation is rejected before response delivery. | The validator could share the model's assumptions and accept unsupported answers. |
-| Human review before live or public release | not_established | `HUMAN_CHECKPOINT.md` records the evidence and pending decision; no live approval exists. | A passing test could be mistaken for authorization to expose the service. |
+| Human review before live or public release | not_established | `HUMAN_CHECKPOINT.md` and `PUBLIC_LEARNER_RUNBOOK.md` record the evidence and pending change-set decision. | A passing test could be mistaken for authorization to expose the service. |
 | Exact revision and provider/model configuration are bound to a release decision | not_established | Branch and tests exist; no deployment artifact or release record exists. | Evidence from one revision could be used to justify a different live configuration. |
 
 ## Delivery path
@@ -66,7 +68,7 @@ yet contain the evidence needed to claim the control; it is not a pass.
 | Second-person ship path | not_established | Local README exists; deployment procedure is intentionally not yet defined. | Shipping could depend on one person's workstation or undocumented access. |
 | Team alert destination and observed alarm | not_established | No deployment alarms exist in this phase. | A failure could be detected only after users report it. |
 | Rollback is named and rehearsed | not_established | Git provides source rollback; runtime rollback has not been executed. | A bad live revision could remain active or leave external state unresolved. |
-| Deprecated prototype boundary is clear | observed | Static site remains offline/provider-free; backend is separate and offline by default. | A reviewer or agent could mistake the static prototype for the live service. |
+| Deprecated prototype boundary is clear | observed | The public page labels live execution and offline fallback; the private reviewer remains separate. | A reviewer or agent could mistake an offline fallback or public answer for private review evidence. |
 
 ## Applicability decisions
 
@@ -83,9 +85,11 @@ yet contain the evidence needed to claim the control; it is not a pass.
 
 ## Release boundary
 
-This review supports a local/private implementation checkpoint only. It does
-not authorize a live provider call, a public endpoint, learner testing, or a
-production deployment. The human checkpoint is recorded in
+This review supports a local implementation checkpoint only. It does not
+authorize a live provider call, public learner testing, or a production
+deployment until the exact change set and deployment evidence are reviewed.
+The human checkpoint is recorded in
 [`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). Additional required evidence is
-security review, private hosting configuration, observed alarms, authoritative
-spend controls, rollback rehearsal, and a revision-bound release record.
+security review, hosting configuration, observed alarms, authoritative spend
+controls, rollback rehearsal, public-route smoke tests, and a revision-bound
+release record.

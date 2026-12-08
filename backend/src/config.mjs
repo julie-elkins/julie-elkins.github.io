@@ -41,7 +41,10 @@ export function readConfig(env = process.env) {
     authMode,
     bedrockIamAuthorized: booleanFromEnv(env, "COACH_BEDROCK_IAM_AUTHORIZED"),
     budgetLedgerTableName: env.COACH_BUDGET_LEDGER_TABLE_NAME ?? "",
+    publicBudgetLedgerTableName:
+      env.COACH_PUBLIC_BUDGET_LEDGER_TABLE_NAME ?? "",
     liveTrialAuthorized: booleanFromEnv(env, "COACH_LIVE_TRIAL_AUTHORIZED"),
+    publicLearnerEnabled: booleanFromEnv(env, "COACH_PUBLIC_LEARNER_ENABLED"),
     killSwitch: booleanFromEnv(env, "COACH_KILL_SWITCH"),
     maxBodyBytes: integerFromEnv(env, "COACH_MAX_BODY_BYTES", 4096, 256),
     maxQuestionCharacters: integerFromEnv(
@@ -72,6 +75,30 @@ export function readConfig(env = process.env) {
       env,
       "COACH_REQUEST_RESERVE_CENTS",
       25,
+      1,
+    ),
+    publicMonthlyBudgetCents: integerFromEnv(
+      env,
+      "COACH_PUBLIC_MONTHLY_BUDGET_CENTS",
+      4000,
+      1,
+    ),
+    publicRequestReserveCents: integerFromEnv(
+      env,
+      "COACH_PUBLIC_REQUEST_RESERVE_CENTS",
+      25,
+      1,
+    ),
+    publicRequestsPerMinute: integerFromEnv(
+      env,
+      "COACH_PUBLIC_REQUESTS_PER_MINUTE",
+      2,
+      1,
+    ),
+    publicMaxRateLimitKeys: integerFromEnv(
+      env,
+      "COACH_PUBLIC_MAX_RATE_LIMIT_KEYS",
+      5000,
       1,
     ),
     providerTimeoutMs: integerFromEnv(
@@ -109,5 +136,6 @@ export function publicConfig(config) {
       config.mode === "live" && config.liveTrialAuthorized,
     kill_switch: config.killSwitch,
     provider_credentials_configured: providerCredentialsConfigured,
+    public_learner_enabled: config.publicLearnerEnabled,
   };
 }

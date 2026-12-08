@@ -38,6 +38,21 @@ export function evaluateLiveTrialConfig(config) {
       config.requestsPerMinute > 0 &&
       Number.isInteger(config.maxRateLimitKeys) &&
       config.maxRateLimitKeys > 0,
+    public_budget_configured:
+      !config.publicLearnerEnabled ||
+      (Number.isInteger(config.publicMonthlyBudgetCents) &&
+        config.publicMonthlyBudgetCents > 0 &&
+        Number.isInteger(config.publicRequestReserveCents) &&
+        config.publicRequestReserveCents > 0 &&
+        config.publicRequestReserveCents <= config.publicMonthlyBudgetCents),
+    public_durable_budget_ledger_configured:
+      !config.publicLearnerEnabled || Boolean(config.publicBudgetLedgerTableName),
+    public_rate_limit_configured:
+      !config.publicLearnerEnabled ||
+      (Number.isInteger(config.publicRequestsPerMinute) &&
+        config.publicRequestsPerMinute > 0 &&
+        Number.isInteger(config.publicMaxRateLimitKeys) &&
+        config.publicMaxRateLimitKeys > 0),
     timeout_configured:
       Number.isInteger(config.providerTimeoutMs) &&
       config.providerTimeoutMs >= 100,
@@ -66,6 +81,15 @@ export function evaluateLiveTrialConfig(config) {
     issues.push("approved_source_providers_missing");
   }
   if (!checks.rate_limit_configured) issues.push("rate_limit_not_bounded");
+  if (!checks.public_budget_configured) {
+    issues.push("public_budget_not_bounded");
+  }
+  if (!checks.public_durable_budget_ledger_configured) {
+    issues.push("public_durable_budget_ledger_missing");
+  }
+  if (!checks.public_rate_limit_configured) {
+    issues.push("public_rate_limit_not_bounded");
+  }
   if (!checks.timeout_configured) issues.push("provider_timeout_not_bounded");
   if (!checks.kill_switch_disabled) issues.push("kill_switch_enabled");
 

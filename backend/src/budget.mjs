@@ -69,12 +69,14 @@ export class DurableBudgetGuard {
     tableName,
     monthlyBudgetCents,
     requestReserveCents,
+    budgetKeyPrefix = "",
     now = () => new Date(),
     updateItem = dynamoUpdateItem,
   }) {
     this.tableName = tableName;
     this.monthlyBudgetCents = monthlyBudgetCents;
     this.requestReserveCents = requestReserveCents;
+    this.budgetKeyPrefix = budgetKeyPrefix;
     this.now = now;
     this.updateItem = updateItem;
   }
@@ -83,7 +85,7 @@ export class DurableBudgetGuard {
     try {
       return await this.updateItem({
         tableName: this.tableName,
-        budgetKey: monthKey(this.now()),
+        budgetKey: `${this.budgetKeyPrefix}${monthKey(this.now())}`,
         monthlyBudgetCents: this.monthlyBudgetCents,
         requestReserveCents: this.requestReserveCents,
       });
@@ -105,6 +107,7 @@ export function createBudgetGuard(config, dependencies = {}) {
       tableName: config.budgetLedgerTableName,
       monthlyBudgetCents: config.monthlyBudgetCents,
       requestReserveCents: config.requestReserveCents,
+      budgetKeyPrefix: config.budgetKeyPrefix ?? "",
       ...dependencies,
     });
   }
