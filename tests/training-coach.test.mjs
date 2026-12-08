@@ -97,12 +97,23 @@ test("coach page uses only the bounded public backend", async () => {
     path.join(root, "agent", "training-coach.html"),
     "utf8",
   );
+  const mark = await readFile(
+    path.join(root, "assets", "training-coach-mark.svg"),
+    "utf8",
+  );
   const script = await readFile(
     path.join(root, "agent", "training-coach.js"),
     "utf8",
   );
 
+  assert.match(mark, /AI Training Coach concept mark/);
   assert.match(page, /AI Training Coach Prototype/);
+  assert.match(page, /training-coach-mark\.svg/);
+  assert.match(page, /aria-label="AI Training Coach navigation"/);
+  assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
+  assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
+  assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
+  assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
   assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
@@ -113,6 +124,19 @@ test("coach page uses only the bounded public backend", async () => {
     script,
     /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|localStorage|sessionStorage|XMLHttpRequest/,
   );
+});
+
+test("coach supporting pages provide return and home navigation", async () => {
+  for (const filename of [
+    "training-coach-evaluation.html",
+    "training-coach-trial.html",
+    "training-coach-reviewer.html",
+  ]) {
+    const page = await readFile(path.join(root, "agent", filename), "utf8");
+    assert.match(page, /aria-label="AI Training Coach navigation"/, filename);
+    assert.match(page, /href="\.\/training-coach\.html">← Coach/, filename);
+    assert.match(page, /href="\.\.\/index\.html">Home/, filename);
+  }
 });
 
 test("portfolio exposes the agent build guide and its claim boundary", async () => {
