@@ -60,15 +60,16 @@ Haiku 4.5 through Amazon Bedrock, AWS's managed model service:
 COACH_BACKEND_MODE=live
 COACH_LIVE_TRIAL_AUTHORIZED=true
 MODEL_PROVIDER=bedrock
-BEDROCK_MODEL_ID=anthropic.claude-haiku-4-5-20251001-v1:0
+BEDROCK_MODEL_ID=us.anthropic.claude-haiku-4-5-20251001-v1:0
 COACH_BEDROCK_IAM_AUTHORIZED=true
-COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS=<exact approved model ARN>
+COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS=<profile ARN>,<destination foundation-model ARN>,...
 COACH_BUDGET_LEDGER_TABLE_NAME=<durable ledger table>
 COACH_APPROVED_SOURCE_PROVIDERS=AWS
 ```
 
 Bedrock uses the Lambda execution role rather than a provider API key. The
-model ARN, ledger table, and authorization flags must come from the
+inference-profile ID, profile ARN, destination foundation-model ARNs, ledger
+table, and authorization flags must come from the
 CloudFormation change set. They must never be placed in the static site,
 browser JavaScript, HTML, Git history, or logs.
 
