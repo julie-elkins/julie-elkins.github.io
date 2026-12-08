@@ -177,7 +177,7 @@ test("site navigation identifies Ask Elkins as a beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">\(beta\)<\/span>/,
+      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
     );
   }
 
@@ -192,7 +192,7 @@ test("site navigation identifies Ask Elkins as a beta tool", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins <span class="nav-agent-status">\(beta\)<\/span>/,
+      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
     );
   }
 });
@@ -212,7 +212,7 @@ test("site navigation exposes both portfolio agents", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="agent\/training-coach\.html"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach <span class="nav-agent-status">\(public\)<\/span>/,
+      /class="site-nav-agent" href="agent\/training-coach\.html"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
       page,
     );
   }
@@ -228,7 +228,7 @@ test("site navigation exposes both portfolio agents", async () => {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(
       source,
-      /class="site-nav-agent" href="\.\.\/agent\/training-coach\.html"><img class="agent-nav-mark" src="\.\.\/assets\/training-coach-mark\.svg" alt="">AI Training Coach <span class="nav-agent-status">\(public\)<\/span>/,
+      /class="site-nav-agent" href="\.\.\/agent\/training-coach\.html"><img class="agent-nav-mark" src="\.\.\/assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
       page,
     );
   }
