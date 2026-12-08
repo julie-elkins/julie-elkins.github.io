@@ -45,12 +45,12 @@ function removeSessionValue(key) {
   try {
     sessionStorage.removeItem(key);
   } catch {
-    // The value is temporary; a blocked cleanup does not expose credentials.
+    // Temporary state is not retained when cleanup is unavailable.
   }
 }
 
 function currentRedirectUri() {
-  return `${window.location.origin}${window.location.pathname}`;
+  return reviewerConfig.redirectUri;
 }
 
 function setText(documentRef, parent, tag, text, className = "") {

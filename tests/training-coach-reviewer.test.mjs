@@ -27,6 +27,7 @@ test("private reviewer page uses Cognito PKCE and the authenticated API", async 
   assert.match(script, /authorization: `Bearer \$\{identityToken\}`/);
   assert.match(config, /apiBaseUrl/);
   assert.match(config, /cognitoDomain/);
+  assert.match(config, /262250696140/);
   assert.doesNotMatch(script, /localStorage|document\.cookie/);
   assert.doesNotMatch(config, /api[_-]?key|secret|password|private[_-]?key/i);
 });
