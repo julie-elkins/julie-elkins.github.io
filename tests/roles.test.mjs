@@ -21,6 +21,10 @@ test("Roles page explains customer-facing technical role fit", async () => {
     source,
     /ai-design-guides\/blob\/main\/templates\/customer-discovery-and-solution-working-session\.md/,
   );
+  assert.match(
+    source,
+    /ai-design-guides\/blob\/main\/templates\/README\.md/,
+  );
   assert.match(source, /href="roles\.html" aria-current="page">Roles<\/a>/);
 
   const roleMap = source.slice(source.indexOf('<section class="section" id="roles">'));
