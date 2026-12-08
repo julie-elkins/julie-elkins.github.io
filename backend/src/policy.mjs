@@ -16,11 +16,18 @@ export function validateQuestion(question, config) {
   return null;
 }
 
-export function sourceContextFor(question) {
+export function sourceContextFor(question, approvedSourceProviders = []) {
+  const allowedProviders = new Set(
+    approvedSourceProviders.filter((provider) => typeof provider === "string"),
+  );
   const offlineResponse = evaluateTrainingCoach(question);
   return offlineResponse.citations
     .map((citation) => sourceById(citation.source_id))
     .filter(Boolean)
+    .filter(
+      (source) =>
+        allowedProviders.size === 0 || allowedProviders.has(source.provider),
+    )
     .map((source) => ({
       source_id: source.source_id,
       provider: source.provider,

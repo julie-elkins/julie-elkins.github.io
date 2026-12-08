@@ -250,7 +250,10 @@ export function createCoachServer({
       return;
     }
 
-    const sources = sourceContextFor(question);
+    const sources = sourceContextFor(
+      question,
+      config.approvedSourceProviders,
+    );
     try {
       const generated = await provider.generate({ question, sources });
       finish(

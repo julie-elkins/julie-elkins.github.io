@@ -14,6 +14,7 @@ function config(overrides = {}) {
     bedrockIamAuthorized: false,
     bedrockAuthorizedResourceArns: [],
     budgetLedgerTableName: "",
+    approvedSourceProviders: ["AWS"],
     liveTrialAuthorized: false,
     killSwitch: false,
     monthlyBudgetCents: 500,
@@ -90,6 +91,27 @@ test("preflight accepts Bedrock IAM configuration with a durable ledger", () => 
   assert.equal(result.checks.api_key_configured, true);
   assert.equal(result.checks.bedrock_authorized_resources_configured, true);
   assert.equal(result.credential_values_exposed, false);
+});
+
+test("preflight blocks live mode without an approved source scope", () => {
+  const result = evaluateLiveTrialConfig(
+    config({
+      mode: "live",
+      provider: "bedrock",
+      model: "approved-bedrock-model",
+      authMode: "gateway_jwt",
+      bedrockIamAuthorized: true,
+      bedrockAuthorizedResourceArns: [
+        "arn:aws:bedrock:us-east-2::foundation-model/approved-bedrock-model",
+      ],
+      budgetLedgerTableName: "ai-training-coach-budget",
+      approvedSourceProviders: [],
+      liveTrialAuthorized: true,
+    }),
+  );
+
+  assert.equal(result.ready, false);
+  assert.ok(result.issues.includes("approved_source_providers_missing"));
 });
 
 test("preflight blocks Bedrock without durable IAM and budget controls", () => {

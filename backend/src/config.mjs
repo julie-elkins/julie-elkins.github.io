@@ -15,6 +15,10 @@ export function readConfig(env = process.env) {
   const provider = env.MODEL_PROVIDER ?? "none";
   const accessToken = env.COACH_ACCESS_TOKEN ?? "";
   const authMode = env.COACH_AUTH_MODE ?? "access_token";
+  const approvedSourceProviders = (env.COACH_APPROVED_SOURCE_PROVIDERS ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
   const bedrockAuthorizedResourceArns = (
     env.COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS ?? ""
   )
@@ -31,6 +35,7 @@ export function readConfig(env = process.env) {
     provider,
     model: env.BEDROCK_MODEL_ID || env.ANTHROPIC_MODEL || "",
     bedrockAuthorizedResourceArns,
+    approvedSourceProviders,
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
     authMode,

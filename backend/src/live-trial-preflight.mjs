@@ -30,6 +30,9 @@ export function evaluateLiveTrialConfig(config) {
     durable_budget_ledger_configured: isBedrock
       ? Boolean(config.budgetLedgerTableName)
       : true,
+    approved_source_providers_configured:
+      Array.isArray(config.approvedSourceProviders) &&
+      config.approvedSourceProviders.length > 0,
     rate_limit_configured:
       Number.isInteger(config.requestsPerMinute) &&
       config.requestsPerMinute > 0 &&
@@ -58,6 +61,9 @@ export function evaluateLiveTrialConfig(config) {
   if (!checks.budget_configured) issues.push("budget_not_bounded");
   if (!checks.durable_budget_ledger_configured) {
     issues.push("durable_budget_ledger_missing");
+  }
+  if (!checks.approved_source_providers_configured) {
+    issues.push("approved_source_providers_missing");
   }
   if (!checks.rate_limit_configured) issues.push("rate_limit_not_bounded");
   if (!checks.timeout_configured) issues.push("provider_timeout_not_bounded");

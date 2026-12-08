@@ -1,8 +1,9 @@
 # AI Training Coach backend boundary
 
-This is the server-side boundary for a future private model-backed training
-coach. The static portfolio remains provider-free. The backend is deliberately
-offline by default and does not fetch documentation at request time.
+This is the server-side boundary for a private model-backed training coach.
+The static portfolio remains provider-free. The backend is deliberately
+offline by default and sends only approved source-record summaries to the
+selected provider; it does not fetch documentation at request time.
 
 ## Local dry run
 
@@ -44,30 +45,36 @@ The private-trial preparation is documented in
 printing credential values; it does not verify hosting, secret-store, network,
 alarm, or rollback evidence.
 
-The no-credential AWS deployment skeleton is documented in
+The AWS deployment boundary is documented in
 [`infra/README.md`](infra/README.md). It describes a dedicated VPC, Lambda,
 API Gateway JWT authorization, Cognito MFA, and a Bedrock interface endpoint,
-but keeps the Lambda offline and grants no model-invocation permission.
+with live mode still disabled by default and model permission enabled only by
+an explicit private-trial change set.
 
 ## Explicit live-trial configuration
 
-Live mode is not enabled by this repository. For the recommended direct
-Anthropic trial, a private deployment may set:
+Live mode is not enabled by default. The first approved pilot uses Claude
+Haiku 4.5 through Amazon Bedrock, AWS's managed model service:
 
 ```text
 COACH_BACKEND_MODE=live
 COACH_LIVE_TRIAL_AUTHORIZED=true
-MODEL_PROVIDER=anthropic
-ANTHROPIC_MODEL=<explicitly selected model>
-ANTHROPIC_API_KEY=<server-side secret>
-COACH_ACCESS_TOKEN=<private server-to-server access token>
+MODEL_PROVIDER=bedrock
+BEDROCK_MODEL_ID=anthropic.claude-haiku-4-5-20251001-v1:0
+COACH_BEDROCK_IAM_AUTHORIZED=true
+COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS=<exact approved model ARN>
+COACH_BUDGET_LEDGER_TABLE_NAME=<durable ledger table>
+COACH_APPROVED_SOURCE_PROVIDERS=AWS
 ```
 
-The key, model choice, and access token must come from the deployment
-configuration and secret store. They must never be placed in the static site,
-browser JavaScript, HTML, Git history, or logs. The repository's example uses
-`claude-sonnet-5-5` only as a deployment placeholder; the owner must verify the
-model is available and appropriate before enabling a trial.
+Bedrock uses the Lambda execution role rather than a provider API key. The
+model ARN, ledger table, and authorization flags must come from the
+CloudFormation change set. They must never be placed in the static site,
+browser JavaScript, HTML, Git history, or logs.
+
+The live source scope is AWS documentation records only for this first pilot.
+The broader catalog remains available to offline evaluation and later
+provider-specific trials.
 
 `COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It must
 remain `false` until the human checkpoint, security review, private hosting

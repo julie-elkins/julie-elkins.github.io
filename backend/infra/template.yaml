@@ -29,9 +29,19 @@ Parameters:
     Description: Optional budget-alert recipient. Use NONE to create no budget.
   BudgetLimitUsd:
     Type: Number
-    Default: 50
+    Default: 10
     MinValue: 1
     Description: Monthly AWS budget limit when BudgetEmail is provided.
+  MonthlyBudgetCents:
+    Type: Number
+    Default: 1000
+    MinValue: 1
+    Description: Durable provider-trial reservation ceiling in cents.
+  RequestReserveCents:
+    Type: Number
+    Default: 50
+    MinValue: 1
+    Description: Conservative per-request reservation in cents.
   AlarmEmail:
     Type: String
     Default: NONE
@@ -77,6 +87,10 @@ Parameters:
     Type: String
     Default: NONE
     Description: Optional DynamoDB table for durable monthly request reservations.
+  ApprovedSourceProviders:
+    Type: CommaDelimitedList
+    Default: AWS
+    Description: Provider names allowed in the live source context.
   NetworkDiagnosticEnabled:
     Type: String
     Default: "false"
@@ -92,7 +106,6 @@ Conditions:
   HasBedrockAuthorizedResources: !Not
     - !Equals [!Join [",", !Ref BedrockAuthorizedResourceArns], NONE]
   HasBudgetLedger: !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
-  EnableLiveTrial: !Equals [!Ref LiveTrialAuthorized, "true"]
   EnableBedrockPermission: !And
     - !Equals [!Ref BackendMode, live]
     - !Equals [!Ref ModelProvider, bedrock]
@@ -454,13 +467,14 @@ Resources:
           COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
           COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
           COACH_LIVE_TRIAL_AUTHORIZED: !Ref LiveTrialAuthorized
+          COACH_APPROVED_SOURCE_PROVIDERS: !Join [",", !Ref ApprovedSourceProviders]
           COACH_KILL_SWITCH: "false"
           COACH_MAX_BODY_BYTES: "4096"
           COACH_MAX_QUESTION_CHARACTERS: "280"
           COACH_REQUESTS_PER_MINUTE: "10"
           COACH_MAX_RATE_LIMIT_KEYS: "1000"
-          COACH_MONTHLY_BUDGET_CENTS: "500"
-          COACH_REQUEST_RESERVE_CENTS: "25"
+          COACH_MONTHLY_BUDGET_CENTS: !Ref MonthlyBudgetCents
+          COACH_REQUEST_RESERVE_CENTS: !Ref RequestReserveCents
           COACH_PROVIDER_TIMEOUT_MS: "8000"
           COACH_PROVIDER_CONNECTION_TIMEOUT_MS: "3000"
           COACH_NETWORK_DIAGNOSTIC_ENABLED: !Ref NetworkDiagnosticEnabled

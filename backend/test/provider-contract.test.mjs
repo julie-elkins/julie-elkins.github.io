@@ -7,6 +7,16 @@ const sources = sourceContextFor(
   "What should a useful OpenAI eval make visible?",
 );
 
+test("live source context can be narrowed to AWS records", () => {
+  const awsSources = sourceContextFor(
+    "What role can AWS Bedrock Guardrails play in an AI assurance plan?",
+    ["AWS"],
+  );
+
+  assert.ok(awsSources.length > 0);
+  assert.ok(awsSources.every((source) => source.provider === "AWS"));
+});
+
 function providerText(value) {
   return JSON.stringify(value);
 }

@@ -15,7 +15,9 @@ participant data.
 - Participant testing authorized: `false`
 - Network mode: `offline`
 - Provider preparation path: Claude through Amazon Bedrock
-- Exact Bedrock model: `not selected`
+- Exact Bedrock model: `anthropic.claude-haiku-4-5-20251001-v1:0`
+- Live source scope: AWS documentation records only
+- Monthly provider reservation ceiling: `$10`
 - Durable budget ledger: implemented in preparation branch, not deployed for
   live use
 

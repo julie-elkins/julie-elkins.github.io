@@ -11,6 +11,10 @@ model provider, or authorize public access.
 - Disallowed input: unpublished certification content, candidate data,
   credentials, personal details, and arbitrary source URLs
 - Trial audience: named reviewers only
+- Live source scope: AWS documentation records only for the first pilot
+- Live model: Claude Haiku 4.5 through Amazon Bedrock
+- Durable reservation ceiling: $10 per month, with a conservative $0.50
+  reservation per request
 - Public release: prohibited in this phase
 - Browser provider credentials: prohibited
 
@@ -37,9 +41,10 @@ These controls must be evidenced before the first provider call:
    a provider credential.
 4. **Transport:** use TLS at the private boundary and do not enable broad
    browser CORS.
-5. **Spend:** configure an authoritative account budget in addition to the
-   DynamoDB-backed monthly request reservation. The reservation ledger is a
-   durable guard, not a billing system.
+5. **Spend:** configure an authoritative $10 account budget in addition to
+   the DynamoDB-backed monthly request reservation. The reservation ledger is
+   a durable guard, not a billing system; the conservative reservation limits
+   the pilot to at most 20 reserved requests per month.
 6. **Rate and input limits:** retain the bounded body, question, rate, active
    key, timeout, and monthly budget settings.
 7. **Kill switch:** verify that setting `COACH_KILL_SWITCH=true` prevents a
