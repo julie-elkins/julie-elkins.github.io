@@ -1,5 +1,5 @@
 {
-  "catalog_version": 1,
+  "catalog_version": 3,
   "status": "reviewed_source_records",
   "body_storage": "none",
   "sources": [
@@ -14,6 +14,17 @@
       "does_not_support": "This record does not prove that an application is safe, accurate, or ready to ship."
     },
     {
+      "source_id": "aws-bedrock-rag-evaluation",
+      "provider": "AWS",
+      "title": "Evaluate the performance of RAG sources using Amazon Bedrock evaluations",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation.html",
+      "locator": "Amazon Bedrock User Guide · Evaluate the performance of RAG sources",
+      "keywords": ["aws", "bedrock", "rag", "retrieval", "retrieved", "groundedness", "grounding", "citation", "faithfulness", "evaluation", "answer", "correctness"],
+      "retrieval_terms": ["aws", "rag", "retrieval", "retrieved", "groundedness", "grounding", "faithfulness"],
+      "evidence_summary": "RAG evaluation separates retrieval quality from generated-response quality; relevance and coverage of retrieved context are evaluated separately from whether the generated answer is correct and grounded.",
+      "does_not_support": "Finding a passage or attaching a citation by itself does not prove that the generated answer is correct, complete, current, or ready for release."
+    },
+    {
       "source_id": "aws-generative-ai-lens",
       "provider": "AWS",
       "title": "AWS Well-Architected Generative AI Lens",
@@ -24,11 +35,21 @@
       "does_not_support": "An architecture checklist is not a substitute for workload-specific tests or human release review."
     },
     {
+      "source_id": "aws-dynamodb-gateway-endpoints",
+      "provider": "AWS",
+      "title": "Gateway endpoints for Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html",
+      "locator": "Amazon VPC User Guide · Gateway endpoints for Amazon DynamoDB",
+      "keywords": ["aws", "amazon", "dynamodb", "vpc", "endpoint", "endpoints", "gateway", "private", "route table", "nat", "internet gateway", "prefix list"],
+      "evidence_summary": "A DynamoDB gateway VPC endpoint provides private VPC routing to DynamoDB through route tables, without sending that service traffic through an internet gateway, NAT device, or VPN connection.",
+      "does_not_support": "A gateway endpoint does not prove that the application is secure, that its IAM policy is least privilege, or that every network path is correctly configured."
+    },
+    {
       "source_id": "anthropic-tool-use",
       "provider": "Anthropic",
-      "title": "Tool use overview",
-      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
-      "locator": "Anthropic documentation · Agents and tools · Tool use",
+      "title": "Tool use with Claude",
+      "url": "https://docs.anthropic.com/en/docs/tool-use",
+      "locator": "Claude Platform Docs · Tool use with Claude",
       "keywords": ["anthropic", "claude", "tool", "tools", "agent", "schema", "permission"],
       "evidence_summary": "Tool-using systems need explicit tool definitions and a controlled interaction pattern so the application can inspect and execute requested tool calls.",
       "does_not_support": "Tool use documentation does not authorize arbitrary tools or prove that a particular workflow is safe."
@@ -36,9 +57,9 @@
     {
       "source_id": "anthropic-eval-tool",
       "provider": "Anthropic",
-      "title": "Evaluation tool",
-      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool",
-      "locator": "Anthropic documentation · Test and evaluate · Evaluation tool",
+      "title": "Define success criteria and build evaluations",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/develop-tests",
+      "locator": "Claude Platform Docs · Define success criteria and build evaluations",
       "keywords": ["anthropic", "claude", "eval", "evaluation", "test", "grader", "dataset"],
       "evidence_summary": "Evaluation work is stronger when test cases, graders, and observed results are explicit enough to inspect and compare.",
       "does_not_support": "A passing evaluation result does not establish universal model quality or remove the need for review."
@@ -46,12 +67,12 @@
     {
       "source_id": "openai-evals",
       "provider": "OpenAI",
-      "title": "Evals guide",
+      "title": "Migrate from OpenAI Evals",
       "url": "https://developers.openai.com/api/docs/guides/evals",
-      "locator": "OpenAI API documentation · Evals",
+      "locator": "OpenAI Developers · Migrate from OpenAI Evals",
       "keywords": ["openai", "eval", "evaluation", "grader", "test", "dataset", "criteria"],
-      "evidence_summary": "Evals should make criteria, test data, graders, and result interpretation explicit so teams can investigate failure patterns rather than rely on one score.",
-      "does_not_support": "A benchmark score alone does not prove production readiness or evaluator validity."
+      "evidence_summary": "OpenAI's current guidance says the Evals API and dashboard have shut down and recommends recreating evaluations with explicit cases, graders, prompts, model settings, and individual-result inspection.",
+      "does_not_support": "Migration guidance does not prove production readiness, evaluator validity, or that a replacement evaluation tool is equivalent to the retired service."
     },
     {
       "source_id": "openai-safety-best-practices",

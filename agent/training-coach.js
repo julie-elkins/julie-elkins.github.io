@@ -78,7 +78,10 @@ function retrieveSources(query) {
     .filter((source) => !providers.size || providers.has(source.provider))
     .map((source) => {
       const sourceTokens = tokens(
-        `${source.provider} ${source.title} ${source.keywords.join(" ")}`,
+        `${source.provider} ${
+          source.retrieval_terms?.join(" ") ??
+          `${source.title} ${source.keywords.join(" ")}`
+        }`,
       );
       const score = [...queryTokens].reduce(
         (total, token) => total + (sourceTokens.has(token) ? 1 : 0),
@@ -98,7 +101,13 @@ function retrieveSources(query) {
   }
 
   const selectedSources = providers.size
-    ? scoredSources.filter(({ score }) => score === scoredSources[0].score)
+    ? [...providers].flatMap((provider) => {
+        const providerSources = scoredSources.filter(
+          ({ source }) => source.provider === provider,
+        );
+        const highestScore = providerSources[0]?.score ?? 0;
+        return providerSources.filter(({ score }) => score === highestScore);
+      })
     : scoredSources.slice(0, 3);
   return selectedSources.map(({ source }) => source);
 }
@@ -207,7 +216,7 @@ function fallbackSourcesFor(classification) {
     ];
   }
   if (classification.guidance === MISCONCEPTION_GUIDANCE.retrieval) {
-    return [sourceById("aws-bedrock-guardrails"), sourceById("openai-evals")];
+    return [sourceById("aws-bedrock-rag-evaluation")];
   }
   if (classification.guidance === MISCONCEPTION_GUIDANCE.citation) {
     return [sourceById("openai-evals")];
@@ -419,6 +428,17 @@ function renderResult(container, result) {
     );
   }
   container.append(citationList);
+  if (result.execution) {
+    addText(
+      documentRef,
+      container,
+      "p",
+      `Execution: ${result.execution.mode ?? "unknown"}; provider call: ${
+        result.execution.provider_call ? "yes" : "no"
+      }.`,
+      "reviewer-muted",
+    );
+  }
 
   const review = addText(
     documentRef,
@@ -430,12 +450,26 @@ function renderResult(container, result) {
   review.setAttribute("role", "status");
 }
 
+async function requestPublicCoach(endpoint, question) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ question }),
+  });
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.error ?? `The public coach request failed (${response.status}).`);
+  }
+  return payload;
+}
+
 export function mountTrainingCoach(root) {
   const form = root.querySelector("[data-training-coach-form]");
   const input = root.querySelector("[data-training-coach-input]");
   const status = root.querySelector("[data-training-coach-status]");
   const result = root.querySelector("[data-training-coach-result]");
   const examples = root.querySelectorAll("[data-training-coach-example]");
+  const liveEndpoint = root.dataset.trainingCoachLiveEndpoint?.trim();
 
   examples.forEach((example) => {
     example.addEventListener("click", () => {
@@ -444,14 +478,46 @@ export function mountTrainingCoach(root) {
     });
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const response = evaluateTrainingCoach(input.value);
+    status.textContent = liveEndpoint
+      ? "Checking the bounded public learner service..."
+      : "Running the offline learner coach...";
+    let response;
+    let statusMessage;
+    if (liveEndpoint) {
+      try {
+        response = await requestPublicCoach(liveEndpoint, input.value);
+        statusMessage =
+          response.execution?.mode === "live"
+            ? "The public learner coach returned a cited, bounded response."
+            : "The public learner route returned an offline response.";
+      } catch {
+        response = {
+          ...evaluateTrainingCoach(input.value),
+          execution: {
+            mode: "offline",
+            provider: "none",
+            provider_call: false,
+            fallback: true,
+          },
+        };
+        statusMessage =
+          "The public live route is unavailable or rate-limited; showing the offline learner coach.";
+      }
+    } else {
+      response = {
+        ...evaluateTrainingCoach(input.value),
+        execution: {
+          mode: "offline",
+          provider: "none",
+          provider_call: false,
+        },
+      };
+      statusMessage = "The offline learner coach returned a bounded response.";
+    }
     renderResult(result, response);
-    status.textContent =
-      response.route === "answer"
-        ? "The coach returned a cited, bounded response."
-        : "The coach stopped and exposed the review boundary.";
+    status.textContent = statusMessage;
     input.focus();
   });
 }

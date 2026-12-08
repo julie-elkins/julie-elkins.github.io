@@ -1,5 +1,7 @@
 import { EventEmitter } from "node:events";
 
+import { readConfig } from "./config.mjs";
+import { runNetworkDiagnostic } from "./network-diagnostic.mjs";
 import { createCoachServer } from "./server.mjs";
 
 const server = createCoachServer();
@@ -40,7 +42,48 @@ function bodyBufferFromEvent(event) {
     : Buffer.from(event.body, "utf8");
 }
 
+export async function networkDiagnosticResponse({
+  enabled,
+  region,
+  diagnosticImpl = runNetworkDiagnostic,
+} = {}) {
+  if (!enabled) {
+    return {
+      statusCode: 403,
+      body: JSON.stringify({ error: "network_diagnostic_disabled" }),
+    };
+  }
+
+  const result = await diagnosticImpl({ region });
+  return {
+    statusCode: result.ok ? 200 : 502,
+    body: JSON.stringify({
+      diagnostic: "bedrock_private_transport",
+      ...result,
+    }),
+  };
+}
+
 export async function handler(event) {
+  if (event?.action === "network_diagnostic") {
+    const config = readConfig();
+    const startedAt = Date.now();
+    const response = await networkDiagnosticResponse({
+      enabled: config.networkDiagnosticEnabled,
+      region: config.region,
+    });
+    console.log(
+      JSON.stringify({
+        event: "training_coach_network_diagnostic",
+        outcome: response.statusCode === 200 ? "passed" : "failed",
+        status_code: response.statusCode,
+        latency_ms: Date.now() - startedAt,
+        result: JSON.parse(response.body),
+      }),
+    );
+    return response;
+  }
+
   const request = requestFromEvent(event);
   const body = bodyBufferFromEvent(event);
 

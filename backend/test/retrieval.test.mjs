@@ -23,6 +23,15 @@ test("provider anchor keeps a Claude tool question targeted", () => {
   );
 });
 
+test("AWS DynamoDB endpoint question retrieves the reviewed endpoint record", () => {
+  assert.deepEqual(
+    citationIds(
+      "What is the purpose of an Amazon DynamoDB gateway VPC endpoint?",
+    ),
+    ["aws-dynamodb-gateway-endpoints"],
+  );
+});
+
 test("explicit multi-provider question keeps both relevant eval sources", () => {
   assert.deepEqual(
     citationIds(

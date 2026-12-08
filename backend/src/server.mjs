@@ -10,6 +10,9 @@ import {
   ProviderRequestError,
 } from "./provider.mjs";
 
+const PRIVATE_ENDPOINT = "/v1/training-coach";
+const PUBLIC_ENDPOINT = "/v1/public-training-coach";
+
 class RateLimiter {
   constructor(limit, maxKeys, now = () => Date.now()) {
     this.limit = limit;
@@ -93,6 +96,12 @@ function safeErrorCategory(error) {
   if (error instanceof ProviderRequestError) {
     return error.message;
   }
+  if (typeof error?.name === "string" && /^[A-Za-z0-9_]+$/.test(error.name)) {
+    return error.name.toLowerCase();
+  }
+  if (typeof error?.code === "string" && /^[A-Za-z0-9_]+$/.test(error.code)) {
+    return error.code.toLowerCase();
+  }
   return error.message === "body_too_large"
     ? "body_too_large"
     : "request_failed";
@@ -113,7 +122,22 @@ export function createCoachServer({
     config.requestsPerMinute,
     config.maxRateLimitKeys,
   );
+  const publicRateLimiter = new RateLimiter(
+    config.publicRequestsPerMinute,
+    config.publicMaxRateLimitKeys,
+  );
   const budget = createBudgetGuard(config, budgetDependencies);
+  const publicBudget = createBudgetGuard(
+    {
+      ...config,
+      budgetLedgerTableName:
+        config.publicBudgetLedgerTableName || config.budgetLedgerTableName,
+      monthlyBudgetCents: config.publicMonthlyBudgetCents,
+      requestReserveCents: config.publicRequestReserveCents,
+      budgetKeyPrefix: "public-",
+    },
+    budgetDependencies,
+  );
   let provider;
   try {
     provider = createProviderAdapter(config, fetchImpl, { bedrockSendImpl });
@@ -134,6 +158,8 @@ export function createCoachServer({
       endpoint,
       mode: config.mode,
       provider: config.mode === "live" ? config.provider : "none",
+      audience:
+        endpoint === PUBLIC_ENDPOINT ? "public_learner" : "private_reviewer",
     };
 
     const finish = (statusCode, body, outcome, errorCategory = null) => {
@@ -151,12 +177,24 @@ export function createCoachServer({
       return;
     }
 
-    if (request.method !== "POST" || endpoint !== "/v1/training-coach") {
+    const isPrivateEndpoint = endpoint === PRIVATE_ENDPOINT;
+    const isPublicEndpoint = endpoint === PUBLIC_ENDPOINT;
+    if (request.method !== "POST" || (!isPrivateEndpoint && !isPublicEndpoint)) {
       finish(
         404,
         { error: "not_found", request_id: requestId },
         "rejected",
         "not_found",
+      );
+      return;
+    }
+
+    if (isPublicEndpoint && !config.publicLearnerEnabled) {
+      finish(
+        404,
+        { error: "not_found", request_id: requestId },
+        "rejected",
+        "public_learner_disabled",
       );
       return;
     }
@@ -171,7 +209,7 @@ export function createCoachServer({
       return;
     }
 
-    if (!authorized(request, config)) {
+    if (isPrivateEndpoint && !authorized(request, config)) {
       finish(
         401,
         { error: "unauthorized", request_id: requestId },
@@ -181,7 +219,8 @@ export function createCoachServer({
       return;
     }
 
-    if (!rateLimiter.allow(requestAddress(request))) {
+    const limiter = isPublicEndpoint ? publicRateLimiter : rateLimiter;
+    if (!limiter.allow(requestAddress(request))) {
       finish(
         429,
         { error: "rate_limit_exceeded", request_id: requestId },
@@ -220,11 +259,16 @@ export function createCoachServer({
 
     const question = body.question.trim();
     if (config.mode !== "live") {
+      const offline = offlineResponse(question);
       finish(
         200,
         {
           request_id: requestId,
-          ...offlineResponse(question),
+          ...offline,
+          execution: {
+            ...offline.execution,
+            audience: isPublicEndpoint ? "public_learner" : "private_reviewer",
+          },
         },
         "offline",
       );
@@ -240,7 +284,37 @@ export function createCoachServer({
       );
       return;
     }
-    if (!(await budget.reserve())) {
+    const budgetStartedAt = Date.now();
+    const requestBudget = isPublicEndpoint ? publicBudget : budget;
+    let reserved;
+    try {
+      reserved = await requestBudget.reserve();
+      logEvent(logger, {
+        ...commonEvent,
+        outcome: reserved ? "reserved" : "blocked",
+        error_category: reserved ? null : "monthly_budget_exhausted",
+        latency_ms: Date.now() - budgetStartedAt,
+        phase: "budget_reservation",
+      });
+    } catch (error) {
+      const category = safeErrorCategory(error);
+      logEvent(logger, {
+        ...commonEvent,
+        outcome: "failed",
+        error_category: category,
+        latency_ms: Date.now() - budgetStartedAt,
+        phase: "budget_reservation",
+      });
+      finish(
+        503,
+        { error: "budget_reservation_failed", request_id: requestId },
+        "failed",
+        category,
+      );
+      return;
+    }
+
+    if (!reserved) {
       finish(
         429,
         { error: "monthly_budget_exhausted", request_id: requestId },
@@ -250,7 +324,10 @@ export function createCoachServer({
       return;
     }
 
-    const sources = sourceContextFor(question);
+    const sources = sourceContextFor(
+      question,
+      config.approvedSourceProviders,
+    );
     try {
       const generated = await provider.generate({ question, sources });
       finish(
@@ -262,6 +339,7 @@ export function createCoachServer({
             mode: "live",
             provider: provider.provider,
             provider_call: true,
+            audience: isPublicEndpoint ? "public_learner" : "private_reviewer",
           },
         },
         "live",

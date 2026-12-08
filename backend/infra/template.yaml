@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  No-credential infrastructure skeleton for the private AI Training Coach
-  trial. The template keeps the provider disabled and does not grant Bedrock
-  invocation permission until a model and live-trial decision are recorded.
+  Infrastructure for the AI Training Coach private reviewer and bounded public
+  learner routes. The template keeps the provider disabled and does not grant
+  Bedrock invocation permission until the exact live configuration is recorded.
 
 Parameters:
   ProjectName:
@@ -29,9 +29,46 @@ Parameters:
     Description: Optional budget-alert recipient. Use NONE to create no budget.
   BudgetLimitUsd:
     Type: Number
-    Default: 50
+    Default: 10
     MinValue: 1
     Description: Monthly AWS budget limit when BudgetEmail is provided.
+  MonthlyBudgetCents:
+    Type: Number
+    Default: 1000
+    MinValue: 1
+    Description: Durable provider-trial reservation ceiling in cents.
+  RequestReserveCents:
+    Type: Number
+    Default: 50
+    MinValue: 1
+    Description: Conservative per-request reservation in cents.
+  PublicLearnerEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "false"
+      - "true"
+    Description: Create the unauthenticated bounded learner route only when explicitly enabled.
+  PublicMonthlyBudgetCents:
+    Type: Number
+    Default: 4000
+    MinValue: 1
+    Description: Public learner application-level reservation ceiling in cents; leave account-budget headroom.
+  PublicRequestReserveCents:
+    Type: Number
+    Default: 25
+    MinValue: 1
+    Description: Conservative public learner reservation per request in cents.
+  PublicRequestsPerMinute:
+    Type: Number
+    Default: 2
+    MinValue: 1
+    Description: Per-source-address public learner request limit enforced by the Lambda boundary.
+  PublicMaxRateLimitKeys:
+    Type: Number
+    Default: 5000
+    MinValue: 1
+    Description: Maximum active public source-address buckets held by one Lambda execution environment.
   AlarmEmail:
     Type: String
     Default: NONE
@@ -54,7 +91,11 @@ Parameters:
   BedrockModelId:
     Type: String
     Default: NONE
-    Description: Exact Bedrock foundation-model ID. Use NONE unless Bedrock is selected.
+    Description: Exact Bedrock model or inference-profile ID. Use NONE unless Bedrock is selected.
+  BedrockAuthorizedResourceArns:
+    Type: CommaDelimitedList
+    Default: NONE
+    Description: Profile and destination foundation-model ARNs authorized for Bedrock.
   LiveTrialAuthorized:
     Type: String
     Default: "false"
@@ -73,20 +114,42 @@ Parameters:
     Type: String
     Default: NONE
     Description: Optional DynamoDB table for durable monthly request reservations.
+  ApprovedSourceProviders:
+    Type: CommaDelimitedList
+    Default: AWS
+    Description: Provider names allowed in the live source context.
+  NetworkDiagnosticEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "false"
+      - "true"
+    Description: Temporary owner-controlled DNS/TLS diagnostic. Never enables model calls.
+  DynamoDbPrefixListId:
+    Type: String
+    Default: NONE
+    Description: Regional AWS-managed DynamoDB prefix-list ID used for least-privilege Lambda egress.
 
 Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
   HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, NONE]]
   HasBedrockModel: !Not [!Equals [!Ref BedrockModelId, NONE]]
+  HasBedrockAuthorizedResources: !Not
+    - !Equals [!Join [",", !Ref BedrockAuthorizedResourceArns], NONE]
   HasBudgetLedger: !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
-  EnableLiveTrial: !Equals [!Ref LiveTrialAuthorized, "true"]
+  HasDynamoDbPrefixList: !Not [!Equals [!Ref DynamoDbPrefixListId, NONE]]
+  EnableDynamoDbEgress: !And
+    - !Condition HasBudgetLedger
+    - !Condition HasDynamoDbPrefixList
   EnableBedrockPermission: !And
     - !Equals [!Ref BackendMode, live]
     - !Equals [!Ref ModelProvider, bedrock]
     - !Equals [!Ref LiveTrialAuthorized, "true"]
+    - !Condition HasBedrockAuthorizedResources
   EnableBudgetLedgerPolicy: !And
     - !Equals [!Ref LiveTrialAuthorized, "true"]
     - !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
+  EnablePublicLearner: !Equals [!Ref PublicLearnerEnabled, "true"]
 
 Resources:
   CoachVpc:
@@ -191,6 +254,16 @@ Resources:
       ToPort: 53
       CidrIp: 10.42.0.2/32
 
+  CoachLambdaToDynamoDbEgress:
+    Condition: EnableDynamoDbEgress
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref CoachLambdaSecurityGroup
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      DestinationPrefixListId: !Ref DynamoDbPrefixListId
+
   BedrockFromCoachIngress:
     Type: AWS::EC2::SecurityGroupIngress
     Properties:
@@ -221,9 +294,39 @@ Resources:
       VpcId: !Ref CoachVpc
       SecurityGroupIds:
         - !Ref BedrockEndpointSecurityGroup
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !GetAtt CoachFunctionRole.Arn
+            Action:
+              - bedrock:InvokeModel
+            Resource: !Ref BedrockAuthorizedResourceArns
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-bedrock-runtime
+
+  DynamoDbGatewayEndpoint:
+    Condition: HasBudgetLedger
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action:
+              - dynamodb:UpdateItem
+            Resource: !GetAtt BudgetLedger.Arn
+      RouteTableIds:
+        - !Ref PrivateRouteTable
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.dynamodb
+      VpcEndpointType: Gateway
+      VpcId: !Ref CoachVpc
+      Tags:
+        - Key: Name
+          Value: !Sub ${ProjectName}-dynamodb
 
   CoachUserPool:
     Type: AWS::Cognito::UserPool
@@ -383,7 +486,7 @@ Resources:
           - Effect: Allow
             Action:
               - bedrock:InvokeModel
-            Resource: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+            Resource: !Ref BedrockAuthorizedResourceArns
 
   BudgetLedgerPolicy:
     Condition: EnableBudgetLedgerPolicy
@@ -408,7 +511,7 @@ Resources:
       FunctionName: !Sub ${ProjectName}-coach
       Description: Offline-by-default training coach boundary.
       Runtime: nodejs22.x
-      Handler: backend/src/lambda.handler
+      Handler: lambda.handler
       MemorySize: 512
       Timeout: 15
       Role: !GetAtt CoachFunctionRole.Arn
@@ -426,18 +529,28 @@ Resources:
           COACH_BACKEND_MODE: !Ref BackendMode
           MODEL_PROVIDER: !Ref ModelProvider
           BEDROCK_MODEL_ID: !If [HasBedrockModel, !Ref BedrockModelId, ""]
+          COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS: !Join [",", !Ref BedrockAuthorizedResourceArns]
           COACH_AUTH_MODE: !Ref AuthMode
           COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
           COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
+          COACH_PUBLIC_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
           COACH_LIVE_TRIAL_AUTHORIZED: !Ref LiveTrialAuthorized
+          COACH_PUBLIC_LEARNER_ENABLED: !Ref PublicLearnerEnabled
+          COACH_APPROVED_SOURCE_PROVIDERS: !Join [",", !Ref ApprovedSourceProviders]
           COACH_KILL_SWITCH: "false"
           COACH_MAX_BODY_BYTES: "4096"
           COACH_MAX_QUESTION_CHARACTERS: "280"
           COACH_REQUESTS_PER_MINUTE: "10"
           COACH_MAX_RATE_LIMIT_KEYS: "1000"
-          COACH_MONTHLY_BUDGET_CENTS: "500"
-          COACH_REQUEST_RESERVE_CENTS: "25"
+          COACH_MONTHLY_BUDGET_CENTS: !Ref MonthlyBudgetCents
+          COACH_REQUEST_RESERVE_CENTS: !Ref RequestReserveCents
+          COACH_PUBLIC_REQUESTS_PER_MINUTE: !Ref PublicRequestsPerMinute
+          COACH_PUBLIC_MAX_RATE_LIMIT_KEYS: !Ref PublicMaxRateLimitKeys
+          COACH_PUBLIC_MONTHLY_BUDGET_CENTS: !Ref PublicMonthlyBudgetCents
+          COACH_PUBLIC_REQUEST_RESERVE_CENTS: !Ref PublicRequestReserveCents
           COACH_PROVIDER_TIMEOUT_MS: "8000"
+          COACH_PROVIDER_CONNECTION_TIMEOUT_MS: "3000"
+          COACH_NETWORK_DIAGNOSTIC_ENABLED: !Ref NetworkDiagnosticEnabled
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-coach
@@ -479,6 +592,15 @@ Resources:
       AuthorizerId: !Ref CoachApiAuthorizer
       Target: !Sub integrations/${CoachIntegration}
 
+  PublicCoachQuestionRoute:
+    Condition: EnablePublicLearner
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref CoachApi
+      RouteKey: POST /v1/public-training-coach
+      AuthorizationType: NONE
+      Target: !Sub integrations/${CoachIntegration}
+
   CoachApiLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
@@ -489,6 +611,7 @@ Resources:
 
   CoachApiStage:
     Type: AWS::ApiGatewayV2::Stage
+    DependsOn: PublicCoachQuestionRoute
     Properties:
       ApiId: !Ref CoachApi
       StageName: $default
@@ -501,6 +624,10 @@ Resources:
       DefaultRouteSettings:
         ThrottlingBurstLimit: 5
         ThrottlingRateLimit: 1
+      RouteSettings:
+        "POST /v1/public-training-coach":
+          ThrottlingBurstLimit: 2
+          ThrottlingRateLimit: 0.2
 
   AlarmTopic:
     Condition: HasAlarmEmail
@@ -573,8 +700,12 @@ Resources:
 
 Outputs:
   ApiEndpoint:
-    Description: Authenticated API endpoint; no route is unauthenticated.
+    Description: API endpoint for the private reviewer and optional bounded public learner route.
     Value: !GetAtt CoachApi.ApiEndpoint
+  PublicLearnerEndpoint:
+    Condition: EnablePublicLearner
+    Description: Bounded public learner route; no reviewer credentials are accepted here.
+    Value: !Sub ${CoachApi.ApiEndpoint}/v1/public-training-coach
   UserPoolId:
     Description: Cognito user pool for named reviewers.
     Value: !Ref CoachUserPool

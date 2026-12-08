@@ -7,6 +7,28 @@ const sources = sourceContextFor(
   "What should a useful OpenAI eval make visible?",
 );
 
+test("live source context can be narrowed to AWS records", () => {
+  const awsSources = sourceContextFor(
+    "What role can AWS Bedrock Guardrails play in an AI assurance plan?",
+    ["AWS"],
+  );
+
+  assert.ok(awsSources.length > 0);
+  assert.ok(awsSources.every((source) => source.provider === "AWS"));
+});
+
+test("live source context can use the reviewed multi-provider allowlist", () => {
+  const sources = sourceContextFor(
+    "What should a useful OpenAI eval make visible?",
+    ["AWS", "Anthropic", "OpenAI", "Stripe"],
+  );
+
+  assert.ok(sources.some((source) => source.source_id === "openai-evals"));
+  assert.ok(sources.every((source) =>
+    ["AWS", "Anthropic", "OpenAI", "Stripe"].includes(source.provider),
+  ));
+});
+
 function providerText(value) {
   return JSON.stringify(value);
 }
@@ -90,4 +112,20 @@ test("provider refusal carries no citations", () => {
   assert.equal(result.route, "refuse");
   assert.deepEqual(result.citations, []);
   assert.equal(result.human_review.status, "required");
+});
+
+test("provider refusal with recommended review fails closed", () => {
+  assert.throws(
+    () =>
+      providerResponseFromText(
+        providerText({
+          route: "refuse",
+          answer: "The approved source records do not support this question.",
+          citation_source_ids: [],
+          human_review: "recommended",
+        }),
+        sources,
+      ),
+    /provider_review_state_invalid/,
+  );
 });

@@ -1,8 +1,11 @@
 # AI Training Coach backend boundary
 
-This is the server-side boundary for a future private model-backed training
-coach. The static portfolio remains provider-free. The backend is deliberately
-offline by default and does not fetch documentation at request time.
+This is the server-side boundary for the AI Training Coach. It contains a
+Cognito-protected private reviewer route and an optional bounded public learner
+route. Local development is deliberately offline by default. The deployed
+public learner route uses a reviewed server-side provider configuration and
+sends only approved source-record summaries to the selected provider; it does
+not fetch documentation at request time.
 
 ## Local dry run
 
@@ -34,9 +37,9 @@ unsupported questions, refusal, citation checks, escalation, and these claim
 probes without contacting a model provider.
 
 The current decision record is
-[`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). It keeps provider connection and
-public release unauthorized until a person reviews the evidence and records a
-bounded next decision.
+[`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). It authorizes only the bounded
+public learner trial; it does not authorize unrestricted public model access,
+automatic release decisions, or production readiness.
 
 The private-trial preparation is documented in
 [`PRIVATE_TRIAL_RUNBOOK.md`](PRIVATE_TRIAL_RUNBOOK.md). The local
@@ -44,40 +47,57 @@ The private-trial preparation is documented in
 printing credential values; it does not verify hosting, secret-store, network,
 alarm, or rollback evidence.
 
-The no-credential AWS deployment skeleton is documented in
+The AWS deployment boundary is documented in
 [`infra/README.md`](infra/README.md). It describes a dedicated VPC, Lambda,
-API Gateway JWT authorization, Cognito MFA, and a Bedrock interface endpoint,
-but keeps the Lambda offline and grants no model-invocation permission.
+API Gateway JWT authorization for the private route, Cognito MFA, and a
+Bedrock interface endpoint. The bounded public learner route is enabled only
+by an explicit reviewed change set; the private reviewer route remains
+authenticated.
+
+The public learner release procedure is documented in
+[`PUBLIC_LEARNER_RUNBOOK.md`](PUBLIC_LEARNER_RUNBOOK.md). It keeps public
+traffic on a separate route and budget bucket from the private reviewer.
 
 ## Explicit live-trial configuration
 
-Live mode is not enabled by this repository. For the recommended direct
-Anthropic trial, a private deployment may set:
+Live mode is not enabled by default. The first approved pilot uses Claude
+Haiku 4.5 through Amazon Bedrock, AWS's managed model service:
 
 ```text
 COACH_BACKEND_MODE=live
 COACH_LIVE_TRIAL_AUTHORIZED=true
-MODEL_PROVIDER=anthropic
-ANTHROPIC_MODEL=<explicitly selected model>
-ANTHROPIC_API_KEY=<server-side secret>
-COACH_ACCESS_TOKEN=<private server-to-server access token>
+MODEL_PROVIDER=bedrock
+BEDROCK_MODEL_ID=us.anthropic.claude-haiku-4-5-20251001-v1:0
+COACH_BEDROCK_IAM_AUTHORIZED=true
+COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS=<profile ARN>,<destination foundation-model ARN>,...
+COACH_BUDGET_LEDGER_TABLE_NAME=<durable ledger table>
+COACH_APPROVED_SOURCE_PROVIDERS=AWS
+DYNAMODB_PREFIX_LIST_ID=<regional AWS-managed DynamoDB prefix-list ID>
 ```
 
-The key, model choice, and access token must come from the deployment
-configuration and secret store. They must never be placed in the static site,
-browser JavaScript, HTML, Git history, or logs. The repository's example uses
-`claude-sonnet-5-5` only as a deployment placeholder; the owner must verify the
-model is available and appropriate before enabling a trial.
+Bedrock uses the Lambda execution role rather than a provider API key. The
+inference-profile ID, profile ARN, destination foundation-model ARNs, ledger
+table, and authorization flags must come from the
+CloudFormation change set. They must never be placed in the static site,
+browser JavaScript, HTML, Git history, or logs.
 
-`COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It must
-remain `false` until the human checkpoint, security review, private hosting
-decision, and exact revision decision are recorded. Credentials alone cannot
-enable the provider.
+The live source scope is the approved AWS, Anthropic, OpenAI, and Stripe
+documentation records. The catalog is still fixed at deployment time; the
+backend does not browse arbitrary URLs.
+
+`COACH_LIVE_TRIAL_AUTHORIZED=true` is a separate authorization gate. It is
+enabled only for the reviewed bounded trial configuration. Credentials alone
+cannot enable the provider, and the static portfolio never receives them.
 
 The adapter sends only the question and approved source-record summaries. It
 does not browse arbitrary URLs or send raw source bodies. Provider output is
 parsed and validated against the response contract; invalid output fails
 closed.
+
+The Bedrock adapter also sets explicit connection and socket timeouts. A
+temporary direct Lambda diagnostic can check DNS resolution and the private
+TLS handshake without sending a model request; it is disabled unless the
+deployment explicitly enables `NetworkDiagnosticEnabled`.
 
 The request limiter uses a bounded in-memory key set. Its default ceiling is
 1,000 active address keys; when that ceiling is reached, new keys are refused

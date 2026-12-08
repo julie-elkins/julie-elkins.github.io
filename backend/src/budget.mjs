@@ -32,7 +32,14 @@ async function dynamoUpdateItem({
   const { DynamoDBClient, UpdateItemCommand } = await import(
     "@aws-sdk/client-dynamodb"
   );
-  const client = new DynamoDBClient({});
+  const { NodeHttpHandler } = await import("@smithy/node-http-handler");
+  const client = new DynamoDBClient({
+    maxAttempts: 1,
+    requestHandler: new NodeHttpHandler({
+      connectionTimeout: 3_000,
+      socketTimeout: 5_000,
+    }),
+  });
   const result = await client.send(
     new UpdateItemCommand({
       TableName: tableName,
@@ -42,11 +49,13 @@ async function dynamoUpdateItem({
       UpdateExpression:
         "SET reserved_cents = if_not_exists(reserved_cents, :zero) + :reserve, reservation_id = :reservation",
       ConditionExpression:
-        "attribute_not_exists(reserved_cents) OR reserved_cents + :reserve <= :budget",
+        "attribute_not_exists(reserved_cents) OR reserved_cents <= :remaining",
       ExpressionAttributeValues: {
         ":zero": { N: "0" },
         ":reserve": { N: String(requestReserveCents) },
-        ":budget": { N: String(monthlyBudgetCents) },
+        ":remaining": {
+          N: String(monthlyBudgetCents - requestReserveCents),
+        },
         ":reservation": { S: randomUUID() },
       },
       ReturnValues: "UPDATED_NEW",
@@ -60,12 +69,14 @@ export class DurableBudgetGuard {
     tableName,
     monthlyBudgetCents,
     requestReserveCents,
+    budgetKeyPrefix = "",
     now = () => new Date(),
     updateItem = dynamoUpdateItem,
   }) {
     this.tableName = tableName;
     this.monthlyBudgetCents = monthlyBudgetCents;
     this.requestReserveCents = requestReserveCents;
+    this.budgetKeyPrefix = budgetKeyPrefix;
     this.now = now;
     this.updateItem = updateItem;
   }
@@ -74,7 +85,7 @@ export class DurableBudgetGuard {
     try {
       return await this.updateItem({
         tableName: this.tableName,
-        budgetKey: monthKey(this.now()),
+        budgetKey: `${this.budgetKeyPrefix}${monthKey(this.now())}`,
         monthlyBudgetCents: this.monthlyBudgetCents,
         requestReserveCents: this.requestReserveCents,
       });
@@ -96,6 +107,7 @@ export function createBudgetGuard(config, dependencies = {}) {
       tableName: config.budgetLedgerTableName,
       monthlyBudgetCents: config.monthlyBudgetCents,
       requestReserveCents: config.requestReserveCents,
+      budgetKeyPrefix: config.budgetKeyPrefix ?? "",
       ...dependencies,
     });
   }

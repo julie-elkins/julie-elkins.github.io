@@ -12,6 +12,13 @@ export function evaluateLiveTrialConfig(config) {
     bedrock_iam_authorized: isBedrock
       ? config.bedrockIamAuthorized === true
       : true,
+    bedrock_authorized_resources_configured: isBedrock
+      ? Array.isArray(config.bedrockAuthorizedResourceArns) &&
+        config.bedrockAuthorizedResourceArns.length > 0 &&
+        config.bedrockAuthorizedResourceArns.every((arn) =>
+          arn.startsWith("arn:"),
+        )
+      : true,
     access_boundary_configured:
       config.authMode === "gateway_jwt" || Boolean(config.accessToken),
     budget_configured:
@@ -23,11 +30,29 @@ export function evaluateLiveTrialConfig(config) {
     durable_budget_ledger_configured: isBedrock
       ? Boolean(config.budgetLedgerTableName)
       : true,
+    approved_source_providers_configured:
+      Array.isArray(config.approvedSourceProviders) &&
+      config.approvedSourceProviders.length > 0,
     rate_limit_configured:
       Number.isInteger(config.requestsPerMinute) &&
       config.requestsPerMinute > 0 &&
       Number.isInteger(config.maxRateLimitKeys) &&
       config.maxRateLimitKeys > 0,
+    public_budget_configured:
+      !config.publicLearnerEnabled ||
+      (Number.isInteger(config.publicMonthlyBudgetCents) &&
+        config.publicMonthlyBudgetCents > 0 &&
+        Number.isInteger(config.publicRequestReserveCents) &&
+        config.publicRequestReserveCents > 0 &&
+        config.publicRequestReserveCents <= config.publicMonthlyBudgetCents),
+    public_durable_budget_ledger_configured:
+      !config.publicLearnerEnabled || Boolean(config.publicBudgetLedgerTableName),
+    public_rate_limit_configured:
+      !config.publicLearnerEnabled ||
+      (Number.isInteger(config.publicRequestsPerMinute) &&
+        config.publicRequestsPerMinute > 0 &&
+        Number.isInteger(config.publicMaxRateLimitKeys) &&
+        config.publicMaxRateLimitKeys > 0),
     timeout_configured:
       Number.isInteger(config.providerTimeoutMs) &&
       config.providerTimeoutMs >= 100,
@@ -42,6 +67,9 @@ export function evaluateLiveTrialConfig(config) {
   if (!checks.bedrock_iam_authorized) {
     issues.push("bedrock_iam_authorization_missing");
   }
+  if (!checks.bedrock_authorized_resources_configured) {
+    issues.push("bedrock_authorized_resources_missing");
+  }
   if (!checks.access_boundary_configured) {
     issues.push("private_auth_boundary_missing");
   }
@@ -49,7 +77,19 @@ export function evaluateLiveTrialConfig(config) {
   if (!checks.durable_budget_ledger_configured) {
     issues.push("durable_budget_ledger_missing");
   }
+  if (!checks.approved_source_providers_configured) {
+    issues.push("approved_source_providers_missing");
+  }
   if (!checks.rate_limit_configured) issues.push("rate_limit_not_bounded");
+  if (!checks.public_budget_configured) {
+    issues.push("public_budget_not_bounded");
+  }
+  if (!checks.public_durable_budget_ledger_configured) {
+    issues.push("public_durable_budget_ledger_missing");
+  }
+  if (!checks.public_rate_limit_configured) {
+    issues.push("public_rate_limit_not_bounded");
+  }
   if (!checks.timeout_configured) issues.push("provider_timeout_not_bounded");
   if (!checks.kill_switch_disabled) issues.push("kill_switch_enabled");
 

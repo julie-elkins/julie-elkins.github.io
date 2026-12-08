@@ -1,7 +1,9 @@
 # AWS serverless deployment skeleton
 
-This directory contains infrastructure code for a future private trial. It is
-not a deployment instruction and it does not authorize live model calls.
+This directory contains infrastructure code for the private reviewer and
+optional public learner route. It is not a deployment instruction by itself
+and it does not authorize live model calls or public access; those decisions
+are granted only by the reviewed CloudFormation change set.
 
 `artifacts.yaml` is a separate, encrypted, versioned bucket stack used only
 to hold the packaged Lambda artifact. It is intentionally separate from the
@@ -14,33 +16,54 @@ The CloudFormation template describes:
 
 - a dedicated VPC with two private subnets and no NAT gateway;
 - a Bedrock runtime interface endpoint;
-- a Lambda function running the offline coach;
-- an API Gateway HTTP API with exact-origin CORS;
+- a conditional DynamoDB gateway endpoint for the metadata-only budget ledger;
+- a Lambda function running the offline coach by default, with a separately
+  gated Bedrock path;
+- an API Gateway HTTP API with exact-origin CORS and a conditional public
+  learner route;
 - a Cognito user pool with software-token MFA for named reviewers;
 - metadata-only log groups with 14-day retention;
 - disabled-by-default alarms and optional budget/email parameters.
 
-The API routes require a Cognito JWT. There is no unauthenticated route.
-That is private by authentication, not a network-private API; a later phase may
-add a VPN if the reviewer group requires network-level isolation.
+The private reviewer routes require a Cognito JWT. The public learner route is
+absent unless `PublicLearnerEnabled=true`; when enabled, it has no reviewer
+authentication and is bounded by API Gateway throttling, Lambda source-address
+limits, and a separate durable budget key prefix. That is public by
+authentication, not a network-private API.
 
 ## Deliberate safety boundaries
 
-- The Lambda environment is fixed to `COACH_BACKEND_MODE=offline`.
-- `COACH_LIVE_TRIAL_AUTHORIZED` is fixed to `false`.
-- The execution role has log permissions only.
+- The Lambda environment defaults to `COACH_BACKEND_MODE=offline`.
+- `COACH_LIVE_TRIAL_AUTHORIZED` defaults to `false`.
+- The execution role has log permissions only until the live change set adds
+  the exact Bedrock invocation policy.
 - The Lambda security group permits HTTPS only to the Bedrock endpoint and
-  DNS queries only to the VPC resolver at `10.42.0.2`.
-- No Bedrock model-invocation permission is granted yet.
+  the regional DynamoDB service prefix list, plus DNS queries only to the VPC
+  resolver at `10.42.0.2`.
+- The budget ledger uses a DynamoDB gateway endpoint on the private route table,
+  so reservation metadata stays on the AWS network without requiring a NAT
+  gateway or public egress.
+- The Bedrock endpoint policy permits only the Lambda role to invoke the
+  selected inference-profile and destination foundation-model ARNs.
+- No Bedrock model-invocation permission is granted by the default
+  configuration.
+- The direct Lambda network diagnostic is disabled by default and never sends a
+  model request. When temporarily enabled, it checks only DNS resolution and
+  the private TLS handshake, then reports metadata-only results.
 - No provider key, access token, email address, or user is stored in the
   repository.
+- The public learner route accepts only a bounded question and cannot invoke
+  tools, upload files, fetch arbitrary URLs, or take external actions.
 - The template requires a packaged Lambda artifact in S3 at deployment time.
   The package includes the AWS SDK clients needed for the optional Bedrock and
   durable-budget paths, but the default parameters keep both paths disabled.
 
-The artifact must preserve the repository-root layout because the backend
-imports the public-safe training-coach records from `agent/`. The handler is
-therefore `backend/src/lambda.handler`, not `src/lambda.handler`.
+The artifact preserves the repository-root layout because the backend imports
+the public-safe training-coach records from `agent/`. A root-level
+`lambda.mjs` entry shim forwards to the existing implementation under
+`backend/src/`; the Lambda handler is therefore `lambda.handler`. Keeping the
+application modules in their existing directory makes the package layout
+explicit without changing their relative imports.
 
 Build the artifact with:
 
@@ -58,8 +81,29 @@ The live-trial parameters are deliberately separate from artifact packaging:
 - `LiveTrialAuthorized=false` keeps provider calls disabled.
 - `BudgetLedgerTableName` must name a durable DynamoDB reservation ledger before
   a Bedrock trial can pass preflight.
-- `BedrockModelId` must be the exact owner-selected model before a live change
-  set is considered.
+- `MonthlyBudgetCents=1000` and `RequestReserveCents=50` implement the first
+  pilot's $10 reservation ceiling and conservative 20-request allowance.
+- `PublicLearnerEnabled=true` creates the public route only when the owner has
+  chosen to expose it.
+- `PublicMonthlyBudgetCents=4000` leaves a $10 headroom below the recommended
+  $50 account-level AWS budget. Public reservations use the same DynamoDB
+  table with a `public-YYYY-MM` key prefix.
+- `PublicRequestsPerMinute=2` and `PublicMaxRateLimitKeys=5000` bound the
+  Lambda-side public source-address limiter; API Gateway also applies a
+  `0.2` requests-per-second route throttle with a burst of `2`.
+- `ApprovedSourceProviders=AWS,Anthropic,OpenAI,Stripe` allows the live prompt
+  context to use only the reviewed source records for those four providers.
+  This is an evidence allowlist, not permission to call those providers.
+- `DynamoDbPrefixListId` must be the AWS-managed DynamoDB prefix-list ID for
+  the deployment region when the durable budget ledger is enabled. This keeps
+  the ledger route private without allowing general HTTPS egress.
+- `BedrockModelId` must be the exact owner-selected model or inference-profile
+  ID before a live change set is considered.
+- `BedrockAuthorizedResourceArns` must list the inference-profile ARN and all
+  destination foundation-model ARNs returned by the profile lookup.
+- `NetworkDiagnosticEnabled=true` is a temporary diagnostic switch for a
+  direct owner-controlled Lambda invocation. It does not grant Bedrock
+  permission or enable live mode.
 
 ## Validation
 

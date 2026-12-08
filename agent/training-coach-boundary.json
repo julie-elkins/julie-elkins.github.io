@@ -2,14 +2,14 @@
   "boundary_version": 1,
   "feature": {
     "enabled": true,
-    "visibility": "public_offline_prototype",
+    "visibility": "public_bounded_live_with_offline_fallback",
     "public_release": true,
-    "live_model_release_authorized": false
+    "live_model_release_authorized": true
   },
   "runtime": {
-    "mode": "deterministic_retrieval_and_templates",
-    "network": "disabled",
-    "provider": "none",
+    "mode": "secured_server_side_provider_with_offline_fallback",
+    "network": "public_backend_only",
+    "provider": "bedrock",
     "provider_credentials_in_browser": false,
     "source_body_fetch": false
   },
@@ -17,13 +17,13 @@
     "free_text": true,
     "max_characters": 280,
     "stored": false,
-    "sent_to_provider": false
+    "sent_to_provider": true
   },
   "storage": {
     "conversations": "none",
     "raw_transcripts": false,
     "raw_source_text": false,
-    "telemetry": "none"
+    "telemetry": "metadata_only"
   },
   "actions": {
     "external_actions": false,
@@ -31,7 +31,7 @@
     "payment_actions": false
   },
   "live_model": {
-    "status": "disabled",
+    "status": "enabled_for_bounded_public_trial",
     "backend_required": true,
     "provider_credentials_server_side_only": true,
     "request_rate_limit_required": true,

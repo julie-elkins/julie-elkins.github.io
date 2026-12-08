@@ -14,6 +14,7 @@ test("Bedrock adapter sends a bounded Converse request without an API key", asyn
       model: "approved-bedrock-model",
       region: "us-east-2",
       providerTimeoutMs: 100,
+      providerConnectionTimeoutMs: 25,
     },
     undefined,
     {
@@ -59,6 +60,8 @@ test("Bedrock adapter sends a bounded Converse request without an API key", asyn
 
   assert.equal(request.region, "us-east-2");
   assert.equal(request.input.modelId, "approved-bedrock-model");
+  assert.equal(request.connectionTimeoutMs, 25);
+  assert.equal(request.socketTimeoutMs, 100);
   assert.equal(request.input.inferenceConfig.temperature, 0);
   assert.equal(request.input.inferenceConfig.maxTokens, 500);
   assert.equal(

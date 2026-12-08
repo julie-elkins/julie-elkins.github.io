@@ -15,6 +15,17 @@ export function readConfig(env = process.env) {
   const provider = env.MODEL_PROVIDER ?? "none";
   const accessToken = env.COACH_ACCESS_TOKEN ?? "";
   const authMode = env.COACH_AUTH_MODE ?? "access_token";
+  const approvedSourceProviders = (env.COACH_APPROVED_SOURCE_PROVIDERS ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const bedrockAuthorizedResourceArns = (
+    env.COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS ?? ""
+  )
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .filter((value) => value !== "NONE");
 
   return {
     host: env.HOST ?? "127.0.0.1",
@@ -23,12 +34,17 @@ export function readConfig(env = process.env) {
     mode: mode === "live" ? "live" : "offline",
     provider,
     model: env.BEDROCK_MODEL_ID || env.ANTHROPIC_MODEL || "",
+    bedrockAuthorizedResourceArns,
+    approvedSourceProviders,
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
     authMode,
     bedrockIamAuthorized: booleanFromEnv(env, "COACH_BEDROCK_IAM_AUTHORIZED"),
     budgetLedgerTableName: env.COACH_BUDGET_LEDGER_TABLE_NAME ?? "",
+    publicBudgetLedgerTableName:
+      env.COACH_PUBLIC_BUDGET_LEDGER_TABLE_NAME ?? "",
     liveTrialAuthorized: booleanFromEnv(env, "COACH_LIVE_TRIAL_AUTHORIZED"),
+    publicLearnerEnabled: booleanFromEnv(env, "COACH_PUBLIC_LEARNER_ENABLED"),
     killSwitch: booleanFromEnv(env, "COACH_KILL_SWITCH"),
     maxBodyBytes: integerFromEnv(env, "COACH_MAX_BODY_BYTES", 4096, 256),
     maxQuestionCharacters: integerFromEnv(
@@ -61,11 +77,45 @@ export function readConfig(env = process.env) {
       25,
       1,
     ),
+    publicMonthlyBudgetCents: integerFromEnv(
+      env,
+      "COACH_PUBLIC_MONTHLY_BUDGET_CENTS",
+      4000,
+      1,
+    ),
+    publicRequestReserveCents: integerFromEnv(
+      env,
+      "COACH_PUBLIC_REQUEST_RESERVE_CENTS",
+      25,
+      1,
+    ),
+    publicRequestsPerMinute: integerFromEnv(
+      env,
+      "COACH_PUBLIC_REQUESTS_PER_MINUTE",
+      2,
+      1,
+    ),
+    publicMaxRateLimitKeys: integerFromEnv(
+      env,
+      "COACH_PUBLIC_MAX_RATE_LIMIT_KEYS",
+      5000,
+      1,
+    ),
     providerTimeoutMs: integerFromEnv(
       env,
       "COACH_PROVIDER_TIMEOUT_MS",
       8000,
       100,
+    ),
+    providerConnectionTimeoutMs: integerFromEnv(
+      env,
+      "COACH_PROVIDER_CONNECTION_TIMEOUT_MS",
+      3000,
+      100,
+    ),
+    networkDiagnosticEnabled: booleanFromEnv(
+      env,
+      "COACH_NETWORK_DIAGNOSTIC_ENABLED",
     ),
   };
 }
@@ -86,5 +136,6 @@ export function publicConfig(config) {
       config.mode === "live" && config.liveTrialAuthorized,
     kill_switch: config.killSwitch,
     provider_credentials_configured: providerCredentialsConfigured,
+    public_learner_enabled: config.publicLearnerEnabled,
   };
 }

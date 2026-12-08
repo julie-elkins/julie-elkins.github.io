@@ -116,3 +116,8 @@ provider access.
 `LIVED_EXPERIENCE_REVIEW_INVITE.md` is a focused draft for the one remaining
 review perspective. It asks only for bounded outcome and finding categories;
 it does not ask a reviewer to disclose a personal story or medical details.
+
+`training-coach-trial.html` is the metadata-only lessons-learned report for
+the private model-backed trial. It records the deployed boundary, live route
+observations, and design changes without exposing raw questions, responses,
+credentials, or transcripts. It does not authorize public release.

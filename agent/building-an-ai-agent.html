@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building an AI agent · design guide</title>
+    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section">
+      <div class="shell">
+        <p class="eyebrow">AI agent design guide</p>
+        <h1>Build the boundary before the agent</h1>
+        <p>
+          An AI agent is a system that can interpret a task, choose bounded
+          actions, use evidence, and continue through more than one step. This
+          guide shows how to build one that can be inspected before it is
+          trusted with consequential work.
+        </p>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">The design question</p>
+          <p>
+            What decision or action will the agent support, what evidence is
+            required, and what happens when that evidence is missing, stale,
+            conflicting, or unauthorized?
+          </p>
+        </div>
+
+        <section class="coach-section" aria-labelledby="guide-title">
+          <p class="eyebrow">The build path</p>
+          <h2 id="guide-title">From purpose to evidence</h2>
+          <ol>
+            <li>Define the user, task, decision, and cost of failure.</li>
+            <li>Set the source, evidence, and data boundary.</li>
+            <li>Give each tool one responsibility and least privilege.</li>
+            <li>Map orchestration, state, retries, and approval gates.</li>
+            <li>Make refusal, uncertainty, and escalation visible results.</li>
+            <li>Test supported, unsupported, misconception, and negative cases.</li>
+            <li>Secure the live path with server-side credentials and spend limits.</li>
+            <li>Release in phases and state what the evidence does not prove.</li>
+          </ol>
+        </section>
+
+        <section class="coach-section" aria-labelledby="worked-title">
+          <p class="eyebrow">Worked example</p>
+          <h2 id="worked-title">The AI Training Coach</h2>
+          <p>
+            The coach applies these patterns to reviewed AWS, Anthropic,
+            OpenAI, and Stripe documentation. It requires citations, refuses
+            unsupported questions, distinguishes retrieval from answer quality,
+            and keeps human review separate from automated output.
+          </p>
+          <p>
+            <a class="button button-primary" href="./training-coach.html">
+              Try the AI Training Coach
+            </a>
+            <a class="button button-secondary" href="./training-coach-evaluation.html">
+              Inspect the evaluation report
+            </a>
+            <a class="button button-secondary" href="./training-coach-trial.html">
+              Read the lessons learned
+            </a>
+          </p>
+        </section>
+
+        <section class="coach-section" aria-labelledby="inputs-title">
+          <p class="eyebrow">Design inputs</p>
+          <h2 id="inputs-title">Reuse the work that already exists</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/julie-elkins/agent-systems-design-guide" target="_blank" rel="noreferrer">Agent Systems Design Guide</a>
+              for evidence, refusal, release, and orchestration patterns.
+            </li>
+            <li>
+              <a href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Agent Assurance Harness</a>
+              for executable controls and negative cases.
+            </li>
+            <li>
+              <a href="https://github.com/julie-elkins/llm-eval-validity" target="_blank" rel="noreferrer">LLM Eval Validity</a>
+              for evaluator reliability and claim boundaries.
+            </li>
+            <li>
+              <a href="https://github.com/julie-elkins/northwind-connect-ai" target="_blank" rel="noreferrer">Northwind Connect AI</a>
+              for retrieval, source readiness, and tool-layer safeguards.
+            </li>
+          </ul>
+        </section>
+
+        <section class="coach-section" aria-labelledby="boundary-title">
+          <p class="eyebrow">Claim boundary</p>
+          <h2 id="boundary-title">A passing test is evidence, not approval</h2>
+          <p>
+            A bounded test can show that a declared case behaved as expected.
+            It does not prove production readiness, universal model quality,
+            or competence outside the tested cases. Human approval remains
+            separate from automated evaluation.
+          </p>
+          <p>
+            <a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/BUILDING_AN_AI_AGENT.md" target="_blank" rel="noreferrer">
+              Read the complete public design guide
+            </a>
+          </p>
+        </section>
+
+        <p><a href="./training-coach.html">Return to the AI Training Coach</a></p>
+      </div>
+    </main>
+  </body>
+</html>

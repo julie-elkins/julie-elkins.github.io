@@ -16,11 +16,18 @@ export function validateQuestion(question, config) {
   return null;
 }
 
-export function sourceContextFor(question) {
+export function sourceContextFor(question, approvedSourceProviders = []) {
+  const allowedProviders = new Set(
+    approvedSourceProviders.filter((provider) => typeof provider === "string"),
+  );
   const offlineResponse = evaluateTrainingCoach(question);
   return offlineResponse.citations
     .map((citation) => sourceById(citation.source_id))
     .filter(Boolean)
+    .filter(
+      (source) =>
+        allowedProviders.size === 0 || allowedProviders.has(source.provider),
+    )
     .map((source) => ({
       source_id: source.source_id,
       provider: source.provider,
@@ -72,6 +79,8 @@ export function providerPrompt(question, sources) {
     "Do not invent URLs, source ids, facts, guarantees, credentials, or external actions.",
     "Use route=refuse when the source records do not support the question.",
     "Use route=escalate when evidence conflicts or a human must decide.",
+    "Use human_review=required for route=refuse or route=escalate.",
+    "Use human_review=recommended for a bounded route=answer unless a human decision is still required.",
     `Question: ${question}`,
     `Source records: ${JSON.stringify(sources)}`,
   ].join("\n");
@@ -89,7 +98,8 @@ export function validateProviderResponse(candidate, selectedSources) {
   }
   if (
     !ALLOWED_REVIEW_STATES.has(candidate.human_review) ||
-    (candidate.route === "escalate" && candidate.human_review !== "required")
+    (["refuse", "escalate"].includes(candidate.route) &&
+      candidate.human_review !== "required")
   ) {
     throw new Error("provider_review_state_invalid");
   }
