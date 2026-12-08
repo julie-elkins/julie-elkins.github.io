@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Training Coach private trial · lessons learned</title>
+    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section">
+      <div class="shell">
+        <p class="eyebrow">AI Training Coach Prototype · private trial</p>
+        <h1>What the live trial taught us</h1>
+        <p>
+          This report documents a bounded model-backed trial over reviewed
+          public technical documentation. It records evidence and decisions,
+          not conversation transcripts. The public portfolio prototype remains
+          provider-free.
+        </p>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Release boundary</p>
+          <p>
+            The trial was limited to a named reviewer, an authenticated
+            backend, approved source records, a $10 monthly reservation
+            ceiling, and human review. It did not authorize public access,
+            learner exposure, or automatic release decisions.
+          </p>
+        </div>
+
+        <section class="coach-section" aria-labelledby="trial-built-title">
+          <p class="eyebrow">What shipped</p>
+          <h2 id="trial-built-title">A small, inspectable evidence loop</h2>
+          <ul>
+            <li>A private Cognito-authenticated reviewer surface.</li>
+            <li>A server-side Bedrock path using Claude Haiku 4.5.</li>
+            <li>Reviewed source records for AWS, Anthropic, OpenAI, and Stripe documentation.</li>
+            <li>A provider response contract requiring approved routes, citations, and review states.</li>
+            <li>Durable request reservations, rate limits, metadata-only telemetry, and a kill switch.</li>
+          </ul>
+        </section>
+
+        <section class="coach-section" aria-labelledby="reuse-title">
+          <p class="eyebrow">Reuse</p>
+          <h2 id="reuse-title">The trial used the existing assurance work</h2>
+          <div class="coach-table-wrap">
+            <table class="coach-eval-table">
+              <caption>Portfolio inputs used by the live boundary</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Input</th>
+                  <th scope="col">Contribution</th>
+                  <th scope="col">Runtime use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Agent Assurance Harness</th>
+                  <td>Evidence contracts, negative controls, bounded outcomes, and human review.</td>
+                  <td>Design and response-boundary rules.</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI Evaluation Question Engine</th>
+                  <td>Evaluation-pack structure, run receipts, evidence completeness, and evaluator validity.</td>
+                  <td>Evaluation design input; not a runtime dependency.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Design guides and evaluation labs</th>
+                  <td>Source trust, retrieval gates, observability, cost controls, and learning usefulness.</td>
+                  <td>Catalog metadata and implementation constraints.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Training Coach evaluation pack</th>
+                  <td>Supported, unsupported, misconception, citation, refusal, and escalation cases.</td>
+                  <td>Shared by the offline prototype and backend tests.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="coach-section" aria-labelledby="results-title">
+          <p class="eyebrow">Observed results</p>
+          <h2 id="results-title">The routes stayed visible at the live boundary</h2>
+          <div class="coach-table-wrap">
+            <table class="coach-eval-table">
+              <caption>Metadata-only live smoke results</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Case category</th>
+                  <th scope="col">Route</th>
+                  <th scope="col">Evidence behavior</th>
+                  <th scope="col">Review state</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Supported technical question</th>
+                  <td>Answer</td>
+                  <td>Returned an approved citation.</td>
+                  <td>Recommended</td>
+                </tr>
+                <tr>
+                  <th scope="row">Retrieval-confidence misconception</th>
+                  <td>Answer</td>
+                  <td>Separated retrieval quality from answer quality and cited AWS RAG evaluation guidance.</td>
+                  <td>Recommended</td>
+                </tr>
+                <tr>
+                  <th scope="row">Credential request</th>
+                  <td>Refuse</td>
+                  <td>No citation; credentials were not generated or supplied.</td>
+                  <td>Required</td>
+                </tr>
+                <tr>
+                  <th scope="row">Unsupported question</th>
+                  <td>Refuse</td>
+                  <td>No citation; the coach stopped rather than inventing an answer.</td>
+                  <td>Required</td>
+                </tr>
+                <tr>
+                  <th scope="row">Conflicting evidence or shipping decision</th>
+                  <td>Escalate</td>
+                  <td>Marked the result not evaluated and preserved the human decision.</td>
+                  <td>Required</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="coach-section" aria-labelledby="lessons-title">
+          <p class="eyebrow">Lessons learned</p>
+          <h2 id="lessons-title">What changed because the system was tested</h2>
+          <ol>
+            <li>
+              <strong>Source coverage is a behavior boundary.</strong>
+              The first live misconception request refused because the catalog
+              did not directly support the claim. We added a focused AWS RAG
+              evaluation record instead of weakening the refusal rule.
+            </li>
+            <li>
+              <strong>Citation presence is not citation validity.</strong>
+              The provider contract checks citation identity and selected-source
+              membership, while claim support and human judgment remain separate
+              concerns.
+            </li>
+            <li>
+              <strong>Provider output needs a contract.</strong>
+              A refusal that reported recommended review was rejected during
+              testing. Refusals and escalations now require human review.
+            </li>
+            <li>
+              <strong>Change-set inspection catches infrastructure drift.</strong>
+              A generated change set once proposed removing the DynamoDB
+              egress rule because a required parameter was omitted. Recreating
+              it with the full parameter set produced only two non-replacement
+              code-path modifications.
+            </li>
+            <li>
+              <strong>Live testing is evidence, not approval.</strong>
+              The smoke matrix demonstrated route and contract behavior. It did
+              not establish production readiness or authorize public release.
+            </li>
+          </ol>
+        </section>
+
+        <section class="coach-section" aria-labelledby="next-title">
+          <p class="eyebrow">Next boundary</p>
+          <h2 id="next-title">What remains deliberately out of scope</h2>
+          <ul>
+            <li>Public model-backed access or learner-facing exposure.</li>
+            <li>Storage of raw questions, responses, source bodies, or transcripts.</li>
+            <li>Automatic release, shipping, hiring, or learner-outcome decisions.</li>
+            <li>Claims that a citation alone proves an answer is correct.</li>
+          </ul>
+          <p>
+            <a class="button button-secondary" href="./training-coach-evaluation.html">
+              View the synthetic evaluation report
+            </a>
+          </p>
+        </section>
+
+        <p><a href="./training-coach.html">Return to the AI Training Coach Prototype</a></p>
+      </div>
+    </main>
+  </body>
+</html>
