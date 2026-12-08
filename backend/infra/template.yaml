@@ -483,7 +483,7 @@ Resources:
       FunctionName: !Sub ${ProjectName}-coach
       Description: Offline-by-default training coach boundary.
       Runtime: nodejs22.x
-      Handler: backend/src/lambda.handler
+      Handler: lambda.handler
       MemorySize: 512
       Timeout: 15
       Role: !GetAtt CoachFunctionRole.Arn

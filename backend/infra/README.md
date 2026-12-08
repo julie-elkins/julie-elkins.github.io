@@ -52,9 +52,12 @@ add a VPN if the reviewer group requires network-level isolation.
   The package includes the AWS SDK clients needed for the optional Bedrock and
   durable-budget paths, but the default parameters keep both paths disabled.
 
-The artifact must preserve the repository-root layout because the backend
-imports the public-safe training-coach records from `agent/`. The handler is
-therefore `backend/src/lambda.handler`, not `src/lambda.handler`.
+The artifact preserves the repository-root layout because the backend imports
+the public-safe training-coach records from `agent/`. A root-level
+`lambda.mjs` entry shim forwards to the existing implementation under
+`backend/src/`; the Lambda handler is therefore `lambda.handler`. Keeping the
+application modules in their existing directory makes the package layout
+explicit without changing their relative imports.
 
 Build the artifact with:
 
