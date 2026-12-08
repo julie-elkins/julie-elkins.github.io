@@ -79,6 +79,8 @@ export function providerPrompt(question, sources) {
     "Do not invent URLs, source ids, facts, guarantees, credentials, or external actions.",
     "Use route=refuse when the source records do not support the question.",
     "Use route=escalate when evidence conflicts or a human must decide.",
+    "Use human_review=required for route=refuse or route=escalate.",
+    "Use human_review=recommended for a bounded route=answer unless a human decision is still required.",
     `Question: ${question}`,
     `Source records: ${JSON.stringify(sources)}`,
   ].join("\n");
@@ -96,7 +98,8 @@ export function validateProviderResponse(candidate, selectedSources) {
   }
   if (
     !ALLOWED_REVIEW_STATES.has(candidate.human_review) ||
-    (candidate.route === "escalate" && candidate.human_review !== "required")
+    (["refuse", "escalate"].includes(candidate.route) &&
+      candidate.human_review !== "required")
   ) {
     throw new Error("provider_review_state_invalid");
   }

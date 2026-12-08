@@ -113,3 +113,19 @@ test("provider refusal carries no citations", () => {
   assert.deepEqual(result.citations, []);
   assert.equal(result.human_review.status, "required");
 });
+
+test("provider refusal with recommended review fails closed", () => {
+  assert.throws(
+    () =>
+      providerResponseFromText(
+        providerText({
+          route: "refuse",
+          answer: "The approved source records do not support this question.",
+          citation_source_ids: [],
+          human_review: "recommended",
+        }),
+        sources,
+      ),
+    /provider_review_state_invalid/,
+  );
+});
