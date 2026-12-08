@@ -57,7 +57,7 @@ is not a pass.
 | Control | Status | Evidence | Cost if wrong |
 | --- | --- | --- | --- |
 | Offline baseline remains available | observed | `offline` is the default and makes no provider call. | A live dependency could become required before the contract is understood. |
-| Normal, unsupported, misconception, citation, refusal, and escalation cases | observed / not_established | The backend reuses the offline evaluation pack, adds provider-contract regression cases, and runs 16 targeted claim probes; live semantic coverage is not run. | A live model could regress on a case the offline prototype handles, or produce a cited answer whose claim is not actually supported. |
+| Normal, unsupported, misconception, citation, refusal, and escalation cases | observed / not_established | The backend reuses the offline evaluation pack, adds provider-contract regression cases, runs 16 targeted claim probes, and now has an opt-in live-evaluation runner with metadata-only receipts; a live Bedrock receipt and independent semantic judge are not yet recorded for this revision. | A live model could regress on a case the offline prototype handles, or produce a cited answer whose claim is not actually supported. |
 | Independent false-pass control | observed | Invalid invented citation is rejected before response delivery. | The validator could share the model's assumptions and accept unsupported answers. |
 | Human review before live or public release | observed for bounded trial | The owner reviewed change set `public-learner-2a2ffce-v4`; the private reviewer remains authenticated and the public route is separate. | A passing test could be mistaken for authorization to expose unrestricted service. |
 | Exact revision and provider/model configuration are bound to a release decision | observed for bounded trial | Portfolio template revision `b6ee250`, Lambda artifact `2a2ffce`, Bedrock model `us.anthropic.claude-haiku-4-5-20251001-v1:0`, and change set v4 are recorded together. | Evidence from one revision could be used to justify a different live configuration. |
@@ -68,7 +68,7 @@ is not a pass.
 | --- | --- | --- | --- |
 | CI build and tests are the merge gate | observed / not_established | `.github/workflows/verify.yml` runs both test suites; required remote status and branch protection are not verified here. | A failing or unreviewed change could reach the deploy path. |
 | Second-person ship path | not_established | Local README exists; deployment procedure is intentionally not yet defined. | Shipping could depend on one person's workstation or undocumented access. |
-| Team alert destination and observed alarm | not_established | No deployment alarms exist in this phase. | A failure could be detected only after users report it. |
+| Team alert destination and observed alarm | observed / not_established | The template defines custom alarms for provider errors, validation failures, budget blocks, browser fallback, and live latency; destination configuration and observed delivery are not established. | A failure could be detected only after users report it. |
 | Rollback is named and rehearsed | not_established | Git provides source rollback; runtime rollback has not been executed. | A bad live revision could remain active or leave external state unresolved. |
 | Deprecated prototype boundary is clear | observed | The public page labels live execution and offline fallback; the private reviewer remains separate. | A reviewer or agent could mistake an offline fallback or public answer for private review evidence. |
 
@@ -91,6 +91,6 @@ This review supports the bounded public learner trial only. It does not
 authorize unrestricted public model access, production readiness, or
 automatic release decisions. The human checkpoint is recorded in
 [`HUMAN_CHECKPOINT.md`](HUMAN_CHECKPOINT.md). Additional required evidence is
-authoritative spend reconciliation, observed alarm delivery, broader semantic
-evaluation, rollback rehearsal, and a revision-bound production release
-record.
+authoritative spend reconciliation, a live evaluation receipt for the exact
+revision, observed alarm delivery, independent semantic review, rollback
+rehearsal, and a revision-bound production release record.

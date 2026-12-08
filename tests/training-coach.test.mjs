@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   boundary,
   evaluateTrainingCoach,
+  reportClientFallback,
   runTrainingCoachEvaluation,
   sourceCatalog,
 } from "../agent/training-coach.js";
@@ -90,6 +91,24 @@ test("synthetic evaluation suite passes its expected route and review checks", (
   const results = runTrainingCoachEvaluation();
   assert.equal(results.length, 13);
   assert.ok(results.every((result) => result.passed), JSON.stringify(results));
+});
+
+test("browser fallback reports only the fixed metadata event", async () => {
+  let request;
+  const reported = await reportClientFallback(
+    "https://example.test/v1/public-training-coach",
+    async (url, options) => {
+      request = { url, options };
+      return new Response("{}", { status: 202 });
+    },
+  );
+
+  assert.equal(reported, true);
+  assert.equal(request.url, "https://example.test/v1/public-training-coach/telemetry");
+  assert.deepEqual(JSON.parse(request.options.body), {
+    event: "client_fallback",
+  });
+  assert.equal(request.options.keepalive, true);
 });
 
 test("coach page uses only the bounded public backend", async () => {

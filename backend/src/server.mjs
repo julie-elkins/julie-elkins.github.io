@@ -9,9 +9,14 @@ import {
   ProviderConfigurationError,
   ProviderRequestError,
 } from "./provider.mjs";
+import {
+  clientFallbackTelemetry,
+  requestTelemetry,
+} from "./observability.mjs";
 
 const PRIVATE_ENDPOINT = "/v1/training-coach";
 const PUBLIC_ENDPOINT = "/v1/public-training-coach";
+const PUBLIC_TELEMETRY_ENDPOINT = "/v1/public-training-coach/telemetry";
 
 class RateLimiter {
   constructor(limit, maxKeys, now = () => Date.now()) {
@@ -126,6 +131,10 @@ export function createCoachServer({
     config.publicRequestsPerMinute,
     config.publicMaxRateLimitKeys,
   );
+  const publicTelemetryRateLimiter = new RateLimiter(
+    config.publicTelemetryRequestsPerMinute,
+    config.publicTelemetryMaxRateLimitKeys,
+  );
   const budget = createBudgetGuard(config, budgetDependencies);
   const publicBudget = createBudgetGuard(
     {
@@ -152,6 +161,10 @@ export function createCoachServer({
       request.url ?? "/",
       "http://localhost",
     ).pathname;
+    const isPrivateEndpoint = endpoint === PRIVATE_ENDPOINT;
+    const isPublicEndpoint = endpoint === PUBLIC_ENDPOINT;
+    const isPublicTelemetryEndpoint =
+      endpoint === PUBLIC_TELEMETRY_ENDPOINT;
     const commonEvent = {
       event: "training_coach_request",
       request_id: requestId,
@@ -159,16 +172,36 @@ export function createCoachServer({
       mode: config.mode,
       provider: config.mode === "live" ? config.provider : "none",
       audience:
-        endpoint === PUBLIC_ENDPOINT ? "public_learner" : "private_reviewer",
+        isPublicEndpoint || isPublicTelemetryEndpoint
+          ? "public_learner"
+          : "private_reviewer",
     };
 
-    const finish = (statusCode, body, outcome, errorCategory = null) => {
-      logEvent(logger, {
-        ...commonEvent,
-        outcome,
-        error_category: errorCategory,
-        latency_ms: Date.now() - startedAt,
-      });
+    const finish = (
+      statusCode,
+      body,
+      outcome,
+      errorCategory = null,
+      {
+        executionMode = config.mode,
+        providerCall = false,
+        phase = "request",
+        telemetryBuilder = requestTelemetry,
+      } = {},
+    ) => {
+      logEvent(
+        logger,
+        telemetryBuilder({
+          commonEvent,
+          outcome,
+          errorCategory,
+          statusCode,
+          latencyMs: Date.now() - startedAt,
+          executionMode,
+          providerCall,
+          phase,
+        }),
+      );
       writeJson(response, statusCode, body);
     };
 
@@ -177,9 +210,10 @@ export function createCoachServer({
       return;
     }
 
-    const isPrivateEndpoint = endpoint === PRIVATE_ENDPOINT;
-    const isPublicEndpoint = endpoint === PUBLIC_ENDPOINT;
-    if (request.method !== "POST" || (!isPrivateEndpoint && !isPublicEndpoint)) {
+    if (
+      request.method !== "POST" ||
+      (!isPrivateEndpoint && !isPublicEndpoint && !isPublicTelemetryEndpoint)
+    ) {
       finish(
         404,
         { error: "not_found", request_id: requestId },
@@ -189,12 +223,72 @@ export function createCoachServer({
       return;
     }
 
-    if (isPublicEndpoint && !config.publicLearnerEnabled) {
+    if (
+      (isPublicEndpoint || isPublicTelemetryEndpoint) &&
+      !config.publicLearnerEnabled
+    ) {
       finish(
         404,
         { error: "not_found", request_id: requestId },
         "rejected",
         "public_learner_disabled",
+      );
+      return;
+    }
+
+    if (isPublicTelemetryEndpoint) {
+      if (!publicTelemetryRateLimiter.allow(requestAddress(request))) {
+        finish(
+          429,
+          { error: "rate_limit_exceeded", request_id: requestId },
+          "rejected",
+          "rate_limit_exceeded",
+        );
+        return;
+      }
+
+      let telemetryBody;
+      try {
+        telemetryBody = JSON.parse(
+          await readBody(request, config.maxBodyBytes),
+        );
+      } catch (error) {
+        const category = safeErrorCategory(error);
+        finish(
+          category === "body_too_large" ? 413 : 400,
+          { error: "invalid_json", request_id: requestId },
+          "rejected",
+          category,
+        );
+        return;
+      }
+
+      const telemetryKeys = Object.keys(telemetryBody ?? {});
+      if (
+        telemetryKeys.length !== 1 ||
+        telemetryKeys[0] !== "event" ||
+        telemetryBody.event !== "client_fallback"
+      ) {
+        finish(
+          400,
+          { error: "invalid_telemetry", request_id: requestId },
+          "rejected",
+          "invalid_telemetry",
+        );
+        return;
+      }
+
+      finish(
+        202,
+        { accepted: true, request_id: requestId },
+        "client_fallback",
+        null,
+        {
+          executionMode: "offline",
+          phase: "client_fallback",
+          telemetryBuilder: ({ commonEvent, statusCode }) =>
+            clientFallbackTelemetry({ commonEvent, statusCode }),
+        },
       );
       return;
     }
@@ -271,6 +365,8 @@ export function createCoachServer({
           },
         },
         "offline",
+        null,
+        { executionMode: "offline" },
       );
       return;
     }
@@ -281,6 +377,7 @@ export function createCoachServer({
         { error: "provider_not_ready", request_id: requestId },
         "blocked",
         safeErrorCategory(provider),
+        { executionMode: "live" },
       );
       return;
     }
@@ -343,6 +440,8 @@ export function createCoachServer({
           },
         },
         "live",
+        null,
+        { executionMode: "live", providerCall: true },
       );
     } catch (error) {
       finish(
@@ -350,6 +449,7 @@ export function createCoachServer({
         { error: "provider_request_failed", request_id: requestId },
         "failed",
         safeErrorCategory(error),
+        { executionMode: "live", providerCall: true },
       );
     }
   });

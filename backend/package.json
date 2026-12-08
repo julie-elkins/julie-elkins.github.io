@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "live-preflight": "node src/live-trial-preflight.mjs",
+    "live-evaluate": "node src/live-evaluation.mjs",
     "test": "node --test test/*.test.mjs"
   }
 }
