@@ -73,6 +73,13 @@ Parameters:
     Type: String
     Default: NONE
     Description: Optional DynamoDB table for durable monthly request reservations.
+  NetworkDiagnosticEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues:
+      - "false"
+      - "true"
+    Description: Temporary owner-controlled DNS/TLS diagnostic. Never enables model calls.
 
 Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
@@ -221,6 +228,16 @@ Resources:
       VpcId: !Ref CoachVpc
       SecurityGroupIds:
         - !Ref BedrockEndpointSecurityGroup
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !GetAtt CoachFunctionRole.Arn
+            Action:
+              - bedrock:InvokeModel
+            Resource:
+              - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-bedrock-runtime
@@ -438,6 +455,8 @@ Resources:
           COACH_MONTHLY_BUDGET_CENTS: "500"
           COACH_REQUEST_RESERVE_CENTS: "25"
           COACH_PROVIDER_TIMEOUT_MS: "8000"
+          COACH_PROVIDER_CONNECTION_TIMEOUT_MS: "3000"
+          COACH_NETWORK_DIAGNOSTIC_ENABLED: !Ref NetworkDiagnosticEnabled
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-coach

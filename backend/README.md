@@ -79,6 +79,11 @@ does not browse arbitrary URLs or send raw source bodies. Provider output is
 parsed and validated against the response contract; invalid output fails
 closed.
 
+The Bedrock adapter also sets explicit connection and socket timeouts. A
+temporary direct Lambda diagnostic can check DNS resolution and the private
+TLS handshake without sending a model request; it is disabled unless the
+deployment explicitly enables `NetworkDiagnosticEnabled`.
+
 The request limiter uses a bounded in-memory key set. Its default ceiling is
 1,000 active address keys; when that ceiling is reached, new keys are refused
 until expired buckets are removed. This is a local safety control, not a

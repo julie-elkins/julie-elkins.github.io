@@ -3,6 +3,7 @@
   "type": "module",
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1186.0",
-    "@aws-sdk/client-dynamodb": "3.1186.0"
+    "@aws-sdk/client-dynamodb": "3.1186.0",
+    "@smithy/node-http-handler": "4.14.2"
   }
 }
