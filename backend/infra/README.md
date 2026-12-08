@@ -29,6 +29,8 @@ add a VPN if the reviewer group requires network-level isolation.
 - The Lambda environment is fixed to `COACH_BACKEND_MODE=offline`.
 - `COACH_LIVE_TRIAL_AUTHORIZED` is fixed to `false`.
 - The execution role has log permissions only.
+- The Lambda security group permits HTTPS only to the Bedrock endpoint and
+  DNS queries only to the VPC resolver at `10.42.0.2`.
 - No Bedrock model-invocation permission is granted yet.
 - No provider key, access token, email address, or user is stored in the
   repository.
