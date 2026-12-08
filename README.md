@@ -9,10 +9,12 @@ project.
 
 ## Why a static site
 
-The first release has no database, server, analytics, or build framework. That
-keeps the site inexpensive to host, easy for a learner to inspect, and easy to
-deploy with GitHub Pages. A later hosted layer can add essays, research-paper
-materials, and interactive demos without changing this public boundary.
+The core site has no database, server, or build framework. The public learning
+guide adds bounded, anonymous aggregate analytics so its usefulness can be
+improved without collecting free text, accessibility selections, or personal
+details. The whole-site live agent still has no provider connection. This keeps
+the site inexpensive to host, easy for a learner to inspect, and easy to deploy
+with GitHub Pages.
 
 ## Local preview
 
@@ -38,6 +40,14 @@ headshot supplied for this public site. It must not include private repositories
 employer-specific details, CERTI material, unpublished research, private paths,
 internal screenshots, credentials, or internal logs.
 
+## About page
+
+`about.html` is the portfolio's identity anchor. It explains Julie's work across
+AI evaluation, assurance, learning, accessibility, and trainer development,
+then routes readers to the authoritative public work, learning, video, research,
+and trainer pages. It is intentionally concise so it clarifies the portfolio
+without becoming another catalog.
+
 ## Trainer resource hub
 
 `trainer-hub.html` is the public trainer-facing catalog. It organizes existing
@@ -62,6 +72,15 @@ facilitator and learner assets, accessibility checks, governance and
 operational support, credits or career pathways, a moderated community, and a
 larger content-management system if the catalog eventually needs one.
 
+## Video library
+
+`videos.html` is the curated video library. It selects public recordings by
+learning question, date, and related repository or learning path rather than
+mirroring the complete YouTube channel. Each entry includes a short text
+summary so playback is not the only way to choose a resource. Captions and
+transcript availability remain a per-video check because those supports can
+change on the hosting platform.
+
 `research.html` is the public Research & Evidence review surface. It records
 weekly source discoveries, validation status, bounded decisions, selected links
 to research papers and articles, and links to the repositories or Trainer Hub
@@ -69,9 +88,10 @@ resources that changed. It is a curated metadata-first page, not an automatic
 publication feed.
 
 The template catalog includes the strategy-card template, the course lab
-template, and the public review-decisions template. The standards catalog also
-links the public design-guide family and its decision records rather than
-listing only the general Agent Systems Design Guide.
+template, the public review-decisions template, and the public
+build-intake worksheet. The standards catalog also links the public
+design-guide family and its decision records rather than listing only the
+general Agent Systems Design Guide.
 
 The hub includes a curated first-party provider directory for OpenAI, Anthropic,
 Google, Microsoft, AWS, Hugging Face, Mistral, xAI, and Meta. It separates

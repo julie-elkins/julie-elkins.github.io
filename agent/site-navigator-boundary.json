@@ -1,0 +1,44 @@
+{
+  "config_version": 1,
+  "assistant_id": "site-navigator-public-beta",
+  "site_scope": "whole_site_navigation",
+  "feature": {
+    "enabled": true,
+    "visibility": "public_beta",
+    "public_release": true,
+    "full_conversation": false
+  },
+  "runtime": {
+    "mode": "deterministic_route_selection",
+    "network": "disabled",
+    "provider": "none",
+    "provider_credentials_in_browser": false
+  },
+  "input": {
+    "free_text": true,
+    "max_characters": 240,
+    "stored": false,
+    "sent_to_provider": false
+  },
+  "storage": {
+    "conversations": "none",
+    "raw_transcripts": false,
+    "feedback": "bounded_aggregate_only"
+  },
+  "actions": {
+    "external_actions": false
+  },
+  "analytics": {
+    "provider": "plausible",
+    "mode": "anonymous_aggregate_events",
+    "monthly_spend_cap_usd": 25,
+    "cookies": false,
+    "persistent_identifiers": false,
+    "raw_event_storage": false
+  },
+  "assurance": {
+    "synthetic_fixtures_required": true,
+    "human_decision": "review_complete",
+    "full_conversation_authorized": false
+  }
+}

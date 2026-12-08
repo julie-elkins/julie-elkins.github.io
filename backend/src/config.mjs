@@ -1,0 +1,90 @@
+function integerFromEnv(env, name, fallback, minimum = 0) {
+  const value = Number.parseInt(env[name] ?? "", 10);
+  return Number.isInteger(value) && value >= minimum ? value : fallback;
+}
+
+function booleanFromEnv(env, name, fallback = false) {
+  if (!(name in env)) {
+    return fallback;
+  }
+  return env[name] === "true" || env[name] === "1";
+}
+
+export function readConfig(env = process.env) {
+  const mode = env.COACH_BACKEND_MODE ?? "offline";
+  const provider = env.MODEL_PROVIDER ?? "none";
+  const accessToken = env.COACH_ACCESS_TOKEN ?? "";
+  const authMode = env.COACH_AUTH_MODE ?? "access_token";
+
+  return {
+    host: env.HOST ?? "127.0.0.1",
+    port: integerFromEnv(env, "PORT", 8787, 1),
+    region: env.AWS_REGION ?? "us-east-2",
+    mode: mode === "live" ? "live" : "offline",
+    provider,
+    model: env.BEDROCK_MODEL_ID || env.ANTHROPIC_MODEL || "",
+    apiKey: env.ANTHROPIC_API_KEY ?? "",
+    accessToken,
+    authMode,
+    bedrockIamAuthorized: booleanFromEnv(env, "COACH_BEDROCK_IAM_AUTHORIZED"),
+    budgetLedgerTableName: env.COACH_BUDGET_LEDGER_TABLE_NAME ?? "",
+    liveTrialAuthorized: booleanFromEnv(env, "COACH_LIVE_TRIAL_AUTHORIZED"),
+    killSwitch: booleanFromEnv(env, "COACH_KILL_SWITCH"),
+    maxBodyBytes: integerFromEnv(env, "COACH_MAX_BODY_BYTES", 4096, 256),
+    maxQuestionCharacters: integerFromEnv(
+      env,
+      "COACH_MAX_QUESTION_CHARACTERS",
+      280,
+      1,
+    ),
+    requestsPerMinute: integerFromEnv(
+      env,
+      "COACH_REQUESTS_PER_MINUTE",
+      10,
+      1,
+    ),
+    maxRateLimitKeys: integerFromEnv(
+      env,
+      "COACH_MAX_RATE_LIMIT_KEYS",
+      1000,
+      1,
+    ),
+    monthlyBudgetCents: integerFromEnv(
+      env,
+      "COACH_MONTHLY_BUDGET_CENTS",
+      500,
+      1,
+    ),
+    requestReserveCents: integerFromEnv(
+      env,
+      "COACH_REQUEST_RESERVE_CENTS",
+      25,
+      1,
+    ),
+    providerTimeoutMs: integerFromEnv(
+      env,
+      "COACH_PROVIDER_TIMEOUT_MS",
+      8000,
+      100,
+    ),
+  };
+}
+
+export function publicConfig(config) {
+  const providerCredentialsConfigured =
+    config.mode === "live" &&
+    config.liveTrialAuthorized &&
+    Boolean(config.model) &&
+    (config.provider === "bedrock"
+      ? config.bedrockIamAuthorized
+      : Boolean(config.apiKey));
+
+  return {
+    mode: config.mode,
+    provider: config.mode === "live" ? config.provider : "none",
+    live_trial_authorized:
+      config.mode === "live" && config.liveTrialAuthorized,
+    kill_switch: config.killSwitch,
+    provider_credentials_configured: providerCredentialsConfigured,
+  };
+}

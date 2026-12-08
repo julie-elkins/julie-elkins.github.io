@@ -1,0 +1,129 @@
+{
+  "catalog_version": 1,
+  "status": "reviewed_source_records",
+  "body_storage": "none",
+  "sources": [
+    {
+      "source_id": "aws-bedrock-guardrails",
+      "provider": "AWS",
+      "title": "Amazon Bedrock Guardrails",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+      "locator": "Amazon Bedrock User Guide · Guardrails",
+      "keywords": ["aws", "bedrock", "guardrail", "guardrails", "filter", "grounding"],
+      "evidence_summary": "Guardrails are a control layer for configuring and evaluating selected model interactions; they do not replace an end-to-end assurance plan.",
+      "does_not_support": "This record does not prove that an application is safe, accurate, or ready to ship."
+    },
+    {
+      "source_id": "aws-generative-ai-lens",
+      "provider": "AWS",
+      "title": "AWS Well-Architected Generative AI Lens",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/well-architected-generative-ai-lens.html",
+      "locator": "AWS Well-Architected Framework · Generative AI Lens",
+      "keywords": ["aws", "architecture", "generative ai", "well architected", "reliability", "operations"],
+      "evidence_summary": "A generative-AI workload should be reviewed across multiple architectural concerns, including reliability, security, operations, and responsible use.",
+      "does_not_support": "An architecture checklist is not a substitute for workload-specific tests or human release review."
+    },
+    {
+      "source_id": "anthropic-tool-use",
+      "provider": "Anthropic",
+      "title": "Tool use overview",
+      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+      "locator": "Anthropic documentation · Agents and tools · Tool use",
+      "keywords": ["anthropic", "claude", "tool", "tools", "agent", "schema", "permission"],
+      "evidence_summary": "Tool-using systems need explicit tool definitions and a controlled interaction pattern so the application can inspect and execute requested tool calls.",
+      "does_not_support": "Tool use documentation does not authorize arbitrary tools or prove that a particular workflow is safe."
+    },
+    {
+      "source_id": "anthropic-eval-tool",
+      "provider": "Anthropic",
+      "title": "Evaluation tool",
+      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool",
+      "locator": "Anthropic documentation · Test and evaluate · Evaluation tool",
+      "keywords": ["anthropic", "claude", "eval", "evaluation", "test", "grader", "dataset"],
+      "evidence_summary": "Evaluation work is stronger when test cases, graders, and observed results are explicit enough to inspect and compare.",
+      "does_not_support": "A passing evaluation result does not establish universal model quality or remove the need for review."
+    },
+    {
+      "source_id": "openai-evals",
+      "provider": "OpenAI",
+      "title": "Evals guide",
+      "url": "https://developers.openai.com/api/docs/guides/evals",
+      "locator": "OpenAI API documentation · Evals",
+      "keywords": ["openai", "eval", "evaluation", "grader", "test", "dataset", "criteria"],
+      "evidence_summary": "Evals should make criteria, test data, graders, and result interpretation explicit so teams can investigate failure patterns rather than rely on one score.",
+      "does_not_support": "A benchmark score alone does not prove production readiness or evaluator validity."
+    },
+    {
+      "source_id": "openai-safety-best-practices",
+      "provider": "OpenAI",
+      "title": "Safety best practices",
+      "url": "https://developers.openai.com/api/docs/guides/safety-best-practices",
+      "locator": "OpenAI API documentation · Safety best practices",
+      "keywords": ["openai", "safety", "moderation", "human", "review", "monitoring", "limits"],
+      "evidence_summary": "Safety is improved through layered controls such as constrained inputs and outputs, monitoring, testing, and human oversight where needed.",
+      "does_not_support": "Safety guidance is not a guarantee that a specific system will behave safely in every context."
+    },
+    {
+      "source_id": "stripe-testing",
+      "provider": "Stripe",
+      "title": "Testing",
+      "url": "https://docs.stripe.com/testing",
+      "locator": "Stripe documentation · Testing",
+      "keywords": ["stripe", "testing", "test", "payment", "webhook", "failure"],
+      "evidence_summary": "Payment integrations should be exercised with test conditions that cover expected flows and failure handling before production use.",
+      "does_not_support": "Test-mode success does not prove that a production integration handles every operational or business case."
+    },
+    {
+      "source_id": "stripe-idempotent-requests",
+      "provider": "Stripe",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "locator": "Stripe API reference · Idempotent requests",
+      "keywords": ["stripe", "idempotency", "idempotent", "retry", "duplicate", "request"],
+      "evidence_summary": "An idempotency key lets a retry be recognized as the same request, which helps prevent accidental duplicate processing in supported request flows.",
+      "does_not_support": "Idempotency does not replace input validation, business rules, or review of downstream side effects."
+    }
+  ],
+  "design_inputs": [
+    {
+      "id": "agent-assurance-harness",
+      "visibility": "public",
+      "role": "evidence contracts, negative controls, human review, and bounded outcomes"
+    },
+    {
+      "id": "agent-systems-design-guide",
+      "visibility": "public",
+      "role": "source trust, orchestration boundaries, and observable behavior"
+    },
+    {
+      "id": "claude-evaluation-lab",
+      "visibility": "public",
+      "role": "offline-first evaluation, degraded cases, and provider boundary"
+    },
+    {
+      "id": "agent-evaluation-learning-path",
+      "visibility": "public",
+      "role": "dependency-ordered learning and defendable evaluation decisions"
+    },
+    {
+      "id": "ai-teaching-strategies",
+      "visibility": "public",
+      "role": "source-to-lesson design, misconception diagnosis, and learner evidence"
+    },
+    {
+      "id": "ai-trainer-readiness-lab",
+      "visibility": "public",
+      "role": "facilitator readiness, accessibility, and feedback loops"
+    },
+    {
+      "id": "production-ai-engineering-bridge-lab",
+      "visibility": "public",
+      "role": "retrieval confidence, tool-layer gates, cost, latency, and observability"
+    },
+    {
+      "id": "ai-evaluation-question-engine",
+      "visibility": "private_design_input",
+      "role": "evaluation-pack structure, run receipts, evidence completeness, and evaluator validity"
+    }
+  ]
+}

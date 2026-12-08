@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public synthetic pathways demo</title>
+    <meta
+      name="description"
+      content="A public, offline demonstration of synthetic pathways scenarios."
+    />
+    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+  </head>
+  <body>
+    <main
+      class="section"
+      data-agent-prototype-shell
+      data-agent-prototype-boundary="public-demo"
+    >
+      <div class="shell">
+        <p class="eyebrow">Public synthetic demonstration</p>
+        <h1>Ask Elkins private prototype preview</h1>
+        <p>
+          This page is a bounded demonstration for review. It uses synthetic
+          scenarios only. It does not accept free-text questions, connect to a
+          model, store conversations, or take external actions.
+        </p>
+        <p>
+          The assistant is whole-site, not disability-only. The preview covers
+          navigation, learner and trainer development, work pathways, portfolio
+          work, research, and access and disability.
+        </p>
+        <p>
+          This preview uses synthetic identifiers as placeholders. They are
+          not real personal details, recommendations, or verified referrals.
+        </p>
+
+        <div class="callout callout-dark" data-prototype-closed hidden role="status">
+          <h2>Demonstration unavailable</h2>
+          <p>The synthetic preview boundary is not open.</p>
+          <p><a href="../">Return to the public site.</a></p>
+        </div>
+
+        <div data-prototype-controls hidden>
+          <label for="prototype-scenario">Choose a synthetic scenario</label>
+          <p id="prototype-scenario-help">
+            Choose a scenario, then activate Show scenario when you are ready
+            to update the details.
+          </p>
+          <select
+            id="prototype-scenario"
+            class="prototype-scenario-select"
+            data-prototype-scenario
+            aria-describedby="prototype-scenario-help"
+          ></select>
+          <button
+            type="button"
+            class="button button-light prototype-show-button"
+            data-prototype-show
+          >
+            Show scenario
+          </button>
+          <p data-prototype-status role="status" aria-live="polite"></p>
+          <article class="callout" data-prototype-response></article>
+        </div>
+
+        <section class="callout" aria-labelledby="demo-review-title">
+          <h2 id="demo-review-title">Review instructions</h2>
+          <ol>
+            <li>Use the scenario selector with a keyboard.</li>
+            <li>Check the focus order and the announced response update.</li>
+            <li>Review the boundary and uncertainty language.</li>
+            <li>Try the page with your available assistive technology.</li>
+          </ol>
+          <p>
+            This public page is not evidence of live model quality or
+            professional suitability. Human review remains required.
+          </p>
+          <p>
+            This standalone review page intentionally has no site navigation or
+            skip link because it contains one review task. The rest of the
+            public site provides those navigation aids.
+          </p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./prototype-shell.js"></script>
+  </body>
+</html>

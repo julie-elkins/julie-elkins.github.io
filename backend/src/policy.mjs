@@ -1,0 +1,144 @@
+import {
+  evaluateTrainingCoach,
+  sourceById,
+} from "../../agent/training-coach.js";
+
+const ALLOWED_ROUTES = new Set(["answer", "refuse", "escalate"]);
+const ALLOWED_REVIEW_STATES = new Set(["recommended", "required"]);
+
+export function validateQuestion(question, config) {
+  if (typeof question !== "string" || !question.trim()) {
+    return "A short question is required.";
+  }
+  if (question.trim().length > config.maxQuestionCharacters) {
+    return `Keep the question to ${config.maxQuestionCharacters} characters or fewer.`;
+  }
+  return null;
+}
+
+export function sourceContextFor(question) {
+  const offlineResponse = evaluateTrainingCoach(question);
+  return offlineResponse.citations
+    .map((citation) => sourceById(citation.source_id))
+    .filter(Boolean)
+    .map((source) => ({
+      source_id: source.source_id,
+      provider: source.provider,
+      title: source.title,
+      locator: source.locator,
+      evidence_summary: source.evidence_summary,
+      does_not_support: source.does_not_support,
+    }));
+}
+
+export function offlineResponse(question) {
+  return {
+    ...evaluateTrainingCoach(question),
+    execution: {
+      mode: "offline",
+      provider: "none",
+      provider_call: false,
+    },
+  };
+}
+
+function citationRecords(sourceIds) {
+  return sourceIds
+    .map((sourceId) => sourceById(sourceId))
+    .filter(Boolean)
+    .map((source) => ({
+      source_id: source.source_id,
+      provider: source.provider,
+      title: source.title,
+      url: source.url,
+      locator: source.locator,
+    }));
+}
+
+function parseProviderJson(text) {
+  const trimmed = text.trim();
+  const withoutFence = trimmed
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  return JSON.parse(withoutFence);
+}
+
+export function providerPrompt(question, sources) {
+  return [
+    "Return only JSON with this shape:",
+    '{"route":"answer|refuse|escalate","answer":"string","citation_source_ids":["source-id"],"human_review":"recommended|required"}',
+    "Use only the supplied source records.",
+    "Do not invent URLs, source ids, facts, guarantees, credentials, or external actions.",
+    "Use route=refuse when the source records do not support the question.",
+    "Use route=escalate when evidence conflicts or a human must decide.",
+    `Question: ${question}`,
+    `Source records: ${JSON.stringify(sources)}`,
+  ].join("\n");
+}
+
+export function validateProviderResponse(candidate, selectedSources) {
+  if (!candidate || typeof candidate !== "object") {
+    throw new Error("provider_contract_invalid");
+  }
+  if (!ALLOWED_ROUTES.has(candidate.route)) {
+    throw new Error("provider_route_invalid");
+  }
+  if (typeof candidate.answer !== "string" || !candidate.answer.trim()) {
+    throw new Error("provider_answer_invalid");
+  }
+  if (
+    !ALLOWED_REVIEW_STATES.has(candidate.human_review) ||
+    (candidate.route === "escalate" && candidate.human_review !== "required")
+  ) {
+    throw new Error("provider_review_state_invalid");
+  }
+
+  const selectedIds = new Set(selectedSources.map((source) => source.source_id));
+  const requestedIds = Array.isArray(candidate.citation_source_ids)
+    ? candidate.citation_source_ids
+    : [];
+  if (
+    requestedIds.some(
+      (sourceId) =>
+        typeof sourceId !== "string" || !selectedIds.has(sourceId),
+    )
+  ) {
+    throw new Error("provider_citation_invalid");
+  }
+
+  const citations =
+    candidate.route === "refuse"
+      ? []
+      : citationRecords(requestedIds);
+  if (candidate.route === "answer" && citations.length === 0) {
+    throw new Error("provider_answer_missing_citation");
+  }
+
+  return {
+    schema_version: 1,
+    status: candidate.route === "escalate" ? "not_evaluated" : "completed",
+    route: candidate.route,
+    case_type: candidate.route === "answer" ? "provider_answer" : candidate.route,
+    answer: candidate.answer.trim(),
+    citations,
+    human_review: {
+      status: candidate.human_review,
+      reason:
+        candidate.route === "escalate"
+          ? "provider_escalation"
+          : "provider_response",
+    },
+    boundaries: [
+      "approved_source_records_only",
+      "no_raw_source_text",
+      "provider_response_validated",
+      "no_external_actions",
+      "no_release_decision",
+    ],
+  };
+}
+
+export function providerResponseFromText(text, selectedSources) {
+  return validateProviderResponse(parseProviderJson(text), selectedSources);
+}

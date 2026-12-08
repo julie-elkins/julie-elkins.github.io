@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="styles.css?v=site-nav-changelog-20261205">
+    <link rel="stylesheet" href="styles.css?v=font-scale-20261207">
   </head>
   <body class="hub-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -18,11 +18,14 @@
       <div class="shell header-inner">
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">Home</a>
+          <a href="about.html">About</a>
           <a href="work.html">Work</a>
           <a href="learn.html">Learn</a>
+          <a href="videos.html">Videos</a>
+          <a class="site-nav-agent" href="agent/learning-review-copy.html"><img class="agent-nav-mark" src="assets/ask-elkins-mark.svg" alt="">Ask Elkins <span class="nav-agent-status">(beta)</span></a>
           <a href="trainer-hub.html" aria-current="page">Trainer hub</a>
           <a href="research.html">Research &amp; evidence</a>
-          <a href="index.html#principles">Principles</a>
+          <a href="about.html#trust-practice">Principles</a>
           <a href="blog/index.html">Writing</a>
           <a href="index.html#connect">Connect</a>
         </nav>
@@ -47,19 +50,27 @@
         </div>
       </section>
 
-      <section class="hub-proof-strip" aria-label="Trainer workflow">
-        <div class="shell proof-grid">
-          <div>
-            <p class="proof-number">01</p>
-            <p class="proof-label">Plan the learner path</p>
-          </div>
-          <div>
-            <p class="proof-number">02</p>
-            <p class="proof-label">Demonstrate and practice</p>
-          </div>
-          <div>
-            <p class="proof-number">03</p>
-            <p class="proof-label">Verify and adapt</p>
+      <section class="hub-proof-strip proof-strip-featured" aria-label="Trainer workflow">
+        <div class="shell">
+          <div class="proof-panel">
+            <div class="proof-intro">
+              <p class="proof-kicker"><span class="proof-kicker-mark" aria-hidden="true">✦</span> <span class="proof-kicker-title">Design principles</span></p>
+              <p class="proof-description"><span class="proof-tip-label">Elkins tip:</span> Design the learner path first, then choose the practice, support, and evidence that make it teachable.</p>
+            </div>
+            <div class="proof-grid">
+            <div>
+              <p class="proof-number">01</p>
+              <p class="proof-label">Plan the learner path</p>
+            </div>
+            <div>
+              <p class="proof-number">02</p>
+              <p class="proof-label">Demonstrate and practice</p>
+            </div>
+            <div>
+              <p class="proof-number">03</p>
+              <p class="proof-label">Verify and adapt</p>
+            </div>
+            </div>
           </div>
         </div>
       </section>
@@ -69,9 +80,12 @@
           <p class="context-nav-label">On this page</p>
           <nav>
             <a href="#start">Start here</a>
+            <a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets/ask-elkins-mark.svg" alt="">Ask Elkins</a>
+            <a href="#build-intake-review">Build intake &amp; review</a>
             <a href="#resources">Resource catalog</a>
             <a href="#official-resources">Official learning &amp; docs</a>
             <a href="#delivery">Delivery kit</a>
+            <a href="#accessibility-standard">Accessibility standard</a>
             <a href="#workflow">Trainer workflow</a>
             <a href="#evidence">Assessment &amp; evidence</a>
             <a href="#change-log">Working record</a>
@@ -85,6 +99,59 @@
         </aside>
 
         <div class="hub-content-main">
+      <section class="section section-soft" id="build-intake-review">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Review path</p>
+              <h2>Build intake &amp; architecture review.</h2>
+            </div>
+            <p class="section-intro">
+              A lightweight triage path for deciding what a course, lab, or
+              training roadmap needs before the work becomes a commitment.
+            </p>
+          </div>
+          <div class="callout callout-dark">
+            <p class="callout-label">Use before a build begins</p>
+            <h3>Clarify the request before choosing the solution.</h3>
+            <p>
+              Capture the requested artifact, the audience and outcome, what
+              already exists, how the work will be verified, and any
+              accessibility, data, security, dependency, or sequencing needs.
+            </p>
+            <div class="hub-path-grid">
+              <article class="hub-path-card">
+                <span class="hub-path-number">01 · Intake</span>
+                <strong>Describe the need.</strong>
+                <span>Record who is asking, what they need, and the artifact they actually need produced.</span>
+              </article>
+              <article class="hub-path-card">
+                <span class="hub-path-number">02 · Triage</span>
+                <strong>Check the landscape.</strong>
+                <span>Look for existing work, named owners, verification methods, constraints, and dependencies before starting something new.</span>
+              </article>
+              <article class="hub-path-card">
+                <span class="hub-path-number">03 · Register</span>
+                <strong>Make the decision visible.</strong>
+                <span>Record the disposition, next step, owner, review needs, and dates so the roadmap can be challenged and sequenced.</span>
+              </article>
+            </div>
+            <p>
+              This is not a formal Architecture Review Board (ARB), meaning a
+              governance forum that approves architecture. It is a short intake
+              and triage step—not a new recurring meeting or a substitute for
+              security, accessibility, or other required reviews.
+            </p>
+            <p>
+              <a class="text-link" href="templates/BUILD_INTAKE_WORKSHEET.md" download>
+                Open or download the build-intake worksheet
+                <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section class="section shell" id="start">
         <div class="section-heading">
           <div>
@@ -117,6 +184,72 @@
             <span>Rubrics, calibration, design decisions, and bounded claims.</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="pathways-agent">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets/ask-elkins-mark.svg" alt="">Ask Elkins</span> (beta)</p>
+              <h2>Ask Elkins for trainer support.</h2>
+            </div>
+            <p class="section-intro">
+              A provider-free guided tool for connecting training design,
+              accessible learning, evaluation, and possible work pathways.
+            </p>
+          </div>
+          <div class="callout callout-dark">
+            <p class="callout-label">Available now</p>
+            <h3>Make the next training decision easier to inspect.</h3>
+            <p>
+              Use it to help trainers and learners find relevant resources,
+              identify accessibility questions, and keep assumptions,
+              uncertainty, and professional follow-up visible.
+            </p>
+            <p>
+              This beta does not diagnose, determine benefits eligibility,
+              provide legal advice, or promise employment. It routes locally to
+              reviewed site material and is being evaluated with synthetic
+              scenarios in the
+              <a href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Agent Assurance Harness</a>
+              before any provider-backed conversational experience is considered.
+            </p>
+            <p>
+              <a href="agent/learning-review-copy.html">Open the learning guide</a>
+              or ask a <a href="agent/site-navigator.html">broader site question</a>.
+            </p>
+            <p><a class="text-link" href="disability-ai.html#pathways-agent">See the access and disability pathway details <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section agent-prototype-entry"
+        data-agent-prototype-entry
+        data-agent-prototype-config="agent/prototype-boundary.json"
+        hidden
+        aria-labelledby="prototype-entry-title"
+      >
+        <div class="shell">
+          <div class="callout callout-dark">
+            <p class="callout-label">Private prototype</p>
+            <h2 id="prototype-entry-title">Ask Elkins private prototype</h2>
+            <p>
+              This invite-only prototype is offline, does not store conversations,
+              and cannot take external actions.
+            </p>
+            <button
+              class="button button-light"
+              type="button"
+              data-agent-prototype-open
+              data-agent-prototype-target="agent/prototype-shell.html"
+              disabled
+              aria-disabled="true"
+            >
+              Open private prototype
+            </button>
+          </div>
         </div>
       </section>
 
@@ -154,13 +287,15 @@
               <p>
                 A collection of teaching moves for audience calibration,
                 demonstration-first instruction, failure-driven labs, feedback,
-                instructor calibration, and learner adoption evidence.
+                instructor calibration, learner adoption evidence, and
+                one-to-many teaching with one-to-one support.
               </p>
               <dl class="resource-facts">
                 <div><dt>Use when</dt><dd>You are planning a lesson, workshop, or video.</dd></div>
                 <div><dt>Leave with</dt><dd>A strategy card and a learner evidence plan.</dd></div>
               </dl>
               <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies" target="_blank" rel="noreferrer">Open strategy repository <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies/blob/main/strategies/one-to-many-with-one-to-one-support.md" target="_blank" rel="noreferrer">Open the teaching-at-scale strategy <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="resource-card" data-resource-category="templates">
@@ -341,6 +476,32 @@
               <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/AI_EVIDENCE_DISCOVERY_VALIDATION.md#source-to-lesson-transformation" target="_blank" rel="noreferrer">Read the evidence boundary <span aria-hidden="true">↗</span></a>
             </article>
 
+            <article class="resource-card" id="resource-customer-proxy" data-resource-category="workshops">
+              <div class="resource-card-topline">
+                <span class="resource-type">Capstone pattern</span>
+                <span class="resource-status">Synthetic</span>
+              </div>
+              <h3>Customer-Proxy Build and Defense</h3>
+              <p>
+                A public-safe way to move from a boot camp exercise to a
+                stakeholder-facing build: use a fictional brief, visible
+                constraints, a change request, evidence review, and a final
+                defense.
+              </p>
+              <dl class="resource-facts">
+                <div><dt>Use when</dt><dd>You want realistic trade-offs without live customer access.</dd></div>
+                <div><dt>Leave with</dt><dd>A build record, change record, review boundary, and defense memo.</dd></div>
+              </dl>
+              <ul class="guide-links">
+                <li>Keep the stakeholder, learner, reviewer, coach, and evaluator roles distinct.</li>
+                <li>Require positive, ambiguous, unanswerable or stale, and high-impact cases.</li>
+                <li>State what the exercise does not prove about production or customer impact.</li>
+              </ul>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-evaluation-learning-path/blob/main/CUSTOMER_PROXY_BUILD_AND_DEFENSE.md" target="_blank" rel="noreferrer">Open the learner case <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/julie-elkins/ai-teaching-strategies/blob/main/strategies/customer-proxy-build-and-defense.md" target="_blank" rel="noreferrer">Open the teaching strategy <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/decisions/customer-proxy-build-and-defense.md" target="_blank" rel="noreferrer">Open the design decision <span aria-hidden="true">↗</span></a>
+            </article>
+
             <article class="resource-card" id="resource-design-guides" data-resource-category="standards">
               <div class="resource-card-topline">
                 <span class="resource-type">Guide library</span>
@@ -422,7 +583,7 @@
                 <div><dt>Leave with</dt><dd>A question to test in a lab or design review.</dd></div>
               </dl>
               <a class="text-link" href="index.html#writing">Open the writing collection <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://www.youtube.com/@JulieElkins" target="_blank" rel="noreferrer">Open the video channel <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="videos.html">Open the video library <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
@@ -644,6 +805,66 @@
         </div>
       </section>
 
+      <section class="section section-soft" id="accessibility-standard">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Accessible training standard</p>
+              <h2>Make access part of the training contract.</h2>
+            </div>
+            <p class="section-intro">
+              Accessibility is not a final polish step. It is part of how a
+              course, lab, design guide, or public repository tells learners
+              what they can expect and how they can participate.
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <span class="workflow-number">01</span>
+              <h3>Before delivery</h3>
+              <p>State the audience, prerequisites, tools, duration, access needs, captions or transcript plan, and an equivalent way to reach the learning outcome.</p>
+              <strong>Check: can the learner prepare without hidden barriers?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">02</span>
+              <h3>During the activity</h3>
+              <p>Support keyboard access, readable instructions, screen-reader use, flexible pacing, clear errors, and alternatives to mouse-only, audio-only, color-only, or timed steps.</p>
+              <strong>Check: can the learner demonstrate the same skill another way?</strong>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">03</span>
+              <h3>After delivery</h3>
+              <p>Record what was tested, what learners produced, which barriers appeared, what remains unknown, and the smallest revision to try next.</p>
+              <strong>Check: did the evidence support the learning claim?</strong>
+            </article>
+          </div>
+
+          <div class="callout callout-dark">
+            <p class="callout-label">Julie Elkins training</p>
+            <h3>AI evaluation · assurance · learning for real technical work.</h3>
+            <p>
+              This is the working standard for Julie’s courses, labs, design
+              guides, and public repositories. The topics can include AI
+              evaluation, cloud architecture, agent systems, cybersecurity,
+              accessibility testing, and trainer development. The promise is a
+              reviewable learning path—not a claim that every learner or every
+              tool will have the same needs.
+            </p>
+            <p>
+              For YouTube training, apply the same contract to the video:
+              reviewed captions, spoken descriptions of important visuals,
+              readable on-screen text, chapter timestamps, and a transcript or
+              structured summary with links.
+            </p>
+            <p>
+              The reusable repository version is
+              <a href="ACCESSIBILITY.md">available here</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section class="section section-soft" id="workflow">
         <div class="shell">
           <div class="section-heading">
@@ -767,6 +988,71 @@
             <h3>Reflect and revise</h3>
             <p>Separate what happened from what you infer, preserve learner evidence and setup friction, and identify the smallest revision to test next.</p>
             <strong>Trainer reflection record</strong>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Growth pathway</p>
+            <h3>Make the next level visible.</h3>
+          </div>
+          <p class="section-intro">
+            Progression is based on the scope of work and the evidence behind
+            it—not on time served or a title alone.
+          </p>
+        </div>
+
+        <div class="development-grid">
+          <article class="development-card">
+            <span class="resource-type">01 · New content creator</span>
+            <h3>Explain one useful thing.</h3>
+            <p>
+              Start with a learner, an outcome, and one activity. Use source
+              material to understand the topic, but do not copy and paste it
+              as the lesson. Explain it in your own voice; that voice grows
+              alongside your subject knowledge, teaching practice, and feedback.
+            </p>
+            <strong>Lesson outline, source notes, and accessibility check</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">02 · Technical trainer</span>
+            <h3>Help people practice.</h3>
+            <p>
+              Deliver or co-facilitate a session, manage pacing and questions,
+              support different access needs, and recover when the demonstration
+              or learner path fails.
+            </p>
+            <strong>Session plan, observation notes, and learner evidence</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">03 · Curriculum developer</span>
+            <h3>Design the sequence.</h3>
+            <p>
+              Connect courses, labs, assessments, prerequisites, and review
+              points so the curriculum supports a progression rather than a
+              collection of disconnected resources.
+            </p>
+            <strong>Curriculum map, assessment plan, and revision record</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">04 · Senior curriculum developer</span>
+            <h3>Own a learning area.</h3>
+            <p>
+              Coordinate contributors and reviewers, make roadmap tradeoffs,
+              maintain quality standards, and use intake and evidence to decide
+              what should be extended, changed, paused, or retired.
+            </p>
+            <strong>Curriculum strategy, roadmap, and review decisions</strong>
+          </article>
+          <article class="development-card">
+            <span class="resource-type">05 · Curriculum lead</span>
+            <h3>Improve the system.</h3>
+            <p>
+              Set reusable standards, mentor other developers, examine whether
+              the program still supports its intended outcomes, and make the
+              next trainer’s path easier to see.
+            </p>
+            <strong>Program standards, evidence review, and mentoring plan</strong>
           </article>
         </div>
 
@@ -894,7 +1180,7 @@
             <div class="support-links">
               <a class="text-link" href="https://github.com/julie-elkins" target="_blank" rel="noreferrer">Discuss a resource on GitHub <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://www.linkedin.com/in/julie-elkins/" target="_blank" rel="noreferrer">Continue the conversation on LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://www.youtube.com/@JulieElkins" target="_blank" rel="noreferrer">See the video walkthroughs <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="videos.html">See the video library <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
