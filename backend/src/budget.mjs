@@ -32,7 +32,13 @@ async function dynamoUpdateItem({
   const { DynamoDBClient, UpdateItemCommand } = await import(
     "@aws-sdk/client-dynamodb"
   );
-  const client = new DynamoDBClient({});
+  const { NodeHttpHandler } = await import("@smithy/node-http-handler");
+  const client = new DynamoDBClient({
+    requestHandler: new NodeHttpHandler({
+      connectionTimeout: 3_000,
+      socketTimeout: 5_000,
+    }),
+  });
   const result = await client.send(
     new UpdateItemCommand({
       TableName: tableName,

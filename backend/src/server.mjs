@@ -93,6 +93,12 @@ function safeErrorCategory(error) {
   if (error instanceof ProviderRequestError) {
     return error.message;
   }
+  if (typeof error?.name === "string" && /^[A-Za-z0-9_]+$/.test(error.name)) {
+    return error.name.toLowerCase();
+  }
+  if (typeof error?.code === "string" && /^[A-Za-z0-9_]+$/.test(error.code)) {
+    return error.code.toLowerCase();
+  }
   return error.message === "body_too_large"
     ? "body_too_large"
     : "request_failed";
@@ -240,7 +246,36 @@ export function createCoachServer({
       );
       return;
     }
-    if (!(await budget.reserve())) {
+    const budgetStartedAt = Date.now();
+    let reserved;
+    try {
+      reserved = await budget.reserve();
+      logEvent(logger, {
+        ...commonEvent,
+        outcome: reserved ? "reserved" : "blocked",
+        error_category: reserved ? null : "monthly_budget_exhausted",
+        latency_ms: Date.now() - budgetStartedAt,
+        phase: "budget_reservation",
+      });
+    } catch (error) {
+      const category = safeErrorCategory(error);
+      logEvent(logger, {
+        ...commonEvent,
+        outcome: "failed",
+        error_category: category,
+        latency_ms: Date.now() - budgetStartedAt,
+        phase: "budget_reservation",
+      });
+      finish(
+        503,
+        { error: "budget_reservation_failed", request_id: requestId },
+        "failed",
+        category,
+      );
+      return;
+    }
+
+    if (!reserved) {
       finish(
         429,
         { error: "monthly_budget_exhausted", request_id: requestId },

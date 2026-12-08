@@ -353,6 +353,56 @@ test("monthly budget reservation blocks the next live request", async () => {
   );
 });
 
+test("budget reservation failures fail closed instead of hanging the request", async () => {
+  let providerCalls = 0;
+  const logs = [];
+  await withServer(
+    {
+      config: config({
+        mode: "live",
+        provider: "anthropic",
+        model: "test-model",
+        apiKey: "test-key",
+        accessToken: "private-token",
+        liveTrialAuthorized: true,
+        budgetLedgerTableName: "budget-table",
+      }),
+      budgetDependencies: {
+        updateItem: async () => {
+          const error = new Error("access denied");
+          error.name = "AccessDeniedException";
+          throw error;
+        },
+      },
+      fetchImpl: async () => {
+        providerCalls += 1;
+        throw new Error("provider_must_not_be_called");
+      },
+      logger: (line) => logs.push(JSON.parse(line)),
+    },
+    async (baseUrl) => {
+      const response = await post(
+        baseUrl,
+        { question: "What is an AWS IAM policy?" },
+        { authorization: "Bearer private-token" },
+      );
+      const body = await response.json();
+      assert.equal(response.status, 503);
+      assert.equal(body.error, "budget_reservation_failed");
+      assert.equal(typeof body.request_id, "string");
+      assert.equal(providerCalls, 0);
+      assert.equal(
+        logs.some(
+          (event) =>
+            event.phase === "budget_reservation" &&
+            event.error_category === "accessdeniedexception",
+        ),
+        true,
+      );
+    },
+  );
+});
+
 test("telemetry excludes the raw question", async () => {
   const logs = [];
   const question = "private question that must not enter logs";
