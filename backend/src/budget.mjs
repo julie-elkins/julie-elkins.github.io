@@ -49,11 +49,13 @@ async function dynamoUpdateItem({
       UpdateExpression:
         "SET reserved_cents = if_not_exists(reserved_cents, :zero) + :reserve, reservation_id = :reservation",
       ConditionExpression:
-        "attribute_not_exists(reserved_cents) OR reserved_cents + :reserve <= :budget",
+        "attribute_not_exists(reserved_cents) OR reserved_cents <= :remaining",
       ExpressionAttributeValues: {
         ":zero": { N: "0" },
         ":reserve": { N: String(requestReserveCents) },
-        ":budget": { N: String(monthlyBudgetCents) },
+        ":remaining": {
+          N: String(monthlyBudgetCents - requestReserveCents),
+        },
         ":reservation": { S: randomUUID() },
       },
       ReturnValues: "UPDATED_NEW",
