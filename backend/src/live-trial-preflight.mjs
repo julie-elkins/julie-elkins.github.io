@@ -12,6 +12,13 @@ export function evaluateLiveTrialConfig(config) {
     bedrock_iam_authorized: isBedrock
       ? config.bedrockIamAuthorized === true
       : true,
+    bedrock_authorized_resources_configured: isBedrock
+      ? Array.isArray(config.bedrockAuthorizedResourceArns) &&
+        config.bedrockAuthorizedResourceArns.length > 0 &&
+        config.bedrockAuthorizedResourceArns.every((arn) =>
+          arn.startsWith("arn:"),
+        )
+      : true,
     access_boundary_configured:
       config.authMode === "gateway_jwt" || Boolean(config.accessToken),
     budget_configured:
@@ -41,6 +48,9 @@ export function evaluateLiveTrialConfig(config) {
   if (!checks.api_key_configured) issues.push("provider_api_key_missing");
   if (!checks.bedrock_iam_authorized) {
     issues.push("bedrock_iam_authorization_missing");
+  }
+  if (!checks.bedrock_authorized_resources_configured) {
+    issues.push("bedrock_authorized_resources_missing");
   }
   if (!checks.access_boundary_configured) {
     issues.push("private_auth_boundary_missing");
