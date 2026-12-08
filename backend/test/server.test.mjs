@@ -39,7 +39,9 @@ function config(overrides = {}) {
     publicMonthlyBudgetCents: 100,
     publicRequestReserveCents: 25,
     publicRequestsPerMinute: 10,
+    publicTelemetryRequestsPerMinute: 10,
     publicMaxRateLimitKeys: 1000,
+    publicTelemetryMaxRateLimitKeys: 1000,
     providerTimeoutMs: 100,
     ...overrides,
   };
@@ -176,6 +178,58 @@ test("public learner route is disabled by default", async () => {
     assert.equal(response.status, 404);
     assert.equal((await response.json()).error, "not_found");
   });
+});
+
+test("client fallback telemetry is metadata-only and rate-limited separately", async () => {
+  const logs = [];
+  await withServer(
+    {
+      config: config({
+        publicLearnerEnabled: true,
+        publicRequestsPerMinute: 1,
+        publicTelemetryRequestsPerMinute: 2,
+      }),
+      logger: (line) => logs.push(JSON.parse(line)),
+    },
+    async (baseUrl) => {
+      const first = await postPath(
+        baseUrl,
+        "/v1/public-training-coach/telemetry",
+        { event: "client_fallback" },
+      );
+      const second = await postPath(
+        baseUrl,
+        "/v1/public-training-coach/telemetry",
+        { event: "client_fallback" },
+      );
+      assert.equal(first.status, 202);
+      assert.equal(second.status, 202);
+      assert.equal(logs[0].event, "training_coach_client_fallback");
+      assert.equal(logs[0].ClientFallbackCount, 1);
+      assert.equal(logs[0]._aws.CloudWatchMetrics[0].Namespace, "JulieElkins/AITrainingCoach");
+      assert.equal(JSON.stringify(logs).includes("client_fallback"), true);
+      assert.equal(JSON.stringify(logs).includes("question"), false);
+      assert.equal(JSON.stringify(logs).includes("answer"), false);
+    },
+  );
+});
+
+test("client fallback telemetry rejects unrecognized payloads", async () => {
+  await withServer(
+    {
+      config: config({ publicLearnerEnabled: true }),
+      logger: () => {},
+    },
+    async (baseUrl) => {
+      const response = await postPath(
+        baseUrl,
+        "/v1/public-training-coach/telemetry",
+        { event: "client_fallback", question: "must not be accepted" },
+      );
+      assert.equal(response.status, 400);
+      assert.equal((await response.json()).error, "invalid_telemetry");
+    },
+  );
 });
 
 test("public learner route uses its own bounded audience and budget", async () => {

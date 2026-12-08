@@ -23,7 +23,11 @@ The CloudFormation template describes:
   learner route;
 - a Cognito user pool with software-token MFA for named reviewers;
 - metadata-only log groups with 14-day retention;
-- disabled-by-default alarms and optional budget/email parameters.
+- CloudWatch Embedded Metric Format (EMF) alarms for provider errors,
+  response-contract validation failures, budget blocks, browser fallback,
+  high live latency, and failed live-evaluation cases;
+- an optional metadata-only browser fallback telemetry route; and
+- optional budget/email parameters.
 
 The private reviewer routes require a Cognito JWT. The public learner route is
 absent unless `PublicLearnerEnabled=true`; when enabled, it has no reviewer
@@ -54,6 +58,9 @@ authentication, not a network-private API.
   repository.
 - The public learner route accepts only a bounded question and cannot invoke
   tools, upload files, fetch arbitrary URLs, or take external actions.
+- The public fallback telemetry route accepts only the fixed
+  `client_fallback` event and cannot receive question, answer, source,
+  identity, or credential fields.
 - The template requires a packaged Lambda artifact in S3 at deployment time.
   The package includes the AWS SDK clients needed for the optional Bedrock and
   durable-budget paths, but the default parameters keep both paths disabled.
@@ -104,6 +111,23 @@ The live-trial parameters are deliberately separate from artifact packaging:
 - `NetworkDiagnosticEnabled=true` is a temporary diagnostic switch for a
   direct owner-controlled Lambda invocation. It does not grant Bedrock
   permission or enable live mode.
+
+The Lambda emits metadata-only CloudWatch Embedded Metric Format (EMF)
+records. The custom metric namespace is `JulieElkins/AITrainingCoach`; the
+service dimension is fixed to `AITrainingCoach`. The metrics show operational
+state without making question, answer, or source-body text queryable:
+
+- request, live-request, and provider-call counts;
+- provider-error and response-contract validation-failure counts;
+- budget-block and rate-limit rejection counts;
+- browser fallback count;
+- request and live-request latency; and
+- synthetic live-evaluation run, case, pass, failure, provider-error, and
+  latency counts.
+
+Alarm resources exist even when no email destination is configured. An alarm
+with no destination is still useful for owner inspection, but delivery is not
+established until an owner supplies `AlarmEmail` and observes a test alarm.
 
 ## Validation
 

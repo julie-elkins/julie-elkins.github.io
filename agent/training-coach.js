@@ -463,6 +463,36 @@ async function requestPublicCoach(endpoint, question) {
   return payload;
 }
 
+export async function reportClientFallback(
+  endpoint,
+  fetchImpl = globalThis.fetch,
+) {
+  if (typeof fetchImpl !== "function") {
+    return false;
+  }
+
+  let telemetryEndpoint;
+  try {
+    const url = new URL(endpoint);
+    url.pathname = `${url.pathname.replace(/\/$/, "")}/telemetry`;
+    telemetryEndpoint = url.toString();
+  } catch {
+    return false;
+  }
+
+  try {
+    const response = await fetchImpl(telemetryEndpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event: "client_fallback" }),
+      keepalive: true,
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function mountTrainingCoach(root) {
   const form = root.querySelector("[data-training-coach-form]");
   const input = root.querySelector("[data-training-coach-input]");
@@ -502,6 +532,7 @@ export function mountTrainingCoach(root) {
             fallback: true,
           },
         };
+        void reportClientFallback(liveEndpoint);
         statusMessage =
           "The public live route is unavailable or rate-limited; showing the offline learner coach.";
       }

@@ -95,9 +95,21 @@ export function readConfig(env = process.env) {
       2,
       1,
     ),
+    publicTelemetryRequestsPerMinute: integerFromEnv(
+      env,
+      "COACH_PUBLIC_TELEMETRY_REQUESTS_PER_MINUTE",
+      10,
+      1,
+    ),
     publicMaxRateLimitKeys: integerFromEnv(
       env,
       "COACH_PUBLIC_MAX_RATE_LIMIT_KEYS",
+      5000,
+      1,
+    ),
+    publicTelemetryMaxRateLimitKeys: integerFromEnv(
+      env,
+      "COACH_PUBLIC_TELEMETRY_MAX_RATE_LIMIT_KEYS",
       5000,
       1,
     ),

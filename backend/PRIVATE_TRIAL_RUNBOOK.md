@@ -50,10 +50,13 @@ These controls must be evidenced before the first provider call:
 7. **Kill switch:** verify that setting `COACH_KILL_SWITCH=true` prevents a
    provider call.
 8. **Telemetry:** retain metadata only: request ID, endpoint path, mode,
-   provider, outcome, error category, and latency. Do not retain questions,
-   responses, source bodies, or credentials.
-9. **Alarms:** route provider errors, timeouts, budget thresholds, and kill
-   switch activation to a team-owned destination and observe each alarm once.
+   provider, outcome, error category, status, provider-call state, and
+   latency. Do not retain questions, responses, source bodies, or credentials.
+   The live-evaluation receipt follows the same rule and stores case IDs, not
+   case questions.
+9. **Alarms:** route provider errors, response-contract validation failures,
+   budget thresholds, browser fallback, high live latency, and kill switch
+   activation to a team-owned destination and observe each alarm once.
 10. **Rollback:** document and rehearse disabling the authorization flag and
     reverting to the last offline revision.
 
@@ -77,6 +80,18 @@ A passing preflight does not prove that the network is private, the secret store
 is correct, the alarms fire, or the provider's answers are accurate. Those
 require deployment evidence and human review.
 
+The live evaluation is a separate explicit command:
+
+```text
+COACH_LIVE_EVALUATION_ENABLED=true npm run live-evaluate
+```
+
+It reserves each synthetic case against the configured budget before calling
+Bedrock. The run stops when the reservation is blocked, records remaining
+cases as `not_run`, emits an aggregate CloudWatch EMF record, and writes a
+metadata-only receipt. The receipt is evidence for review, not permission to
+publish or expand the route.
+
 ## Bounded trial procedure
 
 1. Bind the deployed artifact to its exact Git revision.
@@ -85,12 +100,12 @@ require deployment evidence and human review.
    questions.
 4. Keep each output in the private review process; do not publish transcripts.
 5. Review route, citation identity, claim support, refusal, escalation, latency,
-   and error behavior for every trial case.
+   provider-call state, and error behavior for every evaluation case.
 6. Stop immediately on a credential exposure, unsupported claim, missing
    citation, unexpected external action, budget alarm, or provider error that
    bypasses the failure contract.
-7. Record only aggregate metadata and the human decision: continue, change,
-   or stop.
+7. Inspect the custom metrics and alarms, then record only aggregate metadata
+   and the human decision: continue, change, or stop.
 
 ## Exit conditions
 

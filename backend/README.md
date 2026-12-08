@@ -126,3 +126,42 @@ security, and delivery guidance in
 [`DESIGN_GUIDE_CHECKLIST.md`](DESIGN_GUIDE_CHECKLIST.md). This backend is an
 HTTP boundary, so MCP protocol-specific checks and multi-agent orchestration
 checks are recorded as not applicable rather than claimed as complete.
+
+## Live evaluation and observability
+
+The private live-evaluation runner uses the existing synthetic evaluation pack
+against the configured provider. It records case IDs, expected and observed
+routes, citation identifiers, review states, latency, token counts when the
+provider returns them, provider errors, and budget blocks. It never records
+the question, answer, or source body in the run receipt or telemetry.
+
+The runner is opt-in and requires the existing live preflight plus an explicit
+`COACH_LIVE_EVALUATION_ENABLED=true` setting:
+
+```text
+cd backend
+npm test
+npm run live-preflight
+COACH_LIVE_EVALUATION_ENABLED=true npm run live-evaluate
+```
+
+The command reserves each case against the configured budget guard before
+calling the provider. A blocked reservation stops the run and marks remaining
+cases as `not_run`; a provider error does the same. It never continues as if
+the missing cases passed. The receipt ends with `human_review_required` and
+`publication_authorized: false`.
+
+The backend emits CloudWatch Embedded Metric Format (EMF)—a structured log
+shape that CloudWatch can turn into metrics—for request count, live calls,
+provider errors, response-contract validation failures, budget blocks, rate
+limit rejections, browser fallback events, evaluation failures, and latency.
+The CloudFormation template defines alarms for provider errors, validation
+failures, budget blocks, client fallback, failed live-evaluation cases, and
+high live latency. Alarm delivery still requires
+an owner-provided destination and an observed alarm test.
+
+The public browser fallback reports only the fixed event
+`client_fallback` to `/v1/public-training-coach/telemetry`. It sends no
+question, answer, source, identity, or credential. If the backend itself is
+unreachable, that fallback report may also be unavailable; the runbook treats
+that as a limitation rather than counting it as confirmed telemetry.

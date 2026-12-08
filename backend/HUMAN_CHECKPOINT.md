@@ -47,6 +47,14 @@ establish live-model quality or production readiness.
   API key.
 - The durable budget guard records month-scoped request reservations without
   storing questions, responses, or source bodies.
+- The opt-in private live-evaluation runner produces a metadata-only receipt
+  with route, citation, review-state, latency, provider-error, and budget-block
+  results; it does not store case questions or model answers.
+- The backend emits CloudWatch EMF metrics for provider errors, response
+  validation failures, budget blocks, browser fallback, and latency, and the
+  infrastructure template defines corresponding alarms.
+- The public browser fallback reports only the fixed `client_fallback` event
+  through a separately rate-limited metadata-only endpoint.
 - Change set inspection showed four in-place modifications and one route
   addition, with no removals or replacements.
 - The public smoke request returned a cited live Bedrock response with
@@ -67,6 +75,9 @@ establish live-model quality or production readiness.
 
 - Whether a live model's answer text is semantically supported by the cited
   source; citation presence alone is not proof.
+- A live evaluation receipt for the current code revision; the runner is
+  implemented and tested but has not been executed against Bedrock by this
+  code change.
 - The claim probes are targeted regression controls, not a general semantic
   judge for arbitrary live-model prose.
 - Authoritative provider-usage reconciliation, observed alarm delivery, and
