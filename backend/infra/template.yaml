@@ -622,9 +622,6 @@ Resources:
 
   CoachApiStage:
     Type: AWS::ApiGatewayV2::Stage
-    DependsOn:
-      - PublicCoachQuestionRoute
-      - PublicCoachTelemetryRoute
     Properties:
       ApiId: !Ref CoachApi
       StageName: $default
