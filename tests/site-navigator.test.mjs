@@ -197,6 +197,51 @@ test("site navigation identifies Ask Elkins as a beta tool", async () => {
   }
 });
 
+test("site navigation exposes both portfolio agents", async () => {
+  const rootPages = [
+    "index.html",
+    "about.html",
+    "work.html",
+    "learn.html",
+    "videos.html",
+    "research.html",
+    "disability-ai.html",
+    "trainer-hub.html",
+  ];
+  for (const page of rootPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(
+      source,
+      /class="site-nav-agent" href="agent\/training-coach\.html"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach <span class="nav-agent-status">\(public\)<\/span>/,
+      page,
+    );
+  }
+
+  const blogPages = [
+    "blog/index.html",
+    "blog/designing-ai-evaluations.html",
+    "blog/what-a-reading-list-can-tell-us.html",
+    "blog/when-does-an-agent-earn-its-keep.html",
+    "blog/when-the-benchmark-passes.html",
+  ];
+  for (const page of blogPages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(
+      source,
+      /class="site-nav-agent" href="\.\.\/agent\/training-coach\.html"><img class="agent-nav-mark" src="\.\.\/assets\/training-coach-mark\.svg" alt="">AI Training Coach <span class="nav-agent-status">\(public\)<\/span>/,
+      page,
+    );
+  }
+});
+
+test("top navigation stays compact enough for both agent links", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+  assert.match(
+    styles,
+    /\.site-nav\s*\{[\s\S]*?font-size:\s*0\.58rem;/,
+  );
+});
+
 test("home page presents the navigator as a beta", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
   const mark = await readFile(
@@ -220,6 +265,21 @@ test("home page presents the navigator as a beta", async () => {
   assert.match(source, /Start with the learning guide/);
   assert.match(source, /provider-backed conversational experience/);
   assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
+});
+
+test("home page makes both agents visible in the hero and local navigation", async () => {
+  const source = await readFile(path.join(root, "index.html"), "utf8");
+
+  assert.match(source, /class="hero-agent-visual"/);
+  assert.match(source, /Interactive agents/);
+  assert.match(source, /href="agent\/learning-review-copy\.html"/);
+  assert.match(source, /href="agent\/training-coach\.html"/);
+  assert.match(source, /assets\/ask-elkins-mark\.svg/);
+  assert.match(source, /assets\/training-coach-mark\.svg/);
+  assert.match(
+    source,
+    /<a class="context-nav-agent" href="#training-coach"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
+  );
 });
 
 test("learning, trainer, and access pages present the agent as available", async () => {
