@@ -86,11 +86,24 @@ function createAnthropicAdapter(config, fetchImpl) {
   };
 }
 
-async function defaultBedrockSend({ input, region, signal }) {
+async function defaultBedrockSend({
+  input,
+  region,
+  signal,
+  connectionTimeoutMs,
+  socketTimeoutMs,
+}) {
   const { BedrockRuntimeClient, ConverseCommand } = await import(
     "@aws-sdk/client-bedrock-runtime"
   );
-  const client = new BedrockRuntimeClient({ region });
+  const { NodeHttpHandler } = await import("@smithy/node-http-handler");
+  const client = new BedrockRuntimeClient({
+    region,
+    requestHandler: new NodeHttpHandler({
+      connectionTimeout: connectionTimeoutMs,
+      socketTimeout: socketTimeoutMs,
+    }),
+  });
   return client.send(new ConverseCommand(input), { abortSignal: signal });
 }
 
@@ -115,6 +128,8 @@ function createBedrockAdapter(config, bedrockSendImpl = defaultBedrockSend) {
         const payload = await bedrockSendImpl({
           region: config.region,
           signal: controller.signal,
+          connectionTimeoutMs: config.providerConnectionTimeoutMs,
+          socketTimeoutMs: config.providerTimeoutMs,
           input: {
             modelId: config.model,
             system: [

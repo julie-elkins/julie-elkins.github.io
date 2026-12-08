@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { handler } from "../src/lambda.mjs";
+import { handler, networkDiagnosticResponse } from "../src/lambda.mjs";
 
 test("Lambda adapter serves the protected health route in offline mode", async () => {
   const result = await handler({
@@ -41,4 +41,37 @@ test("Lambda adapter forwards a bounded coach request", async () => {
   assert.equal(result.statusCode, 200);
   assert.equal(payload.execution.mode, "offline");
   assert.equal(payload.execution.provider_call, false);
+});
+
+test("network diagnostic stays disabled unless explicitly enabled", async () => {
+  const result = await networkDiagnosticResponse({
+    enabled: false,
+    region: "us-east-2",
+    diagnosticImpl: async () => {
+      throw new Error("must_not_run");
+    },
+  });
+
+  assert.equal(result.statusCode, 403);
+  assert.equal(JSON.parse(result.body).error, "network_diagnostic_disabled");
+});
+
+test("enabled network diagnostic returns only safe transport evidence", async () => {
+  const result = await networkDiagnosticResponse({
+    enabled: true,
+    region: "us-east-2",
+    diagnosticImpl: async () => ({
+      ok: true,
+      dns_addresses: 1,
+      tls: "connected",
+    }),
+  });
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(JSON.parse(result.body), {
+    diagnostic: "bedrock_private_transport",
+    ok: true,
+    dns_addresses: 1,
+    tls: "connected",
+  });
 });

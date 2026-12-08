@@ -67,6 +67,16 @@ export function readConfig(env = process.env) {
       8000,
       100,
     ),
+    providerConnectionTimeoutMs: integerFromEnv(
+      env,
+      "COACH_PROVIDER_CONNECTION_TIMEOUT_MS",
+      3000,
+      100,
+    ),
+    networkDiagnosticEnabled: booleanFromEnv(
+      env,
+      "COACH_NETWORK_DIAGNOSTIC_ENABLED",
+    ),
   };
 }
 
