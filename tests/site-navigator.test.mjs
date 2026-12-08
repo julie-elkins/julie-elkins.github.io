@@ -234,6 +234,14 @@ test("site navigation exposes both portfolio agents", async () => {
   }
 });
 
+test("top navigation stays compact enough for both agent links", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+  assert.match(
+    styles,
+    /\.site-nav\s*\{[\s\S]*?font-size:\s*0\.58rem;/,
+  );
+});
+
 test("home page presents the navigator as a beta", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
   const mark = await readFile(
