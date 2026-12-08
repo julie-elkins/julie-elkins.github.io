@@ -15,6 +15,11 @@ test("optional public routes are not explicit dependencies of the always-present
 
   assert.ok(stage, "CoachApiStage must remain a top-level resource");
   assert.doesNotMatch(stage, /DependsOn:/);
+  assert.doesNotMatch(
+    stage,
+    /POST \/v1\/public-training-coach\/telemetry/,
+    "the conditional telemetry route must use the stage defaults"
+  );
   assert.match(
     template,
     /  PublicCoachQuestionRoute:\n    Condition: EnablePublicLearner/
