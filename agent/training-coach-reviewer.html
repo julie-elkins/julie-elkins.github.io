@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Training Coach · Private Reviewer</title>
+    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-training-coach-reviewer>
+      <div class="shell">
+        <p class="eyebrow">AI Training Coach · private reviewer</p>
+        <h1>Review the coach against evidence</h1>
+        <p class="coach-lede">
+          This page is for the named owner/reviewer. Sign in with Cognito,
+          submit a bounded technical question, and inspect the authenticated
+          backend response without exposing a provider key in the browser.
+        </p>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Current release boundary</p>
+          <p>
+            The secured backend is offline by default. Authentication proves
+            who is allowed to review; it does not authorize a live model call,
+            a release decision, or storage of raw questions.
+          </p>
+        </div>
+
+        <section class="reviewer-auth-panel" aria-labelledby="reviewer-auth-title">
+          <div>
+            <p class="eyebrow">Reviewer access</p>
+            <h2 id="reviewer-auth-title">Sign in to continue</h2>
+            <p data-reviewer-auth-status role="status" aria-live="polite">
+              You are signed out.
+            </p>
+          </div>
+          <div class="reviewer-auth-actions">
+            <button class="button button-primary" type="button" data-reviewer-sign-in>
+              Sign in with Cognito
+            </button>
+            <button
+              class="button button-secondary"
+              type="button"
+              data-reviewer-sign-out
+              hidden
+            >
+              Sign out
+            </button>
+          </div>
+        </section>
+
+        <form class="learning-prototype-form coach-form" data-reviewer-form hidden>
+          <label for="reviewer-question">What are you trying to review?</label>
+          <textarea
+            id="reviewer-question"
+            name="reviewer_question"
+            rows="4"
+            maxlength="280"
+            data-reviewer-input
+            aria-describedby="reviewer-help"
+            required
+          ></textarea>
+          <p id="reviewer-help">
+            Keep it to 280 characters or fewer. Do not include credentials,
+            personal details, unpublished work, or candidate information.
+          </p>
+          <button class="button button-primary" type="submit">
+            Ask the authenticated coach
+          </button>
+        </form>
+
+        <p class="reviewer-status" data-reviewer-request-status role="status" aria-live="polite"></p>
+        <section
+          class="callout learning-prototype-results coach-result"
+          data-reviewer-result
+          aria-live="polite"
+          aria-labelledby="reviewer-result-title"
+        ></section>
+
+        <section class="coach-section" aria-labelledby="reviewer-boundary-title">
+          <p class="eyebrow">What this page proves</p>
+          <h2 id="reviewer-boundary-title">Identity and evidence remain separate</h2>
+          <div class="coach-eval-grid">
+            <div>
+              <h3>Named access</h3>
+              <p>Cognito verifies the reviewer and requires MFA.</p>
+            </div>
+            <div>
+              <h3>Bounded request</h3>
+              <p>The backend limits question size and refuses unsafe inputs.</p>
+            </div>
+            <div>
+              <h3>Offline execution</h3>
+              <p>The current response is deterministic and makes no provider call.</p>
+            </div>
+            <div>
+              <h3>Human checkpoint</h3>
+              <p>Escalation stays visible for review rather than becoming an automatic release decision.</p>
+            </div>
+          </div>
+        </section>
+
+        <p>
+          <a class="button button-secondary" href="../learn.html">
+            Return to the learning hub
+          </a>
+        </p>
+      </div>
+    </main>
+    <script type="module" src="./training-coach-reviewer.js"></script>
+  </body>
+</html>
