@@ -246,19 +246,38 @@ main[data-site-navigator] > .shell {
   width: min(760px, 100%);
 }
 
+.hero h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.05rem, 3.4vw, 3.2rem);
+}
+
+.hero .hero-lede {
+  max-width: 680px;
+  margin-bottom: 22px;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+}
+
+.hero .hero-actions .button {
+  min-height: 44px;
+  padding: 10px 15px;
+  font-size: 0.74rem;
+}
+
 .hero-agent-visual {
   align-self: center;
-  max-width: 360px;
-  padding: 26px;
+  max-width: 320px;
+  padding: 22px;
+  color: var(--ink);
   border: 1px solid rgba(130, 216, 206, 0.42);
-  background: rgba(16, 43, 77, 0.38);
+  background: var(--paper);
 }
 
 .hero-agent-visual-kicker {
-  margin-bottom: 18px;
-  color: var(--teal-bright);
+  margin-bottom: 12px;
+  color: var(--teal);
   font-family: var(--mono);
   font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -266,56 +285,68 @@ main[data-site-navigator] > .shell {
 .hero-agent-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 8px;
 }
 
 .hero-agent-card {
   display: grid;
   align-content: start;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  padding: 14px;
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  padding: 10px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
   text-decoration: none;
 }
 
 .hero-agent-card:hover,
 .hero-agent-card:focus-visible {
-  border-color: var(--teal-bright);
-  background: rgba(130, 216, 206, 0.12);
+  border-color: var(--teal);
+  background: var(--workflow-teal);
 }
 
 .hero-agent-card:focus-visible {
-  outline: 2px solid var(--teal-bright);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 
 .hero-agent-card img {
-  width: 54px;
-  height: 54px;
-  margin-bottom: 5px;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 3px;
 }
 
 .hero-agent-card span {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .hero-agent-card small {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.68rem;
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  font-weight: 600;
   line-height: 1.35;
 }
 
 .hero-agent-visual-note {
-  margin-top: 18px;
+  margin-top: 12px;
   margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
   line-height: 1.45;
+}
+
+@media (min-width: 821px) {
+  .hero-copy {
+    transform: translateY(-48px);
+  }
+
+  .hero-agent-visual {
+    transform: translateY(48px);
+  }
 }
 
 .workflow-section {
