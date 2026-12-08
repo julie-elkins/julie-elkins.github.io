@@ -44,6 +44,11 @@ The private-trial preparation is documented in
 printing credential values; it does not verify hosting, secret-store, network,
 alarm, or rollback evidence.
 
+The no-credential AWS deployment skeleton is documented in
+[`infra/README.md`](infra/README.md). It describes a dedicated VPC, Lambda,
+API Gateway JWT authorization, Cognito MFA, and a Bedrock interface endpoint,
+but keeps the Lambda offline and grants no model-invocation permission.
+
 ## Explicit live-trial configuration
 
 Live mode is not enabled by this repository. For the recommended direct
