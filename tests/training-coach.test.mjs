@@ -157,6 +157,21 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
+  assert.match(page, /<span class="agent-section-badge">\s*<img[^>]*\/>\s*Public learner mode\s*<\/span>/);
+  assert.doesNotMatch(page, /agent-section-badge[\s\S]*AI Training Coach[\s\S]*<\/span>/);
+  assert.match(
+    page,
+    /aria-describedby="training-coach-help training-coach-boundary"/,
+  );
+  assert.match(
+    page,
+    /id="training-coach-boundary" class="coach-inline-boundary"/,
+  );
+  assert.ok(
+    page.indexOf("data-training-coach-result") <
+      page.indexOf("Important boundary"),
+    "important boundary should follow the coach interaction",
+  );
   assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
   assert.match(page, /Ask the training coach/);
   assert.match(page, /AI-agent design guide/);

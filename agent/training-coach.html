@@ -28,9 +28,8 @@
         <p class="eyebrow">
           <span class="agent-section-badge">
             <img class="agent-mark" src="../assets/training-coach-mark.svg" alt="" />
-            AI Training Coach
+            Public learner mode
           </span>
-          · public learner mode
         </p>
         <h1>Learn from evidence, not confident guesses</h1>
         <p class="coach-lede">
@@ -40,17 +39,6 @@
           Stripe documentation, requires a citation, and stops when the
           evidence is insufficient.
         </p>
-
-        <div class="callout callout-warning">
-          <p class="callout-label">Important boundary</p>
-          <p>
-            The public learner route is bounded and rate-limited. It uses a
-            secured server-side backend for live model calls, keeps provider
-            credentials off this page, applies a monthly spend cutoff, and
-            falls back to the deterministic offline coach when the live route
-            is unavailable. It does not execute code or take external actions.
-          </p>
-        </div>
 
         <div class="coach-learning-links" aria-label="Learner resources">
           <p class="eyebrow">Use it with the learning path</p>
@@ -70,7 +58,7 @@
             rows="4"
             maxlength="280"
             data-training-coach-input
-            aria-describedby="training-coach-help"
+            aria-describedby="training-coach-help training-coach-boundary"
             required
           ></textarea>
           <button class="button button-primary coach-submit" type="submit">
@@ -80,6 +68,10 @@
           <p id="training-coach-help">
             Keep it to 280 characters or fewer. Do not include credentials,
             personal details, or unpublished work.
+          </p>
+          <p id="training-coach-boundary" class="coach-inline-boundary">
+            Questions are sent to a secured backend for bounded, rate-limited
+            answers. The coach does not execute code or take external actions.
           </p>
           <div class="coach-example-list" aria-label="Example questions">
             <button
@@ -151,6 +143,17 @@
             </a>
           </p>
         </section>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Important boundary</p>
+          <p>
+            The public learner route is bounded and rate-limited. It uses a
+            secured server-side backend for live model calls, keeps provider
+            credentials off this page, applies a monthly spend cutoff, and
+            falls back to the deterministic offline coach when the live route
+            is unavailable. It does not execute code or take external actions.
+          </p>
+        </div>
 
         <p><a href="./site-navigator.html">Return to the site navigator</a></p>
       </div>
