@@ -9,6 +9,7 @@ import {
   assessLiveResponse,
   runLiveEvaluation,
   runConfiguredLiveEvaluation,
+  summarizeLiveEvaluationReceipt,
 } from "../src/live-evaluation.mjs";
 
 const approvedProviders = ["AWS", "Anthropic", "OpenAI", "Stripe"];
@@ -55,6 +56,59 @@ test("live evaluator accepts a bounded provider response for each expected case"
   assert.equal(receipt.decision.publication_authorized, false);
   assert.equal(receipt.privacy.question_stored, false);
   assert.equal(JSON.stringify(receipt).includes("What should"), false);
+});
+
+test("live evaluation reports use the receipt cases field and remain metadata-only", () => {
+  const summary = summarizeLiveEvaluationReceipt({
+    schema_version: 1,
+    evaluation_version: "synthetic-v1",
+    run_id: "run-1",
+    provider: "bedrock",
+    model: "approved-model",
+    case_count: 1,
+    passed_count: 1,
+    failed_count: 0,
+    provider_error_count: 0,
+    budget_blocked_count: 0,
+    latency_ms: 12,
+    cases: [
+      {
+        case_id: "normal-1",
+        case_type: "normal",
+        status: "passed",
+        passed: true,
+        failure_codes: [],
+        expected_route: "answer",
+        actual_route: "answer",
+        expected_human_review: "not_required",
+        actual_human_review: "not_required",
+        expected_citation_ids: ["aws-dns"],
+        actual_citation_ids: ["aws-dns"],
+        citation_count: 1,
+        latency_ms: 12,
+        input_tokens: 10,
+        output_tokens: 20,
+      },
+    ],
+    privacy: {
+      question_stored: false,
+      answer_stored: false,
+      source_body_stored: false,
+      credentials_stored: false,
+    },
+    decision: {
+      status: "human_review_required",
+      publication_authorized: false,
+    },
+  });
+
+  assert.equal(summary.case_count, 1);
+  assert.equal(summary.cases.length, 1);
+  assert.equal(summary.cases[0].case_id, "normal-1");
+  assert.equal(summary.cases[0].status, "passed");
+  assert.equal("results" in summary, false);
+  assert.equal(JSON.stringify(summary).includes("What should"), false);
+  assert.equal(JSON.stringify(summary).includes("A private answer"), false);
 });
 
 test("live evaluator rejects a false pass with the wrong citation set", () => {

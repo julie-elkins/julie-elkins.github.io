@@ -493,6 +493,18 @@ export async function reportClientFallback(
   }
 }
 
+export function offlineFallbackResponse(query) {
+  return {
+    ...evaluateTrainingCoach(query),
+    execution: {
+      mode: "offline",
+      provider: "none",
+      provider_call: false,
+      fallback: true,
+    },
+  };
+}
+
 export function mountTrainingCoach(root) {
   const form = root.querySelector("[data-training-coach-form]");
   const input = root.querySelector("[data-training-coach-input]");
@@ -523,15 +535,7 @@ export function mountTrainingCoach(root) {
             ? "The public learner coach returned a cited, bounded response."
             : "The public learner route returned an offline response.";
       } catch {
-        response = {
-          ...evaluateTrainingCoach(input.value),
-          execution: {
-            mode: "offline",
-            provider: "none",
-            provider_call: false,
-            fallback: true,
-          },
-        };
+        response = offlineFallbackResponse(input.value);
         void reportClientFallback(liveEndpoint);
         statusMessage =
           "The public live route is unavailable or rate-limited; showing the offline learner coach.";
