@@ -132,14 +132,16 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
   assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
   assert.match(page, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
-  assert.match(page, /ai-training-coach\/tree\/main\/labs\/cpp-debugging/);
   assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /secured\s+server-side\s+backend/);
   assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
   assert.match(page, /Ask the training coach/);
-  assert.match(page, /Short C\+\+ debugging lab/);
+  assert.match(page, /AI-agent design guide/);
+  assert.doesNotMatch(page, /Short C\+\+ debugging lab/);
+  assert.doesNotMatch(page, /Curriculum maintenance/);
+  assert.doesNotMatch(page, /Design inputs/);
   assert.match(script, /fetch\s*\(/);
   assert.doesNotMatch(
     script,
@@ -169,6 +171,7 @@ test("portfolio exposes the agent build guide and its claim boundary", async () 
     path.join(root, "agent", "training-coach.html"),
     "utf8",
   );
+  const learn = await readFile(path.join(root, "learn.html"), "utf8");
   const home = await readFile(path.join(root, "index.html"), "utf8");
 
   assert.match(guide, /Build the boundary before the agent/);
@@ -176,6 +179,6 @@ test("portfolio exposes the agent build guide and its claim boundary", async () 
   assert.match(guide, /agent-systems-design-guide\/blob\/main\/BUILDING_AN_AI_AGENT\.md/);
   assert.match(guide, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
   assert.match(coach, /building-an-ai-agent\.html/);
-  assert.match(coach, /Curriculum maintenance/);
+  assert.match(learn, /ai-training-coach\/tree\/main\/labs\/cpp-debugging/);
   assert.match(home, /building-an-ai-agent\.html/);
 });
