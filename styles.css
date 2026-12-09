@@ -756,6 +756,19 @@ h1 {
   margin-bottom: 0;
 }
 
+.coach-section .button-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: transparent;
+}
+
+.coach-section .button-secondary:hover,
+.coach-section .button-secondary:focus-visible {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: var(--paper-deep);
+}
+
 [data-reviewer-form][hidden],
 [data-reviewer-sign-out][hidden] {
   display: none;
