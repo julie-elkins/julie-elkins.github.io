@@ -42,6 +42,13 @@ test("public learning guide has a bounded optional follow-up path", async () => 
   assert.match(source, /data-learning-follow-up-input/);
   assert.match(source, /maxlength="240"/);
   assert.match(source, /Find a broader site pathway/);
+  assert.match(source, /class="button button-primary learning-submit"/);
+  assert.match(source, /class="learning-submit-mark"/);
+  assert.match(source, /class="button button-secondary learning-follow-up-submit"/);
+  assert.match(
+    source,
+    /class="callout learning-prototype-results"\s+data-learning-response\s+hidden/,
+  );
   assert.match(source, /learning-prototype\.js\?v=20261206-follow-up/);
   assert.match(source, /https:\/\/plausible\.io\/js\/script\.js/);
   assert.doesNotMatch(

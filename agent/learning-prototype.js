@@ -249,6 +249,7 @@ export function mountLearningPrototype(
       starting_level: level.value,
       constraints: selectedConstraints,
     });
+    response.hidden = false;
     renderLearningResponse(response, result, { statusContainer: status });
     trackLearningEvent("Learning Guide: Path Generated", {
       focus_area: focus.value,

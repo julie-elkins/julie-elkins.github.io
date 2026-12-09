@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ask Elkins — Learning Guide</title>
-    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+    <link rel="stylesheet" href="../styles.css?v=ask-elkins-controls-20261209" />
     <script
       defer
       data-domain="julie-elkins.github.io"
@@ -80,8 +80,9 @@
               <div data-learning-constraints></div>
             </fieldset>
 
-            <button class="button button-primary" type="submit">
-              Build learning path
+            <button class="button button-primary learning-submit" type="submit">
+              <img class="learning-submit-mark" src="../assets/ask-elkins-mark.svg" alt="" aria-hidden="true" />
+              <span>Build learning path</span>
             </button>
           </form>
 
@@ -89,6 +90,7 @@
           <section
             class="callout learning-prototype-results"
             data-learning-response
+            hidden
             aria-labelledby="learning-response-title"
           ></section>
           <section class="callout learning-follow-up" data-learning-follow-up hidden>
@@ -115,8 +117,9 @@
                 details, benefits records, legal information, or personal
                 identifiers.
               </p>
-              <button class="button button-secondary" type="submit">
-                Find a broader site pathway
+              <button class="button button-secondary learning-follow-up-submit" type="submit">
+                <img class="learning-submit-mark" src="../assets/ask-elkins-mark.svg" alt="" aria-hidden="true" />
+                <span>Find a broader site pathway</span>
               </button>
             </form>
             <p
