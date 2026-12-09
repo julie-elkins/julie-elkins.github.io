@@ -769,6 +769,41 @@ h1 {
   background: var(--paper-deep);
 }
 
+.coach-deep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.coach-deep-links .button-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.coach-deep-links .button-secondary:nth-child(1) {
+  background: var(--workflow-blue);
+}
+
+.coach-deep-links .button-secondary:nth-child(2) {
+  background: var(--workflow-teal);
+}
+
+.coach-deep-links .button-secondary:nth-child(3) {
+  background: var(--workflow-gold);
+}
+
+.coach-deep-links .button-secondary:nth-child(4) {
+  background: var(--workflow-lilac);
+}
+
+.coach-deep-links .button-secondary:hover,
+.coach-deep-links .button-secondary:focus-visible {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: var(--paper-deep);
+}
+
 [data-reviewer-form][hidden],
 [data-reviewer-sign-out][hidden] {
   display: none;
@@ -972,6 +1007,42 @@ h1 {
   font-size: 0.86rem;
 }
 
+main[data-training-coach] > .shell > h1 {
+  max-width: 720px;
+  margin-bottom: 22px;
+  font-size: clamp(2.2rem, 3.2vw, 3rem);
+}
+
+main[data-training-coach] .coach-section h2 {
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
+}
+
+main[data-training-coach] .coach-example-list .button-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--workflow-teal);
+}
+
+main[data-training-coach] .coach-example-list .button-secondary:hover,
+main[data-training-coach] .coach-example-list .button-secondary:focus-visible {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: #d1ebe6;
+}
+
+main[data-training-coach] .coach-submit {
+  justify-self: start;
+  gap: 10px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+main[data-training-coach] .coach-submit-mark {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
 .coach-result {
   min-height: 120px;
 }
@@ -1028,6 +1099,14 @@ h1 {
 
 .coach-eval-grid p {
   margin-bottom: 0;
+}
+
+.coach-links-title {
+  margin-top: 28px;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
 }
 
 .coach-code {

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI Training Coach Prototype</title>
-    <link rel="stylesheet" href="../styles.css?v=font-scale-20261207" />
+    <link rel="stylesheet" href="../styles.css?v=coach-contrast-20261209" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -73,6 +73,10 @@
             aria-describedby="training-coach-help"
             required
           ></textarea>
+          <button class="button button-primary coach-submit" type="submit">
+            <img class="coach-submit-mark" src="../assets/training-coach-mark.svg" alt="" aria-hidden="true" />
+            <span>Ask the training coach</span>
+          </button>
           <p id="training-coach-help">
             Keep it to 280 characters or fewer. Do not include credentials,
             personal details, or unpublished work.
@@ -100,9 +104,6 @@
               Try an integration question
             </button>
           </div>
-          <button class="button button-primary" type="submit">
-            Ask the training coach
-          </button>
         </form>
 
         <p data-training-coach-status role="status" aria-live="polite"></p>
@@ -134,7 +135,8 @@
               <p>Does conflict or uncertainty remain visible for review?</p>
             </div>
           </div>
-          <p>
+          <h3 class="coach-links-title">Dive deeper</h3>
+          <p class="coach-deep-links">
             <a class="button button-secondary" href="./training-coach-evaluation.html">
               View the synthetic evaluation report
             </a>
