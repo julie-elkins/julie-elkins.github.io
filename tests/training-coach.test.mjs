@@ -148,6 +148,10 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
   assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
+  assert.match(page, /class="coach-links-title">Dive deeper<\/h3>/);
+  assert.match(page, /class="coach-deep-links"/);
+  assert.match(page, /class="button button-primary coach-submit" type="submit">/);
+  assert.match(page, /class="coach-submit-mark"/);
   assert.match(page, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
   assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
   assert.match(page, /href="\.\.\/index\.html">Home/);
