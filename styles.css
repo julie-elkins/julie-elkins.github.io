@@ -882,6 +882,41 @@ h1 {
   resize: vertical;
 }
 
+main[data-learning-boundary="public-demo"] > .shell > h1 {
+  max-width: 720px;
+  margin-bottom: 22px;
+  font-size: clamp(2.2rem, 3.2vw, 3rem);
+}
+
+main[data-learning-boundary="public-demo"] .learning-submit,
+main[data-learning-boundary="public-demo"] .learning-follow-up-submit {
+  justify-self: start;
+  width: fit-content;
+  inline-size: fit-content;
+  gap: 10px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+main[data-learning-boundary="public-demo"] .learning-submit-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+main[data-learning-boundary="public-demo"] .learning-follow-up-submit {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--workflow-blue);
+}
+
+main[data-learning-boundary="public-demo"] .learning-follow-up-submit:hover,
+main[data-learning-boundary="public-demo"] .learning-follow-up-submit:focus-visible {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: var(--paper-deep);
+}
+
 .learning-prototype-fieldset {
   display: grid;
   gap: 12px;
