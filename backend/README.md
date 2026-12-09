@@ -148,7 +148,9 @@ COACH_LIVE_EVALUATION_ENABLED=true npm run live-evaluate
 The command reserves each case against the configured budget guard before
 calling the provider. A blocked reservation stops the run and marks remaining
 cases as `not_run`; a provider error does the same. It never continues as if
-the missing cases passed. The receipt ends with `human_review_required` and
+the missing cases passed. The command prints a metadata-only report whose
+per-case entries are under `cases`; it never uses a `results` field. The
+receipt ends with `human_review_required` and
 `publication_authorized: false`.
 
 The backend emits CloudWatch Embedded Metric Format (EMF)—a structured log

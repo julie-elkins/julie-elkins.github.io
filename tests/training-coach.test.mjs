@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   boundary,
   evaluateTrainingCoach,
+  offlineFallbackResponse,
   reportClientFallback,
   runTrainingCoachEvaluation,
   sourceCatalog,
@@ -109,6 +110,22 @@ test("browser fallback reports only the fixed metadata event", async () => {
     event: "client_fallback",
   });
   assert.equal(request.options.keepalive, true);
+});
+
+test("rate-limited public requests preserve the cited offline fallback contract", () => {
+  const response = offlineFallbackResponse(
+    "Which source supports the claim that retries can be recognized as the same Stripe request?",
+  );
+
+  assert.equal(response.execution.mode, "offline");
+  assert.equal(response.execution.provider_call, false);
+  assert.equal(response.execution.fallback, true);
+  assert.equal(response.route, "answer");
+  assert.equal(response.human_review.status, "recommended");
+  assert.deepEqual(
+    response.citations.map((citation) => citation.source_id),
+    ["stripe-idempotent-requests"],
+  );
 });
 
 test("coach page uses only the bounded public backend", async () => {

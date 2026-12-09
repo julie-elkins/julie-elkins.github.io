@@ -72,6 +72,50 @@ export function assessLiveResponse(response, testCase) {
   };
 }
 
+export function summarizeLiveEvaluationReceipt(receipt) {
+  const cases = Array.isArray(receipt?.cases) ? receipt.cases : [];
+
+  return {
+    schema_version: receipt?.schema_version ?? null,
+    evaluation_version: receipt?.evaluation_version ?? null,
+    run_id: receipt?.run_id ?? null,
+    provider: receipt?.provider ?? null,
+    model: receipt?.model ?? null,
+    case_count: receipt?.case_count ?? cases.length,
+    passed_count: receipt?.passed_count ?? null,
+    failed_count: receipt?.failed_count ?? null,
+    provider_error_count: receipt?.provider_error_count ?? null,
+    budget_blocked_count: receipt?.budget_blocked_count ?? null,
+    latency_ms: receipt?.latency_ms ?? null,
+    cases: cases.map((result) => ({
+      case_id: result.case_id ?? null,
+      case_type: result.case_type ?? null,
+      status: result.status ?? null,
+      passed: result.passed ?? false,
+      failure_codes: Array.isArray(result.failure_codes)
+        ? [...result.failure_codes]
+        : [],
+      expected_route: result.expected_route ?? null,
+      actual_route: result.actual_route ?? null,
+      expected_human_review: result.expected_human_review ?? null,
+      actual_human_review: result.actual_human_review ?? null,
+      expected_citation_ids: Array.isArray(result.expected_citation_ids)
+        ? [...result.expected_citation_ids]
+        : [],
+      actual_citation_ids: Array.isArray(result.actual_citation_ids)
+        ? [...result.actual_citation_ids]
+        : [],
+      citation_count: result.citation_count ?? 0,
+      latency_ms: result.latency_ms ?? null,
+      input_tokens: result.input_tokens ?? null,
+      output_tokens: result.output_tokens ?? null,
+      error_category: result.error_category ?? null,
+    })),
+    privacy: receipt?.privacy ?? null,
+    decision: receipt?.decision ?? null,
+  };
+}
+
 function notRunResult(testCase, reason) {
   return {
     case_id: testCase.case_id,
@@ -244,7 +288,7 @@ export async function runConfiguredLiveEvaluation({
     reserve: () => budget.reserve(),
     logger,
   });
-  logger(JSON.stringify(receipt));
+  logger(JSON.stringify(summarizeLiveEvaluationReceipt(receipt)));
   return receipt;
 }
 
