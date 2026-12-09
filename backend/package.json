@@ -7,5 +7,10 @@
     "live-preflight": "node src/live-trial-preflight.mjs",
     "live-evaluate": "node src/live-evaluation.mjs",
     "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "3.1186.0",
+    "@aws-sdk/client-dynamodb": "3.1186.0",
+    "@smithy/node-http-handler": "4.14.2"
   }
 }

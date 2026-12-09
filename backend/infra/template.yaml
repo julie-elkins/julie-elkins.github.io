@@ -638,9 +638,6 @@ Resources:
         "POST /v1/public-training-coach":
           ThrottlingBurstLimit: 2
           ThrottlingRateLimit: 0.2
-        "POST /v1/public-training-coach/telemetry":
-          ThrottlingBurstLimit: 5
-          ThrottlingRateLimit: 1
 
   AlarmTopic:
     Condition: HasAlarmEmail
