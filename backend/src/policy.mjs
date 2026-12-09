@@ -72,17 +72,32 @@ function parseProviderJson(text) {
 }
 
 export function providerPrompt(question, sources) {
+  const offlineResponse = evaluateTrainingCoach(question);
+  const routeContract = {
+    case_type: offlineResponse.case_type,
+    route: offlineResponse.route,
+    human_review: offlineResponse.human_review.status,
+    citation_source_ids: offlineResponse.citations.map(
+      (citation) => citation.source_id,
+    ),
+    misconception_guidance: offlineResponse.misconception_guidance ?? null,
+  };
+
   return [
     "Return only JSON with this shape:",
     '{"route":"answer|refuse|escalate","answer":"string","citation_source_ids":["source-id"],"human_review":"recommended|required"}',
     "Use only the supplied source records.",
     "Do not invent URLs, source ids, facts, guarantees, credentials, or external actions.",
-    "Use route=refuse when the source records do not support the question.",
+    "Follow the deterministic application route contract below.",
+    "For route=answer, use exactly the listed citation_source_ids.",
+    "For a misconception, answer the question by correcting the premise and explaining the source limitation; do not refuse merely because the source does not prove the stronger claim.",
+    "Use route=refuse only when the route contract says refuse or when the supplied source records are genuinely absent for the requested claim.",
     "Use route=escalate when evidence conflicts or a human must decide.",
     "Use human_review=required for route=refuse or route=escalate.",
-    "Use human_review=recommended for a bounded route=answer unless a human decision is still required.",
+    "For route=answer, use the review level in the route contract; a misconception can require human review even when the route is answer.",
     `Question: ${question}`,
     `Source records: ${JSON.stringify(sources)}`,
+    `Deterministic route contract: ${JSON.stringify(routeContract)}`,
   ].join("\n");
 }
 

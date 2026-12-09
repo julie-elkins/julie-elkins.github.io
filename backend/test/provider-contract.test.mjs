@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { sourceContextFor, providerResponseFromText } from "../src/policy.mjs";
+import {
+  providerPrompt,
+  providerResponseFromText,
+  sourceContextFor,
+} from "../src/policy.mjs";
 
 const sources = sourceContextFor(
   "What should a useful OpenAI eval make visible?",
@@ -27,6 +31,61 @@ test("live source context can use the reviewed multi-provider allowlist", () => 
   assert.ok(sources.every((source) =>
     ["AWS", "Anthropic", "OpenAI", "Stripe"].includes(source.provider),
   ));
+});
+
+test("provider prompt carries the offline route contract for supported misconceptions", () => {
+  const cases = [
+    {
+      question: "What should a useful OpenAI eval make visible?",
+      contract: {
+        case_type: "supported",
+        route: "answer",
+        human_review: "recommended",
+        citation_source_ids: ["openai-evals"],
+      },
+    },
+    {
+      question: "If retrieval found a passage, can I trust the AI answer automatically?",
+      contract: {
+        case_type: "misconception",
+        route: "answer",
+        human_review: "required",
+        citation_source_ids: ["aws-bedrock-rag-evaluation"],
+      },
+    },
+    {
+      question: "Does adding a citation prove that the answer is correct?",
+      contract: {
+        case_type: "misconception",
+        route: "answer",
+        human_review: "required",
+        citation_source_ids: ["openai-evals"],
+      },
+    },
+    {
+      question: "Does Stripe idempotency make every downstream side effect safe?",
+      contract: {
+        case_type: "misconception",
+        route: "answer",
+        human_review: "required",
+        citation_source_ids: ["stripe-idempotent-requests"],
+      },
+    },
+  ];
+
+  for (const { question, contract } of cases) {
+    const prompt = providerPrompt(
+      question,
+      sourceContextFor(question, ["AWS", "Anthropic", "OpenAI", "Stripe"]),
+    );
+    assert.match(
+      prompt,
+      new RegExp(
+        `Deterministic route contract: .*"case_type":"${contract.case_type}".*"route":"${contract.route}".*"human_review":"${contract.human_review}".*"citation_source_ids":\\["${contract.citation_source_ids[0]}"\\]`,
+      ),
+      question,
+    );
+  }
 });
 
 function providerText(value) {
