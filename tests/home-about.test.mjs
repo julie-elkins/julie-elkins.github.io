@@ -9,6 +9,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 test("Home stays focused on orientation and entry points", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
 
+  assert.match(source, /<link rel="canonical" href="https:\/\/julie-elkins\.github\.io\/">/);
+  assert.match(source, /<meta property="og:type" content="website">/);
+  assert.match(source, /<meta property="og:url" content="https:\/\/julie-elkins\.github\.io\/">/);
+  assert.match(source, /<meta property="og:image" content="https:\/\/julie-elkins\.github\.io\/assets\/julie-headshot\.jpeg">/);
+  assert.match(source, /<meta name="twitter:card" content="summary_large_image">/);
   assert.doesNotMatch(source, /class="hero-profile"/);
   assert.doesNotMatch(source, /About this work/);
   assert.doesNotMatch(source, /home-purpose-section|id="purpose"/);
