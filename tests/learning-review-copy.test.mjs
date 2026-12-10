@@ -76,7 +76,7 @@ test("public learning guide has a bounded optional follow-up path", async () => 
 });
 
 test("public pages link to the released learning guide", async () => {
-  for (const page of ["index.html", "learn.html", "trainer-hub.html"]) {
+  for (const page of ["learn.html", "trainer-hub.html", "disability-ai.html"]) {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(source, /href="agent\/learning-review-copy\.html"/);
   }

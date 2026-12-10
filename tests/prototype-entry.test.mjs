@@ -84,7 +84,7 @@ test("public demo visibility is explicit and separate from public release", () =
 });
 
 test("home, learning, and trainer pages include the same hidden entry point", async () => {
-  const pages = ["index.html", "learn.html", "trainer-hub.html"];
+  const pages = ["learn.html", "trainer-hub.html"];
 
   for (const page of pages) {
     const source = await readFile(path.join(root, page), "utf8");

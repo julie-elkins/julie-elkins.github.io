@@ -216,5 +216,5 @@ test("portfolio exposes the agent build guide and its claim boundary", async () 
   assert.match(guide, /ai-training-coach\/blob\/main\/curriculum-update\.html/);
   assert.match(coach, /building-an-ai-agent\.html/);
   assert.match(learn, /ai-training-coach\/tree\/main\/labs\/cpp-debugging/);
-  assert.match(home, /building-an-ai-agent\.html/);
+  assert.match(home, /agent\/training-coach\.html/);
 });
