@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evaluator composition · Interactive Evaluation Labs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html">Interactive Evaluation Labs</a><nav aria-label="Primary"><a href="index.html#labs">All labs</a><a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Course repository ↗</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">02 · Evaluator composition</p><h1>A fluent score can still fail a blocking check.</h1><p>Compare an aggregate semantic score with a required evidence check. The blocking rule keeps a strong-looking answer from hiding a critical failure.</p></div></section>
+      <section class="section shell narrow">
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: adjust the aggregate score, change the required-evidence condition, and compose the release decision.</span><span>What to try: start with a strong score, then remove the required evidence and observe why the decision blocks.</span></div>
+        <details class="how-it-works" open><summary>How it works</summary><p>The interaction keeps an aggregate score separate from a blocking evidence criterion so you can see how evaluator composition changes the decision.</p></details>
+        <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Change the evidence condition.</h2></div>
+        <div class="lab-workspace">
+          <div class="controls"><label for="judge-score">Semantic judge score: <output id="judge-score-value">0.80</output></label><input id="judge-score" type="range" min="0" max="100" value="80" step="5"><label class="checkbox-row" for="evidence-check"><input id="evidence-check" type="checkbox" checked> Required evidence is present</label><button class="button button-primary" id="run-evaluator" type="button">Compose the decision</button></div>
+          <div class="result-panel" id="evaluator-result" aria-live="polite"><p class="result-label">Observe</p><p class="result-title">Set the score and evidence check.</p><dl class="result-facts"><div><dt>Semantic score</dt><dd>Not evaluated</dd></div><div><dt>Blocking evidence</dt><dd>Not evaluated</dd></div><div><dt>Decision</dt><dd>Not evaluated</dd></div></dl></div>
+        </div>
+        <div class="explain-verify"><details><summary>Explain</summary><p id="evaluator-explain">Why should a blocking criterion remain separate from an aggregate score?</p></details><details><summary>Verify</summary><ul><li>Run once with strong score and present evidence.</li><li>Turn off required evidence and run again.</li><li>Describe which condition should block release.</li></ul></details></div>
+        <div class="read-next"><strong>Read next</strong><p><a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/labs/03-automated-evaluators/README.md" target="_blank" rel="noreferrer">Lab 3 README ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-14-structured-evaluator-outputs.md" target="_blank" rel="noreferrer">Lesson 14 ↗</a></p></div>
+      </section>
+      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>A score is evidence, not the whole release decision.</h2><ol><li>An aggregate score can hide a missing requirement.</li><li>Blocking evidence should remain visible and independently reviewable.</li><li>A strong-looking result can still require a hold.</li></ol></div></section>
+      <section class="section section-dark"><div class="shell narrow"><p class="eyebrow eyebrow-light">Boundary</p><h2>A score is one piece of evidence.</h2><p>This interaction does not validate a real judge, rubric, dataset, or release threshold.</p></div></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
