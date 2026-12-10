@@ -470,6 +470,37 @@
   border-bottom: 1px solid #d8dde2;
 }
 
+.cambridge-page .section-heading .section-intro {
+  max-width: 650px;
+  margin-top: 16px;
+}
+
+.cambridge-page #start .section-heading .section-intro {
+  max-width: 650px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.cambridge-page .section-emoji {
+  display: inline-block;
+  margin-right: 0.35rem;
+  font-family: system-ui, sans-serif;
+  font-size: 1.1em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Content sections need a stronger visual break between distinct evidence areas. */
+.cambridge-page .hub-content-main > section + section,
+.cambridge-page .about-content-main > section + section,
+.cambridge-page .writing-content-main > section + section {
+  border-top: 4px solid #2d4158;
+}
+
+.cambridge-page .section-heading {
+  border-bottom: 2px solid #9bb1c5;
+}
+
 .cambridge-page .section-heading h2,
 .cambridge-page .section-copy h2 {
   max-width: none;
