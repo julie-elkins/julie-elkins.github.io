@@ -30,7 +30,7 @@ test("About page gives the portfolio a concise professional identity", async () 
 
 test("About page is connected to the public site navigation", async () => {
   const source = await readFile(path.join(root, "about.html"), "utf8");
-  assert.match(source, /href="about\.html" aria-current="page">About<\/a>/);
+  assert.match(source, /href="about\.html">About Julie<\/a>/);
 
   for (const page of [
     "index.html",
@@ -42,6 +42,6 @@ test("About page is connected to the public site navigation", async () => {
     "work.html",
   ]) {
     const pageSource = await readFile(path.join(root, page), "utf8");
-    assert.match(pageSource, /href="about\.html">About<\/a>/);
+    assert.match(pageSource, /href="about\.html">About Julie<\/a>/);
   }
 });

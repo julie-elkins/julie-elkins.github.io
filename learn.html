@@ -9,27 +9,80 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="styles.css?v=font-scale-20261207">
+    <link rel="stylesheet" href="styles.css?v=editorial-20261210e">
+    <link rel="stylesheet" href="cambridge.css?v=cambridge-20261210d">
   </head>
-  <body class="hub-page">
+  <body class="hub-page cambridge-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header site-header-solid">
       <div class="shell header-inner">
+        <a class="site-brand" href="index.html">Julie Elkins</a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="work.html">Work</a>
-          <a href="roles.html">Roles</a>
-          <a href="learn.html" aria-current="page">Learn</a>
-          <a href="videos.html">Videos</a>
-          <a class="site-nav-agent" href="agent/learning-review-copy.html"><img class="agent-nav-mark" src="assets/ask-elkins-mark.svg" alt="">Ask Elkins</a>
-          <a class="site-nav-agent" href="agent/training-coach.html"><img class="agent-nav-mark" src="assets/training-coach-mark.svg" alt="">AI Training Coach</a>
-          <a href="trainer-hub.html">Trainer hub</a>
-          <a href="research.html">Research &amp; evidence</a>
-          <a href="about.html#trust-practice">Principles</a>
-          <a href="blog/index.html">Writing</a>
-          <a href="index.html#connect">Connect</a>
+          <details class="site-nav-menu">
+            <summary>Work <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Work">
+              <a href="work.html">Work overview</a>
+              <a href="work.html#assurance">Assurance systems</a>
+              <a href="work.html#benchmarks">Benchmarks &amp; evidence</a>
+              <a href="work.html#labs">Labs &amp; courses</a>
+              <a href="work.html#research">Research</a>
+              <a href="work.html#infrastructure">Infrastructure</a>
+            </div>
+          </details>
+          <details class="site-nav-menu">
+            <summary>Learn <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Learn">
+              <a href="learn.html">Learner hub</a>
+              <a href="learn.html#foundations">Fundamentals</a>
+              <a href="learn.html#interactive-labs">Interactive labs</a>
+              <a href="learn.html#practice">Practice</a>
+              <a href="learn.html#design-guides">Design guides</a>
+              <a href="videos.html">Videos</a>
+            </div>
+          </details>
+          <details class="site-nav-menu">
+            <summary>Trainer hub <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Trainer hub">
+              <a href="trainer-hub.html">Trainer hub overview</a>
+              <a href="trainer-hub.html#resources">Resource catalog</a>
+              <a href="trainer-hub.html#delivery">Delivery kit</a>
+              <a href="trainer-hub.html#evidence">Assessment &amp; evidence</a>
+              <a href="trainer-hub.html#trainer-development">Trainer development</a>
+              <a href="trainer-hub.html#community">Community</a>
+            </div>
+          </details>
+          <details class="site-nav-menu">
+            <summary>Research &amp; evidence <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Research and evidence">
+              <a href="research.html">Research overview</a>
+              <a href="research.html#latest">Latest review</a>
+              <a href="research.html#sources">Selected sources</a>
+              <a href="research.html#workflow">Review method</a>
+              <a href="research.html#status">Evidence status</a>
+            </div>
+          </details>
+          <details class="site-nav-menu">
+            <summary>Writing <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Writing">
+              <a href="blog/index.html">All writing</a>
+              <a href="blog/designing-ai-evaluations.html">Evaluation design</a>
+              <a href="blog/when-does-an-agent-earn-its-keep.html">Agent architecture</a>
+              <a href="blog/when-the-benchmark-passes.html">Agent evaluation</a>
+              <a href="blog/what-a-reading-list-can-tell-us.html">Research practice</a>
+            </div>
+          </details>
+          <details class="site-nav-menu">
+            <summary>Connect <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav-dropdown" aria-label="Connect">
+              <a href="about.html">About Julie</a>
+              <a href="index.html#connect">Contact</a>
+              <a href="https://github.com/julie-elkins" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.youtube.com/@JulieElkins" target="_blank" rel="noreferrer">YouTube</a>
+              <a href="https://www.linkedin.com/in/julie-elkins/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </details>
         </nav>
       </div>
     </header>
@@ -86,6 +139,7 @@
             <a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets/ask-elkins-mark.svg" alt="">Ask Elkins</a>
             <a class="context-nav-agent" href="agent/training-coach.html"><img class="agent-nav-mark" src="assets/training-coach-mark.svg" alt="">AI Training Coach</a>
             <a href="#foundations">Fundamentals</a>
+            <a href="#interactive-labs">Interactive labs</a>
             <a href="#practice">Practice</a>
             <a href="#pattern-matrix">Agent patterns</a>
             <a href="#design-guides">Apply the design</a>
@@ -125,6 +179,50 @@
                 <span>Use two advanced guides to reason about tools, agents, state, and boundaries.</span>
                 <span class="arrow" aria-hidden="true">↓</span>
               </a>
+            </div>
+          </section>
+
+          <section class="section section-soft interactive-highlight" id="interactive-labs">
+            <div class="shell">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Interactive learning artifacts</p>
+                  <h2>See the evidence move before you run the full lab.</h2>
+                </div>
+                <p class="section-intro">
+                  A browser-based companion for learners and trainers. Change a
+                  condition, inspect the result, explain what changed, and verify
+                  the limit of the claim.
+                </p>
+              </div>
+
+              <div class="interactive-highlight-panel">
+                <div>
+                  <p class="eyebrow eyebrow-light">Try · Observe · Explain · Verify</p>
+                  <h3>Interactive Evaluation Labs</h3>
+                  <p>
+                    Start with three focused experiences covering semantic
+                    outcomes, evaluator composition, and agent trajectories.
+                    Each lab runs without installation and links back to the
+                    course lesson and executable repository lab.
+                  </p>
+                  <div class="hero-actions">
+                    <a class="button button-primary" href="interactive-labs/index.html">Open the lab catalog <span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Open the course repository ↗</a>
+                  </div>
+                  <ul class="interactive-lab-links" aria-label="Interactive lab pages">
+                    <li><a href="interactive-labs/semantic-outcomes.html" target="_blank" rel="noreferrer">Transport success is not task success <span aria-hidden="true">↗</span></a><span>Compare useful, empty, and stale context.</span></li>
+                    <li><a href="interactive-labs/evaluator-composition.html" target="_blank" rel="noreferrer">A fluent score can still fail a blocking check <span aria-hidden="true">↗</span></a><span>See how required evidence changes the decision.</span></li>
+                    <li><a href="interactive-labs/trajectories.html" target="_blank" rel="noreferrer">Partial progress is not completion <span aria-hidden="true">↗</span></a><span>Rate milestones, authorization, recovery, and terminal-state evidence.</span></li>
+                  </ul>
+                </div>
+                <dl class="interactive-highlight-facts">
+                  <div><dt>Try</dt><dd>Change one declared condition.</dd></div>
+                  <div><dt>Observe</dt><dd>Inspect the result and evidence.</dd></div>
+                  <div><dt>Explain</dt><dd>Connect the change to the decision.</dd></div>
+                  <div><dt>Verify</dt><dd>State what remains unproven.</dd></div>
+                </dl>
+              </div>
             </div>
           </section>
 
@@ -602,6 +700,6 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=site-nav-20261210f"></script>
   </body>
 </html>

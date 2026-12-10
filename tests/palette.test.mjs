@@ -9,9 +9,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 test("shared palette uses the restrained navy, cream, and teal system", async () => {
   const source = await readFile(path.join(root, "styles.css"), "utf8");
 
-  assert.match(source, /--paper-deep:\s*#f1f1eb/);
-  assert.match(source, /--teal:\s*#2f707b/);
-  assert.match(source, /--teal-bright:\s*#82d8ce/);
+  assert.match(source, /--paper-deep:\s*#f3f6f8/);
+  assert.match(source, /--teal:\s*#1f5f91/);
+  assert.match(source, /--teal-bright:\s*#c9dced/);
   assert.doesNotMatch(source, /#f18aa5|#9ecbf2|#346fae/);
 });
 
@@ -26,18 +26,24 @@ test("public pages request the current palette stylesheet version", async () => 
     "research.html",
     "disability-ai.html",
     "blog/index.html",
-    "agent/site-navigator.html",
-    "agent/learning-review-copy.html",
   ];
 
   for (const page of pages) {
     const source = await readFile(path.join(root, page), "utf8");
-    assert.match(
-      source,
-      /styles\.css\?v=font-scale-20261207/,
-      page,
-    );
+    assert.match(source, /styles\.css\?v=editorial-20261210e/, page);
   }
+
+  const siteNavigator = await readFile(
+    path.join(root, "agent/site-navigator.html"),
+    "utf8",
+  );
+  assert.match(siteNavigator, /styles\.css\?v=editorial-20261210e/);
+
+  const learningGuide = await readFile(
+    path.join(root, "agent/learning-review-copy.html"),
+    "utf8",
+  );
+  assert.match(learningGuide, /styles\.css\?v=ask-elkins-controls-20261210e/);
 });
 
 test("section rhythm uses neutral surfaces and colored dividers", async () => {

@@ -41,7 +41,7 @@ test("Roles page explains customer-facing technical role fit", async () => {
     source,
     /ai-design-guides\/blob\/main\/templates\/technical-workshop-and-enablement-plan\.md/,
   );
-  assert.match(source, /href="roles\.html" aria-current="page">Roles<\/a>/);
+  assert.match(source, /href="roles\.html">Roles and practice<\/a>/);
 
   const roleMap = source.slice(source.indexOf('<section class="section" id="roles">'));
   assert.ok(
@@ -54,18 +54,7 @@ test("Roles page explains customer-facing technical role fit", async () => {
   );
 });
 
-test("Primary site pages link to the roles tab", async () => {
-  for (const page of [
-    "index.html",
-    "about.html",
-    "work.html",
-    "learn.html",
-    "videos.html",
-    "disability-ai.html",
-    "trainer-hub.html",
-    "research.html",
-  ]) {
-    const source = await readFile(path.join(root, page), "utf8");
-    assert.match(source, /href="roles\.html">Roles<\/a>/);
-  }
+test("Home links to the customer-facing technical work page", async () => {
+  const source = await readFile(path.join(root, "index.html"), "utf8");
+  assert.match(source, /href="roles\.html"/);
 });

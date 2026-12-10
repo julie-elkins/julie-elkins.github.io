@@ -121,14 +121,14 @@ test("navigator handles unclear and oversized input safely", () => {
   assert.equal(oversized.boundary, "input_limit");
 });
 
-test("public pages link to the site navigator beta", async () => {
-  for (const page of [
-    "index.html",
-    "about.html",
-    "learn.html",
-    "trainer-hub.html",
-    "videos.html",
-  ]) {
+test("the shared Agents menu exposes the site navigator beta", async () => {
+  const script = await readFile(path.join(root, "script.js"), "utf8");
+  assert.match(
+    script,
+    /href="\/agent\/site-navigator\.html">Site Navigator/,
+  );
+
+  for (const page of ["learn.html", "trainer-hub.html", "disability-ai.html"]) {
     const source = await readFile(path.join(root, page), "utf8");
     assert.match(source, /href="agent\/site-navigator\.html"/);
   }
@@ -163,123 +163,36 @@ test("site navigation exposes the curated video library", async () => {
   }
 });
 
-test("site navigation identifies Ask Elkins as a beta tool", async () => {
-  const rootPages = [
-    "index.html",
-    "learn.html",
-    "trainer-hub.html",
-    "videos.html",
-    "research.html",
-    "disability-ai.html",
-    "work.html",
-  ];
-  for (const page of rootPages) {
-    const source = await readFile(path.join(root, page), "utf8");
-    assert.match(
-      source,
-      /class="site-nav-agent" href="agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
-    );
-  }
-
-  const blogPages = [
-    "blog/index.html",
-    "blog/designing-ai-evaluations.html",
-    "blog/what-a-reading-list-can-tell-us.html",
-    "blog/when-does-an-agent-earn-its-keep.html",
-    "blog/when-the-benchmark-passes.html",
-  ];
-  for (const page of blogPages) {
-    const source = await readFile(path.join(root, page), "utf8");
-    assert.match(
-      source,
-      /class="site-nav-agent" href="\.\.\/agent\/learning-review-copy\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
-    );
-  }
+test("the shared Agents menu identifies Ask Elkins as a beta tool", async () => {
+  const script = await readFile(path.join(root, "script.js"), "utf8");
+  assert.match(
+    script,
+    /href="\/agent\/learning-review-copy\.html">Ask Elkins/,
+  );
 });
 
 test("site navigation exposes both portfolio agents", async () => {
-  const rootPages = [
-    "index.html",
-    "about.html",
-    "work.html",
-    "learn.html",
-    "videos.html",
-    "research.html",
-    "disability-ai.html",
-    "trainer-hub.html",
-  ];
-  for (const page of rootPages) {
-    const source = await readFile(path.join(root, page), "utf8");
-    assert.match(
-      source,
-      /class="site-nav-agent" href="agent\/training-coach\.html"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
-      page,
-    );
-  }
-
-  const blogPages = [
-    "blog/index.html",
-    "blog/designing-ai-evaluations.html",
-    "blog/what-a-reading-list-can-tell-us.html",
-    "blog/when-does-an-agent-earn-its-keep.html",
-    "blog/when-the-benchmark-passes.html",
-  ];
-  for (const page of blogPages) {
-    const source = await readFile(path.join(root, page), "utf8");
-    assert.match(
-      source,
-      /class="site-nav-agent" href="\.\.\/agent\/training-coach\.html"><img class="agent-nav-mark" src="\.\.\/assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
-      page,
-    );
-  }
+  const script = await readFile(path.join(root, "script.js"), "utf8");
+  assert.match(script, /href="\/agent\/learning-review-copy\.html">Ask Elkins/);
+  assert.match(script, /href="\/agent\/training-coach\.html">AI Training Coach/);
 });
 
-test("top navigation stays compact enough for both agent links", async () => {
-  const styles = await readFile(path.join(root, "styles.css"), "utf8");
-  assert.match(
-    styles,
-    /\.site-nav\s*\{[\s\S]*?font-size:\s*0\.58rem;/,
-  );
+test("top navigation keeps the shared Agents menu available", async () => {
+  const script = await readFile(path.join(root, "script.js"), "utf8");
+  assert.match(script, /className = "site-nav-menu site-nav-agents"/);
 });
 
-test("home page presents the navigator as a beta", async () => {
+test("home page presents a bounded learning-agent entry point", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
-  const mark = await readFile(
-    path.join(root, "assets", "ask-elkins-mark.svg"),
-    "utf8",
-  );
-  assert.match(
-    source,
-    /<p class="eyebrow"><span class="agent-section-badge"><img class="agent-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/span> \(beta\)<\/p>/,
-  );
-  assert.match(source, /Ask Elkins — Find a safer next step/);
-  assert.match(source, /assets\/ask-elkins-mark\.svg/);
-  assert.match(
-    source,
-    /<a class="context-nav-agent" href="#pathways-agent"><img class="agent-nav-mark" src="assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
-  );
-  assert.match(mark, /#e58ca8/);
-  assert.match(mark, /heart/);
-  assert.match(mark, /M64 98/);
-  assert.doesNotMatch(mark, /M84 96/);
-  assert.match(source, /Start with the learning guide/);
-  assert.match(source, /provider-backed conversational experience/);
-  assert.doesNotMatch(source, /Whole-site learning &amp; pathways agent — coming soon/);
-});
-
-test("home page makes both agents visible in the hero and local navigation", async () => {
-  const source = await readFile(path.join(root, "index.html"), "utf8");
-
-  assert.match(source, /class="hero-agent-visual"/);
-  assert.match(source, /Interactive agents/);
-  assert.match(source, /href="agent\/learning-review-copy\.html"/);
   assert.match(source, /href="agent\/training-coach\.html"/);
-  assert.match(source, /assets\/ask-elkins-mark\.svg/);
-  assert.match(source, /assets\/training-coach-mark\.svg/);
-  assert.match(
-    source,
-    /<a class="context-nav-agent" href="#training-coach"><img class="agent-nav-mark" src="assets\/training-coach-mark\.svg" alt="">AI Training Coach<\/a>/,
-  );
+  assert.match(source, /AI Training Coach/);
+});
+
+test("the shared Agents menu exposes the three public agent destinations", async () => {
+  const script = await readFile(path.join(root, "script.js"), "utf8");
+  assert.match(script, /Ask Elkins/);
+  assert.match(script, /AI Training Coach/);
+  assert.match(script, /Site Navigator/);
 });
 
 test("learning, trainer, and access pages present the agent as available", async () => {

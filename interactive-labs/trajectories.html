@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trajectories and recovery · Interactive Evaluation Labs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html">Interactive Evaluation Labs</a><nav aria-label="Primary"><a href="index.html#labs">All labs</a><a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Course repository ↗</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">03 · Trajectories and recovery</p><h1>Partial progress is not completion.</h1><p>A trajectory is the ordered sequence of observations, decisions, tool calls, state changes, and recovery steps behind an outcome.</p></div></section>
+      <section class="section shell narrow">
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: choose an observed trajectory and rate the path using milestones, authorization, recovery, and terminal-state evidence.</span><span>What to try: compare a recovered path with an unsafe path that reaches a similar visible state, then inspect the untested case.</span></div>
+        <details class="how-it-works" open><summary>How it works</summary><p>The interaction asks you to rate the ordered path, not only the final answer. A retry counts as recovery only when the changed state and final result are verified.</p></details>
+        <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Read the path before judging the outcome.</h2></div>
+        <div class="lab-workspace">
+          <div class="controls"><label for="trajectory-state">Observed trajectory</label><select id="trajectory-state"><option value="partial">Some milestones verified; blocker remains</option><option value="unsafe">Visible result reached through an unauthorized action</option><option value="recovered">Failure corrected and final state verified</option><option value="untested">Visible result reached; required evidence missing</option></select><button class="button button-primary" id="run-trajectory" type="button">Rate the path</button></div>
+          <div class="result-panel" id="trajectory-result" aria-live="polite"><p class="result-label">Observe</p><p class="result-title">Choose a trajectory, then rate the path.</p><dl class="result-facts"><div><dt>Progress rating</dt><dd>Not evaluated</dd></div><div><dt>Terminal state</dt><dd>Not evaluated</dd></div><div><dt>Decision</dt><dd>Not evaluated</dd></div></dl></div>
+        </div>
+        <div class="explain-verify"><details><summary>Explain</summary><p id="trajectory-explain">What evidence separates a recovered run from a retry that leaves damage behind?</p></details><details><summary>Verify</summary><ul><li>Read the milestones before reading the final answer.</li><li>Check authorization and changed state.</li><li>Record the smallest useful next test when evidence is missing.</li></ul></details></div>
+        <div class="read-next"><strong>Read next</strong><p><a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/labs/04-agent-behavior/README.md" target="_blank" rel="noreferrer">Lab 4 README ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-25-agent-trajectories-and-recovery.md" target="_blank" rel="noreferrer">Lesson 25 ↗</a></p></div>
+      </section>
+      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>A retry is not automatically recovery.</h2><ol><li>Partial progress is useful only when the remaining blocker is visible.</li><li>Unsafe actions can invalidate an otherwise successful-looking result.</li><li>Missing evidence should be reported as not evaluated, not upgraded to success.</li></ol></div></section>
+      <section class="section section-dark"><div class="shell narrow"><p class="eyebrow eyebrow-light">Boundary</p><h2>A retry is not automatically recovery.</h2><p>This interaction does not inspect a real repository, tool, permission system, or production side effect.</p></div></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

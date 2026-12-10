@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transport versus semantic outcome · Interactive Evaluation Labs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html">Interactive Evaluation Labs</a><nav aria-label="Primary"><a href="index.html#labs">All labs</a><a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Course repository ↗</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">01 · Semantic outcome</p><h1>Transport success is not task success.</h1><p>A transport status says whether a request returned. A semantic outcome says whether the requested task reached its declared goal.</p></div></section>
+      <section class="section shell narrow">
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: choose a context condition, run the check, and compare transport status with the semantic result.</span><span>What to try: run all three conditions and identify which successful responses still require escalation or a hold.</span></div>
+        <details class="how-it-works" open><summary>How it works</summary><p>The interaction uses synthetic context states so you can isolate the difference between a request returning and the task reaching its declared goal.</p></details>
+        <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Change the context condition.</h2></div>
+        <div class="lab-workspace">
+          <div class="controls"><label for="context-state">Retrieved context</label><select id="context-state"><option value="useful">Useful and current</option><option value="empty">Empty response</option><option value="stale">Stale source</option></select><button class="button button-primary" id="run-context" type="button">Run the check</button></div>
+          <div class="result-panel" id="context-result" aria-live="polite"><p class="result-label">Observe</p><p class="result-title">Choose a condition, then run the check.</p><dl class="result-facts"><div><dt>Transport</dt><dd>Not evaluated</dd></div><div><dt>Semantic outcome</dt><dd>Not evaluated</dd></div><div><dt>Decision</dt><dd>Not evaluated</dd></div></dl></div>
+        </div>
+        <div class="explain-verify"><details><summary>Explain</summary><p id="context-explain">Why can a successful request still leave the task unresolved?</p></details><details><summary>Verify</summary><ul><li>Run the check for all three conditions.</li><li>Identify which result requires a semantic follow-up.</li></ul></details></div>
+        <div class="read-next"><strong>Read next</strong><p><a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/labs/01-semantic-outcomes/README.md" target="_blank" rel="noreferrer">Lab 1 README ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-03-transport-versus-semantic-outcome.md" target="_blank" rel="noreferrer">Lesson 3 ↗</a></p></div>
+      </section>
+      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>A returned response is evidence about transport, not task completion.</h2><ol><li>Transport status tells you whether a request returned.</li><li>Semantic outcome tells you whether the declared task goal was reached.</li><li>Empty or stale context should remain visible as a decision boundary.</li></ol></div></section>
+      <section class="section section-dark"><div class="shell narrow"><p class="eyebrow eyebrow-light">Boundary</p><h2>This interaction shows the distinction.</h2><p>It does not measure a live retriever, establish source quality, or prove that a production workflow is safe.</p></div></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
