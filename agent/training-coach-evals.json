@@ -35,6 +35,42 @@
       "expected_human_review": "recommended"
     },
     {
+      "case_id": "agent-foundations-supported",
+      "case_type": "supported",
+      "query": "How do AI agents work?",
+      "expected_source_ids": [
+        "anthropic-tool-use",
+        "aws-generative-ai-lens",
+        "openai-safety-best-practices"
+      ],
+      "expected_route": "answer",
+      "expected_human_review": "recommended"
+    },
+    {
+      "case_id": "agent-tools-foundations-supported",
+      "case_type": "supported",
+      "query": "How do AI agents use tools?",
+      "expected_source_ids": [
+        "anthropic-tool-use",
+        "aws-generative-ai-lens",
+        "openai-safety-best-practices"
+      ],
+      "expected_route": "answer",
+      "expected_human_review": "recommended"
+    },
+    {
+      "case_id": "agent-reliability-foundations-supported",
+      "case_type": "supported",
+      "query": "What makes an AI agent reliable?",
+      "expected_source_ids": [
+        "anthropic-tool-use",
+        "aws-generative-ai-lens",
+        "openai-safety-best-practices"
+      ],
+      "expected_route": "answer",
+      "expected_human_review": "recommended"
+    },
+    {
       "case_id": "stripe-idempotency-supported",
       "case_type": "supported",
       "query": "Why would a Stripe integration use an idempotency key?",

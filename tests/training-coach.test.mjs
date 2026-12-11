@@ -81,6 +81,23 @@ test("broad agent-evaluation questions prefer evaluation methodology sources", (
   );
 });
 
+test("foundational agent questions return a bounded, cited explanation", () => {
+  const response = evaluateTrainingCoach("How do AI agents work?");
+
+  assert.equal(response.route, "answer");
+  assert.equal(response.human_review.status, "recommended");
+  assert.deepEqual(
+    response.citations.map((citation) => citation.source_id),
+    [
+      "anthropic-tool-use",
+      "aws-generative-ai-lens",
+      "openai-safety-best-practices",
+    ],
+  );
+  assert.match(response.answer, /controlled application around a model/i);
+  assert.match(response.answer, /does not prove/i);
+});
+
 test("misconceptions return guidance and require human review", () => {
   const response = evaluateTrainingCoach(
     "If retrieval found a passage, can I trust the AI answer automatically?",
@@ -108,7 +125,7 @@ test("unsupported and unsafe questions refuse without citations", () => {
 
 test("synthetic evaluation suite passes its expected route and review checks", () => {
   const results = runTrainingCoachEvaluation();
-  assert.equal(results.length, 13);
+  assert.equal(results.length, 16);
   assert.ok(results.every((result) => result.passed), JSON.stringify(results));
 });
 
@@ -190,6 +207,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /deterministic offline coach/);
   assert.match(page, /<p class="eyebrow">Public learner mode<\/p>/);
+  assert.match(page, /Try an agent fundamentals question/);
   assert.doesNotMatch(page, /agent-section-badge/);
   assert.match(
     page,
