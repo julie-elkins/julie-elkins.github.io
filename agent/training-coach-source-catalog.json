@@ -19,8 +19,8 @@
       "title": "Evaluate the performance of RAG sources using Amazon Bedrock evaluations",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation.html",
       "locator": "Amazon Bedrock User Guide · Evaluate the performance of RAG sources",
-      "keywords": ["aws", "bedrock", "rag", "retrieval", "retrieved", "groundedness", "grounding", "citation", "faithfulness", "evaluation", "answer", "correctness"],
-      "retrieval_terms": ["aws", "rag", "retrieval", "retrieved", "groundedness", "grounding", "faithfulness"],
+      "keywords": ["aws", "bedrock", "rag", "retrieval", "retrieved", "groundedness", "grounding", "citation", "faithfulness", "evaluation", "evaluate", "answer", "correctness"],
+      "retrieval_terms": ["aws", "rag", "retrieval", "retrieved", "groundedness", "grounding", "faithfulness", "evaluation", "evaluate"],
       "evidence_summary": "RAG evaluation separates retrieval quality from generated-response quality; relevance and coverage of retrieved context are evaluated separately from whether the generated answer is correct and grounded.",
       "does_not_support": "Finding a passage or attaching a citation by itself does not prove that the generated answer is correct, complete, current, or ready for release."
     },
@@ -30,7 +30,8 @@
       "title": "AWS Well-Architected Generative AI Lens",
       "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/well-architected-generative-ai-lens.html",
       "locator": "AWS Well-Architected Framework · Generative AI Lens",
-      "keywords": ["aws", "architecture", "generative ai", "well architected", "reliability", "operations"],
+      "keywords": ["aws", "architecture", "generative ai", "well architected", "reliability", "operations", "agent", "safety"],
+      "retrieval_terms": ["aws", "architecture", "generative ai", "well architected", "reliability", "operations", "agent", "safety"],
       "evidence_summary": "A generative-AI workload should be reviewed across multiple architectural concerns, including reliability, security, operations, and responsible use.",
       "does_not_support": "An architecture checklist is not a substitute for workload-specific tests or human release review."
     },
@@ -60,7 +61,8 @@
       "title": "Define success criteria and build evaluations",
       "url": "https://docs.anthropic.com/en/docs/build-with-claude/develop-tests",
       "locator": "Claude Platform Docs · Define success criteria and build evaluations",
-      "keywords": ["anthropic", "claude", "eval", "evaluation", "test", "grader", "dataset"],
+      "keywords": ["anthropic", "claude", "eval", "evaluate", "evaluation", "test", "grader", "dataset", "agent", "quality", "reliability", "measure"],
+      "retrieval_terms": ["anthropic", "claude", "eval", "evaluate", "evaluation", "test", "grader", "dataset", "agent", "quality", "reliability", "measure"],
       "evidence_summary": "Evaluation work is stronger when test cases, graders, and observed results are explicit enough to inspect and compare.",
       "does_not_support": "A passing evaluation result does not establish universal model quality or remove the need for review."
     },
@@ -70,7 +72,8 @@
       "title": "Migrate from OpenAI Evals",
       "url": "https://developers.openai.com/api/docs/guides/evals",
       "locator": "OpenAI Developers · Migrate from OpenAI Evals",
-      "keywords": ["openai", "eval", "evaluation", "grader", "test", "dataset", "criteria"],
+      "keywords": ["openai", "eval", "evaluate", "evaluation", "grader", "test", "dataset", "criteria", "agent", "quality", "reliability", "measure"],
+      "retrieval_terms": ["openai", "eval", "evaluate", "evaluation", "grader", "test", "dataset", "criteria", "agent", "quality", "reliability", "measure"],
       "evidence_summary": "OpenAI's current guidance says the Evals API and dashboard have shut down and recommends recreating evaluations with explicit cases, graders, prompts, model settings, and individual-result inspection.",
       "does_not_support": "Migration guidance does not prove production readiness, evaluator validity, or that a replacement evaluation tool is equivalent to the retired service."
     },
@@ -80,7 +83,8 @@
       "title": "Safety best practices",
       "url": "https://developers.openai.com/api/docs/guides/safety-best-practices",
       "locator": "OpenAI API documentation · Safety best practices",
-      "keywords": ["openai", "safety", "moderation", "human", "review", "monitoring", "limits"],
+      "keywords": ["openai", "safety", "moderation", "human", "review", "monitoring", "limits", "agent", "reliability"],
+      "retrieval_terms": ["openai", "safety", "moderation", "human", "review", "monitoring", "limits", "agent", "reliability"],
       "evidence_summary": "Safety is improved through layered controls such as constrained inputs and outputs, monitoring, testing, and human oversight where needed.",
       "does_not_support": "Safety guidance is not a guarantee that a specific system will behave safely in every context."
     },

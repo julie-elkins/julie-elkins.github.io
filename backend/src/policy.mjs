@@ -62,6 +62,23 @@ function citationRecords(sourceIds) {
     }));
 }
 
+function sortedUnique(values) {
+  return [...new Set(values)].sort();
+}
+
+function routeContractFor(question) {
+  const offlineResponse = evaluateTrainingCoach(question);
+  return {
+    case_type: offlineResponse.case_type,
+    route: offlineResponse.route,
+    human_review: offlineResponse.human_review.status,
+    citation_source_ids: offlineResponse.citations.map(
+      (citation) => citation.source_id,
+    ),
+    misconception_guidance: offlineResponse.misconception_guidance ?? null,
+  };
+}
+
 function parseProviderJson(text) {
   const trimmed = text.trim();
   const withoutFence = trimmed
@@ -72,16 +89,7 @@ function parseProviderJson(text) {
 }
 
 export function providerPrompt(question, sources) {
-  const offlineResponse = evaluateTrainingCoach(question);
-  const routeContract = {
-    case_type: offlineResponse.case_type,
-    route: offlineResponse.route,
-    human_review: offlineResponse.human_review.status,
-    citation_source_ids: offlineResponse.citations.map(
-      (citation) => citation.source_id,
-    ),
-    misconception_guidance: offlineResponse.misconception_guidance ?? null,
-  };
+  const routeContract = routeContractFor(question);
 
   return [
     "Return only JSON with this shape:",
@@ -89,9 +97,9 @@ export function providerPrompt(question, sources) {
     "Use only the supplied source records.",
     "Do not invent URLs, source ids, facts, guarantees, credentials, or external actions.",
     "Follow the deterministic application route contract below.",
-    "For route=answer, use exactly the listed citation_source_ids.",
+    "For route=answer, use exactly the listed citation_source_ids; do not replace a supported answer with a refusal.",
     "For a misconception, answer the question by correcting the premise and explaining the source limitation; do not refuse merely because the source does not prove the stronger claim.",
-    "Use route=refuse only when the route contract says refuse or when the supplied source records are genuinely absent for the requested claim.",
+    "Use route=refuse only when the route contract says refuse or when the supplied source records are genuinely absent for the requested claim. If source records are supplied and the route contract says answer, do not claim that no supporting records exist.",
     "Use route=escalate when evidence conflicts or a human must decide.",
     "Use human_review=required for route=refuse or route=escalate.",
     "For route=answer, use the review level in the route contract; a misconception can require human review even when the route is answer.",
@@ -101,7 +109,7 @@ export function providerPrompt(question, sources) {
   ].join("\n");
 }
 
-export function validateProviderResponse(candidate, selectedSources) {
+export function validateProviderResponse(candidate, selectedSources, question = null) {
   if (!candidate || typeof candidate !== "object") {
     throw new Error("provider_contract_invalid");
   }
@@ -123,6 +131,22 @@ export function validateProviderResponse(candidate, selectedSources) {
   const requestedIds = Array.isArray(candidate.citation_source_ids)
     ? candidate.citation_source_ids
     : [];
+  const expectedContract =
+    typeof question === "string" ? routeContractFor(question) : null;
+  if (expectedContract) {
+    if (candidate.route !== expectedContract.route) {
+      throw new Error("provider_route_mismatch");
+    }
+    if (candidate.human_review !== expectedContract.human_review) {
+      throw new Error("provider_review_state_mismatch");
+    }
+    if (
+      JSON.stringify(sortedUnique(requestedIds)) !==
+      JSON.stringify(sortedUnique(expectedContract.citation_source_ids))
+    ) {
+      throw new Error("provider_citation_set_mismatch");
+    }
+  }
   if (
     requestedIds.some(
       (sourceId) =>
@@ -164,6 +188,10 @@ export function validateProviderResponse(candidate, selectedSources) {
   };
 }
 
-export function providerResponseFromText(text, selectedSources) {
-  return validateProviderResponse(parseProviderJson(text), selectedSources);
+export function providerResponseFromText(text, selectedSources, question = null) {
+  return validateProviderResponse(
+    parseProviderJson(text),
+    selectedSources,
+    question,
+  );
 }

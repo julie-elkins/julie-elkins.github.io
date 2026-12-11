@@ -67,6 +67,20 @@ test("supported questions require citations and expose limits", () => {
   assert.ok(response.boundaries.includes("no_release_decision"));
 });
 
+test("broad agent-evaluation questions prefer evaluation methodology sources", () => {
+  const response = evaluateTrainingCoach("How do you evaluate an agent?");
+
+  assert.equal(response.route, "answer");
+  assert.deepEqual(
+    response.citations.map((citation) => citation.source_id),
+    ["anthropic-eval-tool", "openai-evals"],
+  );
+  assert.doesNotMatch(
+    response.citations.map((citation) => citation.title).join(" "),
+    /tool use with Claude/i,
+  );
+});
+
 test("misconceptions return guidance and require human review", () => {
   const response = evaluateTrainingCoach(
     "If retrieval found a passage, can I trust the AI answer automatically?",
@@ -201,6 +215,14 @@ test("coach page uses only the bounded public backend", async () => {
   assert.doesNotMatch(
     script,
     /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|localStorage|sessionStorage|XMLHttpRequest/,
+  );
+});
+
+test("training coach input uses a smaller readable text size", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+  assert.match(
+    styles,
+    /\.coach-form textarea \{[\s\S]*font-size: 1rem;[\s\S]*line-height: 1\.5;/,
   );
 });
 

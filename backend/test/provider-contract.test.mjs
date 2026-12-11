@@ -188,3 +188,43 @@ test("provider refusal with recommended review fails closed", () => {
     /provider_review_state_invalid/,
   );
 });
+
+test("live provider response must follow the deterministic route contract", () => {
+  const question = "How do you evaluate an agent?";
+  const selectedSources = sourceContextFor(question, [
+    "AWS",
+    "Anthropic",
+    "OpenAI",
+    "Stripe",
+  ]);
+
+  assert.throws(
+    () =>
+      providerResponseFromText(
+        providerText({
+          route: "refuse",
+          answer: "No source records support this question.",
+          citation_source_ids: [],
+          human_review: "required",
+        }),
+        selectedSources,
+        question,
+      ),
+    /provider_route_mismatch/,
+  );
+
+  assert.throws(
+    () =>
+      providerResponseFromText(
+        providerText({
+          route: "answer",
+          answer: "A bounded evaluation answer.",
+          citation_source_ids: ["anthropic-eval-tool"],
+          human_review: "recommended",
+        }),
+        selectedSources,
+        question,
+      ),
+    /provider_citation_set_mismatch/,
+  );
+});

@@ -776,6 +776,8 @@ h1 {
   color: var(--ink);
   background: var(--white);
   font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
   resize: vertical;
 }
 

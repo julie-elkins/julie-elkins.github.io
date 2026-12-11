@@ -47,3 +47,10 @@ test("generic eval question can retain cross-provider evidence", () => {
     "openai-evals",
   ]);
 });
+
+test("broad agent-evaluation question does not cite tool-use guidance alone", () => {
+  assert.deepEqual(citationIds("How do you evaluate an agent?"), [
+    "anthropic-eval-tool",
+    "openai-evals",
+  ]);
+});
