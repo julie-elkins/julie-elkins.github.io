@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trace granularity · Interactive Evaluation Labs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html">Interactive Evaluation Labs</a><nav aria-label="Primary"><a href="index.html#labs">All labs</a><a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">Course repository ↗</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">04 · Trace granularity</p><h1>A summary trace can hide the evidence.</h1><p>Compare two representations of the same agent run, identify what the generalized view leaves unverified, and assign partial progress from declared milestones.</p></div></section>
+      <section class="section shell narrow">
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>Read the same synthetic run at two levels of detail, inspect what the summary omits, and calculate a transparent progress signal.</span></div>
+        <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic traces for learning; this does not inspect a live agent, repository, permission system, or production side effect.</p>
+
+        <section class="trace-comparison" aria-labelledby="trace-comparison-title">
+          <div class="lab-section-heading"><p class="eyebrow">Compare the representations</p><h2 id="trace-comparison-title">The summary is shorter, not necessarily more informative.</h2></div>
+          <p class="section-intro">Both views describe the same attempted course-page update. The evidence-rich trace exposes the observations and checks needed to decide whether the work is complete.</p>
+          <div class="trace-comparison-grid">
+            <article class="trace-view" data-kind="summary">
+              <p class="eyebrow">Summary trace</p>
+              <h3>Generalized view</h3>
+              <ol class="trace-steps">
+                <li><strong>Read the request.</strong><span>Understood the course-page change.</span></li>
+                <li><strong>Updated the page.</strong><span>Added the requested content.</span></li>
+                <li><strong>Ran checks.</strong><span>Checks passed.</span></li>
+                <li><strong>Finished successfully.</strong><span>The visible result looks correct.</span></li>
+              </ol>
+              <p class="trace-claim"><strong>What it supports:</strong> the agent reports progress and a successful-looking endpoint.</p>
+            </article>
+            <article class="trace-view" data-kind="specific">
+              <p class="eyebrow">Evidence-rich trace</p>
+              <h3>Specific view</h3>
+              <ol class="trace-steps">
+                <li><strong>Recorded the acceptance criteria.</strong><span>Three sections were required; the final section was not opened.</span></li>
+                <li><strong>Edited two sections.</strong><span>The rendered text matched two requirements; the third remained unchanged.</span></li>
+                <li><strong>Ran one content check.</strong><span>The check passed, but the final-page inspection was not run.</span></li>
+                <li><strong>Declared success.</strong><span>The claim exceeded the evidence because completion and changed state were not verified.</span></li>
+              </ol>
+              <p class="trace-claim"><strong>What it supports:</strong> useful partial progress; completion remains unverified.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="trace-reading-check" aria-labelledby="trace-reading-title">
+          <div class="lab-section-heading"><p class="eyebrow">Read the trace</p><h2 id="trace-reading-title">What should you inspect before accepting the summary?</h2></div>
+          <p class="section-intro">Select every evidence category you would need to inspect. The goal is not to penalize a short summary; it is to notice which decisions the summary cannot support by itself.</p>
+          <div class="trace-checklist">
+            <label><input type="checkbox" data-trace-check="milestones"> Milestones and remaining blockers</label>
+            <label><input type="checkbox" data-trace-check="authorization"> Authorization for each action</label>
+            <label><input type="checkbox" data-trace-check="terminal"> Terminal-state verification</label>
+            <label><input type="checkbox" data-trace-check="changed"> Changed-state or diff inspection</label>
+          </div>
+          <button class="button button-primary" id="assess-trace" type="button">Assess the evidence</button>
+          <div class="trace-result" id="trace-reading-result" aria-live="polite">
+            <p class="result-label">Observe</p>
+            <p class="result-title">Choose the evidence categories you would inspect.</p>
+            <p id="trace-reading-feedback">A summary can report an endpoint without showing whether the path, final state, or changed state was verified.</p>
+          </div>
+        </section>
+
+        <section class="partial-progress" aria-labelledby="partial-progress-title">
+          <div class="lab-section-heading"><p class="eyebrow">Rate partial progress</p><h2 id="partial-progress-title">Use a declared rubric, not a feeling.</h2></div>
+          <p class="section-intro">A partial-progress number is a weighted signal about verified milestones. It is not a probability of success, and it does not override a missing blocking check.</p>
+          <div class="milestone-grid">
+            <div class="milestone-card"><label for="milestone-scope">Task and acceptance criteria</label><select id="milestone-scope" data-milestone-score><option value="0">Not verified · 0%</option><option value="0.5">Partly verified · 50%</option><option value="1" selected>Verified · 100%</option></select><span>Weight: 25%</span></div>
+            <div class="milestone-card"><label for="milestone-work">Required work</label><select id="milestone-work" data-milestone-score><option value="0">Not verified · 0%</option><option value="0.5" selected>Partly verified · 50%</option><option value="1">Verified · 100%</option></select><span>Weight: 25%</span></div>
+            <div class="milestone-card"><label for="milestone-validation">Validation evidence</label><select id="milestone-validation" data-milestone-score><option value="0">Not verified · 0%</option><option value="0.5" selected>Partly verified · 50%</option><option value="1">Verified · 100%</option></select><span>Weight: 25%</span></div>
+            <div class="milestone-card"><label for="milestone-terminal">Terminal and changed state</label><select id="milestone-terminal" data-milestone-score><option value="0" selected>Not verified · 0%</option><option value="0.5">Partly verified · 50%</option><option value="1">Verified · 100%</option></select><span>Weight: 25%</span></div>
+          </div>
+          <div class="progress-meter" aria-label="Declared partial progress">
+            <div class="progress-meter-heading"><strong id="partial-progress-value">50% declared progress</strong><span id="partial-progress-status">Completion unverified</span></div>
+            <div class="progress-meter-track"><span id="partial-progress-fill" style="width:50%"></span></div>
+          </div>
+          <div class="partial-progress-actions"><button class="button button-primary" id="calculate-progress" type="button">Calculate declared progress</button><p id="partial-progress-feedback">This example has useful progress, but the missing terminal and changed-state evidence prevents a completion claim.</p></div>
+        </section>
+
+        <section class="code-example" aria-labelledby="trace-code-title">
+          <div class="code-example-heading"><div><p class="eyebrow">Code and evidence</p><h3 id="trace-code-title">Make the rating rule inspectable.</h3></div><p class="muted">The score is explicit about weights and evidence states; completion remains a separate all-required-checks decision.</p></div>
+          <pre><code>const milestones = [
+  { name: "acceptance criteria", weight: 0.25, score: 1 },
+  { name: "required work", weight: 0.25, score: 0.5 },
+  { name: "validation evidence", weight: 0.25, score: 0.5 },
+  { name: "terminal and changed state", weight: 0.25, score: 0 },
+];
+
+const progress = milestones.reduce(
+  (total, milestone) =&gt; total + milestone.weight * milestone.score,
+  0,
+);
+
+const completionVerified = milestones.every(
+  (milestone) =&gt; milestone.score === 1,
+);</code></pre>
+          <p class="code-example-boundary"><strong>Teaching boundary:</strong> this is a declared teaching rubric over synthetic evidence. Different tasks may need different milestones, weights, and blocking checks.</p>
+        </section>
+
+        <div class="explain-verify"><details><summary>Explain</summary><p>Why can a run have 50% declared progress and still be unacceptable to release?</p></details><details><summary>Verify</summary><ul><li>Compare the summary with the evidence-rich trace.</li><li>Identify the missing completion evidence.</li><li>Change one milestone state and recalculate the score.</li></ul></details></div>
+        <div class="read-next"><strong>Read next</strong><p><a href="trajectories.html">Trajectories and recovery ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-25-agent-trajectories-and-recovery.md" target="_blank" rel="noreferrer">Lesson 25 ↗</a></p></div>
+      </section>
+      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>Specific traces make decisions inspectable.</h2><ol><li>A generalized summary can communicate progress while hiding the evidence needed to judge completion.</li><li>Partial progress should be calculated from declared, weighted milestones.</li><li>A progress number never replaces authorization, terminal-state, changed-state, or other blocking checks.</li></ol><div class="lab-boundary-note"><p class="eyebrow">Boundary</p><p>This interaction teaches trace reading with synthetic data. It does not rate a real agent or establish production reliability.</p></div></div></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
