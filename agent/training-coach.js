@@ -30,6 +30,8 @@ const TOPIC_TEMPLATES = {
     "Treat the cited Stripe material as an integration control, not a complete business guarantee. Test expected and failure paths, then inspect what retries and downstream side effects actually do.",
   mixed:
     "The retrieved sources point to a layered control: define the behavior, test representative failures, record evidence, and route unresolved or conflicting evidence to human review.",
+  foundational:
+    "The cited documentation supports treating an AI agent as a controlled application around a model: define the tool and action boundary, provide relevant context, inspect the result, and apply layered reliability and safety controls. That explains how an agent can take steps toward a task; it does not prove that a specific agent is reliable or safe.",
 };
 
 const MISCONCEPTION_GUIDANCE = {
@@ -74,6 +76,20 @@ const RETRIEVAL_QUERY_MARKERS = [
   "faithfulness",
 ];
 
+const FOUNDATIONAL_SOURCE_IDS = [
+  "anthropic-tool-use",
+  "aws-generative-ai-lens",
+  "openai-safety-best-practices",
+];
+
+const FOUNDATIONAL_QUERY_PATTERNS = [
+  /\bhow do (?:ai )?agents? work\b/,
+  /\bhow does an? (?:ai )?agent work\b/,
+  /\bwhat is an? (?:ai )?agent\b/,
+  /\bhow do (?:ai )?agents? use tools\b/,
+  /\bwhat makes an? (?:ai )?agent reliable\b/,
+];
+
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -114,13 +130,28 @@ function isRetrievalQuestion(query) {
   );
 }
 
+function isFoundationalQuestion(query) {
+  const normalized = normalize(query);
+  return FOUNDATIONAL_QUERY_PATTERNS.some((pattern) =>
+    pattern.test(normalized),
+  );
+}
+
 function retrieveSources(query) {
   const queryTokens = tokens(query);
   const providers = anchoredProviders(query);
+  const foundationalQuestion = isFoundationalQuestion(query);
   const evaluationQuestion = isEvaluationQuestion(query);
   const providerSources = sourceCatalog.sources.filter(
     (source) => !providers.size || providers.has(source.provider),
   );
+  if (foundationalQuestion) {
+    return FOUNDATIONAL_SOURCE_IDS.map((sourceId) => sourceById(sourceId))
+      .filter(Boolean)
+      .filter(
+        (source) => !providers.size || providers.has(source.provider),
+      );
+  }
   const evaluationSources = evaluationQuestion
     ? providerSources.filter((source) =>
         EVALUATION_SOURCE_IDS.has(source.source_id) &&
@@ -250,7 +281,10 @@ function classifyCase(query, retrievedSources) {
   };
 }
 
-function templateFor(retrievedSources) {
+function templateFor(retrievedSources, query = "") {
+  if (isFoundationalQuestion(query)) {
+    return TOPIC_TEMPLATES.foundational;
+  }
   const providers = new Set(retrievedSources.map((source) => source.provider));
   if (providers.size > 1) {
     return TOPIC_TEMPLATES.mixed;
@@ -379,7 +413,7 @@ export function evaluateTrainingCoach(query) {
     answer:
       classification.route === "escalate"
         ? classification.guidance
-        : templateFor(selectedSources),
+        : templateFor(selectedSources, normalized),
     misconception_guidance: classification.guidance || null,
     citations,
     human_review: {
