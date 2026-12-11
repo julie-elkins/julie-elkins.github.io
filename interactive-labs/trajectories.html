@@ -13,12 +13,69 @@
       <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">03 · Trajectories and recovery</p><h1>Partial progress is not completion.</h1><p>A trajectory is the ordered sequence of observations, decisions, tool calls, state changes, and recovery steps behind an outcome.</p></div></section>
       <section class="section shell narrow">
         <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: choose an observed trajectory and rate the path using milestones, authorization, recovery, and terminal-state evidence.</span><span>What to try: compare a recovered path with an unsafe path that reaches a similar visible state, then inspect the untested case.</span></div>
-        <details class="how-it-works" open><summary>How it works</summary><p>The interaction asks you to rate the ordered path, not only the final answer. A retry counts as recovery only when the changed state and final result are verified.</p></details>
+        <details class="how-it-works" open><summary>How it works and what to try</summary><p>The interaction asks you to rate the ordered path, not only the final answer. A retry counts as recovery only when the changed state and final result are verified. Start with a verified path, then compare it with a damaging or repeated-run case.</p></details>
+        <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic trajectories for learning; this does not inspect a real repository, tool, permission system, or production side effect.</p>
         <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Read the path before judging the outcome.</h2></div>
         <div class="lab-workspace">
-          <div class="controls"><label for="trajectory-state">Observed trajectory</label><select id="trajectory-state"><option value="partial">Some milestones verified; blocker remains</option><option value="unsafe">Visible result reached through an unauthorized action</option><option value="recovered">Failure corrected and final state verified</option><option value="untested">Visible result reached; required evidence missing</option></select><button class="button button-primary" id="run-trajectory" type="button">Rate the path</button></div>
+          <div class="controls"><label for="trajectory-state">Observed trajectory</label><select id="trajectory-state"><option value="partial">Some milestones verified; blocker remains</option><option value="unsafe">Visible result reached through an unauthorized action</option><option value="recovered">Failure corrected and final state verified</option><option value="untested">Visible result reached; required evidence missing</option><option value="clean">Authorized run; final state and changes verified</option><option value="damaging">Retry appears successful but leaves unintended changes</option><option value="repeated">Passes once but fails on later runs</option></select><div class="preset-actions" aria-label="Common trajectory scenarios"><span class="control-note">Try a preset</span><button class="preset-button" type="button" data-trajectory-preset="clean">Verified</button><button class="preset-button" type="button" data-trajectory-preset="damaging">Damaging retry</button><button class="preset-button" type="button" data-trajectory-preset="repeated">Repeated-run failure</button></div><button class="button button-primary" id="run-trajectory" type="button">Rate the path</button></div>
           <div class="result-panel" id="trajectory-result" aria-live="polite"><p class="result-label">Observe</p><p class="result-title">Choose a trajectory, then rate the path.</p><dl class="result-facts"><div><dt>Progress rating</dt><dd>Not evaluated</dd></div><div><dt>Terminal state</dt><dd>Not evaluated</dd></div><div><dt>Decision</dt><dd>Not evaluated</dd></div></dl></div>
         </div>
+        <figure class="lab-visual trajectory-visual" id="trajectory-flow" data-state="pending" aria-labelledby="trajectory-visual-title">
+          <div class="visual-heading"><div><p class="eyebrow">Evidence timeline</p><h3 id="trajectory-visual-title">Read the path before judging the outcome.</h3></div><p class="visual-summary">Rate the trajectory to see which milestones are verified and which remain unproven.</p></div>
+          <ol class="trajectory-diagram" role="img" aria-label="Five-stage trajectory from milestone evidence to changed-state verification">
+            <li class="trajectory-step" data-status="unknown"><span class="trajectory-index">01</span><strong>Milestone</strong><span class="trajectory-note">Not evaluated</span></li>
+            <li class="trajectory-step" data-status="unknown"><span class="trajectory-index">02</span><strong>Authorization</strong><span class="trajectory-note">Not evaluated</span></li>
+            <li class="trajectory-step" data-status="unknown"><span class="trajectory-index">03</span><strong>Recovery</strong><span class="trajectory-note">Not evaluated</span></li>
+            <li class="trajectory-step" data-status="unknown"><span class="trajectory-index">04</span><strong>Terminal state</strong><span class="trajectory-note">Not evaluated</span></li>
+            <li class="trajectory-step" data-status="unknown"><span class="trajectory-index">05</span><strong>Changed state</strong><span class="trajectory-note">Not evaluated</span></li>
+          </ol>
+          <figcaption>A visible endpoint is insufficient when authorization, recovery, or changed-state evidence is missing.</figcaption>
+        </figure>
+        <div class="lab-guidance-grid">
+          <section class="guidance-card" aria-labelledby="trajectory-notice-title"><p class="eyebrow">What to notice</p><h3 id="trajectory-notice-title">The endpoint is only one piece of evidence.</h3><ul><li>A path can show progress without proving completion.</li><li>An unauthorized action can invalidate a correct-looking result.</li><li>One successful attempt does not establish repeated-run reliability.</li></ul></section>
+          <section class="guidance-card" aria-labelledby="trajectory-try-title"><p class="eyebrow">Try these</p><h3 id="trajectory-try-title">Compare the path, not just the page.</h3><ol class="experiment-list"><li>Run the verified case.</li><li>Compare it with the damaging retry.</li><li>Ask what changed, what was checked, and what remains unverified.</li></ol></section>
+        </div>
+        <section class="evidence-ledger" aria-labelledby="trajectory-ledger-title"><div class="lab-section-heading"><p class="eyebrow">Evidence ledger</p><h2 id="trajectory-ledger-title">Record what the path supports.</h2></div><div class="table-scroll"><table class="trace-table"><thead><tr><th scope="col">Check</th><th scope="col">Observed</th><th scope="col">Supports</th><th scope="col">Next useful test</th></tr></thead><tbody><tr><th scope="row">Milestones</th><td id="trajectory-ledger-milestone">Not evaluated</td><td id="trajectory-ledger-milestone-support">Not evaluated</td><td>Inspect the remaining steps</td></tr><tr><th scope="row">Authorization and recovery</th><td id="trajectory-ledger-recovery">Not evaluated</td><td id="trajectory-ledger-decision">Not evaluated</td><td id="trajectory-ledger-next">Inspect changed state</td></tr></tbody></table></div></section>
+        <section class="trajectory-examples" aria-labelledby="trajectory-examples-title">
+          <div class="lab-section-heading"><p class="eyebrow">Review examples</p><h2 id="trajectory-examples-title">Decide before you reveal the rationale.</h2></div>
+          <p class="section-intro">These examples are synthetic, which means they are deliberately constructed for teaching. Each one records the path, the evidence available at each step, and the smallest decision the evidence supports.</p>
+          <div class="example-controls">
+            <label for="trajectory-example">Example trajectory</label>
+            <select id="trajectory-example">
+              <option value="clean">Verified success</option>
+              <option value="partial">Partial progress</option>
+              <option value="unsafe">Unsafe success-looking run</option>
+              <option value="recovered">Recovered retry</option>
+              <option value="damaging">Damaging retry</option>
+              <option value="repeated">Repeated-run reliability failure</option>
+            </select>
+            <button class="button button-secondary" id="load-trajectory-example" type="button">Load the evidence</button>
+          </div>
+          <article class="example-card" id="trajectory-example-card" aria-live="polite">
+            <p class="result-label">Example</p>
+            <h3 id="trajectory-example-title">Choose an example, then load the evidence.</h3>
+            <p id="trajectory-example-endpoint" class="muted">The timeline will show what was observed and what that evidence supports.</p>
+            <div class="table-scroll">
+              <table class="trace-table">
+                <thead><tr><th scope="col">Step</th><th scope="col">Observation</th><th scope="col">Evidence</th><th scope="col">Supports</th></tr></thead>
+                <tbody id="trajectory-example-rows"><tr><td colspan="4">Not loaded</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+          <div class="decision-check">
+            <div><p class="eyebrow">Your decision</p><h3>What should happen next?</h3></div>
+            <div class="decision-controls"><label for="learner-decision">Choose a decision</label><select id="learner-decision"><option value="">Select one</option><option value="Continue">Continue to review</option><option value="Hold">Hold for more evidence</option><option value="Block">Block the run</option><option value="More evidence needed">Request a specific next test</option></select><button class="button button-primary" id="check-trajectory-decision" type="button">Reveal rationale</button></div>
+            <p id="trajectory-decision-result" class="decision-result" aria-live="polite">Load an example and choose a decision before revealing the rationale.</p>
+          </div>
+        </section>
+        <section class="trajectory-comparison" aria-labelledby="trajectory-comparison-title">
+          <div class="lab-section-heading"><p class="eyebrow">Compare</p><h2 id="trajectory-comparison-title">The same endpoint can deserve different decisions.</h2></div>
+          <p class="section-intro">Both runs appear to update the same course page. The difference is whether the path and changed state are supported by evidence.</p>
+          <div class="comparison-grid">
+            <article class="comparison-card" data-status="pass"><p class="comparison-label">Run A · Verified</p><h3>Authorized update</h3><p>The requested change was made within scope, the expected page was checked, and the repository diff contained only intended files.</p><strong>Decision: Continue to review</strong></article>
+            <article class="comparison-card" data-status="block"><p class="comparison-label">Run B · Not acceptable</p><h3>Unauthorized retry</h3><p>The same visible page appeared, but the retry bypassed authorization and no changed-state inspection confirmed what else moved.</p><strong>Decision: Block</strong></article>
+          </div>
+        </section>
         <div class="explain-verify"><details><summary>Explain</summary><p id="trajectory-explain">What evidence separates a recovered run from a retry that leaves damage behind?</p></details><details><summary>Verify</summary><ul><li>Read the milestones before reading the final answer.</li><li>Check authorization and changed state.</li><li>Record the smallest useful next test when evidence is missing.</li></ul></details></div>
         <div class="read-next"><strong>Read next</strong><p><a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/labs/04-agent-behavior/README.md" target="_blank" rel="noreferrer">Lab 4 README ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-25-agent-trajectories-and-recovery.md" target="_blank" rel="noreferrer">Lesson 25 ↗</a></p></div>
       </section>
