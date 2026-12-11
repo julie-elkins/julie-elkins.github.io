@@ -257,7 +257,7 @@ test("training coach answers use a compact result heading", async () => {
   const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(
     styles,
-    /\.coach-result h2 \{[\s\S]*font-size: clamp\(1\.35rem, 2vw, 1\.8rem\);[\s\S]*line-height: 1\.28;/,
+    /\.coach-result h2 \{[\s\S]*font-size: 1\.1rem;[\s\S]*line-height: 1\.6;/,
   );
 });
 
