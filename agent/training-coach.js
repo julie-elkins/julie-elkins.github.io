@@ -2,6 +2,9 @@ import boundary from "./training-coach-boundary.json" with { type: "json" };
 import evaluationPack from "./training-coach-evals.json" with { type: "json" };
 import sourceCatalog from "./training-coach-source-catalog.json" with { type: "json" };
 
+export const PUBLIC_COACH_ENDPOINT =
+  "https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach";
+
 const STOP_PATTERNS = [
   {
     pattern: /\b(api[_ -]?key|secret|password|credential|token)\b/i,
@@ -451,6 +454,9 @@ function renderResult(container, result) {
 }
 
 async function requestPublicCoach(endpoint, question) {
+  if (!isApprovedPublicCoachEndpoint(endpoint)) {
+    throw new Error("public_coach_endpoint_not_approved");
+  }
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -463,11 +469,36 @@ async function requestPublicCoach(endpoint, question) {
   return payload;
 }
 
+function isApprovedPublicCoachEndpoint(endpoint) {
+  try {
+    const url = new URL(endpoint);
+    const approved = new URL(PUBLIC_COACH_ENDPOINT);
+    return (
+      url.origin === approved.origin &&
+      url.pathname === approved.pathname &&
+      !url.search &&
+      !url.hash
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function publicLiveRouteEnabled(boundaryConfig = boundary) {
+  return (
+    boundaryConfig.feature?.live_model_release_authorized === true &&
+    boundaryConfig.assurance?.release_authorized === true
+  );
+}
+
 export async function reportClientFallback(
   endpoint,
   fetchImpl = globalThis.fetch,
 ) {
   if (typeof fetchImpl !== "function") {
+    return false;
+  }
+  if (!isApprovedPublicCoachEndpoint(endpoint)) {
     return false;
   }
 
@@ -511,7 +542,9 @@ export function mountTrainingCoach(root) {
   const status = root.querySelector("[data-training-coach-status]");
   const result = root.querySelector("[data-training-coach-result]");
   const examples = root.querySelectorAll("[data-training-coach-example]");
-  const liveEndpoint = root.dataset.trainingCoachLiveEndpoint?.trim();
+  const liveEndpoint = publicLiveRouteEnabled()
+    ? root.dataset.trainingCoachLiveEndpoint?.trim()
+    : "";
 
   examples.forEach((example) => {
     example.addEventListener("click", () => {

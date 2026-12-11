@@ -2,12 +2,12 @@
   "boundary_version": 1,
   "feature": {
     "enabled": true,
-    "visibility": "public_bounded_live_with_offline_fallback",
+    "visibility": "public_offline_until_review",
     "public_release": true,
-    "live_model_release_authorized": true
+    "live_model_release_authorized": false
   },
   "runtime": {
-    "mode": "secured_server_side_provider_with_offline_fallback",
+    "mode": "offline_with_reviewed_server_side_design",
     "network": "public_backend_only",
     "provider": "bedrock",
     "provider_credentials_in_browser": false,
@@ -31,7 +31,7 @@
     "payment_actions": false
   },
   "live_model": {
-    "status": "enabled_for_bounded_public_trial",
+    "status": "disabled_pending_release_authorization",
     "backend_required": true,
     "provider_credentials_server_side_only": true,
     "request_rate_limit_required": true,
