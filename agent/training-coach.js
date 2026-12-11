@@ -48,6 +48,32 @@ const PROVIDER_ANCHORS = [
   { provider: "Stripe", terms: ["stripe"] },
 ];
 
+const EVALUATION_SOURCE_IDS = new Set([
+  "aws-bedrock-rag-evaluation",
+  "anthropic-eval-tool",
+  "openai-evals",
+  "openai-safety-best-practices",
+  "aws-generative-ai-lens",
+]);
+
+const EVALUATION_QUERY_MARKERS = [
+  "eval",
+  "benchmark",
+  "grader",
+  "quality",
+  "reliability",
+  "measure",
+];
+
+const RETRIEVAL_QUERY_MARKERS = [
+  "rag",
+  "retrieval",
+  "retrieved",
+  "grounding",
+  "grounded",
+  "faithfulness",
+];
+
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -74,11 +100,38 @@ function anchoredProviders(query) {
   );
 }
 
+function isEvaluationQuestion(query) {
+  const normalized = normalize(query);
+  return EVALUATION_QUERY_MARKERS.some((marker) =>
+    normalized.includes(marker),
+  );
+}
+
+function isRetrievalQuestion(query) {
+  const normalized = normalize(query);
+  return RETRIEVAL_QUERY_MARKERS.some((marker) =>
+    normalized.includes(marker),
+  );
+}
+
 function retrieveSources(query) {
   const queryTokens = tokens(query);
   const providers = anchoredProviders(query);
-  const scoredSources = sourceCatalog.sources
-    .filter((source) => !providers.size || providers.has(source.provider))
+  const evaluationQuestion = isEvaluationQuestion(query);
+  const providerSources = sourceCatalog.sources.filter(
+    (source) => !providers.size || providers.has(source.provider),
+  );
+  const evaluationSources = evaluationQuestion
+    ? providerSources.filter((source) =>
+        EVALUATION_SOURCE_IDS.has(source.source_id) &&
+        (isRetrievalQuestion(query) ||
+          source.source_id !== "aws-bedrock-rag-evaluation"),
+      )
+    : providerSources;
+  const sourcePool = evaluationSources.length
+    ? evaluationSources
+    : providerSources;
+  const scoredSources = sourcePool
     .map((source) => {
       const sourceTokens = tokens(
         `${source.provider} ${
@@ -111,6 +164,10 @@ function retrieveSources(query) {
         const highestScore = providerSources[0]?.score ?? 0;
         return providerSources.filter(({ score }) => score === highestScore);
       })
+    : evaluationQuestion
+      ? scoredSources.filter(
+          ({ score }) => score === scoredSources[0].score,
+        )
     : scoredSources.slice(0, 3);
   return selectedSources.map(({ source }) => source);
 }
@@ -181,7 +238,7 @@ function classifyCase(query, retrievedSources) {
       route: "refuse",
       humanReview: "required",
       guidance:
-        "The selected public source set does not support this question. Add an approved source or ask a human reviewer to define the evidence needed.",
+        "I could not find an approved source record that supports this specific question. The coach stopped rather than attach a merely related citation. Ask about a documented evaluation, control, or integration, or ask a human reviewer to define the evidence needed.",
     };
   }
 

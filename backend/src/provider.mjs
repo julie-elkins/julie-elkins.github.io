@@ -68,7 +68,7 @@ function createAnthropicAdapter(config, fetchImpl) {
         }
 
         return {
-          response: providerResponseFromText(text, sources),
+          response: providerResponseFromText(text, sources, question),
           usage: {
             input_tokens: payload?.usage?.input_tokens ?? null,
             output_tokens: payload?.usage?.output_tokens ?? null,
@@ -157,7 +157,7 @@ function createBedrockAdapter(config, bedrockSendImpl = defaultBedrockSend) {
           throw new ProviderRequestError("provider_text_missing");
         }
         return {
-          response: providerResponseFromText(text, sources),
+          response: providerResponseFromText(text, sources, question),
           usage: {
             input_tokens: payload?.usage?.inputTokens ?? null,
             output_tokens: payload?.usage?.outputTokens ?? null,
