@@ -107,7 +107,6 @@ test("live model eligibility requires an approved source match", () => {
     false,
   );
 });
-
 test("misconceptions return guidance and require human review", () => {
   const response = evaluateTrainingCoach(
     "If retrieval found a passage, can I trust the AI answer automatically?",

@@ -101,7 +101,6 @@ const QUERY_TERM_ALIASES = new Map([
   ["idempotncy", "idempotency"],
   ["retrival", "retrieval"],
 ]);
-
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
