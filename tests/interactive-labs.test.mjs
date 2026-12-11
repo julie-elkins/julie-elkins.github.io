@@ -28,7 +28,7 @@ test("learn page surfaces the trace granularity lab", async () => {
 test("trace granularity lab compares trace detail and partial progress", async () => {
   const page = await readSiteFile("interactive-labs/trace-granularity.html");
 
-  assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/learn\.html#interactive-labs">← All labs/);
+  assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/learn\.html#interactive-labs">← Learn: interactive labs/);
   assert.match(page, /Summary trace/);
   assert.match(page, /Evidence-rich trace/);
   assert.match(page, /What should you inspect before accepting the summary/);
