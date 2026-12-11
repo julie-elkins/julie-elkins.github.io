@@ -62,8 +62,8 @@
             </div>
           </article>
           <section class="code-example" aria-labelledby="trajectory-code-title">
-            <div class="code-example-heading"><div><p class="eyebrow">Code and evidence</p><h3 id="trajectory-code-title">Make the decision rule inspectable.</h3></div><p id="trajectory-code-note" class="muted">Load an example to see a small verifier for the evidence it requires.</p></div>
-            <pre><code id="trajectory-example-code">Choose an example, then load the evidence to see its verifier.</code></pre>
+            <div class="code-example-heading"><div><p class="eyebrow">Code and evidence</p><h3 id="trajectory-code-title">Make the decision rule inspectable.</h3></div><p id="trajectory-code-note" class="muted">The verifier below matches the selected trajectory. Use the selector to compare examples.</p></div>
+            <pre><code id="trajectory-example-code">Loading the verified-success example…</code></pre>
             <p class="code-example-boundary"><strong>Teaching boundary:</strong> this is illustrative JavaScript over synthetic data. It does not run commands, access a repository, or authorize an external action.</p>
           </section>
           <div class="decision-check">
@@ -83,8 +83,7 @@
         <div class="explain-verify"><details><summary>Explain</summary><p id="trajectory-explain">What evidence separates a recovered run from a retry that leaves damage behind?</p></details><details><summary>Verify</summary><ul><li>Read the milestones before reading the final answer.</li><li>Check authorization and changed state.</li><li>Record the smallest useful next test when evidence is missing.</li></ul></details></div>
         <div class="read-next"><strong>Read next</strong><p><a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/labs/04-agent-behavior/README.md" target="_blank" rel="noreferrer">Lab 4 README ↗</a> · <a href="https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/lesson-scripts/lesson-25-agent-trajectories-and-recovery.md" target="_blank" rel="noreferrer">Lesson 25 ↗</a></p></div>
       </section>
-      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>A retry is not automatically recovery.</h2><ol><li>Partial progress is useful only when the remaining blocker is visible.</li><li>Unsafe actions can invalidate an otherwise successful-looking result.</li><li>Missing evidence should be reported as not evaluated, not upgraded to success.</li></ol></div></section>
-      <section class="section section-dark"><div class="shell narrow"><p class="eyebrow eyebrow-light">Boundary</p><h2>A retry is not automatically recovery.</h2><p>This interaction does not inspect a real repository, tool, permission system, or production side effect.</p></div></section>
+      <section class="section lab-takeaways"><div class="shell narrow"><p class="eyebrow">What to take away</p><h2>A retry is not automatically recovery.</h2><ol><li>Partial progress is useful only when the remaining blocker is visible.</li><li>Unsafe actions can invalidate an otherwise successful-looking result.</li><li>Missing evidence should be reported as not evaluated, not upgraded to success.</li></ol><div class="lab-boundary-note"><p class="eyebrow">Boundary</p><p>This interaction does not inspect a real repository, tool, permission system, or production side effect.</p></div></div></section>
     </main>
     <script src="app.js"></script>
   </body>
