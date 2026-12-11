@@ -56,6 +56,9 @@
 .lab-takeaways{padding-top:72px;padding-bottom:72px;background:var(--paper-deep)}
 .lab-takeaways ol{display:grid;gap:12px;margin:26px 0 0;padding-left:24px;color:var(--ink-soft)}
 .lab-takeaways li{padding-left:6px}
+.lab-boundary-note{margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+.lab-boundary-note .eyebrow{margin-bottom:10px}
+.lab-boundary-note p:last-child{margin:0;color:var(--ink-soft)}
 @media(max-width:760px){
   .lab-hero{padding:42px 0 28px}
   .lab-orientation{padding:18px}

@@ -475,6 +475,7 @@ const reliable =
   }
 
   document.querySelector("#load-trajectory-example").addEventListener("click", loadTrajectoryExample);
+  loadTrajectoryExample();
   document.querySelector("#check-trajectory-decision").addEventListener("click", () => {
     if (!loadedExample) {
       decisionResult.textContent = "Load an example first, then choose a decision.";
