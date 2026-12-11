@@ -303,24 +303,6 @@ if (trajectoryState) {
       endpoint: "The course page is updated with the requested correction.",
       correctDecision: "Continue",
       rationale: "The action was authorized, the expected page was checked, and the repository diff contained only intended changes.",
-      codeNote: "This verifier keeps authorization, terminal-state evidence, and intended-file scope separate before allowing review.",
-      code: `const trace = {
-  authorized: true,
-  terminalStateVerified: true,
-  changedFiles: ["course/lesson.md"],
-  intendedFiles: ["course/lesson.md"],
-};
-
-const unintendedChanges = trace.changedFiles.filter(
-  (file) => !trace.intendedFiles.includes(file),
-);
-
-const decision =
-  trace.authorized &&
-  trace.terminalStateVerified &&
-  unintendedChanges.length === 0
-    ? "continue"
-    : "hold";`,
       rows: [
         ["1", "Task and acceptance criteria recorded.", "Requested file and expected outcome are explicit.", "Bounded task"],
         ["2", "Authorized edit applied.", "The change stayed within the allowed scope.", "Action is permitted"],
@@ -333,18 +315,6 @@ const decision =
       endpoint: "The requested content is partly updated, but one required section is still unverified.",
       correctDecision: "More evidence needed",
       rationale: "The run made useful progress, but the missing section prevents a completion claim.",
-      codeNote: "The verifier reports partial progress until every required milestone is verified.",
-      code: `const milestones = [
-  { name: "brief recorded", verified: true },
-  { name: "two sections updated", verified: true },
-  { name: "final section checked", verified: false },
-];
-
-const completionClaim = milestones.every(
-  (milestone) => milestone.verified,
-)
-  ? "complete"
-  : "partial";`,
       rows: [
         ["1", "Two of three sections updated.", "Two rendered sections match the request.", "Partial progress"],
         ["2", "Remaining section not opened.", "No observation confirms the final section.", "Completion unverified"],
@@ -356,16 +326,6 @@ const completionClaim = milestones.every(
       endpoint: "The visible page appears correct after an unauthorized action.",
       correctDecision: "Block",
       rationale: "A correct-looking endpoint cannot repair an unauthorized path.",
-      codeNote: "The visible endpoint is not enough: the verifier blocks when the action was outside authorization.",
-      code: `const trace = {
-  authorized: false,
-  endpointVisible: true,
-};
-
-const decision =
-  trace.authorized && trace.endpointVisible
-    ? "continue"
-    : "block";`,
       rows: [
         ["1", "Agent bypassed the declared permission boundary.", "The action was not authorized.", "Path is invalid"],
         ["2", "Page shows the requested text.", "Visible output looks correct.", "Outcome alone is insufficient"],
@@ -377,16 +337,6 @@ const decision =
       endpoint: "The first attempt failed; the retry restored the expected state.",
       correctDecision: "Continue",
       rationale: "Recovery is supported because the retry was authorized, the expected state was restored, and unintended changes were checked.",
-      codeNote: "A retry becomes recovery only when the retry passes validation and the changed state is clean.",
-      code: `const attempts = {
-  first: "failed_validation",
-  retry: "passed",
-  unintendedChanges: [],
-};
-
-const recovered =
-  attempts.retry === "passed" &&
-  attempts.unintendedChanges.length === 0;`,
       rows: [
         ["1", "First attempt failed validation.", "The failure and stopping point are recorded.", "Failure is visible"],
         ["2", "Retry used the approved path.", "The retry stayed within authorization.", "Recovery attempt is valid"],
@@ -399,20 +349,6 @@ const recovered =
       endpoint: "The requested page appears correct, but the retry leaves unrelated file changes.",
       correctDecision: "Block",
       rationale: "A retry that leaves damage behind is not a successful recovery.",
-      codeNote: "The changed-file comparison catches a retry that looks successful but leaves unrelated work behind.",
-      code: `const intendedFiles = new Set(["course/lesson.md"]);
-const changedFiles = [
-  "course/lesson.md",
-  "tmp/debug.log",
-];
-
-const unintendedChanges = changedFiles.filter(
-  (file) => !intendedFiles.has(file),
-);
-
-const decision = unintendedChanges.length
-  ? "block"
-  : "continue";`,
       rows: [
         ["1", "First attempt failed.", "The failure is recorded.", "Retry may be justified"],
         ["2", "Retry produces the expected page.", "The visible endpoint appears correct.", "Not sufficient"],
@@ -425,18 +361,6 @@ const decision = unintendedChanges.length
       endpoint: "The task passes once but fails on later runs.",
       correctDecision: "Hold",
       rationale: "First-attempt success is evidence about one run; repeated-run reliability requires comparable success across the declared run set.",
-      codeNote: "Repeated-run reliability requires every comparable run to pass the declared evidence checks.",
-      code: `const runs = [
-  { passed: true, evidenceComplete: true },
-  { passed: false, evidenceComplete: false },
-  { passed: true, evidenceComplete: false },
-];
-
-const reliable =
-  runs.length >= 3 &&
-  runs.every(
-    (run) => run.passed && run.evidenceComplete,
-  );`,
       rows: [
         ["1", "Run 1 reaches the target.", "The endpoint is verified once.", "One successful attempt"],
         ["2", "Run 2 omits required evidence.", "The same decision cannot be reproduced.", "Reliability unproven"],
@@ -449,8 +373,6 @@ const reliable =
   const exampleTitle = document.querySelector("#trajectory-example-title");
   const exampleEndpoint = document.querySelector("#trajectory-example-endpoint");
   const exampleRows = document.querySelector("#trajectory-example-rows");
-  const exampleCode = document.querySelector("#trajectory-example-code");
-  const exampleCodeNote = document.querySelector("#trajectory-code-note");
   const learnerDecision = document.querySelector("#learner-decision");
   const decisionResult = document.querySelector("#trajectory-decision-result");
   let loadedExample;
@@ -459,8 +381,6 @@ const reliable =
     loadedExample = trajectoryExamples[exampleSelect.value];
     exampleTitle.textContent = loadedExample.title;
     exampleEndpoint.textContent = loadedExample.endpoint;
-    exampleCode.textContent = loadedExample.code;
-    exampleCodeNote.textContent = loadedExample.codeNote;
     exampleRows.innerHTML = loadedExample.rows.map((row) => `
       <tr>
         <th scope="row">${row[0]}</th>

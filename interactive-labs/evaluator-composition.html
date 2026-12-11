@@ -12,7 +12,8 @@
     <main id="main">
       <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">02 · Evaluator composition</p><h1>A fluent score can still fail a blocking check.</h1><p>Compare an aggregate semantic score with a required evidence check. The blocking rule keeps a strong-looking answer from hiding a critical failure.</p></div></section>
       <section class="section shell narrow">
-        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>Adjust the score, change the evidence gate, and inspect the combined decision.</span></div>
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: adjust the aggregate score, change the required-evidence condition, and compose the release decision.</span><span>What to try: start with a strong score, then remove the required evidence and observe why the decision blocks.</span></div>
+        <details class="how-it-works" open><summary>How it works and what to try</summary><p>The interaction keeps an aggregate score separate from a blocking evidence criterion so you can see how evaluator composition changes the decision. Start with a score above the threshold, then remove the required evidence.</p></details>
         <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic scores and evidence states for learning; this does not validate a real judge, rubric, dataset, or release threshold.</p>
         <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Change the evidence condition.</h2></div>
         <div class="lab-workspace">

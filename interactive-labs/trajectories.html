@@ -12,7 +12,8 @@
     <main id="main">
       <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="index.html">← All labs</a><p class="eyebrow eyebrow-light">03 · Trajectories and recovery</p><h1>Partial progress is not completion.</h1><p>A trajectory is the ordered sequence of observations, decisions, tool calls, state changes, and recovery steps behind an outcome.</p></div></section>
       <section class="section shell narrow">
-        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>Choose a trajectory, rate the path, and inspect which milestones and state changes are verified.</span></div>
+        <div class="lab-orientation"><strong>Runs in the browser—no installation needed.</strong><span>How it works: choose an observed trajectory and rate the path using milestones, authorization, recovery, and terminal-state evidence.</span><span>What to try: compare a recovered path with an unsafe path that reaches a similar visible state, then inspect the untested case.</span></div>
+        <details class="how-it-works" open><summary>How it works and what to try</summary><p>The interaction asks you to rate the ordered path, not only the final answer. A retry counts as recovery only when the changed state and final result are verified. Start with a verified path, then compare it with a damaging or repeated-run case.</p></details>
         <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic trajectories for learning; this does not inspect a real repository, tool, permission system, or production side effect.</p>
         <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2>Read the path before judging the outcome.</h2></div>
         <div class="lab-workspace">
@@ -61,11 +62,6 @@
               </table>
             </div>
           </article>
-          <section class="code-example" aria-labelledby="trajectory-code-title">
-            <div class="code-example-heading"><div><p class="eyebrow">Code and evidence</p><h3 id="trajectory-code-title">Make the decision rule inspectable.</h3></div><p id="trajectory-code-note" class="muted">Load an example to see a small verifier for the evidence it requires.</p></div>
-            <pre><code id="trajectory-example-code">Choose an example, then load the evidence to see its verifier.</code></pre>
-            <p class="code-example-boundary"><strong>Teaching boundary:</strong> this is illustrative JavaScript over synthetic data. It does not run commands, access a repository, or authorize an external action.</p>
-          </section>
           <div class="decision-check">
             <div><p class="eyebrow">Your decision</p><h3>What should happen next?</h3></div>
             <div class="decision-controls"><label for="learner-decision">Choose a decision</label><select id="learner-decision"><option value="">Select one</option><option value="Continue">Continue to review</option><option value="Hold">Hold for more evidence</option><option value="Block">Block the run</option><option value="More evidence needed">Request a specific next test</option></select><button class="button button-primary" id="check-trajectory-decision" type="button">Reveal rationale</button></div>
