@@ -492,3 +492,54 @@ const reliable =
     decisionResult.innerHTML = `<strong>${isCorrect ? "Good call." : "Reconsider the decision."}</strong> The evidence supports <strong>${loadedExample.correctDecision}</strong>. ${loadedExample.rationale}`;
   });
 }
+
+const traceAssessment = document.querySelector("#assess-trace");
+if (traceAssessment) {
+  const traceLabels = {
+    milestones: "milestones and remaining blockers",
+    authorization: "authorization",
+    terminal: "terminal-state verification",
+    changed: "changed-state or diff inspection",
+  };
+
+  traceAssessment.addEventListener("click", () => {
+    const selected = [...document.querySelectorAll("[data-trace-check]:checked")]
+      .map((checkbox) => checkbox.dataset.traceCheck);
+    const missing = Object.keys(traceLabels).filter((key) => !selected.includes(key));
+    const result = document.querySelector("#trace-reading-result");
+    const feedback = document.querySelector("#trace-reading-feedback");
+    result.dataset.status = missing.length === 0 ? "pass" : "hold";
+    if (missing.length === 0) {
+      result.querySelector(".result-title").textContent = "The summary is ready for evidence-based review.";
+      feedback.textContent = "You selected the checks needed to test the summary: milestones, authorization, terminal state, and changed state.";
+      return;
+    }
+    result.querySelector(".result-title").textContent = "The summary still leaves evidence unverified.";
+    feedback.textContent = `Inspect ${missing.map((key) => traceLabels[key]).join(", ")} before accepting the completion claim.`;
+  });
+}
+
+const calculateProgress = document.querySelector("#calculate-progress");
+if (calculateProgress) {
+  const milestoneInputs = [...document.querySelectorAll("[data-milestone-score]")];
+  const progressValue = document.querySelector("#partial-progress-value");
+  const progressStatus = document.querySelector("#partial-progress-status");
+  const progressFill = document.querySelector("#partial-progress-fill");
+  const progressFeedback = document.querySelector("#partial-progress-feedback");
+
+  function updatePartialProgress() {
+    const score = milestoneInputs.reduce((total, input) => total + Number(input.value), 0) / milestoneInputs.length;
+    const percentage = Math.round(score * 100);
+    const completionVerified = milestoneInputs.every((input) => Number(input.value) === 1);
+    progressValue.textContent = `${percentage}% declared progress`;
+    progressStatus.textContent = completionVerified ? "Completion evidence present" : "Completion unverified";
+    progressFill.style.width = `${percentage}%`;
+    progressFeedback.textContent = completionVerified
+      ? "All declared milestones are fully verified for this teaching example."
+      : `This is a ${percentage}% progress signal, but at least one declared milestone is not fully verified.`;
+  }
+
+  calculateProgress.addEventListener("click", updatePartialProgress);
+  milestoneInputs.forEach((input) => input.addEventListener("change", updatePartialProgress));
+  updatePartialProgress();
+}

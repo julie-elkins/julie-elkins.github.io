@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import test from "node:test";
+
+const root = path.resolve(".");
+
+async function readSiteFile(filename) {
+  return readFile(path.join(root, filename), "utf8");
+}
+
+test("interactive lab catalog exposes trace granularity lab", async () => {
+  const catalog = await readSiteFile("interactive-labs/index.html");
+
+  assert.match(catalog, /href="trace-granularity\.html"/);
+  assert.match(catalog, /A summary trace can hide the evidence/);
+});
+
+test("trace granularity lab compares trace detail and partial progress", async () => {
+  const page = await readSiteFile("interactive-labs/trace-granularity.html");
+
+  assert.match(page, /Summary trace/);
+  assert.match(page, /Evidence-rich trace/);
+  assert.match(page, /What should you inspect before accepting the summary/);
+  assert.match(page, /Rate partial progress/);
+  assert.match(page, /data-milestone-score/);
+  assert.match(page, /completionVerified/);
+  assert.match(page, /Teaching boundary/);
+});
+
+test("trace granularity interactions have bounded client-side behavior", async () => {
+  const app = await readSiteFile("interactive-labs/app.js");
+
+  assert.match(app, /#assess-trace/);
+  assert.match(app, /#calculate-progress/);
+  assert.match(app, /Completion unverified/);
+  assert.doesNotMatch(app, /fetch\(/);
+});
