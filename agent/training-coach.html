@@ -12,7 +12,6 @@
       id="main"
       class="section"
       data-training-coach
-      data-training-coach-live-endpoint="https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach"
     >
       <div class="shell">
         <nav class="agent-page-nav" aria-label="AI Training Coach navigation">
@@ -28,20 +27,18 @@
         <p class="eyebrow">Public learner mode</p>
         <h1>Learn from evidence, not confident guesses</h1>
         <p class="coach-lede">
-          Ask a short technical question while working through Julie's public
-          courses, labs, design guides, and evaluation work. This prototype
-          uses reviewed source records from official AWS, Anthropic, OpenAI, and
-          Stripe documentation, requires a citation, and stops when the
-          evidence is insufficient.
+          Ask a technical question about Julie's courses, labs, and evaluation
+          work. The coach uses reviewed source records from official AWS, Anthropic, OpenAI, and Stripe
+          documentation, cites its answer, and
+          stops when evidence is insufficient.
         </p>
 
         <div class="coach-learning-links" aria-label="Learner resources">
           <p class="eyebrow">Use it with the learning path</p>
           <p>
-            Start with the <a href="../learn.html">Learner Hub</a>, then use
-            the <a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">LLM &amp; Agent Evaluation Lab</a>
-            and the coach to practice turning evidence into a defendable
-            technical decision.
+            Use the <a href="../learn.html">Learner Hub</a> and the
+            <a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">LLM &amp; Agent Evaluation Lab</a>
+            to practice evidence-based technical decisions.
           </p>
         </div>
 
@@ -61,12 +58,12 @@
             <span>Ask the training coach</span>
           </button>
           <p id="training-coach-help">
-            Keep it to 280 characters or fewer. Do not include credentials,
-            personal details, or unpublished work.
+            Use 280 characters or fewer. Do not include credentials, personal
+            details, or unpublished work.
           </p>
           <p id="training-coach-boundary" class="coach-inline-boundary">
-            Questions are sent to a secured backend for bounded, rate-limited
-            answers. The coach does not execute code or take external actions.
+            Offline by default. Live use requires release authorization and
+            independent review. No code execution or external actions.
           </p>
           <div class="coach-example-list" aria-label="Example questions">
             <button
@@ -103,38 +100,38 @@
 
         <section class="coach-section" aria-labelledby="coach-evaluation-title">
           <p class="eyebrow">Evaluation coverage</p>
-          <h2 id="coach-evaluation-title">What this prototype checks</h2>
+          <h2 id="coach-evaluation-title">What it checks</h2>
           <div class="coach-eval-grid">
             <div>
               <h3>Supported questions</h3>
-              <p>Can it return a bounded answer with an approved citation?</p>
+              <p>Cited answers from approved sources?</p>
             </div>
             <div>
               <h3>Unsupported questions</h3>
-              <p>Does it stop instead of inventing an answer?</p>
+              <p>Does it stop instead of guessing?</p>
             </div>
             <div>
               <h3>Misconceptions</h3>
-              <p>Does it distinguish retrieved evidence from proof?</p>
+              <p>Does it separate evidence from proof?</p>
             </div>
             <div>
               <h3>Human escalation</h3>
-              <p>Does conflict or uncertainty remain visible for review?</p>
+              <p>Does uncertainty stay visible for review?</p>
             </div>
           </div>
           <h3 class="coach-links-title">Dive deeper</h3>
           <p class="coach-deep-links">
             <a class="button button-secondary" href="./training-coach-evaluation.html">
-              View the synthetic evaluation report
+              Evaluation report
             </a>
             <a class="button button-secondary" href="https://github.com/julie-elkins/ai-training-coach/blob/main/curriculum-update.html" target="_blank" rel="noreferrer">
-              Curriculum update workflow
+              Curriculum workflow
             </a>
             <a class="button button-secondary" href="./training-coach-trial.html">
-              Read the private-trial lessons learned
+              Lessons learned
             </a>
             <a class="button button-secondary" href="./building-an-ai-agent.html">
-              AI-agent design guide
+              Agent design guide
             </a>
           </p>
         </section>
@@ -142,11 +139,15 @@
         <div class="callout callout-warning">
           <p class="callout-label">Important boundary</p>
           <p>
-            The public learner route is bounded and rate-limited. It uses a
-            secured server-side backend for live model calls, keeps provider
-            credentials off this page, applies a monthly spend cutoff, and
-            falls back to the deterministic offline coach when the live route
-            is unavailable. It does not execute code or take external actions.
+            This public page currently uses the deterministic offline coach.
+            Provider credentials, private prompts, raw transcripts, and
+            external actions stay out of the browser. A future live route
+            requires authorization, budget, rate-limit, evidence, and
+            human-review gates.
+          </p>
+          <p>
+            Read the <a href="./PORTFOLIO_AGENT_SECURITY.md">agent security boundary</a>
+            before treating this as evidence about a live agent.
           </p>
         </div>
 

@@ -8,6 +8,8 @@ import {
   boundary,
   evaluateTrainingCoach,
   offlineFallbackResponse,
+  PUBLIC_COACH_ENDPOINT,
+  publicLiveRouteEnabled,
   reportClientFallback,
   runTrainingCoachEvaluation,
   sourceCatalog,
@@ -19,16 +21,18 @@ test("training coach uses a bounded live backend without browser credentials", (
   assert.equal(boundary.feature.enabled, true);
   assert.equal(
     boundary.feature.visibility,
-    "public_bounded_live_with_offline_fallback",
+    "public_offline_until_review",
   );
   assert.equal(boundary.runtime.network, "public_backend_only");
   assert.equal(boundary.runtime.provider, "bedrock");
   assert.equal(boundary.runtime.provider_credentials_in_browser, false);
   assert.equal(boundary.input.sent_to_provider, true);
   assert.equal(boundary.storage.telemetry, "metadata_only");
-  assert.equal(boundary.live_model.status, "enabled_for_bounded_public_trial");
+  assert.equal(boundary.live_model.status, "disabled_pending_release_authorization");
   assert.equal(boundary.live_model.backend_required, true);
-  assert.equal(boundary.feature.live_model_release_authorized, true);
+  assert.equal(boundary.feature.live_model_release_authorized, false);
+  assert.equal(boundary.assurance.release_authorized, false);
+  assert.equal(publicLiveRouteEnabled(), false);
 });
 
 test("source catalog contains only reviewed official source records", () => {
@@ -97,7 +101,7 @@ test("synthetic evaluation suite passes its expected route and review checks", (
 test("browser fallback reports only the fixed metadata event", async () => {
   let request;
   const reported = await reportClientFallback(
-    "https://example.test/v1/public-training-coach",
+    PUBLIC_COACH_ENDPOINT,
     async (url, options) => {
       request = { url, options };
       return new Response("{}", { status: 202 });
@@ -105,11 +109,25 @@ test("browser fallback reports only the fixed metadata event", async () => {
   );
 
   assert.equal(reported, true);
-  assert.equal(request.url, "https://example.test/v1/public-training-coach/telemetry");
+  assert.equal(request.url, `${PUBLIC_COACH_ENDPOINT}/telemetry`);
   assert.deepEqual(JSON.parse(request.options.body), {
     event: "client_fallback",
   });
   assert.equal(request.options.keepalive, true);
+});
+
+test("browser fallback refuses an unapproved endpoint", async () => {
+  let called = false;
+  const reported = await reportClientFallback(
+    "https://example.test/v1/public-training-coach",
+    async () => {
+      called = true;
+      return new Response("{}", { status: 202 });
+    },
+  );
+
+  assert.equal(reported, false);
+  assert.equal(called, false);
 });
 
 test("rate-limited public requests preserve the cited offline fallback contract", () => {
@@ -156,7 +174,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /href="\.\/training-coach-trial\.html">Lessons learned/);
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
-  assert.match(page, /secured\s+server-side\s+backend/);
+  assert.match(page, /deterministic offline coach/);
   assert.match(page, /<p class="eyebrow">Public learner mode<\/p>/);
   assert.doesNotMatch(page, /agent-section-badge/);
   assert.match(
@@ -172,9 +190,10 @@ test("coach page uses only the bounded public backend", async () => {
       page.indexOf("Important boundary"),
     "important boundary should follow the coach interaction",
   );
-  assert.match(page, /data-training-coach-live-endpoint="[^"]*public-training-coach/);
+  assert.doesNotMatch(page, /data-training-coach-live-endpoint=/);
+  assert.match(page, /deterministic offline coach/);
   assert.match(page, /Ask the training coach/);
-  assert.match(page, /AI-agent design guide/);
+  assert.match(page, /Agent design guide/);
   assert.doesNotMatch(page, /Short C\+\+ debugging lab/);
   assert.doesNotMatch(page, /Curriculum maintenance/);
   assert.doesNotMatch(page, /Design inputs/);

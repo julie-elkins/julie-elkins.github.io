@@ -1,0 +1,50 @@
+# Public agent security boundary
+
+This page describes what the portfolio agents are allowed to do. A boundary
+is a rule that limits data, authority, or execution; it is not proof that every
+deployment or browser environment enforces the rule.
+
+## Public agents
+
+| Agent | Current mode | Allowed behavior | Not allowed |
+| --- | --- | --- | --- |
+| AI Training Coach | Deterministic offline route | Answer from the reviewed source catalog, cite the selected record, refuse unsupported questions, and show review state. | Provider calls, credentials, code execution, repository writes, messages, or other external actions from the public page. |
+| Site Navigator | Deterministic local route selection | Match a bounded question to a reviewed site pathway and stop at medical, legal, benefits, and employment-guarantee boundaries. | Diagnosis, legal or benefits decisions, employment guarantees, provider calls, or stored transcripts. |
+| Learning Guide | Structured local catalog | Build a path from fixed site-curated entries and disclose that currency and suitability still need human review. | Private learner profiling, raw free-text storage, provider calls, or release decisions. |
+| Private Reviewer | Authenticated review route | Use short, bounded requests through the separate authenticated backend when the approved reviewer workflow is active. | Browser-held provider keys, public access, or authorization to publish by itself. |
+
+## Agent action checkpoints
+
+Before a model call, check the model and prompt revision, task scope, budget,
+and permitted data boundary. Before a tool call, check the tool, arguments,
+authorization, target, and intended effect. Before user-visible output, check
+that the claim is supported, the route is valid, and uncertainty or human
+review is visible.
+
+For a new control, observe first: record what the control would block without
+changing behavior. Enforce it only after reviewed normal, degraded, missing-
+evidence, and negative-control cases show that the control itself works.
+
+If approval is required and no authorized person is available, record the
+request and leave the action undone. A retry that leaves repository changes,
+messages, deployments, or other side effects behind is not a recovered run.
+
+## Data and browser rules
+
+- Do not enter credentials, personal details, unpublished exam material,
+  private prompts, private logs, or confidential work into a public agent.
+- Public artifacts keep metadata and identifiers only where possible; they do
+  not publish raw prompts, responses, traces, or source bodies.
+- External links are allow-listed source or repository links. The browser
+  client must not accept a user-supplied endpoint.
+- A public synthetic pass is evidence about the declared exercise, not proof
+  of a live agent's safety or general capability.
+
+## Release gate
+
+The public Training Coach's live-provider route is disabled in the current
+boundary configuration because the assurance record does not authorize public
+live release. The offline route remains available for learners. Re-enabling
+the live route requires updated configuration, backend verification, budget and
+rate-limit evidence, human and accessibility review, and an explicit release
+decision.
