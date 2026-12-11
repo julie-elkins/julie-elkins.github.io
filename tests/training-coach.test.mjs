@@ -253,6 +253,14 @@ test("training coach input uses a smaller readable text size", async () => {
   );
 });
 
+test("training coach answers use a compact result heading", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+  assert.match(
+    styles,
+    /\.coach-result h2 \{[\s\S]*font-size: clamp\(1\.35rem, 2vw, 1\.8rem\);[\s\S]*line-height: 1\.28;/,
+  );
+});
+
 test("coach supporting pages provide return and home navigation", async () => {
   for (const filename of [
     "training-coach-evaluation.html",
