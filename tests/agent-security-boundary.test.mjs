@@ -32,14 +32,17 @@ test("public agent boundaries fail closed on provider credentials and external a
   const coachBoundary = JSON.parse(
     await readAgentFile("training-coach-boundary.json"),
   );
-  assert.equal(coachBoundary.feature.live_model_release_authorized, false);
-  assert.equal(coachBoundary.assurance.release_authorized, false);
+  assert.equal(coachBoundary.feature.live_model_release_authorized, true);
+  assert.equal(coachBoundary.assurance.release_authorized, true);
 });
 
-test("public coach page does not expose an enabled live endpoint", async () => {
+test("public coach page exposes only the approved live endpoint", async () => {
   const page = await readAgentFile("training-coach.html");
-  assert.doesNotMatch(page, /data-training-coach-live-endpoint=/);
-  assert.match(page, /deterministic offline coach/);
+  assert.match(
+    page,
+    /data-training-coach-live-endpoint="https:\/\/uf7wvi7u2m\.execute-api\.us-east-2\.amazonaws\.com\/v1\/public-training-coach"/,
+  );
+  assert.match(page, /secured, rate-limited live model route/);
   assert.match(page, /agent security\s+boundary/);
 });
 
@@ -61,8 +64,8 @@ test("security boundary explains the current release decision", async () => {
   const security = await readFile(path.join(root, "SECURITY.md"), "utf8");
   const agentSecurity = await readAgentFile("PORTFOLIO_AGENT_SECURITY.md");
 
-  assert.match(security, /public Training Coach page runs the deterministic offline route/i);
+  assert.match(security, /public Training Coach page uses a bounded live route/i);
   assert.match(security, /durable budget accounting/i);
-  assert.match(agentSecurity, /live-provider route is disabled/i);
-  assert.match(agentSecurity, /leave the action undone/i);
+  assert.match(agentSecurity, /bounded live-provider route/i);
+  assert.match(agentSecurity, /approved source match/i);
 });

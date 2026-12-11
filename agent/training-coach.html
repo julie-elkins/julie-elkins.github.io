@@ -12,6 +12,7 @@
       id="main"
       class="section"
       data-training-coach
+      data-training-coach-live-endpoint="https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach"
     >
       <div class="shell">
         <nav class="agent-page-nav" aria-label="AI Training Coach navigation">
@@ -62,8 +63,9 @@
             details, or unpublished work.
           </p>
           <p id="training-coach-boundary" class="coach-inline-boundary">
-            Offline by default. Live use requires release authorization and
-            independent review. No code execution or external actions.
+            Supported questions use a secured, rate-limited live model route.
+            Questions without an approved source match stay offline or refuse.
+            No code execution or external actions.
           </p>
           <div class="coach-example-list" aria-label="Example questions">
             <button

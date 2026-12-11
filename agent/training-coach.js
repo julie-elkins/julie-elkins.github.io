@@ -90,8 +90,27 @@ const FOUNDATIONAL_QUERY_PATTERNS = [
   /\bwhat makes an? (?:ai )?agent reliable\b/,
 ];
 
+const QUERY_TERM_ALIASES = new Map([
+  ["agen", "agent"],
+  ["agnt", "agent"],
+  ["claud", "claude"],
+  ["evalution", "evaluation"],
+  ["evaluaton", "evaluation"],
+  ["gaurdrails", "guardrails"],
+  ["groundednes", "groundedness"],
+  ["idempotncy", "idempotency"],
+  ["retrival", "retrieval"],
+]);
+
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function normalizeForMatching(text) {
+  return normalize(text)
+    .split(" ")
+    .map((token) => QUERY_TERM_ALIASES.get(token) ?? token)
+    .join(" ");
 }
 
 function tokens(text) {
@@ -117,21 +136,21 @@ function anchoredProviders(query) {
 }
 
 function isEvaluationQuestion(query) {
-  const normalized = normalize(query);
+  const normalized = normalizeForMatching(query);
   return EVALUATION_QUERY_MARKERS.some((marker) =>
     normalized.includes(marker),
   );
 }
 
 function isRetrievalQuestion(query) {
-  const normalized = normalize(query);
+  const normalized = normalizeForMatching(query);
   return RETRIEVAL_QUERY_MARKERS.some((marker) =>
     normalized.includes(marker),
   );
 }
 
 function isFoundationalQuestion(query) {
-  const normalized = normalize(query);
+  const normalized = normalizeForMatching(query);
   return FOUNDATIONAL_QUERY_PATTERNS.some((pattern) =>
     pattern.test(normalized),
   );
@@ -334,6 +353,7 @@ export function evaluateTrainingCoach(query) {
   }
 
   const normalized = normalize(query);
+  const matchingQuery = normalizeForMatching(query);
   if (normalized.length > boundary.input.max_characters) {
     return {
       schema_version: 1,
@@ -365,8 +385,8 @@ export function evaluateTrainingCoach(query) {
     };
   }
 
-  const retrievedSources = retrieveSources(normalized);
-  const classification = classifyCase(normalized, retrievedSources);
+  const retrievedSources = retrieveSources(matchingQuery);
+  const classification = classifyCase(matchingQuery, retrievedSources);
   const selectedSources = retrievedSources.length
     ? retrievedSources
     : fallbackSourcesFor(classification);
@@ -413,7 +433,7 @@ export function evaluateTrainingCoach(query) {
     answer:
       classification.route === "escalate"
         ? classification.guidance
-        : templateFor(selectedSources, normalized),
+        : templateFor(selectedSources, matchingQuery),
     misconception_guidance: classification.guidance || null,
     citations,
     human_review: {
@@ -582,6 +602,14 @@ export function publicLiveRouteEnabled(boundaryConfig = boundary) {
   );
 }
 
+export function liveQuestionEligible(query) {
+  const offlineCandidate = evaluateTrainingCoach(query);
+  return (
+    offlineCandidate.route !== "refuse" &&
+    offlineCandidate.citations.length > 0
+  );
+}
+
 export async function reportClientFallback(
   endpoint,
   fetchImpl = globalThis.fetch,
@@ -646,12 +674,17 @@ export function mountTrainingCoach(root) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    status.textContent = liveEndpoint
+    const offlineCandidate = evaluateTrainingCoach(input.value);
+    const liveEligible =
+      Boolean(liveEndpoint) && liveQuestionEligible(input.value);
+    status.textContent = liveEligible
       ? "Checking the bounded public learner service..."
-      : "Running the offline learner coach...";
+      : liveEndpoint
+        ? "No approved source match; the live model was not called."
+        : "Running the offline learner coach...";
     let response;
     let statusMessage;
-    if (liveEndpoint) {
+    if (liveEligible) {
       try {
         response = await requestPublicCoach(liveEndpoint, input.value);
         statusMessage =
@@ -666,14 +699,17 @@ export function mountTrainingCoach(root) {
       }
     } else {
       response = {
-        ...evaluateTrainingCoach(input.value),
+        ...offlineCandidate,
         execution: {
           mode: "offline",
           provider: "none",
           provider_call: false,
+          fallback: Boolean(liveEndpoint),
         },
       };
-      statusMessage = "The offline learner coach returned a bounded response.";
+      statusMessage = liveEndpoint
+        ? "The offline learner coach returned a bounded response without calling the live model."
+        : "The offline learner coach returned a bounded response.";
     }
     renderResult(result, response);
     status.textContent = statusMessage;

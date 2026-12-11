@@ -23,11 +23,12 @@ platform, or a place to store private work.
 
 ## Current release posture
 
-The public Training Coach page runs the deterministic offline route. The
-browser-side live-provider route is disabled until its release authorization
-and independent review are complete. The private reviewer page is a separate
-authenticated workflow and must not be used with unpublished or sensitive
-material unless the applicable review has approved that data boundary.
+The public Training Coach page uses a bounded live route for questions that
+match an approved source family. Questions without an approved source match
+stay offline or refuse, and provider failures fall back to the deterministic
+offline coach. The private reviewer page is a separate authenticated workflow
+and must not be used with unpublished or sensitive material unless the
+applicable review has approved that data boundary.
 
 The site navigator and learning guide accept bounded input locally. They do not
 send questions to a provider or store raw conversations. Anonymous aggregate
@@ -50,9 +51,9 @@ source text:
 7. human review, accessibility review, and explicit release authorization; and
 8. a rollback or disable path that has been exercised.
 
-If any item is unknown, keep the public route offline and record the result as
-`not_evaluated` rather than treating absence of an observed failure as proof of
-safety.
+If any item becomes unknown, disable the public live route and record the result
+as `not_evaluated` rather than treating absence of an observed failure as proof
+of safety.
 
 ## Reporting
 
