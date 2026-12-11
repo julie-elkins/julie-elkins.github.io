@@ -8,7 +8,7 @@ deployment or browser environment enforces the rule.
 
 | Agent | Current mode | Allowed behavior | Not allowed |
 | --- | --- | --- | --- |
-| AI Training Coach | Deterministic offline route | Answer from the reviewed source catalog, cite the selected record, refuse unsupported questions, and show review state. | Provider calls, credentials, code execution, repository writes, messages, or other external actions from the public page. |
+| AI Training Coach | Bounded live-provider route with deterministic fallback | Send only questions with an approved source match to the secured backend, cite the selected record, refuse unsupported questions, and show review state. | Browser-held credentials, arbitrary provider calls, code execution, repository writes, messages, or other external actions from the public page. |
 | Site Navigator | Deterministic local route selection | Match a bounded question to a reviewed site pathway and stop at medical, legal, benefits, and employment-guarantee boundaries. | Diagnosis, legal or benefits decisions, employment guarantees, provider calls, or stored transcripts. |
 | Learning Guide | Structured local catalog | Build a path from fixed site-curated entries and disclose that currency and suitability still need human review. | Private learner profiling, raw free-text storage, provider calls, or release decisions. |
 | Private Reviewer | Authenticated review route | Use short, bounded requests through the separate authenticated backend when the approved reviewer workflow is active. | Browser-held provider keys, public access, or authorization to publish by itself. |
@@ -42,9 +42,9 @@ messages, deployments, or other side effects behind is not a recovered run.
 
 ## Release gate
 
-The public Training Coach's live-provider route is disabled in the current
-boundary configuration because the assurance record does not authorize public
-live release. The offline route remains available for learners. Re-enabling
-the live route requires updated configuration, backend verification, budget and
-rate-limit evidence, human and accessibility review, and an explicit release
-decision.
+The public Training Coach has a bounded live-provider route. It calls the
+secured backend only after an approved source match; unsupported questions stay
+offline or refuse, and provider failures use the deterministic fallback.
+Releasing or keeping the live route enabled requires backend verification,
+budget and rate-limit evidence, human and accessibility review, and an
+explicit release decision.

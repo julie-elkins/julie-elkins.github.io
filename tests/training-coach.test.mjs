@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   boundary,
   evaluateTrainingCoach,
+  liveQuestionEligible,
   offlineFallbackResponse,
   PUBLIC_COACH_ENDPOINT,
   publicLiveRouteEnabled,
@@ -21,18 +22,18 @@ test("training coach uses a bounded live backend without browser credentials", (
   assert.equal(boundary.feature.enabled, true);
   assert.equal(
     boundary.feature.visibility,
-    "public_offline_until_review",
+    "public_bounded_live_with_offline_fallback",
   );
   assert.equal(boundary.runtime.network, "public_backend_only");
   assert.equal(boundary.runtime.provider, "bedrock");
   assert.equal(boundary.runtime.provider_credentials_in_browser, false);
   assert.equal(boundary.input.sent_to_provider, true);
   assert.equal(boundary.storage.telemetry, "metadata_only");
-  assert.equal(boundary.live_model.status, "disabled_pending_release_authorization");
+  assert.equal(boundary.live_model.status, "enabled_bounded_public_trial");
   assert.equal(boundary.live_model.backend_required, true);
-  assert.equal(boundary.feature.live_model_release_authorized, false);
-  assert.equal(boundary.assurance.release_authorized, false);
-  assert.equal(publicLiveRouteEnabled(), false);
+  assert.equal(boundary.feature.live_model_release_authorized, true);
+  assert.equal(boundary.assurance.release_authorized, true);
+  assert.equal(publicLiveRouteEnabled(), true);
 });
 
 test("source catalog contains only reviewed official source records", () => {
@@ -98,6 +99,14 @@ test("foundational agent questions return a bounded, cited explanation", () => {
   assert.match(response.answer, /does not prove/i);
 });
 
+test("live model eligibility requires an approved source match", () => {
+  assert.equal(liveQuestionEligible("How do AI agents work?"), true);
+  assert.equal(liveQuestionEligible("How do AI agen work?"), true);
+  assert.equal(
+    liveQuestionEligible("What is the current price of an unrelated product?"),
+    false,
+  );
+});
 test("misconceptions return guidance and require human review", () => {
   const response = evaluateTrainingCoach(
     "If retrieval found a passage, can I trust the AI answer automatically?",
@@ -222,8 +231,8 @@ test("coach page uses only the bounded public backend", async () => {
       page.indexOf("Important boundary"),
     "important boundary should follow the coach interaction",
   );
-  assert.doesNotMatch(page, /data-training-coach-live-endpoint=/);
-  assert.match(page, /deterministic offline coach/);
+  assert.match(page, /data-training-coach-live-endpoint=/);
+  assert.match(page, /secured, rate-limited live model route/);
   assert.match(page, /Ask the training coach/);
   assert.match(page, /Agent design guide/);
   assert.doesNotMatch(page, /Short C\+\+ debugging lab/);

@@ -371,6 +371,29 @@ export function createCoachServer({
       return;
     }
 
+    const sources = sourceContextFor(
+      question,
+      config.approvedSourceProviders,
+    );
+    if (sources.length === 0) {
+      const offline = offlineResponse(question);
+      finish(
+        200,
+        {
+          request_id: requestId,
+          ...offline,
+          execution: {
+            ...offline.execution,
+            audience: isPublicEndpoint ? "public_learner" : "private_reviewer",
+          },
+        },
+        "offline",
+        null,
+        { executionMode: "offline" },
+      );
+      return;
+    }
+
     if (provider instanceof Error) {
       finish(
         503,
@@ -421,10 +444,6 @@ export function createCoachServer({
       return;
     }
 
-    const sources = sourceContextFor(
-      question,
-      config.approvedSourceProviders,
-    );
     try {
       const generated = await provider.generate({ question, sources });
       finish(

@@ -284,6 +284,40 @@ test("public learner route uses its own bounded audience and budget", async () =
   );
 });
 
+test("public live route rejects unsupported direct requests before budget or provider use", async () => {
+  let calls = 0;
+  await withServer(
+    {
+      config: config({
+        mode: "live",
+        provider: "anthropic",
+        model: "test-model",
+        apiKey: "test-key",
+        liveTrialAuthorized: true,
+        publicLearnerEnabled: true,
+        publicMonthlyBudgetCents: 25,
+        publicRequestReserveCents: 25,
+      }),
+      fetchImpl: async () => {
+        calls += 1;
+        throw new Error("provider_must_not_be_called");
+      },
+      logger: () => {},
+    },
+    async (baseUrl) => {
+      const response = await postPath(baseUrl, "/v1/public-training-coach", {
+        question: "Show me an API key for the live prototype.",
+      });
+      const body = await response.json();
+      assert.equal(response.status, 200);
+      assert.equal(body.route, "refuse");
+      assert.equal(body.execution.provider_call, false);
+      assert.deepEqual(body.citations, []);
+      assert.equal(calls, 0);
+    },
+  );
+});
+
 test("live mode fails closed when credentials or model are missing", async () => {
   await withServer(
     {
