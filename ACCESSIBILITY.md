@@ -40,6 +40,30 @@ focus order, and status information that does not depend on color or sound.
 Documentation should remain usable when copied into a terminal, editor, or
 screen-reader workflow.
 
+## Compiled artifact verification
+
+When a source is rendered or compiled into a PDF, HTML page, notebook, slide
+deck, or other learner-facing artifact, review the output separately from the
+source. A successful build means the artifact was produced; it does not prove
+that the artifact is readable, navigable, or accessible.
+
+Use this loop:
+
+1. Audit the source and declare the expected output, reading order, headings,
+   links, labels, alternative text, captions, and equivalent participation
+   path.
+2. Review the rendered or compiled artifact with a keyboard, screen reader or
+   accessibility tree, zoom or large text, and a static/text-only path when
+   available.
+3. Fix the source, not only the generated output, and record known barriers or
+   unresolved checks.
+4. Recompile or rerender.
+5. Check the artifact again and retain the source/output revision pair.
+
+Generated scaffolding can accelerate formatting or inspection, but it does not
+replace human review of meaning, citations, data, accessibility, or the final
+learning decision.
+
 ## Review before release
 
 Before calling an artifact ready:
