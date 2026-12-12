@@ -1,0 +1,28 @@
+{
+  "feature": {
+    "enabled": true,
+    "visibility": "public_synthetic",
+    "purpose": "Teach how release signals become human-reviewed learning work."
+  },
+  "runtime": {
+    "provider": "none",
+    "network_fetch": false,
+    "provider_credentials_in_browser": false,
+    "source_monitoring": false
+  },
+  "data": {
+    "fixture": "synthetic_metadata_only",
+    "source_bodies": "none",
+    "private_feed_content": "none"
+  },
+  "actions": {
+    "content_edits": false,
+    "publication": false,
+    "external_actions": false
+  },
+  "assurance": {
+    "human_checkpoint_required": true,
+    "review_required_preserved": true,
+    "not_evaluated_preserved": true
+  }
+}
