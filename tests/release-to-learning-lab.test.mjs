@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import test from "node:test";
+
+import {
+  OFFICIAL_SOURCES,
+  PROJECT_PROFILES,
+  RELEASE_SCENARIOS,
+  SAMPLE_BUILDS,
+  classifyRelevance,
+  renderRelevanceReview,
+} from "../agent/release-to-learning-lab.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("public learning lab keeps the project-context boundary visible", async () => {
+  const page = await readFile(
+    path.join(root, "agent", "release-to-learning-lab.html"),
+    "utf8",
+  );
+  const boundary = JSON.parse(
+    await readFile(
+      path.join(root, "agent", "release-to-learning-lab-boundary.json"),
+      "utf8",
+    ),
+  );
+
+  assert.match(page, /data-release-lab-form/);
+  assert.match(page, /Do not enter customer names/);
+  assert.match(page, /learn, build, prove, and grow/i);
+  assert.doesNotMatch(page, /data-release-lab-question/);
+  assert.equal(boundary.runtime.provider, "none");
+  assert.equal(boundary.runtime.network_fetch, false);
+  assert.equal(boundary.runtime.browser_storage, false);
+  assert.equal(boundary.data.free_form_project_text, "none");
+  assert.equal(boundary.data.official_sources, "curated_links_only");
+  assert.equal(boundary.data.public_builds, "public_repo_links_only");
+  assert.equal(boundary.data.uploads, false);
+  assert.equal(boundary.data.user_supplied_urls, false);
+  assert.equal(boundary.assurance.release_authorized, false);
+});
+
+test("relevance classification distinguishes direct, adjacent, growth, and monitor states", () => {
+  assert.equal(classifyRelevance("agent", "agent-capability").status, "Matters now");
+  assert.equal(classifyRelevance("training", "evaluation").status, "Worth exploring");
+  assert.equal(classifyRelevance("exploring", "model-api").status, "Useful for skill growth");
+  assert.equal(classifyRelevance("retrieval", "agent-capability").status, "Monitor");
+});
+
+test("relevance renderer uses text content and produces all four learning steps", () => {
+  const documentRef = {
+    createElement(tagName) {
+      return {
+        tagName,
+        children: [],
+        attributes: {},
+        append(...children) {
+          this.children.push(...children);
+        },
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        set textContent(value) {
+          this.text = value;
+        },
+      };
+    },
+  };
+  const output = {
+    children: [],
+    replaceChildren(...children) {
+      this.children = children;
+    },
+    append(...children) {
+      this.children.push(...children);
+    },
+  };
+
+  renderRelevanceReview(documentRef, output, "evaluation", "evaluation");
+
+  assert.equal(output.children.length, 1);
+  const result = output.children[0];
+  assert.match(result.children[0].text, /Matters now/);
+  assert.equal(result.children[4].children.length, 4);
+  assert.deepEqual(
+    result.children[4].children.map((step) => step.children[0].text),
+    ["Learn", "Build", "Prove", "Grow"],
+  );
+  assert.ok(Object.keys(PROJECT_PROFILES).length >= 5);
+  assert.ok(Object.keys(RELEASE_SCENARIOS).length >= 4);
+});
+
+test("generated learning paths use curated sources and public sample builds", () => {
+  const documentRef = {
+    createElement(tagName) {
+      return {
+        tagName,
+        children: [],
+        attributes: {},
+        append(...children) {
+          this.children.push(...children);
+        },
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        set textContent(value) {
+          this.text = value;
+        },
+      };
+    },
+  };
+  const output = {
+    children: [],
+    replaceChildren(...children) {
+      this.children = children;
+    },
+    append(...children) {
+      this.children.push(...children);
+    },
+  };
+
+  renderRelevanceReview(
+    documentRef,
+    output,
+    "agent",
+    "agent-capability",
+    "anthropic",
+    "assurance",
+    true,
+  );
+
+  const result = output.children[0];
+  assert.match(result.children[4].text, /Generated learning path/);
+  assert.equal(result.children[5].children.length, 2);
+  assert.equal(result.children[6].children.length, 4);
+  assert.match(result.children[7].children[0].text, /Evidence to collect/);
+  assert.equal(OFFICIAL_SOURCES.anthropic.href, "https://docs.anthropic.com/");
+  assert.match(SAMPLE_BUILDS.assurance.href, /agent-assurance-harness/);
+});
+
+test("learner and trainer hubs link to the public lab", async () => {
+  const learnerHub = await readFile(path.join(root, "learn.html"), "utf8");
+  const trainerHub = await readFile(path.join(root, "trainer-hub.html"), "utf8");
+
+  assert.match(learnerHub, /agent\/release-to-learning-lab\.html/);
+  assert.match(trainerHub, /agent\/release-to-learning-lab\.html/);
+});

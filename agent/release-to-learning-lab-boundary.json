@@ -1,0 +1,33 @@
+{
+  "feature": {
+    "enabled": true,
+    "visibility": "public_synthetic",
+    "purpose": "Help learners and trainers decide whether a public release is relevant before choosing a learning path."
+  },
+  "runtime": {
+    "provider": "none",
+    "network_fetch": false,
+    "provider_credentials_in_browser": false,
+    "browser_storage": false
+  },
+  "data": {
+    "project_context": "abstract_tags_only",
+    "free_form_project_text": "none",
+    "source_bodies": "none",
+    "private_feed_content": "none",
+    "official_sources": "curated_links_only",
+    "public_builds": "public_repo_links_only",
+    "uploads": false,
+    "user_supplied_urls": false
+  },
+  "actions": {
+    "content_edits": false,
+    "publication": false,
+    "external_actions": false
+  },
+  "assurance": {
+    "relevance_is_guidance": true,
+    "human_review_required_for_consequential_decisions": true,
+    "release_authorized": false
+  }
+}
