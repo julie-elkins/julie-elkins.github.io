@@ -20,6 +20,13 @@ function findChild(node, className) {
   return node.children.find((child) => child.className === className);
 }
 
+function findDescendants(node, predicate) {
+  return node.children.flatMap((child) => [
+    ...(predicate(child) ? [child] : []),
+    ...findDescendants(child, predicate),
+  ]);
+}
+
 function textContent(node) {
   return [node.text || "", ...node.children.map(textContent)].join(" ");
 }
@@ -154,12 +161,19 @@ test("generated learning paths use curated sources and public sample builds", ()
 
   const training = findChild(result, "release-lab-training");
   assert.match(textContent(training), /Recommended training/);
-  const resources = training.children.filter((child) =>
-    child.className?.includes("release-lab-training-resource"),
+  assert.match(textContent(training), /Recommended next step/);
+  const resources = findDescendants(
+    training,
+    (child) => child.className?.includes("release-lab-training-resource"),
   );
   assert.equal(resources.length, 2);
+  assert.ok(findChild(resources[0], "release-lab-training-summary"));
   assert.match(textContent(resources[0]), /Reviewed 2026-12-12/);
   assert.match(textContent(resources[0]), /Prerequisites:/);
+  assert.ok(findChild(resources[0], "release-lab-resource-details"));
+  const optional = findChild(training, "release-lab-training-optional");
+  assert.ok(optional);
+  assert.equal(optional.attributes.open, undefined);
 
   const pathSection = findChild(result, "release-lab-path-section");
   assert.equal(findChild(pathSection, "release-lab-path").children.length, 4);

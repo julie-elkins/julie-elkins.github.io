@@ -211,6 +211,76 @@ function addFact(documentRef, parent, label, value) {
   return fact;
 }
 
+function renderResourceDetails(documentRef, parent, resource) {
+  const details = documentRef.createElement("details");
+  details.className = "release-lab-resource-details";
+  addText(documentRef, details, "summary", "More details");
+
+  const facts = documentRef.createElement("dl");
+  facts.className = "release-lab-training-facts";
+  addFact(documentRef, facts, "Provider", resource.provider);
+  addFact(documentRef, facts, "Format", resource.kind.replaceAll("_", " "));
+  addFact(documentRef, facts, "Level", resource.level);
+  addFact(
+    documentRef,
+    facts,
+    "Time",
+    `${resource.estimated_minutes} minutes`,
+  );
+  addFact(
+    documentRef,
+    facts,
+    "Cost",
+    resource.cost_status.replaceAll("_", " "),
+  );
+  addFact(
+    documentRef,
+    facts,
+    "Review",
+    `Reviewed ${resource.reviewed_on} · due ${resource.review_due}`,
+  );
+  details.append(facts);
+
+  addText(
+    documentRef,
+    details,
+    "p",
+    `Skill: ${resource.skill}`,
+    "release-lab-training-skill",
+  );
+  const links = documentRef.createElement("div");
+  links.className = "release-lab-training-links";
+  if (resource.author && resource.author_url) {
+    addLink(
+      documentRef,
+      links,
+      { href: resource.author_url, label: `About ${resource.author} ↗` },
+    );
+  }
+  details.append(links);
+  addText(
+    documentRef,
+    details,
+    "p",
+    `Prerequisites: ${resource.prerequisites.join(" ")}`,
+    "release-lab-training-prerequisites",
+  );
+  const evidence = documentRef.createElement("div");
+  evidence.className = "release-lab-resource-evidence";
+  addText(
+    documentRef,
+    evidence,
+    "p",
+    "Evidence to collect",
+    "release-lab-choice-label",
+  );
+  addList(documentRef, evidence, resource.evidence_to_collect);
+  details.append(evidence);
+
+  parent.append(details);
+  return details;
+}
+
 function resourceMatches(resource, projectKey, releaseKey) {
   const projectMatches =
     resource.project_shapes.includes(projectKey) ||
@@ -285,7 +355,7 @@ function renderRecommendedResources(
     documentRef,
     section,
     "h4",
-    "Choose one reviewed course or lab.",
+    "Recommended next step.",
     "release-lab-subsection-title",
   ).id = "release-lab-training-title";
 
@@ -304,59 +374,35 @@ function renderRecommendedResources(
       documentRef,
       section,
       "p",
-      recommendation.reason,
+      "Start with the primary recommendation. Open more details only when you need to check fit, cost, prerequisites, or evidence.",
       "release-lab-training-intro",
     );
     for (const [index, resource] of recommendation.resources.entries()) {
+      let resourceParent = section;
+      let optionalDetails;
+      if (index > 0) {
+        optionalDetails = documentRef.createElement("details");
+        optionalDetails.className = "release-lab-training-optional";
+        addText(documentRef, optionalDetails, "summary", "Optional practice");
+        resourceParent = optionalDetails;
+      }
       const card = documentRef.createElement("article");
-      card.className = `release-lab-training-resource ${
-        index === 0
-          ? "release-lab-training-primary"
-          : "release-lab-training-optional"
-      }`;
+      card.className = "release-lab-training-resource";
+      if (index === 0) card.className += " release-lab-training-primary";
       addText(
         documentRef,
         card,
         "p",
-        index === 0 ? "Primary recommendation" : "Optional practice",
+        index === 0 ? "Primary recommendation" : "Practice resource",
         "release-lab-resource-label",
       );
       addText(documentRef, card, "h5", resource.title);
-      const facts = documentRef.createElement("dl");
-      facts.className = "release-lab-training-facts";
-      addFact(documentRef, facts, "Provider", resource.provider);
-      addFact(
-        documentRef,
-        facts,
-        "Format",
-        resource.kind.replaceAll("_", " "),
-      );
-      addFact(documentRef, facts, "Level", resource.level);
-      addFact(
-        documentRef,
-        facts,
-        "Time",
-        `${resource.estimated_minutes} minutes`,
-      );
-      addFact(
-        documentRef,
-        facts,
-        "Cost",
-        resource.cost_status.replaceAll("_", " "),
-      );
-      addFact(
-        documentRef,
-        facts,
-        "Review",
-        `Reviewed ${resource.reviewed_on} · due ${resource.review_due}`,
-      );
-      card.append(facts);
       addText(
         documentRef,
         card,
         "p",
-        `Skill: ${resource.skill}`,
-        "release-lab-training-skill",
+        `${resource.provider} · ${resource.estimated_minutes} minutes · ${resource.level}`,
+        "release-lab-training-summary",
       );
       const links = documentRef.createElement("div");
       links.className = "release-lab-training-links";
@@ -365,13 +411,6 @@ function renderRecommendedResources(
         links,
         { href: resource.url, label: "Open the current provider page ↗" },
       );
-      if (resource.author && resource.author_url) {
-        addLink(
-          documentRef,
-          links,
-          { href: resource.author_url, label: `About ${resource.author} ↗` },
-        );
-      }
       card.append(links);
       addText(
         documentRef,
@@ -380,19 +419,9 @@ function renderRecommendedResources(
         `Why this fits: ${resource.selection_reason}`,
         "release-lab-training-reason",
       );
-      addText(
-        documentRef,
-        card,
-        "p",
-        `Prerequisites: ${resource.prerequisites.join(" ")}`,
-        "release-lab-training-prerequisites",
-      );
-      const evidence = documentRef.createElement("div");
-      evidence.className = "release-lab-resource-evidence";
-      addText(documentRef, evidence, "p", "Evidence to collect", "release-lab-choice-label");
-      addList(documentRef, evidence, resource.evidence_to_collect);
-      card.append(evidence);
-      section.append(card);
+      renderResourceDetails(documentRef, card, resource);
+      resourceParent.append(card);
+      if (optionalDetails) section.append(optionalDetails);
     }
   }
 
@@ -400,7 +429,7 @@ function renderRecommendedResources(
     documentRef,
     section,
     "p",
-    "Learner check: confirm the provider page, course content, accessibility, prerequisites, availability, time, and cost before enrolling. Course completion is not proof that a system is correct, secure, production-ready, or safe to release.",
+    "Before enrolling, confirm the provider’s current content, accessibility, prerequisites, availability, time, and cost. Completion is not proof that a system is correct, secure, production-ready, or safe to release.",
     "release-lab-training-note",
   );
   result.append(section);
