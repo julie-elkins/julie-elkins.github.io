@@ -30,11 +30,17 @@ test("public release-to-learning page uses a local synthetic boundary", async ()
   assert.match(page, /<a class="skip-link" href="#main">Skip to content<\/a>/);
   assert.match(page, /data-release-learning-run/);
   assert.match(page, /metadata-only demonstration/);
+  assert.match(page, /github\.com\/julie-elkins\/driftwood/);
+  assert.match(page, /Release signals and documentation drift/);
   assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage/);
   assert.equal(boundary.runtime.provider, "none");
   assert.equal(boundary.runtime.network_fetch, false);
   assert.equal(boundary.actions.publication, false);
   assert.equal(boundary.assurance.human_checkpoint_required, true);
+
+  const learnerHub = await readFile(path.join(root, "learn.html"), "utf8");
+  assert.match(learnerHub, /Release-to-Learning Radar/);
+  assert.match(learnerHub, /github\.com\/julie-elkins\/driftwood/);
 });
 
 test("synthetic queue keeps review-required, unevaluated, and lead states visible", () => {
