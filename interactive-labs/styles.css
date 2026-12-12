@@ -197,3 +197,32 @@
   .trace-comparison-grid,.trace-checklist,.milestone-grid,.partial-progress-actions{grid-template-columns:1fr}
   .progress-meter-heading{display:grid;gap:6px}
 }
+
+/* Editorial index and teaching-document treatment.
+   Keep functional visuals, but remove decorative cards from the reading path. */
+.catalog-sections{display:grid;gap:0}
+.catalog-section{padding:30px 0 36px;border-top:1px solid var(--line)}
+.catalog-section:first-child{padding-top:0;border-top:0}
+.catalog-section-heading{display:grid;grid-template-columns:minmax(170px,.42fr) minmax(0,1fr);gap:28px;align-items:start}
+.catalog-section-heading .lab-number{margin:3px 0 0;color:var(--blue)}
+.catalog-section-heading h3{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+.catalog-section-heading p:not(.lab-number){margin:12px 0 0;color:var(--ink-soft)}
+.catalog-section .lab-list{margin-top:24px}
+.catalog-section .lab-list li{padding:16px 0}
+.catalog-section>.text-link{display:inline-block;margin-top:24px;color:var(--blue);font-weight:800}
+.lab-orientation{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:0;background:transparent}
+.how-it-works{padding:20px 0;border-top:1px solid var(--line);border-right:0;border-bottom:1px solid var(--line);border-left:0;background:transparent}
+.result-panel{min-height:0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
+.lab-visual{padding:24px 0;border-top:1px solid var(--line);border-right:0;border-bottom:1px solid var(--line);border-left:0;background:transparent}
+.lab-guidance-grid{gap:28px}
+.guidance-card{padding:20px 0;border-top:1px solid var(--line);background:transparent}
+.guidance-card:first-child{border-top:3px solid var(--blue)}
+.explain-verify{gap:28px}
+.explain-verify details{padding:18px 0;border-top:1px solid var(--line);background:transparent}
+.example-card,.comparison-card,.trace-view{box-shadow:none}
+
+@media(max-width:760px){
+  .catalog-section-heading{grid-template-columns:1fr;gap:8px}
+  .catalog-section-heading .lab-number{margin-top:0}
+  .catalog-section{padding:26px 0 30px}
+}

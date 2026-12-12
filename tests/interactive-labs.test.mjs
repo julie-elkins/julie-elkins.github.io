@@ -13,6 +13,9 @@ test("interactive lab catalog exposes trace granularity lab", async () => {
   const catalog = await readSiteFile("interactive-labs/index.html");
 
   assert.match(catalog, /class="lab-hero"/);
+  assert.match(catalog, /class="catalog-sections"/);
+  assert.match(catalog, /class="catalog-section"/);
+  assert.doesNotMatch(catalog, /<details class="catalog-group"/);
   assert.match(catalog, /href="https:\/\/julie-elkins\.github\.io\/learn\.html#interactive-labs"/);
   assert.match(catalog, /href="trace-granularity\.html"/);
   assert.match(catalog, /A summary trace can hide the evidence/);
@@ -21,6 +24,8 @@ test("interactive lab catalog exposes trace granularity lab", async () => {
 test("learn page surfaces the trace granularity lab", async () => {
   const learn = await readSiteFile("learn.html");
 
+  assert.match(learn, /class="interactive-lab-index"/);
+  assert.doesNotMatch(learn, /interactive-highlight-facts/);
   assert.match(learn, /interactive-labs\/trace-granularity\.html/);
   assert.match(learn, /Trace granularity/);
 });
