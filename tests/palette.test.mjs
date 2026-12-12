@@ -30,20 +30,20 @@ test("public pages request the current palette stylesheet version", async () => 
 
   for (const page of pages) {
     const source = await readFile(path.join(root, page), "utf8");
-    assert.match(source, /styles\.css\?v=editorial-20261210e/, page);
+    assert.match(source, /styles\.css\?v=editorial-20261212a/, page);
   }
 
   const siteNavigator = await readFile(
     path.join(root, "agent/site-navigator.html"),
     "utf8",
   );
-  assert.match(siteNavigator, /styles\.css\?v=editorial-20261210e/);
+  assert.match(siteNavigator, /styles\.css\?v=editorial-20261212a/);
 
   const learningGuide = await readFile(
     path.join(root, "agent/learning-review-copy.html"),
     "utf8",
   );
-  assert.match(learningGuide, /styles\.css\?v=ask-elkins-controls-20261210e/);
+  assert.match(learningGuide, /styles\.css\?v=ask-elkins-controls-20261212a/);
 });
 
 test("section rhythm uses neutral surfaces and colored dividers", async () => {
