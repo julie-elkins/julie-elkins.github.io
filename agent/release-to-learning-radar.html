@@ -133,11 +133,38 @@
               target="_blank"
               rel="noreferrer"
             >MCP Server Design Guide ↗</a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/julie-elkins/driftwood"
+              target="_blank"
+              rel="noreferrer"
+            >Driftwood ↗</a>
           </div>
           <p class="article-source-note">
             The public page explains the pattern; the repositories contain the
             implementation and tests. Neither proves that a current provider
             release requires a particular course update.
+          </p>
+        </section>
+
+        <section class="coach-section" aria-labelledby="driftwood-title">
+          <p class="eyebrow">How the pieces fit</p>
+          <h2 id="driftwood-title">Release signals and documentation drift</h2>
+          <p>
+            Release-to-Learning Radar is the intake and human-review layer.
+            <a
+              href="https://github.com/julie-elkins/driftwood"
+              target="_blank"
+              rel="noreferrer"
+            >Driftwood</a>
+            is the offline evaluator and benchmark that tests whether
+            documentation still matches the implementation.
+          </p>
+          <p>
+            They remain separate repositories but compose into one maintenance
+            workflow: detect a possible source change, verify the affected
+            target, evaluate documentation drift, and require human approval
+            before publishing.
           </p>
         </section>
 
