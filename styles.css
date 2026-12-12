@@ -5343,7 +5343,7 @@ main[data-release-learning-lab] .release-lab-training-intro {
 }
 
 main[data-release-learning-lab] .release-lab-training-resource {
-  padding: 20px 0;
+  padding: 18px 0 22px;
   border-top: 1px solid var(--line);
 }
 
@@ -5362,6 +5362,12 @@ main[data-release-learning-lab] .release-lab-training-resource h5 {
 main[data-release-learning-lab] .release-lab-resource-label {
   margin-bottom: 6px;
   color: var(--ink-soft);
+}
+
+main[data-release-learning-lab] .release-lab-training-summary {
+  margin: -4px 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
 main[data-release-learning-lab] .release-lab-training-facts {
@@ -5414,6 +5420,47 @@ main[data-release-learning-lab] .release-lab-training-prerequisites {
   margin-bottom: 10px;
 }
 
+main[data-release-learning-lab] .release-lab-resource-details {
+  max-width: 760px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-resource-details > summary,
+main[data-release-learning-lab] .release-lab-training-optional > summary {
+  width: fit-content;
+  color: var(--blue);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+main[data-release-learning-lab] .release-lab-resource-details > summary:hover,
+main[data-release-learning-lab] .release-lab-resource-details > summary:focus-visible,
+main[data-release-learning-lab] .release-lab-training-optional > summary:hover,
+main[data-release-learning-lab] .release-lab-training-optional > summary:focus-visible {
+  color: var(--teal-dark);
+}
+
+main[data-release-learning-lab] .release-lab-resource-details[open] > summary,
+main[data-release-learning-lab] .release-lab-training-optional[open] > summary {
+  margin-bottom: 14px;
+}
+
+main[data-release-learning-lab] .release-lab-training-optional {
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-training-optional .release-lab-training-resource {
+  padding-top: 16px;
+  border-top: 0;
+}
+
 main[data-release-learning-lab] .release-lab-training-reason strong,
 main[data-release-learning-lab] .release-lab-training-prerequisites strong {
   color: var(--ink);
@@ -5436,7 +5483,7 @@ main[data-release-learning-lab] .release-lab-evidence-note {
   max-width: 760px;
   margin-top: 18px;
   color: var(--ink-soft);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
 }
 
 main[data-release-learning-lab] .release-lab-path-section {
