@@ -1692,8 +1692,68 @@
 .trainer-page .support-card h2,
 .trainer-page .community-card h2,
 .trainer-page .content-management-card h2 {
-  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
   line-height: 1.12;
+}
+
+.trainer-page .delivery-panel,
+.trainer-page .support-card,
+.trainer-page .community-card,
+.trainer-page .content-management-card {
+  padding: 32px;
+}
+
+.trainer-page .delivery-panel h3 {
+  margin: 12px 0 18px;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.trainer-page .workflow-card {
+  padding: 22px;
+}
+
+.trainer-page .workflow-number {
+  margin-bottom: 24px;
+}
+
+.trainer-page .hub-contract {
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 40px;
+  padding: 28px 0;
+  border-top: 2px solid #9bb1c5;
+  border-bottom: 1px solid #d8dde2;
+  background: transparent;
+}
+
+.trainer-page .hub-contract h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.12;
+}
+
+.trainer-page .hub-contract-list {
+  gap: 0 28px;
+  border-top: 1px solid #d8dde2;
+}
+
+.trainer-page .hub-contract-list > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #d8dde2;
+}
+
+.trainer-page .hub-contract-list span {
+  margin-bottom: 10px;
+}
+
+.trainer-page #take-forward .hub-next {
+  gap: 40px;
+  padding: 26px 0;
+}
+
+.trainer-page #take-forward .hub-next h2 {
+  max-width: 520px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.1;
 }
 
 @media (max-width: 680px) {
@@ -1708,8 +1768,26 @@
   .trainer-page .evidence-layout h2,
   .trainer-page .support-card h2,
   .trainer-page .community-card h2,
-  .trainer-page .content-management-card h2 {
+  .trainer-page .content-management-card h2,
+  .trainer-page .hub-contract h2 {
     font-size: 1.8rem;
+  }
+
+  .trainer-page .delivery-panel,
+  .trainer-page .support-card,
+  .trainer-page .community-card,
+  .trainer-page .content-management-card {
+    padding: 24px;
+  }
+
+  .trainer-page .hub-contract {
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .trainer-page #take-forward .hub-next {
+    gap: 24px;
+    padding: 24px 0;
   }
 
   .trainer-page .hub-path-card,
