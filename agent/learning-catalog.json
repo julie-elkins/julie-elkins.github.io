@@ -2,9 +2,11 @@
   "catalog_version": 1,
   "status": "design_only",
   "resource_policy": "identifier_only_until_human_currency_review",
+  "recommended_resource_policy": "metadata_only_with_learner_currency_check",
   "source_pages": [
     "learn.html",
-    "trainer-hub.html"
+    "trainer-hub.html",
+    "disability-ai.html"
   ],
   "entries": [
     {
@@ -203,6 +205,469 @@
         "The worksheet is plain Markdown and can be copied into an accessible editor; do not include unpublished exam content, personal data, credentials, or private links."
       ],
       "review_status": "site_curated_pending_human_currency_review"
+    }
+  ],
+  "recommended_resources": [
+    {
+      "resource_id": "julie-elkins-accessibility-standard",
+      "title": "Accessibility Standard for Training",
+      "provider": "Julie Elkins",
+      "kind": "guide",
+      "url": "https://julie-elkins.github.io/trainer-hub.html#accessibility-standard",
+      "focus_areas": [
+        "accessibility_testing",
+        "trainer_development"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "evaluation",
+        "service-change"
+      ],
+      "project_shapes": [
+        "training",
+        "exploring"
+      ],
+      "skill": "Accessible technical learning design",
+      "level": "foundational",
+      "estimated_minutes": 30,
+      "cost_status": "free",
+      "prerequisites": [
+        "A course, lab, or learning artifact to review."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this first when the learning experience itself needs an accessibility check.",
+      "evidence_to_collect": [
+        "The access barriers you checked.",
+        "The smallest useful revision.",
+        "What still needs learner or assistive-technology review."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "kesha-williams-ai-collaboration",
+      "title": "Collaborating with AI on Your Work",
+      "provider": "Kesha Williams / Pluralsight",
+      "kind": "course",
+      "url": "https://www.pluralsight.com/courses/collaborating-ai-your-work",
+      "author": "Kesha Williams",
+      "author_url": "https://www.linkedin.com/in/keshaewilliams/",
+      "focus_areas": [
+        "agent_systems",
+        "trainer_development"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability"
+      ],
+      "project_shapes": [
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Practical AI collaboration and workflow design",
+      "level": "foundational",
+      "estimated_minutes": 90,
+      "cost_status": "paid_or_gated",
+      "prerequisites": [
+        "Basic familiarity with the work process you want to improve."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a learner needs a practical starting point for working with AI before adding more complex agent behavior.",
+      "evidence_to_collect": [
+        "The task boundary you defined.",
+        "One useful result and one failure case.",
+        "The human review step you retained."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "faye-ellis-applied-ai",
+      "title": "Introduction to Applied AI for AWS",
+      "provider": "Faye Ellis / Pluralsight",
+      "kind": "course",
+      "url": "https://www.pluralsight.com/courses/amazon-bedrock-genai-app-code-capabilities",
+      "author": "Faye Ellis",
+      "author_url": "https://www.linkedin.com/in/fayeellis/",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "service-change"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Applied AI on AWS and Amazon Bedrock",
+      "level": "foundational",
+      "estimated_minutes": 120,
+      "cost_status": "paid_or_gated",
+      "prerequisites": [
+        "Basic cloud and application concepts are helpful."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a learner needs provider-specific applied AI foundations before building a retrieval or agent practice path.",
+      "evidence_to_collect": [
+        "The official capability and limit you verified.",
+        "A small bounded example.",
+        "The cost, access, or lifecycle assumption that still needs review."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "julie-elkins-evaluation-learning-path",
+      "title": "LLM Eval Validity",
+      "provider": "Julie Elkins",
+      "kind": "repository_and_learning_path",
+      "url": "https://github.com/julie-elkins/llm-eval-validity",
+      "focus_areas": [
+        "ai_evaluation",
+        "assurance"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "evaluation"
+      ],
+      "project_shapes": [
+        "evaluation",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Evaluator reliability, disagreement, uncertainty, and decision validity",
+      "level": "intermediate",
+      "estimated_minutes": 90,
+      "cost_status": "free",
+      "prerequisites": [
+        "Basic familiarity with test cases and evidence is helpful."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when the release changes what must be measured or when a learner needs to practice whether an evaluation supports the decision being made.",
+      "evidence_to_collect": [
+        "The decision the evaluation is meant to support.",
+        "A grader disagreement or uncertainty case.",
+        "What the result does not establish."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "derek-morgan-cloudsprints",
+      "title": "CloudSprints / More than Certified",
+      "provider": "Derek Morgan",
+      "kind": "course_and_lab_platform",
+      "url": "https://cloudsprints.com/",
+      "focus_areas": [
+        "cloud_architecture"
+      ],
+      "release_families": [
+        "service-change",
+        "model-api"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Cloud, DevOps, Terraform, and infrastructure practice",
+      "level": "intermediate",
+      "estimated_minutes": 120,
+      "cost_status": "mixed",
+      "prerequisites": [
+        "Basic command-line and cloud concepts are helpful."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when the release needs infrastructure practice rather than model concepts alone.",
+      "evidence_to_collect": [
+        "The infrastructure change you can explain.",
+        "A working lab result and failure path.",
+        "The operational assumption that remains unverified."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "christophe-limpalair-cybr",
+      "title": "Cybr",
+      "provider": "Christophe Limpalair",
+      "kind": "course_and_lab_platform",
+      "url": "https://cybr.com/",
+      "focus_areas": [
+        "cloud_architecture",
+        "assurance"
+      ],
+      "release_families": [
+        "service-change",
+        "agent-capability"
+      ],
+      "project_shapes": [
+        "agent",
+        "retrieval",
+        "training",
+        "exploring"
+      ],
+      "skill": "Cloud security and hands-on technical practice",
+      "level": "intermediate",
+      "estimated_minutes": 120,
+      "cost_status": "mixed",
+      "prerequisites": [
+        "Basic cloud or security concepts are helpful."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a release changes the security or infrastructure controls around a build.",
+      "evidence_to_collect": [
+        "The control or threat the lab addresses.",
+        "A successful and unsuccessful test.",
+        "The boundary that still needs human review."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "andrew-brown-exampro",
+      "title": "ExamPro Cloud Certification Learning",
+      "provider": "Andrew Brown / ExamPro",
+      "kind": "course_and_study_platform",
+      "url": "https://github.com/ExamProCo/TheFreeAWSCertifiedCloudPractitioner",
+      "focus_areas": [
+        "cloud_architecture",
+        "trainer_development"
+      ],
+      "release_families": [
+        "service-change",
+        "model-api"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Cloud foundations and certification study",
+      "level": "foundational",
+      "estimated_minutes": 90,
+      "cost_status": "mixed",
+      "prerequisites": [
+        "No technical prerequisite is asserted by this catalog."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a learner needs cloud vocabulary and a structured study starting point before a release-specific lab.",
+      "evidence_to_collect": [
+        "The cloud concept you can explain.",
+        "A practical example tied to the release.",
+        "The certification or readiness claim you are not making."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "aws-skill-builder",
+      "title": "AWS Skill Builder",
+      "provider": "AWS",
+      "kind": "course_and_lab_platform",
+      "url": "https://aws.amazon.com/training/digital/",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems",
+        "ai_evaluation"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "evaluation",
+        "service-change"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "evaluation",
+        "training",
+        "exploring"
+      ],
+      "skill": "AWS cloud, AI, labs, and certification preparation",
+      "level": "foundational_to_advanced",
+      "estimated_minutes": 120,
+      "cost_status": "mixed",
+      "prerequisites": [
+        "Choose a course or lab whose prerequisites match your starting point."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when the official AWS release needs a provider-aligned course, lab, or certification preparation path.",
+      "evidence_to_collect": [
+        "The official feature or limit you verified.",
+        "A bounded lab result.",
+        "What the lab did not test."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "qa-learning-platform",
+      "title": "QA Learning Platform",
+      "provider": "QA",
+      "kind": "course_and_lab_platform",
+      "url": "https://platform.qa.com/library/",
+      "focus_areas": [
+        "cloud_architecture",
+        "trainer_development"
+      ],
+      "release_families": [
+        "service-change",
+        "model-api"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Multi-cloud learning paths and hands-on labs",
+      "level": "foundational_to_advanced",
+      "estimated_minutes": 120,
+      "cost_status": "paid_or_gated",
+      "prerequisites": [
+        "Check the selected path's provider and technical prerequisites."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a learner needs a multi-cloud path or lab sequence related to a service change.",
+      "evidence_to_collect": [
+        "The provider behavior you tested.",
+        "A lab result and failure case.",
+        "The portability limit across providers."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "microsoft-learn",
+      "title": "Microsoft Learn",
+      "provider": "Microsoft",
+      "kind": "course_and_lab_platform",
+      "url": "https://learn.microsoft.com/en-us/training/",
+      "focus_areas": [
+        "cloud_architecture",
+        "accessibility_testing",
+        "trainer_development"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "evaluation",
+        "service-change"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "evaluation",
+        "training",
+        "exploring"
+      ],
+      "skill": "Azure, AI, data, and cybersecurity learning",
+      "level": "foundational_to_advanced",
+      "estimated_minutes": 120,
+      "cost_status": "free",
+      "prerequisites": [
+        "Choose a learning path whose provider and level match your project."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a release touches Azure, AI, data, cybersecurity, or accessible mainstream learning delivery.",
+      "evidence_to_collect": [
+        "The official concept or limit you verified.",
+        "A completed practice activity.",
+        "Any provider-specific assumption."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "google-skills-cloud-skills-boost",
+      "title": "Google Skills and Cloud Skills Boost",
+      "provider": "Google Cloud",
+      "kind": "course_and_lab_platform",
+      "url": "https://skills.google/",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "service-change"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "training",
+        "exploring"
+      ],
+      "skill": "Cloud and AI learning paths, labs, and skill badges",
+      "level": "foundational_to_advanced",
+      "estimated_minutes": 120,
+      "cost_status": "mixed",
+      "prerequisites": [
+        "Check the selected path's cloud and lab prerequisites."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when a release needs a cloud-native practice path or hands-on lab sequence.",
+      "evidence_to_collect": [
+        "The cloud behavior you tested.",
+        "A lab result and failure case.",
+        "What the badge or completion does not prove."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
+    },
+    {
+      "resource_id": "pluralsight-a-cloud-guru",
+      "title": "Pluralsight and A Cloud Guru",
+      "provider": "Pluralsight",
+      "kind": "course_and_lab_platform",
+      "url": "https://www.pluralsight.com/accessibility",
+      "focus_areas": [
+        "cloud_architecture",
+        "accessibility_testing",
+        "trainer_development"
+      ],
+      "release_families": [
+        "model-api",
+        "agent-capability",
+        "evaluation",
+        "service-change"
+      ],
+      "project_shapes": [
+        "retrieval",
+        "agent",
+        "evaluation",
+        "training",
+        "exploring"
+      ],
+      "skill": "Cloud, security, and technology learning with accessibility review",
+      "level": "foundational_to_advanced",
+      "estimated_minutes": 120,
+      "cost_status": "paid_or_gated",
+      "prerequisites": [
+        "Choose a course whose level and provider match your project."
+      ],
+      "reviewed_on": "2026-12-12",
+      "review_due": "2027-03-12",
+      "selection_reason": "Use this when the learner needs a broad technical course catalog and wants to inspect accessibility commitments before choosing a course.",
+      "evidence_to_collect": [
+        "The course or lab capability you verified.",
+        "The accessibility features or barriers you checked.",
+        "The practice result and remaining uncertainty."
+      ],
+      "review_status": "site_curated_pending_learner_currency_check"
     }
   ]
 }

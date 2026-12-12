@@ -61,3 +61,30 @@ test("catalog covers the first focused learning areas", async () => {
     assert.ok(focusAreas.has(focusArea), focusArea);
   }
 });
+
+test("recommended resources carry learner-check metadata", async () => {
+  const catalog = await loadCatalog();
+
+  assert.equal(
+    catalog.recommended_resource_policy,
+    "metadata_only_with_learner_currency_check",
+  );
+  assert.ok(catalog.recommended_resources.length >= 10);
+  for (const resource of catalog.recommended_resources) {
+    assert.match(resource.url, /^https:\/\//, resource.resource_id);
+    assert.ok(resource.provider, resource.resource_id);
+    assert.ok(resource.kind, resource.resource_id);
+    assert.ok(resource.skill, resource.resource_id);
+    assert.ok(resource.level, resource.resource_id);
+    assert.ok(resource.cost_status, resource.resource_id);
+    assert.ok(resource.reviewed_on, resource.resource_id);
+    assert.ok(resource.review_due, resource.resource_id);
+    assert.ok(resource.selection_reason, resource.resource_id);
+    assert.ok(resource.evidence_to_collect.length, resource.resource_id);
+    assert.equal(
+      resource.review_status,
+      "site_curated_pending_learner_currency_check",
+      resource.resource_id,
+    );
+  }
+});

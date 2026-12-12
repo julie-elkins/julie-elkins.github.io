@@ -1,3 +1,5 @@
+import learningCatalog from "./learning-catalog.json" with { type: "json" };
+
 export const PROJECT_PROFILES = Object.freeze({
   retrieval: {
     label: "Retrieval application",
@@ -25,6 +27,24 @@ export const PROJECT_PROFILES = Object.freeze({
     families: ["model-api", "agent-capability", "evaluation", "service-change"],
   },
 });
+
+const PROJECT_FOCUS_AREAS = Object.freeze({
+  retrieval: ["cloud_architecture", "agent_systems", "ai_evaluation"],
+  agent: ["agent_systems", "tool_boundaries", "ai_evaluation"],
+  evaluation: ["ai_evaluation", "assurance", "accessibility_testing"],
+  training: ["trainer_development", "accessibility_testing", "ai_evaluation"],
+  exploring: [
+    "cloud_architecture",
+    "agent_systems",
+    "ai_evaluation",
+    "assurance",
+    "accessibility_testing",
+    "trainer_development",
+  ],
+});
+
+const RECOMMENDED_RESOURCE_STATUS =
+  "site_curated_pending_learner_currency_check";
 
 export const RELEASE_SCENARIOS = Object.freeze({
   "model-api": {
@@ -176,6 +196,149 @@ function addLink(documentRef, parent, source, className = "") {
   parent.append(link);
 }
 
+function addList(documentRef, parent, items) {
+  const list = documentRef.createElement("ul");
+  for (const item of items) addText(documentRef, list, "li", item);
+  parent.append(list);
+}
+
+function resourceMatches(resource, projectKey, releaseKey) {
+  const projectMatches =
+    resource.project_shapes.includes(projectKey) ||
+    resource.project_shapes.includes("all");
+  const releaseMatches =
+    resource.release_families.includes(releaseKey) ||
+    resource.release_families.includes("all");
+  const focusMatches = resource.focus_areas.some((focusArea) =>
+    PROJECT_FOCUS_AREAS[projectKey]?.includes(focusArea),
+  );
+  return projectMatches && releaseMatches && focusMatches;
+}
+
+export function selectRecommendedResources(
+  projectKey,
+  releaseKey,
+  {
+    resourceCatalog = learningCatalog,
+    asOf = new Date().toISOString().slice(0, 10),
+    limit = 2,
+  } = {},
+) {
+  if (!PROJECT_PROFILES[projectKey] || !RELEASE_SCENARIOS[releaseKey]) {
+    return {
+      status: "no_course_selected",
+      resources: [],
+      reason: "Choose a supported project shape and release family first.",
+    };
+  }
+
+  const resources = (resourceCatalog.recommended_resources || []).filter(
+    (resource) =>
+      resource.review_status === RECOMMENDED_RESOURCE_STATUS &&
+      resource.review_due >= asOf &&
+      resourceMatches(resource, projectKey, releaseKey),
+  );
+
+  if (!resources.length) {
+    return {
+      status: "no_course_selected",
+      resources: [],
+      reason:
+        "No current reviewed learning resource matched both the selected project shape and release family.",
+    };
+  }
+
+  return {
+    status: "selected",
+    resources: resources.slice(0, limit),
+    reason:
+      "Selected from the site-curated catalog using the project shape, release family, and current review date.",
+  };
+}
+
+function renderRecommendedResources(
+  documentRef,
+  result,
+  projectKey,
+  releaseKey,
+) {
+  const section = documentRef.createElement("section");
+  section.className = "release-lab-training";
+  section.setAttribute("aria-labelledby", "release-lab-training-title");
+  addText(
+    documentRef,
+    section,
+    "h4",
+    "Recommended learning resource",
+    "release-lab-choice-label",
+  ).id = "release-lab-training-title";
+
+  const recommendation = selectRecommendedResources(projectKey, releaseKey);
+  if (recommendation.status === "no_course_selected") {
+    addText(
+      documentRef,
+      section,
+      "p",
+      "No reviewed resource selected.",
+      "release-lab-training-status",
+    );
+    addText(documentRef, section, "p", recommendation.reason);
+  } else {
+    addText(documentRef, section, "p", recommendation.reason);
+    for (const resource of recommendation.resources) {
+      const card = documentRef.createElement("article");
+      card.className = "release-lab-training-resource";
+      addText(documentRef, card, "h5", resource.title);
+      addText(
+        documentRef,
+        card,
+        "p",
+        `${resource.provider} · ${resource.kind.replaceAll("_", " ")} · ${resource.level} · ${resource.estimated_minutes} minutes · ${resource.cost_status.replaceAll("_", " ")} · reviewed ${resource.reviewed_on} · review due ${resource.review_due}`,
+        "release-lab-training-meta",
+      );
+      addText(documentRef, card, "p", `Skill: ${resource.skill}`);
+      addLink(
+        documentRef,
+        card,
+        { href: resource.url, label: "Open the current provider page ↗" },
+        "release-lab-choice-link",
+      );
+      if (resource.author && resource.author_url) {
+        addLink(
+          documentRef,
+          card,
+          { href: resource.author_url, label: `About ${resource.author} ↗` },
+          "release-lab-training-author",
+        );
+      }
+      addText(
+        documentRef,
+        card,
+        "p",
+        `Why this was selected: ${resource.selection_reason}`,
+      );
+      addText(
+        documentRef,
+        card,
+        "p",
+        `Prerequisites: ${resource.prerequisites.join(" ")}`,
+      );
+      addText(documentRef, card, "p", "Evidence to collect:");
+      addList(documentRef, card, resource.evidence_to_collect);
+      section.append(card);
+    }
+  }
+
+  addText(
+    documentRef,
+    section,
+    "p",
+    "Learner check: confirm the provider page, course content, accessibility, prerequisites, availability, time, and cost before enrolling. Course completion is not proof that a system is correct, secure, production-ready, or safe to release.",
+    "release-lab-training-note",
+  );
+  result.append(section);
+}
+
 export function classifyRelevance(projectKey, releaseKey) {
   if (!PROJECT_PROFILES[projectKey] || !RELEASE_SCENARIOS[releaseKey]) {
     return RELEVANCE.monitor;
@@ -271,6 +434,7 @@ export function renderRelevanceReview(
       "release-lab-generated-label",
     );
     renderSourceAndBuild(documentRef, result, sourceKey, buildKey);
+    renderRecommendedResources(documentRef, result, projectKey, releaseKey);
   }
   renderPathSteps(documentRef, result, release);
   if (includeLearningPath) {
