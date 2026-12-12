@@ -25,6 +25,21 @@ test("learn page surfaces the trace granularity lab", async () => {
   assert.match(learn, /Trace granularity/);
 });
 
+test("learn page surfaces the Release-to-Learning Lab in the interactive lab list", async () => {
+  const learn = await readSiteFile("learn.html");
+
+  const interactiveList = learn.match(
+    /<ul class="interactive-lab-links"[\s\S]*?<\/ul>/,
+  )?.[0];
+  assert.ok(interactiveList);
+  assert.match(interactiveList, /agent\/release-to-learning-lab\.html/);
+  assert.match(interactiveList, /documentation, training, practice, and evidence/);
+  assert.doesNotMatch(
+    learn.slice(learn.indexOf('<section class="section shell" id="design-guides">')),
+    /<h3>Release-to-Learning Lab<\/h3>/,
+  );
+});
+
 test("trace granularity lab compares trace detail and partial progress", async () => {
   const page = await readSiteFile("interactive-labs/trace-granularity.html");
 
