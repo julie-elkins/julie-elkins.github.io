@@ -795,6 +795,277 @@
   content: "·";
 }
 
+/* Portfolio-wide density pass: let content determine height instead of empty card space. */
+.cambridge-page .hub-path-card {
+  min-height: 0;
+  grid-template-rows: auto auto auto auto;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.cambridge-page .hub-path-card strong {
+  align-self: start;
+}
+
+.cambridge-page .hub-path-card .arrow {
+  margin-top: 2px;
+}
+
+.cambridge-page .reading-list {
+  margin-top: 44px;
+}
+
+.cambridge-page .reading-card {
+  min-height: 0;
+  padding: 22px;
+}
+
+.cambridge-page .reading-card > p {
+  margin-bottom: 16px;
+}
+
+.cambridge-page .reading-card .text-link {
+  margin-top: 8px;
+}
+
+.cambridge-page .resource-card {
+  min-height: 0;
+  padding: 22px 0;
+}
+
+.cambridge-page .resource-card-topline {
+  margin-bottom: 18px;
+}
+
+.cambridge-page .resource-card > p {
+  margin-bottom: 16px;
+}
+
+/* Learner Hub index: use compact course-list rows where the content is a sequence,
+   not a set of equal-weight cards. */
+.cambridge-page .hub-index-list,
+.cambridge-page .course-index-list {
+  display: grid;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.cambridge-page .hub-index-item,
+.cambridge-page .course-index-item {
+  display: grid;
+  gap: 6px 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid #d8dde2;
+  color: #303944;
+  text-decoration: none;
+}
+
+.cambridge-page .hub-index-item {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.cambridge-page .hub-index-item:hover,
+.cambridge-page .hub-index-item:focus-visible {
+  background: #ffffff;
+}
+
+.cambridge-page .hub-index-item .hub-path-number {
+  color: #2d68a1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.cambridge-page .hub-index-content {
+  display: grid;
+  gap: 4px;
+}
+
+.cambridge-page .hub-index-content strong,
+.cambridge-page .course-index-item h3,
+.cambridge-page .course-index-item h4 {
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.cambridge-page .hub-index-content > span,
+.cambridge-page .course-index-item > p {
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.cambridge-page .hub-index-arrow {
+  align-self: end;
+  color: #2d68a1;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.cambridge-page .course-index-item {
+  grid-template-columns: 178px minmax(0, 1fr);
+  min-height: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d8dde2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cambridge-page .course-index-item .resource-card-topline,
+.cambridge-page .course-index-item h3,
+.cambridge-page .course-index-item h4,
+.cambridge-page .course-index-item > p,
+.cambridge-page .course-index-item .resource-facts,
+.cambridge-page .course-index-item .article-source-note,
+.cambridge-page .course-index-item > .text-link {
+  grid-column: 2;
+}
+
+.cambridge-page .course-index-item .resource-card-topline {
+  align-self: start;
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  margin: 0;
+}
+
+.cambridge-page .course-index-item .resource-type,
+.cambridge-page .course-index-item .resource-status {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.cambridge-page .course-index-item h3,
+.cambridge-page .course-index-item h4,
+.cambridge-page .course-index-item > p {
+  margin: 0;
+}
+
+.cambridge-page .course-index-item h3,
+.cambridge-page .course-index-item h4 {
+  font-weight: 700;
+}
+
+.cambridge-page .course-index-item .resource-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.cambridge-page .course-index-item .resource-facts div {
+  display: flex;
+  gap: 6px;
+  min-width: min(100%, 280px);
+}
+
+.cambridge-page .course-index-item .resource-facts dt {
+  color: #58718a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cambridge-page .course-index-item .resource-facts dd {
+  color: #4d5661;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cambridge-page .course-index-item .article-source-note {
+  margin: 4px 0 0;
+  color: #58718a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cambridge-page .course-index-item > .text-link {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.cambridge-page .course-index-item > .text-link + .text-link {
+  margin-top: 0;
+}
+
+.cambridge-page .reading-index-list {
+  margin-top: 24px;
+}
+
+.cambridge-page .pattern-index-list {
+  display: grid;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.cambridge-page .pattern-index-item {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid #d8dde2;
+}
+
+.cambridge-page .pattern-index-item .resource-type {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+  color: #58718a;
+}
+
+.cambridge-page .pattern-index-item h3,
+.cambridge-page .pattern-index-item > p:not(.resource-type),
+.cambridge-page .pattern-index-item .pattern-facts {
+  grid-column: 2;
+}
+
+.cambridge-page .pattern-index-item h3 {
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.cambridge-page .pattern-index-item > p:not(.resource-type) {
+  margin: 0;
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.cambridge-page .pattern-index-item .pattern-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 8px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e6eaed;
+}
+
+.cambridge-page .pattern-index-item .pattern-facts div {
+  display: grid;
+  gap: 4px;
+}
+
+.cambridge-page .pattern-index-item .pattern-facts dt {
+  color: #58718a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cambridge-page .pattern-index-item .pattern-facts dd {
+  color: #4d5661;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 @media (max-width: 850px) {
   .cambridge-page .portfolio-layout {
     grid-template-columns: minmax(0, 1fr) 170px;
@@ -814,6 +1085,10 @@
   .cambridge-page .about-content-shell {
     grid-template-columns: minmax(0, 1fr) 170px;
     gap: 34px;
+  }
+
+  .cambridge-page .interactive-highlight-panel {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -897,5 +1172,544 @@
   .cambridge-page .interactive-lab-links li {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .cambridge-page .course-index-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cambridge-page .course-index-item .resource-card-topline,
+  .cambridge-page .course-index-item h3,
+  .cambridge-page .course-index-item h4,
+  .cambridge-page .course-index-item > p,
+  .cambridge-page .course-index-item .resource-facts,
+  .cambridge-page .course-index-item .article-source-note,
+  .cambridge-page .course-index-item > .text-link {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cambridge-page .course-index-item .resource-card-topline {
+    margin-bottom: 2px;
+  }
+
+  .cambridge-page .pattern-index-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cambridge-page .pattern-index-item .resource-type,
+  .cambridge-page .pattern-index-item h3,
+  .cambridge-page .pattern-index-item > p:not(.resource-type),
+  .cambridge-page .pattern-index-item .pattern-facts {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cambridge-page .pattern-index-item .pattern-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cambridge catalog rows: keep resource-heavy pages readable without
+   turning every explanation into a large bordered card. */
+.trainer-page .hub-path-grid,
+.trainer-page .resource-grid,
+.trainer-page .provider-grid,
+.trainer-page .workflow-grid,
+.trainer-page .change-grid,
+.trainer-page .development-grid,
+.trainer-page .planned-grid,
+.research-page .provider-grid,
+.research-page .change-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.trainer-page .hub-path-card,
+.trainer-page .resource-card,
+.trainer-page .provider-card,
+.trainer-page .workflow-card,
+.trainer-page .change-card,
+.trainer-page .development-card,
+.trainer-page .planned-card,
+.research-page .provider-card,
+.research-page .change-card {
+  min-height: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d8dde2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.trainer-page .hub-path-card {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr) auto;
+  gap: 6px 18px;
+  align-items: start;
+  text-decoration: none;
+}
+
+.trainer-page .hub-path-card .hub-path-number {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  color: #2d68a1;
+}
+
+.trainer-page .hub-path-card strong,
+.trainer-page .hub-path-card > span:not(.hub-path-number):not(.arrow) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.trainer-page .hub-path-card strong {
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.trainer-page .hub-path-card > span:not(.hub-path-number):not(.arrow) {
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.trainer-page .hub-path-card .arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
+  color: #2d68a1;
+}
+
+.trainer-page .resource-card,
+.trainer-page .provider-card,
+.trainer-page .workflow-card,
+.trainer-page .change-card,
+.trainer-page .development-card,
+.trainer-page .planned-card,
+.research-page .provider-card,
+.research-page .change-card {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: start;
+}
+
+.trainer-page .resource-card.is-hidden {
+  display: none;
+}
+
+.trainer-page .resource-card-topline,
+.trainer-page .provider-card-topline,
+.trainer-page .workflow-card > .workflow-number,
+.trainer-page .change-card > .resource-type,
+.trainer-page .development-card > .resource-type,
+.trainer-page .planned-card > .resource-type,
+.research-page .provider-card-topline,
+.research-page .change-card > .resource-type {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  align-self: start;
+  margin: 0;
+}
+
+.trainer-page .resource-card-topline,
+.trainer-page .provider-card-topline,
+.research-page .provider-card-topline {
+  display: block;
+}
+
+.trainer-page .resource-card-topline .resource-type,
+.trainer-page .resource-card-topline .resource-status,
+.trainer-page .provider-card-topline .resource-type,
+.trainer-page .provider-card-topline .resource-status,
+.research-page .provider-card-topline .resource-type,
+.research-page .provider-card-topline .resource-status {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.trainer-page .resource-card > h3,
+.trainer-page .resource-card > p,
+.trainer-page .resource-card > .resource-facts,
+.trainer-page .resource-card > .article-source-note,
+.trainer-page .resource-card > .guide-links,
+.trainer-page .resource-card > .text-link,
+.trainer-page .provider-card > h3,
+.trainer-page .provider-card > p,
+.trainer-page .provider-card > .resource-facts,
+.trainer-page .provider-card > .provider-links,
+.trainer-page .provider-card > .access-labels,
+.trainer-page .workflow-card > h3,
+.trainer-page .workflow-card > p,
+.trainer-page .workflow-card > strong,
+.trainer-page .change-card > h3,
+.trainer-page .change-card > p,
+.trainer-page .development-card > h3,
+.trainer-page .development-card > p,
+.trainer-page .planned-card > h3,
+.trainer-page .planned-card > p,
+.research-page .provider-card > h3,
+.research-page .provider-card > p,
+.research-page .provider-card > .resource-facts,
+.research-page .provider-card > .provider-links,
+.research-page .provider-card > .term-cloud,
+.research-page .provider-card > .author-list,
+.research-page .change-card > h3,
+.research-page .change-card > p {
+  grid-column: 2;
+}
+
+.trainer-page .resource-card > h3,
+.trainer-page .provider-card > h3,
+.trainer-page .workflow-card > h3,
+.trainer-page .change-card > h3,
+.trainer-page .development-card > h3,
+.trainer-page .planned-card > h3,
+.research-page .provider-card > h3,
+.research-page .change-card > h3 {
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.trainer-page .resource-card > p,
+.trainer-page .provider-card > p,
+.trainer-page .workflow-card > p,
+.trainer-page .change-card > p,
+.trainer-page .development-card > p,
+.trainer-page .planned-card > p,
+.research-page .provider-card > p,
+.research-page .change-card > p {
+  margin: 0;
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.trainer-page .resource-facts,
+.trainer-page .provider-card .resource-facts,
+.research-page .resource-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.trainer-page .resource-facts div,
+.research-page .resource-facts div {
+  display: flex;
+  gap: 6px;
+  min-width: min(100%, 280px);
+}
+
+.trainer-page .resource-facts dt,
+.research-page .resource-facts dt {
+  color: #58718a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.trainer-page .resource-facts dd,
+.research-page .resource-facts dd {
+  color: #4d5661;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.trainer-page .article-source-note {
+  margin: 4px 0 0;
+  color: #58718a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.trainer-page .provider-links,
+.research-page .provider-links {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.trainer-page .resource-card > .text-link,
+.trainer-page .provider-links a,
+.research-page .provider-links a {
+  width: fit-content;
+  margin: 0;
+  color: #2d68a1;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.trainer-page .resource-card > .text-link + .text-link {
+  margin-top: 0;
+}
+
+.trainer-page .guide-links {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #4d5661;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.trainer-page .guide-links a {
+  color: #2d68a1;
+}
+
+.trainer-page .workflow-card > .workflow-number {
+  color: #2d68a1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.trainer-page .workflow-card > strong {
+  margin: 4px 0 0;
+  color: #58718a;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trainer-page .development-card > .resource-type,
+.trainer-page .planned-card > .resource-type,
+.research-page .change-card > .resource-type {
+  color: #58718a;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.research-page .term-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 4px 0 0;
+}
+
+.research-page .author-list {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.research-page .provider-card .provider-links {
+  grid-column: 2;
+}
+
+.work-page .hub-path-grid,
+.work-page .project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.work-page .hub-path-card,
+.work-page .project-card,
+.work-page .project-card-featured {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: start;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d8dde2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.work-page .hub-path-card {
+  grid-template-columns: 178px minmax(0, 1fr) auto;
+  text-decoration: none;
+}
+
+.work-page .hub-path-card .hub-path-number,
+.work-page .project-meta {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  align-self: start;
+  margin: 0;
+}
+
+.work-page .hub-path-card strong,
+.work-page .hub-path-card > span:not(.hub-path-number):not(.arrow),
+.work-page .project-card > h3,
+.work-page .project-card > p,
+.work-page .project-card > .project-detail,
+.work-page .project-card > .text-link {
+  grid-column: 2;
+}
+
+.work-page .hub-path-card strong {
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.work-page .hub-path-card > span:not(.hub-path-number):not(.arrow) {
+  margin: 0;
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.work-page .hub-path-card .arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
+}
+
+.work-page .project-meta {
+  display: grid;
+  gap: 4px;
+  align-items: start;
+}
+
+.work-page .project-meta .tag {
+  color: #6a7783;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.work-page .project-card h3,
+.work-page .project-card-featured h3 {
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.work-page .project-card p,
+.work-page .project-card-featured p {
+  margin: 0;
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.work-page .project-detail {
+  margin: 4px 0 0;
+  padding: 9px 0;
+  border-top: 1px solid #e0e5e9;
+  border-bottom: 1px solid #e0e5e9;
+}
+
+.work-page .project-detail span {
+  display: block;
+  color: #58718a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.work-page .project-detail strong {
+  display: block;
+  margin-top: 3px;
+  color: #4d5661;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.work-page .project-card > .text-link {
+  width: fit-content;
+  margin: 0;
+  color: #2d68a1;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.about-page .contact-links {
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.about-page .contact-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid #d8dde2;
+  color: #2d68a1;
+}
+
+@media (max-width: 680px) {
+  .trainer-page .hub-path-card,
+  .trainer-page .resource-card,
+  .trainer-page .provider-card,
+  .trainer-page .workflow-card,
+  .trainer-page .change-card,
+  .trainer-page .development-card,
+  .trainer-page .planned-card,
+  .research-page .provider-card,
+  .research-page .change-card,
+  .work-page .hub-path-card,
+  .work-page .project-card,
+  .work-page .project-card-featured {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .trainer-page .hub-path-card .hub-path-number,
+  .trainer-page .hub-path-card strong,
+  .trainer-page .hub-path-card > span:not(.hub-path-number):not(.arrow),
+  .trainer-page .hub-path-card .arrow,
+  .trainer-page .resource-card-topline,
+  .trainer-page .provider-card-topline,
+  .trainer-page .workflow-card > .workflow-number,
+  .trainer-page .change-card > .resource-type,
+  .trainer-page .development-card > .resource-type,
+  .trainer-page .planned-card > .resource-type,
+  .trainer-page .resource-card > *,
+  .trainer-page .provider-card > *,
+  .trainer-page .workflow-card > *,
+  .trainer-page .change-card > *,
+  .trainer-page .development-card > *,
+  .trainer-page .planned-card > *,
+  .research-page .provider-card-topline,
+  .research-page .provider-card > *,
+  .research-page .change-card > *,
+  .work-page .hub-path-card .hub-path-number,
+  .work-page .hub-path-card strong,
+  .work-page .hub-path-card > span:not(.hub-path-number):not(.arrow),
+  .work-page .hub-path-card .arrow,
+  .work-page .project-meta,
+  .work-page .project-card > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .trainer-page .resource-facts,
+  .research-page .resource-facts {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 }
