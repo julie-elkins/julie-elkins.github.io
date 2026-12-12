@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A public synthetic lab for deciding whether an AI release matters to a project and choosing a path to learn, build, prove, and grow."
+    />
+    <title>Release-to-Learning Lab · Julie Elkins</title>
+    <link rel="stylesheet" href="../styles.css?v=release-learning-lab-20261212" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-release-learning-lab>
+      <div class="shell">
+        <nav class="agent-page-nav" aria-label="Release-to-Learning Lab navigation">
+          <a class="agent-page-brand" href="../learn.html">Release-to-Learning Lab</a>
+          <a class="button button-secondary" href="../learn.html">← Learner Hub</a>
+          <a class="button button-secondary" href="./release-to-learning-radar.html">Radar</a>
+          <a class="button button-secondary" href="../trainer-hub.html">Trainer Hub</a>
+          <a class="button button-secondary" href="../index.html">Home</a>
+        </nav>
+
+        <p class="eyebrow">Public learning lab</p>
+        <h1>Decide what a release means for your work.</h1>
+        <p class="coach-lede">
+          New AI releases arrive faster than a learner or trainer can read them.
+          Start with your project shape, decide whether the release is relevant,
+          then choose a bounded path to learn, build, prove, and grow.
+        </p>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Public boundary</p>
+          <p>
+            This page uses abstract project tags and local synthetic scenarios.
+            Do not enter customer names, private architecture, credentials, or
+            confidential project details. The result is learning guidance, not a
+            production, certification, or release-impact decision.
+          </p>
+        </div>
+
+        <section class="coach-section" aria-labelledby="loop-title">
+          <p class="eyebrow">The learning loop</p>
+          <h2 id="loop-title">Relevance before effort.</h2>
+          <div class="resource-grid">
+            <article class="resource-card">
+              <div class="resource-card-topline">
+                <span class="resource-type">01 · Relevance</span>
+                <span class="resource-status">Start here</span>
+              </div>
+              <h3>Decide whether it matters</h3>
+              <p>
+                Compare the release family with an abstract project profile.
+                The output explains the connection instead of pretending to know
+                your whole system.
+              </p>
+            </article>
+            <article class="resource-card">
+              <div class="resource-card-topline">
+                <span class="resource-type">02 · Practice</span>
+                <span class="resource-status">Bounded lab</span>
+              </div>
+              <h3>Build one useful thing</h3>
+              <p>
+                Use a small exercise with a failure case, evidence requirement,
+                or maintenance check tied to the release family.
+              </p>
+            </article>
+            <article class="resource-card">
+              <div class="resource-card-topline">
+                <span class="resource-type">03 · Evidence</span>
+                <span class="resource-status">Career signal</span>
+              </div>
+              <h3>Leave with proof of learning</h3>
+              <p>
+                Record what you learned, what you built, what the evidence shows,
+                and what remains unverified.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="coach-section" aria-labelledby="check-title">
+          <p class="eyebrow">Try the public prototype</p>
+          <h2 id="check-title">Run a Relevance Check</h2>
+          <p>
+            Choose the closest project shape and release family. This is a
+            deliberately small decision aid: it helps you choose the next
+            learning move without claiming to inspect your private project.
+            You can also choose an official source and a public sample build;
+            this page links to them but does not upload, fetch, or store them.
+          </p>
+
+          <form class="release-lab-form" data-release-lab-form>
+            <div class="release-lab-field">
+              <label for="release-lab-project">What are you working on?</label>
+              <select id="release-lab-project" data-release-lab-project>
+                <option value="retrieval">Retrieval application</option>
+                <option value="agent">Tool-using agent</option>
+                <option value="evaluation">Evaluation or assurance harness</option>
+                <option value="training">Technical learning or enablement</option>
+                <option value="exploring">Exploring without an active build</option>
+              </select>
+            </div>
+            <div class="release-lab-field">
+              <label for="release-lab-release">What kind of release are you reviewing?</label>
+              <select id="release-lab-release" data-release-lab-release>
+                <option value="model-api">Model or API capability</option>
+                <option value="agent-capability">Agent or tool capability</option>
+                <option value="evaluation">Evaluation or safety guidance</option>
+                <option value="service-change">Service lifecycle or terminology</option>
+              </select>
+            </div>
+            <div class="release-lab-field">
+              <label for="release-lab-source">Which official source should guide you?</label>
+              <select id="release-lab-source" data-release-lab-source>
+                <option value="aws">AWS / Bedrock official docs</option>
+                <option value="anthropic">Anthropic / Claude official docs</option>
+                <option value="openai">OpenAI official docs</option>
+                <option value="stripe">Stripe official docs</option>
+                <option value="evaluation">Evaluation guidance</option>
+              </select>
+            </div>
+            <div class="release-lab-field">
+              <label for="release-lab-build">Which public sample build would help?</label>
+              <select id="release-lab-build" data-release-lab-build>
+                <option value="none">No sample build</option>
+                <option value="assurance">Agent Assurance Harness</option>
+                <option value="coach">AI Training Coach</option>
+                <option value="retrieval">Northwind Connect AI</option>
+                <option value="validity">LLM Eval Validity</option>
+                <option value="questions">AI Evaluation Question Engine</option>
+              </select>
+            </div>
+            <div class="release-lab-actions">
+              <button class="button button-secondary" type="submit" data-action="relevance">
+              Check relevance
+              </button>
+              <button class="button button-primary" type="submit" data-action="learning-path">
+                Generate learning path
+              </button>
+            </div>
+          </form>
+
+          <section
+            class="release-lab-output"
+            data-release-lab-output
+            hidden
+            aria-live="polite"
+            aria-label="Relevance Check result"
+          ></section>
+        </section>
+
+        <section class="coach-section" aria-labelledby="trainer-title">
+          <p class="eyebrow">For trainers</p>
+          <h2 id="trainer-title">Turn a release into a teachable decision.</h2>
+          <div class="coach-eval-grid">
+            <div>
+              <h3>Before the session</h3>
+              <p>Choose a release family, define the learner profile, and name the evidence that would show useful understanding.</p>
+            </div>
+            <div>
+              <h3>During the session</h3>
+              <p>Ask learners to defend why the release matters, what they will build, and what would make them stop or ask for review.</p>
+            </div>
+            <div>
+              <h3>After the session</h3>
+              <p>Keep the learning artifact, unresolved question, and next skill step visible without turning completion into proof of readiness.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="coach-section" aria-labelledby="boundary-title">
+          <p class="eyebrow">How it connects</p>
+          <h2 id="boundary-title">Radar, lab, and coach have different jobs.</h2>
+          <div class="coach-deep-links">
+            <a class="button button-secondary" href="./release-to-learning-radar.html">Release-to-Learning Radar</a>
+            <a class="button button-secondary" href="./training-coach.html">AI Training Coach</a>
+            <a class="button button-secondary" href="../trainer-hub.html">Trainer Hub</a>
+          </div>
+          <p class="article-source-note">
+            The Radar teaches how release signals become reviewable maintenance
+            work. This Lab teaches how to decide what to learn and build. The
+            Coach helps inspect evidence while learning. None of them authorizes
+            a production or certification release.
+          </p>
+        </section>
+
+        <p><a href="../learn.html#design-guides">Return to Apply the design</a></p>
+      </div>
+    </main>
+    <script type="module" src="./release-to-learning-lab.js"></script>
+  </body>
+</html>
