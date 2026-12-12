@@ -392,7 +392,7 @@
   gap: 54px;
   width: min(100% - 48px, 980px);
   margin: 0 auto;
-  padding: 0 0 100px;
+  padding: 0 0 72px;
 }
 
 .cambridge-page .hub-content-main,
@@ -431,13 +431,13 @@
 }
 
 .cambridge-page .context-nav nav {
-  gap: 8px;
+  gap: 6px;
   margin-top: 10px;
 }
 
 .cambridge-page .context-nav a {
   color: #416f9e;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   line-height: 1.35;
 }
 
@@ -451,7 +451,7 @@
 .cambridge-page .about-content-main > .section {
   width: auto;
   margin: 0;
-  padding: 22px 0 28px;
+  padding: 18px 0 24px;
   background: #ffffff;
   border: 0;
 }
@@ -494,7 +494,7 @@
 .cambridge-page .hub-content-main > section + section,
 .cambridge-page .about-content-main > section + section,
 .cambridge-page .writing-content-main > section + section {
-  border-top: 4px solid #2d4158;
+  border-top: 1px solid #cbd4dc;
 }
 
 .cambridge-page .section-heading {
@@ -628,11 +628,28 @@
 }
 
 .cambridge-page .article-list-section {
+  min-height: 0;
   padding-top: 0;
+  padding-bottom: 28px;
+}
+
+.cambridge-page .article-hero-compact {
+  min-height: 0;
 }
 
 .cambridge-page .article-hero-compact + .writing-content-shell {
   padding-top: 0;
+}
+
+.cambridge-page .article-list-card {
+  padding-top: 14px;
+  padding-bottom: 15px;
+}
+
+.cambridge-page .callout-dark {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: 22px 24px;
 }
 
 .cambridge-page .article-body {
