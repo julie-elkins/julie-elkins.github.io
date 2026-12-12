@@ -5117,3 +5117,23 @@ h2 {
   }
 }
 
+/* Portfolio rhythm cleanup: reduce vertical drift without changing page content. */
+.section {
+  padding-top: clamp(56px, 6vw, 80px);
+  padding-bottom: clamp(56px, 6vw, 80px);
+}
+
+.agent-page-nav {
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.coach-section {
+  margin-top: 52px;
+}
+
+.callout {
+  margin-top: 32px;
+  padding: 24px;
+}
+
