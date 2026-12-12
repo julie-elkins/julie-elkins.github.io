@@ -627,6 +627,57 @@
   line-height: 1.5;
 }
 
+.cambridge-page .interactive-highlight-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cambridge-page .interactive-lab-index-intro {
+  padding-top: 24px;
+}
+
+.cambridge-page .interactive-lab-index-intro h3 {
+  color: #202a36;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+}
+
+.cambridge-page .interactive-lab-index-intro > p:not(.eyebrow) {
+  color: #4d5661;
+}
+
+.cambridge-page .interactive-lab-index .hero-actions {
+  margin-top: 24px;
+}
+
+.cambridge-page .interactive-lab-index .button {
+  font-size: 0.88rem;
+}
+
+.cambridge-page .interactive-lab-links {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 1px solid #d8dde2;
+}
+
+.cambridge-page .interactive-highlight-facts {
+  display: none;
+}
+
+.cambridge-page .interactive-lab-method {
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #d8dde2;
+  color: #4d5661;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.035em;
+}
+
 .cambridge-page .article-list-section {
   min-height: 0;
   padding-top: 0;
@@ -1089,6 +1140,11 @@
 
   .cambridge-page .interactive-highlight-panel {
     grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cambridge-page .interactive-lab-index-intro {
+    padding-top: 0;
   }
 }
 

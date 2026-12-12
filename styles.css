@@ -5137,3 +5137,147 @@ h2 {
   padding: 24px;
 }
 
+/* Release-to-Learning Lab: use the same editorial index language as the
+   interactive evaluation labs while preserving the form and result states. */
+main[data-release-learning-lab] > .shell {
+  max-width: 980px;
+}
+
+main[data-release-learning-lab] .agent-page-nav {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .callout {
+  max-width: none;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 0;
+  background: transparent;
+}
+
+main[data-release-learning-lab] .coach-section {
+  max-width: none;
+  margin-top: 62px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .coach-section h2 {
+  max-width: 760px;
+}
+
+main[data-release-learning-lab] .resource-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+main[data-release-learning-lab] .resource-card {
+  min-height: 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+}
+
+main[data-release-learning-lab] .resource-card:first-child {
+  border-top: 3px solid var(--blue);
+}
+
+main[data-release-learning-lab] .resource-card-topline {
+  margin-bottom: 14px;
+}
+
+main[data-release-learning-lab] .resource-card h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+}
+
+main[data-release-learning-lab] .resource-card > p {
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+main[data-release-learning-lab] .release-lab-result {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+main[data-release-learning-lab] .release-lab-result-direct,
+main[data-release-learning-lab] .release-lab-result-adjacent,
+main[data-release-learning-lab] .release-lab-result-growth,
+main[data-release-learning-lab] .release-lab-result-monitor {
+  border-color: var(--line);
+  background: transparent;
+}
+
+main[data-release-learning-lab] .release-lab-path {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+main[data-release-learning-lab] .release-lab-path > div {
+  min-height: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+}
+
+main[data-release-learning-lab] .coach-eval-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+main[data-release-learning-lab] .coach-eval-grid > div {
+  min-height: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+}
+
+main[data-release-learning-lab] .coach-eval-grid > div:first-child {
+  border-top: 3px solid var(--blue);
+}
+
+main[data-release-learning-lab] .coach-deep-links {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .coach-deep-links .button-secondary {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+}
+
+main[data-release-learning-lab] .coach-deep-links .button-secondary:hover,
+main[data-release-learning-lab] .coach-deep-links .button-secondary:focus-visible {
+  background: transparent;
+  color: var(--teal-dark);
+  transform: none;
+}
+
+@media (max-width: 820px) {
+  main[data-release-learning-lab] .release-lab-path,
+  main[data-release-learning-lab] .coach-eval-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
