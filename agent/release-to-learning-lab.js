@@ -200,6 +200,15 @@ function addList(documentRef, parent, items) {
   const list = documentRef.createElement("ul");
   for (const item of items) addText(documentRef, list, "li", item);
   parent.append(list);
+  return list;
+}
+
+function addFact(documentRef, parent, label, value) {
+  const fact = documentRef.createElement("div");
+  addText(documentRef, fact, "dt", label);
+  addText(documentRef, fact, "dd", value);
+  parent.append(fact);
+  return fact;
 }
 
 function resourceMatches(resource, projectKey, releaseKey) {
@@ -268,9 +277,16 @@ function renderRecommendedResources(
   addText(
     documentRef,
     section,
+    "p",
+    "Recommended training",
+    "release-lab-section-label",
+  );
+  addText(
+    documentRef,
+    section,
     "h4",
-    "Recommended learning resource",
-    "release-lab-choice-label",
+    "Choose one reviewed course or lab.",
+    "release-lab-subsection-title",
   ).id = "release-lab-training-title";
 
   const recommendation = selectRecommendedResources(projectKey, releaseKey);
@@ -284,47 +300,98 @@ function renderRecommendedResources(
     );
     addText(documentRef, section, "p", recommendation.reason);
   } else {
-    addText(documentRef, section, "p", recommendation.reason);
-    for (const resource of recommendation.resources) {
+    addText(
+      documentRef,
+      section,
+      "p",
+      recommendation.reason,
+      "release-lab-training-intro",
+    );
+    for (const [index, resource] of recommendation.resources.entries()) {
       const card = documentRef.createElement("article");
-      card.className = "release-lab-training-resource";
-      addText(documentRef, card, "h5", resource.title);
+      card.className = `release-lab-training-resource ${
+        index === 0
+          ? "release-lab-training-primary"
+          : "release-lab-training-optional"
+      }`;
       addText(
         documentRef,
         card,
         "p",
-        `${resource.provider} · ${resource.kind.replaceAll("_", " ")} · ${resource.level} · ${resource.estimated_minutes} minutes · ${resource.cost_status.replaceAll("_", " ")} · reviewed ${resource.reviewed_on} · review due ${resource.review_due}`,
-        "release-lab-training-meta",
+        index === 0 ? "Primary recommendation" : "Optional practice",
+        "release-lab-resource-label",
       );
-      addText(documentRef, card, "p", `Skill: ${resource.skill}`);
-      addLink(
+      addText(documentRef, card, "h5", resource.title);
+      const facts = documentRef.createElement("dl");
+      facts.className = "release-lab-training-facts";
+      addFact(documentRef, facts, "Provider", resource.provider);
+      addFact(
+        documentRef,
+        facts,
+        "Format",
+        resource.kind.replaceAll("_", " "),
+      );
+      addFact(documentRef, facts, "Level", resource.level);
+      addFact(
+        documentRef,
+        facts,
+        "Time",
+        `${resource.estimated_minutes} minutes`,
+      );
+      addFact(
+        documentRef,
+        facts,
+        "Cost",
+        resource.cost_status.replaceAll("_", " "),
+      );
+      addFact(
+        documentRef,
+        facts,
+        "Review",
+        `Reviewed ${resource.reviewed_on} · due ${resource.review_due}`,
+      );
+      card.append(facts);
+      addText(
         documentRef,
         card,
+        "p",
+        `Skill: ${resource.skill}`,
+        "release-lab-training-skill",
+      );
+      const links = documentRef.createElement("div");
+      links.className = "release-lab-training-links";
+      addLink(
+        documentRef,
+        links,
         { href: resource.url, label: "Open the current provider page ↗" },
-        "release-lab-choice-link",
       );
       if (resource.author && resource.author_url) {
         addLink(
           documentRef,
-          card,
+          links,
           { href: resource.author_url, label: `About ${resource.author} ↗` },
-          "release-lab-training-author",
         );
       }
+      card.append(links);
       addText(
         documentRef,
         card,
         "p",
-        `Why this was selected: ${resource.selection_reason}`,
+        `Why this fits: ${resource.selection_reason}`,
+        "release-lab-training-reason",
       );
       addText(
         documentRef,
         card,
         "p",
         `Prerequisites: ${resource.prerequisites.join(" ")}`,
+        "release-lab-training-prerequisites",
       );
-      addText(documentRef, card, "p", "Evidence to collect:");
-      addList(documentRef, card, resource.evidence_to_collect);
+      const evidence = documentRef.createElement("div");
+      evidence.className = "release-lab-resource-evidence";
+      addText(documentRef, evidence, "p", "Evidence to collect", "release-lab-choice-label");
+      addList(documentRef, evidence, resource.evidence_to_collect);
+      card.append(evidence);
       section.append(card);
     }
   }
@@ -351,6 +418,17 @@ export function classifyRelevance(projectKey, releaseKey) {
 }
 
 function renderPathSteps(documentRef, result, release) {
+  const section = documentRef.createElement("section");
+  section.className = "release-lab-path-section";
+  section.setAttribute("aria-labelledby", "release-lab-path-title");
+  addText(documentRef, section, "p", "Your learning path", "release-lab-section-label");
+  addText(
+    documentRef,
+    section,
+    "h4",
+    "Learn, build, prove, grow.",
+    "release-lab-subsection-title",
+  ).id = "release-lab-path-title";
   const path = documentRef.createElement("div");
   path.className = "release-lab-path";
   path.setAttribute("role", "list");
@@ -366,12 +444,24 @@ function renderPathSteps(documentRef, result, release) {
     addText(documentRef, step, "p", value);
     path.append(step);
   }
-  result.append(path);
+  section.append(path);
+  result.append(section);
 }
 
 function renderSourceAndBuild(documentRef, result, sourceKey, buildKey) {
   const source = OFFICIAL_SOURCES[sourceKey] || OFFICIAL_SOURCES.aws;
   const build = SAMPLE_BUILDS[buildKey] || SAMPLE_BUILDS.none;
+  const section = documentRef.createElement("section");
+  section.className = "release-lab-start";
+  section.setAttribute("aria-labelledby", "release-lab-start-title");
+  addText(documentRef, section, "p", "Start here", "release-lab-section-label");
+  addText(
+    documentRef,
+    section,
+    "h4",
+    "Use the source and build to make the release concrete.",
+    "release-lab-subsection-title",
+  ).id = "release-lab-start-title";
   const choices = documentRef.createElement("div");
   choices.className = "release-lab-choices";
 
@@ -388,12 +478,40 @@ function renderSourceAndBuild(documentRef, result, sourceKey, buildKey) {
   if (build.href) {
     addLink(documentRef, buildCard, build, "release-lab-choice-link");
   } else {
-    addText(documentRef, buildCard, build.label, "release-lab-choice-link");
+    addText(documentRef, buildCard, "p", build.label, "release-lab-choice-link");
   }
   addText(documentRef, buildCard, "p", build.description);
   choices.append(buildCard);
 
-  result.append(choices);
+  section.append(choices);
+  result.append(section);
+}
+
+function renderEvidence(documentRef, result) {
+  const section = documentRef.createElement("section");
+  section.className = "release-lab-evidence-section";
+  section.setAttribute("aria-labelledby", "release-lab-evidence-title");
+  addText(documentRef, section, "p", "Evidence to collect", "release-lab-section-label");
+  addText(
+    documentRef,
+    section,
+    "h4",
+    "Finish with proof another person can inspect.",
+    "release-lab-subsection-title",
+  ).id = "release-lab-evidence-title";
+  addList(documentRef, section, [
+    "One official source passage or release note you relied on.",
+    "One useful case and one failure or refusal case.",
+    "What remains unverified and who should review it.",
+  ]);
+  addText(
+    documentRef,
+    section,
+    "p",
+    "Use this as a learning record, not as proof that a system is ready to release.",
+    "release-lab-evidence-note",
+  );
+  result.append(section);
 }
 
 export function renderRelevanceReview(
@@ -426,29 +544,12 @@ export function renderRelevanceReview(
   );
 
   if (includeLearningPath) {
-    addText(
-      documentRef,
-      result,
-      "p",
-      "Generated learning path",
-      "release-lab-generated-label",
-    );
     renderSourceAndBuild(documentRef, result, sourceKey, buildKey);
     renderRecommendedResources(documentRef, result, projectKey, releaseKey);
   }
   renderPathSteps(documentRef, result, release);
   if (includeLearningPath) {
-    const evidence = documentRef.createElement("div");
-    evidence.className = "release-lab-evidence";
-    addText(documentRef, evidence, "p", "Evidence to collect", "release-lab-choice-label");
-    for (const item of [
-      "One official source passage or release note you relied on.",
-      "One useful case and one failure or refusal case.",
-      "What remains unverified and who should review it.",
-    ]) {
-      addText(documentRef, evidence, "p", `• ${item}`);
-    }
-    result.append(evidence);
+    renderEvidence(documentRef, result);
   }
   addText(
     documentRef,
