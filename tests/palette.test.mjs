@@ -51,7 +51,7 @@ test("public pages request the current palette stylesheet version", async () => 
 
   for (const page of cambridgePages) {
     const source = await readFile(path.join(root, page), "utf8");
-    assert.match(source, /cambridge\.css\?v=cambridge-20261212d/, page);
+    assert.match(source, /cambridge\.css\?v=cambridge-20261212e/, page);
   }
 
   const siteNavigator = await readFile(
