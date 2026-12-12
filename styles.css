@@ -5281,3 +5281,200 @@ main[data-release-learning-lab] .coach-deep-links .button-secondary:focus-visibl
   }
 }
 
+/* Generated learning path: keep the result readable as an editorial sequence. */
+main[data-release-learning-lab] .release-lab-start,
+main[data-release-learning-lab] .release-lab-training,
+main[data-release-learning-lab] .release-lab-path-section,
+main[data-release-learning-lab] .release-lab-evidence-section {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 3px solid var(--blue);
+}
+
+main[data-release-learning-lab] .release-lab-section-label,
+main[data-release-learning-lab] .release-lab-resource-label {
+  margin-bottom: 8px;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+main[data-release-learning-lab] .release-lab-subsection-title {
+  max-width: 760px;
+  margin-bottom: 14px;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+main[data-release-learning-lab] .release-lab-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-choice {
+  padding: 18px 0;
+  border: 0;
+  background: transparent;
+}
+
+main[data-release-learning-lab] .release-lab-choice + .release-lab-choice {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-choice-label {
+  margin-bottom: 8px;
+}
+
+main[data-release-learning-lab] .release-lab-choice-link {
+  margin-bottom: 6px;
+}
+
+main[data-release-learning-lab] .release-lab-training-intro {
+  max-width: 760px;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+}
+
+main[data-release-learning-lab] .release-lab-training-resource {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab]
+  .release-lab-training-resource.release-lab-training-primary {
+  border-top: 3px solid var(--blue);
+}
+
+main[data-release-learning-lab] .release-lab-training-resource h5 {
+  max-width: 760px;
+  margin-bottom: 14px;
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+  line-height: 1.2;
+}
+
+main[data-release-learning-lab] .release-lab-resource-label {
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+main[data-release-learning-lab] .release-lab-training-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  max-width: 760px;
+  margin: 0 0 16px;
+}
+
+main[data-release-learning-lab] .release-lab-training-facts div {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-training-facts dt {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+main[data-release-learning-lab] .release-lab-training-facts dd {
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+main[data-release-learning-lab] .release-lab-training-skill {
+  max-width: 760px;
+  margin-bottom: 12px;
+}
+
+main[data-release-learning-lab] .release-lab-training-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+main[data-release-learning-lab] .release-lab-training-links a {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+main[data-release-learning-lab] .release-lab-training-reason,
+main[data-release-learning-lab] .release-lab-training-prerequisites {
+  max-width: 760px;
+  margin-bottom: 10px;
+}
+
+main[data-release-learning-lab] .release-lab-training-reason strong,
+main[data-release-learning-lab] .release-lab-training-prerequisites strong {
+  color: var(--ink);
+}
+
+main[data-release-learning-lab] .release-lab-resource-evidence {
+  max-width: 760px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-resource-evidence ul,
+main[data-release-learning-lab] .release-lab-evidence-section ul {
+  margin: 8px 0 0;
+}
+
+main[data-release-learning-lab] .release-lab-training-note,
+main[data-release-learning-lab] .release-lab-evidence-note {
+  max-width: 760px;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+main[data-release-learning-lab] .release-lab-path-section {
+  border-top-width: 1px;
+}
+
+main[data-release-learning-lab] .release-lab-path {
+  margin-top: 18px;
+}
+
+main[data-release-learning-lab] .release-lab-path > div {
+  padding: 16px 0;
+}
+
+main[data-release-learning-lab] .release-lab-evidence-section {
+  border-top-width: 1px;
+}
+
+main[data-release-learning-lab] .release-lab-evidence-section ul {
+  max-width: 760px;
+}
+
+@media (max-width: 820px) {
+  main[data-release-learning-lab] .release-lab-training-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  main[data-release-learning-lab] .release-lab-choices,
+  main[data-release-learning-lab] .release-lab-training-facts {
+    grid-template-columns: 1fr;
+  }
+
+  main[data-release-learning-lab] .release-lab-choice + .release-lab-choice {
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+

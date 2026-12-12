@@ -16,6 +16,14 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+function findChild(node, className) {
+  return node.children.find((child) => child.className === className);
+}
+
+function textContent(node) {
+  return [node.text || "", ...node.children.map(textContent)].join(" ");
+}
+
 test("public learning lab keeps the project-context boundary visible", async () => {
   const page = await readFile(
     path.join(root, "agent", "release-to-learning-lab.html"),
@@ -30,6 +38,10 @@ test("public learning lab keeps the project-context boundary visible", async () 
 
   assert.match(page, /data-release-lab-form/);
   assert.match(page, /Do not enter customer names/);
+  assert.ok(
+    page.indexOf("release-lab-public-boundary") >
+      page.indexOf('aria-labelledby="boundary-title"'),
+  );
   assert.match(page, /learn, build, prove, and grow/i);
   assert.doesNotMatch(page, /data-release-lab-question/);
   assert.equal(boundary.runtime.provider, "none");
@@ -84,9 +96,12 @@ test("relevance renderer uses text content and produces all four learning steps"
   assert.equal(output.children.length, 1);
   const result = output.children[0];
   assert.match(result.children[0].text, /Matters now/);
-  assert.equal(result.children[4].children.length, 4);
+  const pathSection = findChild(result, "release-lab-path-section");
+  assert.ok(pathSection);
+  const path = findChild(pathSection, "release-lab-path");
+  assert.equal(path.children.length, 4);
   assert.deepEqual(
-    result.children[4].children.map((step) => step.children[0].text),
+    path.children.map((step) => step.children[0].text),
     ["Learn", "Build", "Prove", "Grow"],
   );
   assert.ok(Object.keys(PROJECT_PROFILES).length >= 5);
@@ -133,15 +148,74 @@ test("generated learning paths use curated sources and public sample builds", ()
   );
 
   const result = output.children[0];
-  assert.match(result.children[4].text, /Generated learning path/);
-  assert.equal(result.children[5].children.length, 2);
-  assert.match(result.children[6].children[0].text, /Recommended learning resource/);
-  assert.equal(result.children[7].children.length, 4);
-  assert.match(result.children[8].children[0].text, /Evidence to collect/);
-  assert.match(result.children[6].children[2].children[1].text, /reviewed 2026-12-12/);
-  assert.match(result.children[6].children[2].children[6].text, /Prerequisites:/);
+  const start = findChild(result, "release-lab-start");
+  assert.match(textContent(start), /Start here/);
+  assert.equal(findChild(start, "release-lab-choices").children.length, 2);
+
+  const training = findChild(result, "release-lab-training");
+  assert.match(textContent(training), /Recommended training/);
+  const resources = training.children.filter((child) =>
+    child.className?.includes("release-lab-training-resource"),
+  );
+  assert.equal(resources.length, 2);
+  assert.match(textContent(resources[0]), /Reviewed 2026-12-12/);
+  assert.match(textContent(resources[0]), /Prerequisites:/);
+
+  const pathSection = findChild(result, "release-lab-path-section");
+  assert.equal(findChild(pathSection, "release-lab-path").children.length, 4);
+
+  const evidence = findChild(result, "release-lab-evidence-section");
+  assert.match(textContent(evidence), /Evidence to collect/);
   assert.equal(OFFICIAL_SOURCES.anthropic.href, "https://docs.anthropic.com/");
   assert.match(SAMPLE_BUILDS.assurance.href, /agent-assurance-harness/);
+});
+
+test("generated learning paths render the no-sample-build option safely", () => {
+  const documentRef = {
+    createElement(tagName) {
+      assert.match(tagName, /^[a-z][a-z0-9-]*$/);
+      return {
+        tagName,
+        children: [],
+        attributes: {},
+        append(...children) {
+          this.children.push(...children);
+        },
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        set textContent(value) {
+          this.text = value;
+        },
+      };
+    },
+  };
+  const output = {
+    children: [],
+    replaceChildren(...children) {
+      this.children = children;
+    },
+    append(...children) {
+      this.children.push(...children);
+    },
+  };
+
+  renderRelevanceReview(
+    documentRef,
+    output,
+    "retrieval",
+    "model-api",
+    "aws",
+    "none",
+    true,
+  );
+
+  const result = output.children[0];
+  const start = findChild(result, "release-lab-start");
+  assert.match(
+    textContent(findChild(start, "release-lab-choices").children[1]),
+    /No sample build/,
+  );
 });
 
 test("recommended learning resources are deterministic and explain their fit", () => {
