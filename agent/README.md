@@ -129,3 +129,19 @@ live documentation or use proprietary product content. The standalone
 [AI Training Coach repository](https://github.com/julie-elkins/ai-training-coach)
 contains the runnable contract and the compiled
 [C++ debugging lab](https://github.com/julie-elkins/ai-training-coach/tree/main/labs/cpp-debugging).
+
+`release-to-learning-lab.js` may render a recommended learning resource from
+the metadata-only `recommended_resources` catalog. Matching is deterministic:
+the selected project shape, release family, focus area, and review date produce
+the same result. The catalog includes public courses, labs, repositories, and
+platforms, including Kesha Williams and Faye Ellis resources and the
+mainstream training list on the accessibility guide. It does not fetch course
+pages, enroll learners, store learner history, personalize recommendations, or
+accept arbitrary URLs.
+
+Every recommendation displays its provider, skill, level, time, cost status,
+prerequisites, selection reason, review date, and evidence to collect. The
+learner must still check the provider's current page for content, accessibility,
+availability, prerequisites, time, and cost. A stale or unmatched record
+produces `no_course_selected`; course completion is not treated as proof of
+technical correctness, security, production readiness, or release approval.

@@ -11,6 +11,7 @@ import {
   SAMPLE_BUILDS,
   classifyRelevance,
   renderRelevanceReview,
+  selectRecommendedResources,
 } from "../agent/release-to-learning-lab.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -134,10 +135,54 @@ test("generated learning paths use curated sources and public sample builds", ()
   const result = output.children[0];
   assert.match(result.children[4].text, /Generated learning path/);
   assert.equal(result.children[5].children.length, 2);
-  assert.equal(result.children[6].children.length, 4);
-  assert.match(result.children[7].children[0].text, /Evidence to collect/);
+  assert.match(result.children[6].children[0].text, /Recommended learning resource/);
+  assert.equal(result.children[7].children.length, 4);
+  assert.match(result.children[8].children[0].text, /Evidence to collect/);
+  assert.match(result.children[6].children[2].children[1].text, /reviewed 2026-12-12/);
+  assert.match(result.children[6].children[2].children[6].text, /Prerequisites:/);
   assert.equal(OFFICIAL_SOURCES.anthropic.href, "https://docs.anthropic.com/");
   assert.match(SAMPLE_BUILDS.assurance.href, /agent-assurance-harness/);
+});
+
+test("recommended learning resources are deterministic and explain their fit", () => {
+  const response = selectRecommendedResources("agent", "model-api", {
+    asOf: "2026-12-12",
+  });
+
+  assert.equal(response.status, "selected");
+  assert.deepEqual(
+    response.resources.map((resource) => resource.resource_id),
+    ["kesha-williams-ai-collaboration", "faye-ellis-applied-ai"],
+  );
+  assert.ok(response.resources.every((resource) => resource.selection_reason));
+});
+
+test("stale or unmatched resources produce a valid no-course outcome", () => {
+  const staleCatalog = {
+    recommended_resources: [
+      {
+        resource_id: "stale",
+        review_status: "site_curated_pending_learner_currency_check",
+        review_due: "2026-12-11",
+        project_shapes: ["agent"],
+        release_families: ["model-api"],
+        focus_areas: ["agent_systems"],
+      },
+    ],
+  };
+  const stale = selectRecommendedResources("agent", "model-api", {
+    resourceCatalog: staleCatalog,
+    asOf: "2026-12-12",
+  });
+  const unmatched = selectRecommendedResources("evaluation", "service-change", {
+    resourceCatalog: { recommended_resources: [] },
+    asOf: "2026-12-12",
+  });
+
+  assert.equal(stale.status, "no_course_selected");
+  assert.equal(unmatched.status, "no_course_selected");
+  assert.equal(stale.resources.length, 0);
+  assert.match(unmatched.reason, /No current reviewed learning resource/i);
 });
 
 test("learner and trainer hubs link to the public lab", async () => {
