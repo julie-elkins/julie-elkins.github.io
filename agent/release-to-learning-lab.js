@@ -383,19 +383,26 @@ function renderRecommendedResources(
       if (index > 0) {
         optionalDetails = documentRef.createElement("details");
         optionalDetails.className = "release-lab-training-optional";
-        addText(documentRef, optionalDetails, "summary", "Optional practice");
+        addText(
+          documentRef,
+          optionalDetails,
+          "summary",
+          "02 · Optional practice",
+        );
         resourceParent = optionalDetails;
       }
       const card = documentRef.createElement("article");
       card.className = "release-lab-training-resource";
       if (index === 0) card.className += " release-lab-training-primary";
-      addText(
-        documentRef,
-        card,
-        "p",
-        index === 0 ? "Primary recommendation" : "Practice resource",
-        "release-lab-resource-label",
-      );
+      if (index === 0) {
+        addText(
+          documentRef,
+          card,
+          "p",
+          "01 · Primary recommendation",
+          "release-lab-resource-label",
+        );
+      }
       addText(documentRef, card, "h5", resource.title);
       addText(
         documentRef,

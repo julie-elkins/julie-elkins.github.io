@@ -5342,6 +5342,10 @@ main[data-release-learning-lab] .release-lab-training-intro {
   color: var(--ink-soft);
 }
 
+main[data-release-learning-lab] .release-lab-training {
+  border-top: 2px solid var(--teal);
+}
+
 main[data-release-learning-lab] .release-lab-training-resource {
   padding: 18px 0 22px;
   border-top: 1px solid var(--line);
@@ -5349,7 +5353,8 @@ main[data-release-learning-lab] .release-lab-training-resource {
 
 main[data-release-learning-lab]
   .release-lab-training-resource.release-lab-training-primary {
-  border-top: 3px solid var(--blue);
+  border-top: 0;
+  padding-top: 16px;
 }
 
 main[data-release-learning-lab] .release-lab-training-resource h5 {
@@ -5361,7 +5366,12 @@ main[data-release-learning-lab] .release-lab-training-resource h5 {
 
 main[data-release-learning-lab] .release-lab-resource-label {
   margin-bottom: 6px;
-  color: var(--ink-soft);
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 main[data-release-learning-lab] .release-lab-training-summary {
@@ -5452,12 +5462,16 @@ main[data-release-learning-lab] .release-lab-training-optional[open] > summary {
 }
 
 main[data-release-learning-lab] .release-lab-training-optional {
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+  border-top: 2px solid var(--line);
+}
+
+main[data-release-learning-lab] .release-lab-training-optional > summary {
+  color: var(--ink-soft);
 }
 
 main[data-release-learning-lab] .release-lab-training-optional .release-lab-training-resource {
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 0;
 }
 
