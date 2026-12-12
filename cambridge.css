@@ -1661,7 +1661,57 @@
   color: #2d68a1;
 }
 
+/* Keep dense trainer and research pages readable without letting callouts
+   consume the space needed for the evidence and links below them. */
+.trainer-page .section-heading h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.18;
+}
+
+.trainer-page .section-heading .section-intro {
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.trainer-page .section-heading {
+  margin-bottom: 18px;
+}
+
+.research-page #take-forward .hub-next h2 {
+  max-width: 520px;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.research-page #take-forward .hub-next > p {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.trainer-page .evidence-layout h2,
+.trainer-page .support-card h2,
+.trainer-page .community-card h2,
+.trainer-page .content-management-card h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+
 @media (max-width: 680px) {
+  .trainer-page .section-heading h2 {
+    font-size: 1.35rem;
+  }
+
+  .research-page #take-forward .hub-next h2 {
+    font-size: 1.8rem;
+  }
+
+  .trainer-page .evidence-layout h2,
+  .trainer-page .support-card h2,
+  .trainer-page .community-card h2,
+  .trainer-page .content-management-card h2 {
+    font-size: 1.8rem;
+  }
+
   .trainer-page .hub-path-card,
   .trainer-page .resource-card,
   .trainer-page .provider-card,
