@@ -168,11 +168,13 @@ test("generated learning paths use curated sources and public sample builds", ()
   );
   assert.equal(resources.length, 2);
   assert.ok(findChild(resources[0], "release-lab-training-summary"));
+  assert.match(textContent(resources[0]), /01 · Primary recommendation/);
   assert.match(textContent(resources[0]), /Reviewed 2026-12-12/);
   assert.match(textContent(resources[0]), /Prerequisites:/);
   assert.ok(findChild(resources[0], "release-lab-resource-details"));
   const optional = findChild(training, "release-lab-training-optional");
   assert.ok(optional);
+  assert.match(textContent(optional), /02 · Optional practice/);
   assert.equal(optional.attributes.open, undefined);
 
   const pathSection = findChild(result, "release-lab-path-section");
