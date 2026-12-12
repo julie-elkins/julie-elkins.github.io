@@ -33,6 +33,27 @@ test("public pages request the current palette stylesheet version", async () => 
     assert.match(source, /styles\.css\?v=editorial-20261212a/, page);
   }
 
+  const cambridgePages = [
+    "about.html",
+    "work.html",
+    "learn.html",
+    "videos.html",
+    "trainer-hub.html",
+    "research.html",
+    "disability-ai.html",
+    "roles.html",
+    "blog/index.html",
+    "blog/designing-ai-evaluations.html",
+    "blog/what-a-reading-list-can-tell-us.html",
+    "blog/when-does-an-agent-earn-its-keep.html",
+    "blog/when-the-benchmark-passes.html",
+  ];
+
+  for (const page of cambridgePages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /cambridge\.css\?v=cambridge-20261212d/, page);
+  }
+
   const siteNavigator = await readFile(
     path.join(root, "agent/site-navigator.html"),
     "utf8",
