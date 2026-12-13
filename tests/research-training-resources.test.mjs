@@ -13,6 +13,8 @@ test("research page keeps paper-to-notebook work as a candidate source", async (
   assert.match(source, /Paper-to-notebook learning with marimo/);
   assert.match(source, /Candidate source \/ needs review/);
   assert.match(source, /automatically generated notebook/);
+  assert.match(source, /class="resource-fact-status"><dt>Current status/);
+  assert.match(source, /class="resource-fact-question"><dt>Review question/);
 });
 
 test("research page keeps agent delivery discussions as candidate sources", async () => {
@@ -24,6 +26,8 @@ test("research page keeps agent delivery discussions as candidate sources", asyn
     source,
     /no vendor or company claim is adopted as a portfolio benchmark/,
   );
+  assert.match(source, /class="resource-fact-comparison"/);
+  assert.match(source, /class="resource-fact-list"/);
 });
 
 test("trainer hub exposes learning-artifact and compiled-artifact workflows", async () => {
