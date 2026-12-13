@@ -15,6 +15,17 @@ test("research page keeps paper-to-notebook work as a candidate source", async (
   assert.match(source, /automatically generated notebook/);
 });
 
+test("research page keeps agent delivery discussions as candidate sources", async () => {
+  const source = await readFile(path.join(root, "research.html"), "utf8");
+
+  assert.match(source, /From agent-assisted builds to durable delivery/);
+  assert.match(source, /Company case studies of coding agents at scale/);
+  assert.match(
+    source,
+    /no vendor or company claim is adopted as a portfolio benchmark/,
+  );
+});
+
 test("trainer hub exposes learning-artifact and compiled-artifact workflows", async () => {
   const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
 

@@ -58,3 +58,12 @@ test("Home links to the customer-facing technical work page", async () => {
   const source = await readFile(path.join(root, "index.html"), "utf8");
   assert.match(source, /href="roles\.html"/);
 });
+
+test("Primary navigation exposes Roles as a top-level destination", async () => {
+  const pages = ["index.html", "work.html", "learn.html", "research.html"];
+
+  for (const page of pages) {
+    const source = await readFile(path.join(root, page), "utf8");
+    assert.match(source, /<a href="roles\.html">Roles<\/a>/);
+  }
+});
