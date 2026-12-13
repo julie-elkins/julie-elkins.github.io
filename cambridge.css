@@ -734,8 +734,8 @@
 /* Work catalog rhythm: each category should read as a separate section. */
 
 .work-page .hub-content-main > .section {
-  padding-top: 42px;
-  padding-bottom: 48px;
+  padding-top: 30px;
+  padding-bottom: 34px;
 }
 
 .work-page .hub-content-main > .section + .section {
@@ -743,11 +743,11 @@
 }
 
 .work-page .hub-content-main > .section:first-child {
-  padding-top: 28px;
+  padding-top: 22px;
 }
 
 .work-page .hub-content-main > .section:last-child {
-  padding-bottom: 72px;
+  padding-bottom: 48px;
 }
 
 .work-page .section-heading {
@@ -771,14 +771,14 @@
 .work-page .hub-path-card,
 .work-page .project-card,
 .work-page .project-card-featured {
-  padding-top: 22px;
-  padding-bottom: 23px;
+  padding-top: 18px;
+  padding-bottom: 19px;
 }
 
 .work-page .project-card + .project-card {
-  margin-top: 12px;
-  padding-top: 28px;
-  border-top: 1px solid #e0e5e9;
+  margin-top: 0;
+  padding-top: 18px;
+  border-top: 0;
 }
 
 .work-page .assurance-prompt {
