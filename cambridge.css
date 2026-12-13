@@ -1701,6 +1701,171 @@
   line-height: 1.45;
 }
 
+/* Keep the catalog as one readable column. The featured-card span from the
+   original card grid otherwise creates an implicit second column and collapses
+   the content column into one-word lines. */
+.work-page .project-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.work-page .project-card-featured {
+  grid-column: auto;
+}
+
+/* Roles uses the same compact label-and-content rhythm as the Work catalog. */
+.roles-page .project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.roles-page .project-card,
+.roles-page .project-card-featured {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: start;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d8dde2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.roles-page .project-card-featured {
+  grid-column: auto;
+}
+
+.roles-page .project-meta {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  gap: 4px;
+  align-items: start;
+  margin: 0;
+}
+
+.roles-page .project-meta .tag {
+  color: #6a7783;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.roles-page .project-card > h3,
+.roles-page .project-card > p,
+.roles-page .project-card > .project-detail,
+.roles-page .project-card > .text-link {
+  grid-column: 2;
+}
+
+.roles-page .project-card h3,
+.roles-page .project-card-featured h3 {
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.roles-page .project-card p,
+.roles-page .project-card-featured p {
+  margin: 0;
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.roles-page .project-detail {
+  margin: 4px 0 0;
+  padding: 9px 0;
+  border-top: 1px solid #e0e5e9;
+  border-bottom: 1px solid #e0e5e9;
+}
+
+.roles-page .project-detail span {
+  display: block;
+  color: #58718a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.roles-page .project-detail strong {
+  display: block;
+  margin-top: 3px;
+  color: #4d5661;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.roles-page .project-card > .text-link {
+  width: fit-content;
+  margin: 0;
+  color: #2d68a1;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.roles-page .hub-path-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid #d8dde2;
+}
+
+.roles-page .hub-path-card {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr) auto;
+  gap: 6px 18px;
+  align-items: start;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d8dde2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.roles-page .hub-path-card .hub-path-number {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+.roles-page .hub-path-card strong,
+.roles-page .hub-path-card > span:not(.hub-path-number):not(.arrow) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.roles-page .hub-path-card strong {
+  color: #2d68a1;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.roles-page .hub-path-card > span:not(.hub-path-number):not(.arrow) {
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.roles-page .hub-path-card .arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
+}
+
 .about-page .contact-links {
   display: grid;
   gap: 0;
@@ -1857,7 +2022,10 @@
   .research-page .change-card,
   .work-page .hub-path-card,
   .work-page .project-card,
-  .work-page .project-card-featured {
+  .work-page .project-card-featured,
+  .roles-page .hub-path-card,
+  .roles-page .project-card,
+  .roles-page .project-card-featured {
     grid-template-columns: 1fr;
     gap: 6px;
   }
@@ -1886,7 +2054,9 @@
   .work-page .hub-path-card > span:not(.hub-path-number):not(.arrow),
   .work-page .hub-path-card .arrow,
   .work-page .project-meta,
-  .work-page .project-card > * {
+  .work-page .project-card > *,
+  .roles-page .project-meta,
+  .roles-page .project-card > * {
     grid-column: 1;
     grid-row: auto;
   }
