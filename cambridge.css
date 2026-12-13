@@ -1712,6 +1712,25 @@
   grid-column: auto;
 }
 
+/* Keep the entry point compact so learners reach the catalog quickly. */
+.work-page #start {
+  padding-top: 16px;
+  padding-bottom: 26px;
+}
+
+.work-page #start .section-heading {
+  margin-bottom: 14px;
+}
+
+.work-page #start .hub-path-grid {
+  margin-top: 14px;
+}
+
+.work-page #start .hub-path-card {
+  padding-top: 14px;
+  padding-bottom: 15px;
+}
+
 /* Roles uses the same compact label-and-content rhythm as the Work catalog. */
 .roles-page .project-grid {
   display: grid;

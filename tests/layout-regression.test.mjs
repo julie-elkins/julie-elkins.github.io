@@ -31,6 +31,18 @@ test("Work and Roles pages keep their catalog grids to one readable column", asy
   );
   assert.match(
     styles,
+    /\.work-page #start\s*\{[\s\S]*?padding-top: 16px;[\s\S]*?padding-bottom: 26px;/,
+  );
+  assert.match(
+    styles,
+    /\.work-page #start \.section-heading\s*\{[\s\S]*?margin-bottom: 14px;/,
+  );
+  assert.match(
+    styles,
+    /\.work-page #start \.hub-path-card\s*\{[\s\S]*?padding-top: 14px;[\s\S]*?padding-bottom: 15px;/,
+  );
+  assert.match(
+    styles,
     /\.roles-page \.project-grid\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\);/,
   );
   assert.match(
