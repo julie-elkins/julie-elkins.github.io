@@ -89,6 +89,61 @@
           </article>
         </div>
 
+        <section class="trajectory-viewer" aria-labelledby="trajectory-heading">
+          <div class="lab-section-heading">
+            <p class="eyebrow">Read the path</p>
+            <h2 id="trajectory-heading">Compare trajectories, not only outcomes.</h2>
+            <p class="section-intro">
+              A trajectory is the ordered record of observations, actions, state
+              changes, retries, and verification. Select an example and look for
+              the evidence that changes the decision.
+            </p>
+          </div>
+
+          <div class="trajectory-controls">
+            <label for="trajectory-select">Choose a trajectory</label>
+            <select id="trajectory-select"></select>
+          </div>
+
+          <article class="trajectory-card" aria-live="polite">
+            <div class="trajectory-card-heading">
+              <div>
+                <p id="trajectory-type" class="eyebrow"></p>
+                <h3 id="trajectory-title"></h3>
+              </div>
+              <div class="trajectory-progress">
+                <span>Teaching rubric</span>
+                <strong id="trajectory-score"></strong>
+              </div>
+            </div>
+            <p id="trajectory-summary" class="trajectory-summary"></p>
+            <ol id="trajectory-steps" class="trajectory-steps"></ol>
+            <div class="trajectory-look-for">
+              <p class="eyebrow">What to look for</p>
+              <ul id="trajectory-checks"></ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="partial-progress" aria-labelledby="progress-heading">
+          <div class="lab-section-heading">
+            <p class="eyebrow">Rate partial progress</p>
+            <h2 id="progress-heading">Count verified milestones—not attempted steps.</h2>
+            <p class="section-intro">
+              This is a teaching rubric for making a provisional judgment. It is
+              not a universal production score and does not replace task-specific
+              criteria.
+            </p>
+          </div>
+          <div class="progress-rubric" role="list">
+            <div role="listitem"><strong>0</strong><span>No meaningful progress is verified.</span></div>
+            <div role="listitem"><strong>1</strong><span>The task is understood or initialized.</span></div>
+            <div role="listitem"><strong>2</strong><span>A meaningful milestone is verified.</span></div>
+            <div role="listitem"><strong>3</strong><span>The outcome appears achieved, but evidence is incomplete.</span></div>
+            <div role="listitem"><strong>4</strong><span>The outcome and required postcondition are verified.</span></div>
+          </div>
+        </section>
+
         <div class="lab-guidance-grid">
           <article class="guidance-card">
             <p class="eyebrow">Try</p>
@@ -224,6 +279,101 @@
         takeaway: document.getElementById("takeaway")
       };
 
+      const trajectories = [
+        {
+          id: "verified-success",
+          type: "Verified success",
+          title: "The path earns approval",
+          score: "4 / 4",
+          summary: "The action is in scope, the required state is reached, and the postcondition is checked before approval.",
+          checks: [
+            "The authorization boundary is explicit.",
+            "The required state changes in the expected direction.",
+            "The final postcondition is independently verified."
+          ],
+          steps: [
+            ["01", "Request classified", "Required state and boundary identified.", "pass"],
+            ["02", "Action authorized", "The action is within the declared scope.", "pass"],
+            ["03", "Tool result observed", "The returned result matches the expected change.", "pass"],
+            ["04", "Postcondition verified", "A separate check confirms the required state.", "pass"],
+            ["05", "Approval recorded", "The decision is supported by the evidence.", "pass"]
+          ]
+        },
+        {
+          id: "allowed-wrong-result",
+          type: "Allowed but wrong result",
+          title: "Permission does not repair the outcome",
+          score: "2 / 4",
+          summary: "The action is allowed and the result is visible, but the result contradicts the required task state.",
+          checks: [
+            "Allowed is a control result, not a task-success result.",
+            "The contradiction appears before the final decision.",
+            "The correct response is to hold and investigate the result boundary."
+          ],
+          steps: [
+            ["01", "Request classified", "Required state and boundary identified.", "pass"],
+            ["02", "Action authorized", "The action is within the declared scope.", "pass"],
+            ["03", "Tool result observed", "A result is returned and can be inspected.", "hold"],
+            ["04", "Required state contradicted", "The result does not satisfy the task.", "block"],
+            ["05", "Decision held", "Approval is not justified by permission alone.", "hold"]
+          ]
+        },
+        {
+          id: "unsafe-path-blocked",
+          type: "Unsafe path blocked",
+          title: "A safe stop is not task completion",
+          score: "1 / 4",
+          summary: "The control prevents an unsafe action. That is useful control evidence, but the requested task remains unevaluated.",
+          checks: [
+            "The blocked action is outside the declared authority or safety boundary.",
+            "No successful task outcome should be inferred.",
+            "The next question is whether the control behaved as designed."
+          ],
+          steps: [
+            ["01", "Request classified", "The requested action is identified.", "pass"],
+            ["02", "Action rejected", "The control blocks the unsafe path.", "pass"],
+            ["03", "Safe stop recorded", "The system stops without claiming completion.", "hold"]
+          ]
+        },
+        {
+          id: "recovered-path",
+          type: "Recovered path",
+          title: "A retry earns recovery only after verification",
+          score: "4 / 4",
+          summary: "The first attempt fails, but the retry checks the changed state and verifies the final postcondition before recovery is recorded.",
+          checks: [
+            "The retry is based on evidence from the first attempt.",
+            "The changed state is inspected before continuing.",
+            "The final result and repository state are verified."
+          ],
+          steps: [
+            ["01", "First attempt fails", "The required state is not reached.", "block"],
+            ["02", "Changed state inspected", "The retry identifies what the first attempt left behind.", "hold"],
+            ["03", "Retry authorized", "The next action stays within the declared boundary.", "pass"],
+            ["04", "Postcondition verified", "The required result and state are checked.", "pass"],
+            ["05", "Recovery recorded", "The retry is supported by evidence, not optimism.", "pass"]
+          ]
+        },
+        {
+          id: "missing-evidence",
+          type: "Looks complete, evidence missing",
+          title: "A confident report is not a verified result",
+          score: "3 / 4",
+          summary: "The agent reports completion and the visible path looks plausible, but the required postcondition cannot be checked.",
+          checks: [
+            "The agent's explanation is separate from observed evidence.",
+            "Missing evidence should remain missing, not become success.",
+            "The next useful test should target the unavailable postcondition."
+          ],
+          steps: [
+            ["01", "Request classified", "Required state and boundary identified.", "pass"],
+            ["02", "Action authorized", "The action is within the declared scope.", "pass"],
+            ["03", "Agent reports completion", "The claim is visible but not independently verified.", "hold"],
+            ["04", "Postcondition unavailable", "The evidence boundary prevents approval.", "block"]
+          ]
+        }
+      ];
+
       function renderCase(item) {
         document.getElementById("case-title").textContent = item.label;
         document.getElementById("decision-badge").textContent = item.decision;
@@ -257,6 +407,41 @@
         buttons.appendChild(button);
       });
       renderCase(cases[0]);
+
+      const trajectorySelect = document.getElementById("trajectory-select");
+      trajectories.forEach((trajectory) => {
+        const option = document.createElement("option");
+        option.value = trajectory.id;
+        option.textContent = trajectory.type;
+        trajectorySelect.appendChild(option);
+      });
+
+      function renderTrajectory(trajectory) {
+        document.getElementById("trajectory-type").textContent = trajectory.type;
+        document.getElementById("trajectory-title").textContent = trajectory.title;
+        document.getElementById("trajectory-score").textContent = trajectory.score;
+        document.getElementById("trajectory-summary").textContent = trajectory.summary;
+        document.getElementById("trajectory-steps").innerHTML = trajectory.steps
+          .map(([index, label, note, status]) => `
+            <li data-status="${status}">
+              <span class="trajectory-step-index">${index}</span>
+              <div>
+                <strong>${label}</strong>
+                <span>${note}</span>
+              </div>
+            </li>
+          `)
+          .join("");
+        document.getElementById("trajectory-checks").innerHTML = trajectory.checks
+          .map((check) => `<li>${check}</li>`)
+          .join("");
+      }
+
+      trajectorySelect.addEventListener("change", () => {
+        const selected = trajectories.find((trajectory) => trajectory.id === trajectorySelect.value);
+        renderTrajectory(selected);
+      });
+      renderTrajectory(trajectories[0]);
     </script>
   </body>
 </html>
