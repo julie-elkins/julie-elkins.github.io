@@ -3408,6 +3408,38 @@ h2 {
   scroll-margin-top: 24px;
 }
 
+.guide-route {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.guide-route .eyebrow {
+  margin-bottom: 18px;
+}
+
+.guide-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.guide-route-grid div {
+  display: grid;
+  gap: 8px;
+}
+
+.guide-route-grid strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.guide-route-grid span {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
 .step-grid,
 .job-grid {
   display: grid;
@@ -3553,6 +3585,25 @@ h2 {
 
 .resource-list {
   border-top: 1px solid var(--line);
+}
+
+.resource-guide-note {
+  display: grid;
+  gap: 6px;
+  margin: 28px 0 18px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--teal);
+  background: var(--paper-deep);
+}
+
+.resource-guide-note strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.resource-guide-note span {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
 }
 
 .resource-group {
@@ -3949,6 +4000,10 @@ h2 {
   }
 
   .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-route-grid {
     grid-template-columns: 1fr;
   }
 
