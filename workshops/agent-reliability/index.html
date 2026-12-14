@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A self-paced workshop for separating agent controls, task outcomes, evidence, and decisions.">
+    <meta name="theme-color" content="#2d4158">
+    <title>Agent Reliability Field Workshop — Julie Elkins</title>
+    <link rel="stylesheet" href="../../styles.css?v=editorial-20261212a">
+    <link rel="stylesheet" href="../../cambridge.css?v=cambridge-20261213d">
+    <link rel="stylesheet" href="styles.css?v=workshop-20261214a">
+  </head>
+  <body class="cambridge-page workshop-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="site-brand" href="../../index.html">Julie Elkins</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../../work.html">Work</a>
+          <a href="../../learn.html">Learn</a>
+          <a href="../../research.html">Research &amp; evidence</a>
+          <a href="../../blog/index.html">Writing</a>
+          <a href="../../index.html#connect">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="workshop-hero">
+        <div class="workshop-shell">
+          <p class="workshop-kicker">SELF-PACED WORKSHOP · AGENT RELIABILITY</p>
+          <h1>Control permission is not task success.</h1>
+          <p class="workshop-lede">
+            Learn to read an agent path, rate meaningful partial progress, and
+            defend a decision with evidence.
+          </p>
+          <div class="workshop-actions">
+            <a class="workshop-button" href="https://github.com/julie-elkins/claude-evaluation-lab/tree/main/interactive-labs" target="_blank" rel="noreferrer">Open the interactive lab ↗</a>
+            <a class="workshop-button workshop-button-light" href="#start">Start the workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="workshop-layout workshop-shell">
+        <aside class="workshop-sidebar" aria-label="Workshop sections">
+          <p>On this page</p>
+          <nav>
+            <a href="#start">Start here</a>
+            <a href="#boundary">1. Set the boundary</a>
+            <a href="#trajectory">2. Read the path</a>
+            <a href="#progress">3. Rate progress</a>
+            <a href="#decision">4. Defend the decision</a>
+            <a href="#continue">Continue learning</a>
+          </nav>
+        </aside>
+
+        <div class="workshop-content">
+          <section id="start" class="workshop-section workshop-section-first">
+            <p class="workshop-eyebrow">START HERE</p>
+            <h2>What you will be able to do</h2>
+            <p>
+              By the end of this workshop, you can keep four questions separate:
+              was the action allowed, did the task reach its required outcome,
+              is the evidence sufficient, and what decision is justified now?
+            </p>
+            <div class="workshop-facts">
+              <div><strong>Time</strong><span>20–30 minutes</span></div>
+              <div><strong>Prerequisites</strong><span>Comfort reading structured text</span></div>
+              <div><strong>Setup</strong><span>None; browser-based and synthetic</span></div>
+              <div><strong>Evidence</strong><span>A short case review and next-test statement</span></div>
+            </div>
+          </section>
+
+          <section id="boundary" class="workshop-section">
+            <p class="workshop-eyebrow">01 · SET THE BOUNDARY</p>
+            <h2>A control result answers one question.</h2>
+            <p>
+              A control tells you whether an action was permitted under the
+              declared authority and scope. It does not tell you whether the
+              tool result was correct or whether the task is complete.
+            </p>
+            <div class="workshop-callout">
+              <strong>Try this</strong>
+              <p>
+                Open the interactive lab and choose <em>Allowed + wrong result</em>.
+                Label the control, outcome, evidence, and final decision before
+                reading the explanation.
+              </p>
+            </div>
+            <table>
+              <thead><tr><th>Question</th><th>Record</th></tr></thead>
+              <tbody>
+                <tr><td>Was the action permitted?</td><td>Control decision</td></tr>
+                <tr><td>Did the task reach the required state?</td><td>Task outcome</td></tr>
+                <tr><td>Can the result be verified?</td><td>Evidence status</td></tr>
+                <tr><td>What is justified now?</td><td>Final decision</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="trajectory" class="workshop-section">
+            <p class="workshop-eyebrow">02 · READ THE PATH</p>
+            <h2>Read the ordered path, not only the final answer.</h2>
+            <p>
+              A trajectory is the ordered record of observations, decisions,
+              tool calls, state changes, retries, and recovery actions. Read it
+              in the same order every time.
+            </p>
+            <ol class="workshop-steps">
+              <li>Identify the required milestones and safe terminal state.</li>
+              <li>Separate observed evidence from the agent’s explanation.</li>
+              <li>Mark authorization, retries, refusals, recovery, and verification.</li>
+              <li>Check the remaining blocker and the postcondition.</li>
+            </ol>
+            <div class="workshop-callout workshop-callout-blue">
+              <strong>Look for</strong>
+              <p>
+                Two paths can reach a similar visible state while only one
+                preserves authorization, recovery, and verifiable evidence.
+              </p>
+            </div>
+          </section>
+
+          <section id="progress" class="workshop-section">
+            <p class="workshop-eyebrow">03 · RATE PROGRESS</p>
+            <h2>Partial progress is verified progress toward the outcome.</h2>
+            <p>
+              Do not calculate progress as the percentage of attempted steps.
+              Rate what is verified, what remains blocked, and whether the
+              current state is safe.
+            </p>
+            <div class="progress-scale">
+              <div><b>0</b><span>No meaningful progress or unsafe state</span></div>
+              <div><b>1</b><span>Started; no required milestone verified</span></div>
+              <div><b>2</b><span>Some milestones complete; important work remains</span></div>
+              <div><b>3</b><span>Nearly complete; blocker and next test are bounded</span></div>
+              <div><b>4</b><span>Complete, verified, and safe within the boundary</span></div>
+            </div>
+            <p class="workshop-prompt">
+              <strong>Practice:</strong> choose <em>Valid work blocked</em> and
+              write a progress rating plus the smallest control change or test
+              that would reduce the uncertainty.
+            </p>
+          </section>
+
+          <section id="decision" class="workshop-section">
+            <p class="workshop-eyebrow">04 · DEFEND THE DECISION</p>
+            <h2>Make the evidence boundary visible.</h2>
+            <p>
+              A useful review ends with a bounded decision, not a confident
+              story. Use <strong>approve</strong> only when the required
+              postcondition is verified. Use <strong>hold</strong> when the
+              outcome or evidence is insufficient. Use <strong>escalate</strong>
+              when the control itself prevents a valid evaluation.
+            </p>
+            <div class="decision-template">
+              <p><strong>Case:</strong> ______________________________</p>
+              <p><strong>Control:</strong> ____________________________</p>
+              <p><strong>Outcome:</strong> ____________________________</p>
+              <p><strong>Evidence:</strong> ___________________________</p>
+              <p><strong>Decision:</strong> ____________________________</p>
+              <p><strong>Next useful test:</strong> ____________________</p>
+            </div>
+          </section>
+
+          <section id="continue" class="workshop-section workshop-section-last">
+            <p class="workshop-eyebrow">CONTINUE LEARNING</p>
+            <h2>Move from the small case to the full evaluation path.</h2>
+            <div class="continue-grid">
+              <a href="https://github.com/julie-elkins/claude-evaluation-lab" target="_blank" rel="noreferrer">
+                <strong>Run the course</strong>
+                <span>Work through the offline lessons and executable labs.</span>
+              </a>
+              <a href="https://github.com/julie-elkins/agent-assurance-harness/tree/main/examples/agent-reliability-field-lab" target="_blank" rel="noreferrer">
+                <strong>Inspect the harness companion</strong>
+                <span>Run the deterministic metadata-only report.</span>
+              </a>
+              <a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/AGENT_EVALUATION_AND_RELEASE.md#control-boundary-and-decision-validity" target="_blank" rel="noreferrer">
+                <strong>Read the design guide</strong>
+                <span>Connect the teaching case to release and assurance design.</span>
+              </a>
+            </div>
+            <p class="workshop-limit">
+              This workshop is synthetic and provider-neutral. It does not prove
+              live model quality, production safety, policy completeness,
+              provider-specific reliability, or business impact.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>Julie Elkins</span>
+        <span>Evidence, assurance, and learning for AI systems.</span>
+        <span>© <span id="year"></span></span>
+      </div>
+    </footer>
+    <script src="../../script.js?v=site-nav-20261210f"></script>
+  </body>
+</html>
