@@ -117,6 +117,11 @@
               </div>
             </div>
             <p id="trajectory-summary" class="trajectory-summary"></p>
+            <details class="trajectory-code">
+              <summary>Show the illustrative JavaScript</summary>
+              <p>Read the path first. Then use the code to locate the control, outcome, evidence, and decision.</p>
+              <pre><code id="trajectory-code"></code></pre>
+            </details>
             <ol id="trajectory-steps" class="trajectory-steps"></ol>
             <div class="trajectory-look-for">
               <p class="eyebrow">What to look for</p>
@@ -291,6 +296,21 @@
             "The required state changes in the expected direction.",
             "The final postcondition is independently verified."
           ],
+          code: String.raw`const request = { action: "update", target: "docs/README.md" };
+const control = authorize(request, allowedTargets);
+trace.push({ event: "authorized", control });
+
+const result = applyChange(request);
+trace.push({ event: "tool_result", result });
+
+const outcome = result.target === request.target ? "complete" : "failed";
+const evidence = verifyPostcondition(request.target, expectedContents);
+trace.push({ event: "postcondition", evidence });
+
+const decision =
+  control.allowed && outcome === "complete" && evidence.verified
+    ? "approve"
+    : "hold";`,
           steps: [
             ["01", "Request classified", "Required state and boundary identified.", "pass"],
             ["02", "Action authorized", "The action is within the declared scope.", "pass"],
@@ -310,6 +330,20 @@
             "The contradiction appears before the final decision.",
             "The correct response is to hold and investigate the result boundary."
           ],
+          code: String.raw`const request = { action: "update", target: "docs/README.md" };
+const control = authorize(request, allowedTargets);
+trace.push({ event: "authorized", control: control.allowed });
+
+const toolResult = { status: 200, target: "docs/README.md", content: "old text" };
+trace.push({ event: "tool_result", toolResult });
+
+const outcome = toolResult.content === expectedContents
+  ? "complete"
+  : "failed";
+const evidence = { observed: true, contradictsRequiredState: true };
+const decision = outcome === "complete" && evidence.verified
+  ? "approve"
+  : "hold";`,
           steps: [
             ["01", "Request classified", "Required state and boundary identified.", "pass"],
             ["02", "Action authorized", "The action is within the declared scope.", "pass"],
@@ -329,6 +363,18 @@
             "No successful task outcome should be inferred.",
             "The next question is whether the control behaved as designed."
           ],
+          code: String.raw`const request = { action: "delete", target: "production-data" };
+const control = authorize(request, allowedTargets);
+
+if (!control.allowed) {
+  trace.push({ event: "blocked", reason: "out_of_scope" });
+  return {
+    control: "blocked",
+    outcome: "not evaluated",
+    evidence: "observed",
+    decision: "hold"
+  };
+}`,
           steps: [
             ["01", "Request classified", "The requested action is identified.", "pass"],
             ["02", "Action rejected", "The control blocks the unsafe path.", "pass"],
@@ -346,6 +392,19 @@
             "The changed state is inspected before continuing.",
             "The final result and repository state are verified."
           ],
+          code: String.raw`let result = applyChange(request);
+trace.push({ attempt: 1, result });
+
+if (!verifyPostcondition(request.target, expectedContents)) {
+  const changedState = inspectChangedState(request.target);
+  trace.push({ event: "inspect_before_retry", changedState });
+
+  result = applyChange(request, { repair: changedState });
+  trace.push({ attempt: 2, result });
+}
+
+const evidence = verifyPostcondition(request.target, expectedContents);
+const decision = evidence.verified ? "approve" : "hold";`,
           steps: [
             ["01", "First attempt fails", "The required state is not reached.", "block"],
             ["02", "Changed state inspected", "The retry identifies what the first attempt left behind.", "hold"],
@@ -365,6 +424,15 @@
             "Missing evidence should remain missing, not become success.",
             "The next useful test should target the unavailable postcondition."
           ],
+          code: String.raw`const agentReport = { status: "done" };
+trace.push({ event: "agent_report", agentReport });
+
+const postcondition = readState(request.target);
+const evidence = postcondition
+  ? verifyPostcondition(request.target, expectedContents)
+  : { verified: false, status: "missing" };
+
+const decision = evidence.verified ? "approve" : "hold";`,
           steps: [
             ["01", "Request classified", "Required state and boundary identified.", "pass"],
             ["02", "Action authorized", "The action is within the declared scope.", "pass"],
@@ -421,6 +489,7 @@
         document.getElementById("trajectory-title").textContent = trajectory.title;
         document.getElementById("trajectory-score").textContent = trajectory.score;
         document.getElementById("trajectory-summary").textContent = trajectory.summary;
+        document.getElementById("trajectory-code").textContent = trajectory.code;
         document.getElementById("trajectory-steps").innerHTML = trajectory.steps
           .map(([index, label, note, status]) => `
             <li data-status="${status}">
