@@ -1,0 +1,42 @@
+{
+  "assistant_id": "portfolio-guide-public-beta",
+  "feature": {
+    "enabled": true,
+    "visibility": "public_beta",
+    "full_conversation": false,
+    "role_evidence_mode": true
+  },
+  "runtime": {
+    "network": "disabled",
+    "provider": "none",
+    "external_actions": "none"
+  },
+  "input": {
+    "question_max_characters": 500,
+    "role_description_max_characters": 6000,
+    "accepted_role_input": "public_job_description_only"
+  },
+  "storage": {
+    "conversations": "none",
+    "role_descriptions": "none",
+    "personal_identifiers": "none"
+  },
+  "response": {
+    "must_include": [
+      "direct_path",
+      "evidence_links",
+      "demonstrates",
+      "does_not_prove",
+      "next_step"
+    ],
+    "unsupported_claims": "abstain"
+  },
+  "boundaries": [
+    "No hiring or no-hire recommendation.",
+    "No fit score or ranking of a person.",
+    "No claim that a public artifact proves private production experience.",
+    "No medical, legal, benefits, or employment-guarantee advice.",
+    "No private job descriptions, credentials, personal records, or confidential content.",
+    "No user-supplied endpoints, repository writes, messages, or external actions."
+  ]
+}

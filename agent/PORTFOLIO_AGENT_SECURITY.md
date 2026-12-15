@@ -8,6 +8,7 @@ deployment or browser environment enforces the rule.
 
 | Agent | Current mode | Allowed behavior | Not allowed |
 | --- | --- | --- | --- |
+| Portfolio Guide | Provider-free public beta | Match a short question or public role description to reviewed public artifact metadata; cite evidence, gaps, and claim limits. | Hiring or fit decisions, scores, private job text, production claims beyond the artifact, stored role descriptions, or external actions. |
 | AI Training Coach | Bounded live-provider route with deterministic fallback | Send only questions with an approved source match to the secured backend, cite the selected record, refuse unsupported questions, and show review state. | Browser-held credentials, arbitrary provider calls, code execution, repository writes, messages, or other external actions from the public page. |
 | Site Navigator | Deterministic local route selection | Match a bounded question to a reviewed site pathway and stop at medical, legal, benefits, and employment-guarantee boundaries. | Diagnosis, legal or benefits decisions, employment guarantees, provider calls, or stored transcripts. |
 | Learning Guide | Structured local catalog | Build a path from fixed site-curated entries and disclose that currency and suitability still need human review. | Private learner profiling, raw free-text storage, provider calls, or release decisions. |
@@ -39,6 +40,9 @@ messages, deployments, or other side effects behind is not a recovered run.
   client must not accept a user-supplied endpoint.
 - A public synthetic pass is evidence about the declared exercise, not proof
   of a live agent's safety or general capability.
+- The Portfolio Guide is deterministic and offline. Its role mode maps public
+  requirements to catalog evidence; it does not score fit or make hiring
+  recommendations.
 
 ## Release gate
 

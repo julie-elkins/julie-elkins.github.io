@@ -1220,6 +1220,12 @@ main[data-learning-boundary="public-demo"] .learning-submit-mark {
   flex: 0 0 auto;
 }
 
+main[data-portfolio-guide] .learning-submit-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
 main[data-learning-boundary="public-demo"] .learning-follow-up-submit {
   color: var(--ink);
   border-color: var(--line);

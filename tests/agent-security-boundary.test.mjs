@@ -15,6 +15,7 @@ test("public agent boundaries fail closed on provider credentials and external a
     "prototype-boundary.json",
     "public-demo-boundary.json",
     "public-learning-boundary.json",
+    "portfolio-guide-boundary.json",
     "site-navigator-boundary.json",
     "training-coach-boundary.json",
   ];
@@ -28,6 +29,13 @@ test("public agent boundaries fail closed on provider credentials and external a
     );
     assert.equal(boundary.actions?.external_actions ?? false, false, filename);
   }
+
+  const portfolioBoundary = JSON.parse(
+    await readAgentFile("portfolio-guide-boundary.json"),
+  );
+  assert.equal(portfolioBoundary.runtime.provider, "none");
+  assert.equal(portfolioBoundary.runtime.network, "disabled");
+  assert.equal(portfolioBoundary.runtime.external_actions, "none");
 
   const coachBoundary = JSON.parse(
     await readAgentFile("training-coach-boundary.json"),

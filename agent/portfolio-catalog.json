@@ -1,0 +1,95 @@
+{
+  "catalog_version": 1,
+  "last_verified": "2026-12-15",
+  "review_policy": "Public metadata is reviewed evidence, not proof of private or production outcomes.",
+  "artifacts": [
+    {
+      "id": "agent-assurance-harness",
+      "title": "Agent Assurance Harness",
+      "url": "https://github.com/julie-elkins/agent-assurance-harness",
+      "kind": "repository",
+      "keywords": ["agent", "assurance", "evidence", "abstention", "reauthorization", "release", "safety", "evaluation"],
+      "audiences": ["AI engineering", "evaluation", "assurance"],
+      "demonstrates": "A public, provider-neutral approach to evidence contracts, abstention, reauthorization, and release controls for agentic systems.",
+      "does_not_prove": "It does not prove production deployment, customer adoption, model quality, or safety outside the declared exercises.",
+      "next_step": "Read the repository README and run the bounded showcase path."
+    },
+    {
+      "id": "production-ai-engineering-bridge-lab",
+      "title": "Production AI Engineering Bridge Lab",
+      "url": "https://github.com/julie-elkins/Production-AI-Engineering-Bridge-Lab",
+      "kind": "repository",
+      "keywords": ["production", "ai engineering", "model", "prompt", "corpus", "retriever", "tool layer", "evaluation", "reliability"],
+      "audiences": ["AI engineering", "evaluation", "systems"],
+      "demonstrates": "A production-shaped factorial evaluation that separates model, prompt, corpus, retriever, and tool-layer effects.",
+      "does_not_prove": "It is not a production service, customer benchmark, or universal ranking of models or architectures.",
+      "next_step": "Inspect the experiment matrix, task-level results, and decision boundaries."
+    },
+    {
+      "id": "interactive-evaluation-labs",
+      "title": "Interactive Evaluation Labs",
+      "url": "https://julie-elkins.github.io/interactive-labs/index.html",
+      "kind": "browser lab",
+      "keywords": ["interactive", "lab", "trajectory", "partial progress", "evaluator", "evidence", "browser", "learning"],
+      "audiences": ["learners", "trainers", "evaluation"],
+      "demonstrates": "Browser-based experiments for changing a condition, inspecting evidence, reading trajectories, and checking a claim boundary.",
+      "does_not_prove": "A browser exercise does not prove live-agent safety, production readiness, or general capability.",
+      "next_step": "Start with Try, Observe, Explain, Verify and record what remains unverified."
+    },
+    {
+      "id": "claude-evaluation-lab",
+      "title": "LLM and Agent Evaluation Lab",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab",
+      "kind": "course and lab repository",
+      "keywords": ["course", "lab", "claude", "evaluation", "agent", "trajectory", "repeated run", "recovery", "evidence"],
+      "audiences": ["learners", "trainers", "evaluation"],
+      "demonstrates": "An offline-first course with runnable labs for task success, repeated-run reliability, recovery, trajectory analysis, and evidence completeness.",
+      "does_not_prove": "Course completion is not proof of technical correctness, production readiness, or release approval.",
+      "next_step": "Use the lab sequence and inspect the evidence required for each decision."
+    },
+    {
+      "id": "agent-systems-design-guide",
+      "title": "Agent Systems Design Guide",
+      "url": "https://github.com/julie-elkins/agent-systems-design-guide",
+      "kind": "design guide",
+      "keywords": ["design guide", "agent systems", "orchestration", "tools", "evidence", "controls", "architecture"],
+      "audiences": ["AI engineering", "trainers", "design review"],
+      "demonstrates": "Public patterns for making orchestration, tool boundaries, evidence, controls, and reviewable design choices visible.",
+      "does_not_prove": "A design pattern does not establish that an implementation is valid, secure, or appropriate for a particular production decision.",
+      "next_step": "Read the relevant design decision and follow its implementation and verification links."
+    },
+    {
+      "id": "ai-teaching-strategies",
+      "title": "AI Teaching Strategies",
+      "url": "https://github.com/julie-elkins/ai-teaching-strategies",
+      "kind": "teaching repository",
+      "keywords": ["teaching", "trainer", "curriculum", "instruction", "learning", "accessibility", "workshop"],
+      "audiences": ["trainers", "curriculum developers", "learning leaders"],
+      "demonstrates": "A practical approach to turning technical ideas into observable, evidence-backed learner paths.",
+      "does_not_prove": "A teaching strategy is not evidence that a learner, course, or organization achieved a particular outcome.",
+      "next_step": "Choose a learning objective and create a Try, Observe, Explain, Verify path."
+    }
+  ],
+  "role_signals": [
+    {
+      "id": "evaluation",
+      "keywords": ["evaluation", "evals", "benchmark", "reliability", "evidence", "measurement", "quality"],
+      "artifact_ids": ["agent-assurance-harness", "production-ai-engineering-bridge-lab", "interactive-evaluation-labs", "claude-evaluation-lab"]
+    },
+    {
+      "id": "agent-engineering",
+      "keywords": ["agent", "tool", "orchestration", "retrieval", "mcp", "workflow", "systems"],
+      "artifact_ids": ["agent-assurance-harness", "production-ai-engineering-bridge-lab", "agent-systems-design-guide"]
+    },
+    {
+      "id": "learning",
+      "keywords": ["learning", "instruction", "training", "curriculum", "education", "workshop", "trainer"],
+      "artifact_ids": ["interactive-evaluation-labs", "claude-evaluation-lab", "ai-teaching-strategies"]
+    },
+    {
+      "id": "accessibility",
+      "keywords": ["accessibility", "inclusive", "disability", "assistive", "accessible"],
+      "artifact_ids": ["ai-teaching-strategies", "interactive-evaluation-labs"]
+    }
+  ]
+}
