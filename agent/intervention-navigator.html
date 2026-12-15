@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learning Intervention Navigator — Ask Elkins</title>
-    <link rel="stylesheet" href="../styles.css?v=editorial-20261215a" />
+    <link rel="stylesheet" href="../styles.css?v=editorial-20261215b" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -14,50 +14,57 @@
           <a class="agent-page-brand" href="../index.html">Ask Elkins</a>
           <a class="button button-secondary" href="../learn.html">Learn</a>
           <a class="button button-secondary" href="../trainer-hub.html">Trainer Hub</a>
-          <a class="button button-secondary" href="./training-builder.html">Build training</a>
         </nav>
 
-        <p class="eyebrow">Performance consulting · beta</p>
-        <h1>Choose the intervention before you build the course.</h1>
+        <p class="eyebrow">Intervention planning · beta</p>
+        <h1>What kind of support is actually needed?</h1>
         <p class="learning-agent-lede">
-          This offline navigator turns a structured performance signal into a
-          reviewable route: training, a job aid, a workflow or tool change,
-          coaching, or more evidence.
+          Answer three questions about a performance signal. The navigator
+          suggests training, a job aid, a workflow or tool change, coaching, or
+          more evidence.
         </p>
-        <div class="callout callout-warning">
-          <p class="callout-label">Boundary</p>
+        <div class="callout callout-warning intervention-boundary">
           <p>
-            Use synthetic or public information only. This prototype makes a
-            planning recommendation; it does not diagnose people, score
-            performance, publish training, or replace human approval.
+            Use synthetic or public information only. This is a planning
+            recommendation—not a diagnosis, performance score, publication
+            decision, or replacement for human approval.
           </p>
         </div>
 
         <form class="learning-prototype-form intervention-form" data-intervention-form>
-          <div>
-            <label for="intervention-performance-goal">What needs to change?</label>
+          <fieldset class="intervention-step">
+            <legend><span>01</span> What needs to change?</legend>
+            <p>Choose the closest description of the desired outcome.</p>
+            <label for="intervention-performance-goal">Desired change</label>
             <select id="intervention-performance-goal" name="performance_goal" required></select>
-          </div>
-          <div>
-            <label for="intervention-context">What is the context?</label>
+          </fieldset>
+
+          <fieldset class="intervention-step">
+            <legend><span>02</span> What is happening around it?</legend>
+            <p>Consider the environment and the pattern you have observed.</p>
+            <label for="intervention-context">Context</label>
             <select id="intervention-context" name="context" required></select>
-          </div>
-          <div>
-            <label for="intervention-evidence-status">What evidence do you have?</label>
+          </fieldset>
+
+          <fieldset class="intervention-step">
+            <legend><span>03</span> What evidence exists?</legend>
+            <p>Separate an observed gap from a request or assumption.</p>
+            <label for="intervention-evidence-status">Evidence status</label>
             <select id="intervention-evidence-status" name="evidence_status" required></select>
-          </div>
-          <fieldset class="learning-prototype-fieldset">
-            <legend>What constraints should the intervention respect?</legend>
-            <p>Choose only planning signals. Do not enter personal or confidential details.</p>
+          </fieldset>
+
+          <details class="intervention-optional">
+            <summary>Optional delivery constraints</summary>
+            <p>Choose planning signals only. Do not enter personal or confidential details.</p>
             <div class="intervention-constraints">
               <label><input type="checkbox" name="constraints" value="accessible-format" /> Accessible format or equivalent path</label>
               <label><input type="checkbox" name="constraints" value="paced" /> Flexible pacing or short sessions</label>
               <label><input type="checkbox" name="constraints" value="low-bandwidth" /> Low-bandwidth option</label>
               <label><input type="checkbox" name="constraints" value="keyboard-first" /> Keyboard-first interaction</label>
-              <label><input type="checkbox" name="constraints" value="human-review" /> Explicit human review</label>
             </div>
-          </fieldset>
-          <button class="button button-primary" type="submit">Route the intervention</button>
+          </details>
+
+          <button class="button button-primary" type="submit">See the recommended route</button>
         </form>
 
         <p data-intervention-status role="status" aria-live="polite"></p>
@@ -67,12 +74,12 @@
           <p class="callout-label">Take this forward</p>
           <p>
             A course is one possible intervention. Start with the performance
-            decision, then generate only the smallest training artifact that
-            can produce and verify the needed evidence.
+            decision, then build only the smallest artifact that can produce
+            and verify the needed evidence.
           </p>
         </div>
       </div>
     </main>
-    <script type="module" src="./intervention-navigator.js?v=20261215a"></script>
+    <script type="module" src="./intervention-navigator.js?v=20261215b"></script>
   </body>
 </html>

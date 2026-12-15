@@ -12,18 +12,22 @@ const AUDIENCES = Object.freeze({
   mixed: "Mixed audience",
 });
 
-function requiredText(form, name, label, maximum = 240) {
+function requiredText(form, name, label, maximum = 800) {
   const value = String(form.elements[name]?.value ?? "").trim();
   if (!value || value.length > maximum) {
-    throw new RangeError(`${label} is required and must be ${maximum} characters or fewer`);
+    throw new RangeError(
+      `${label} is required and must be ${maximum} characters or fewer`,
+    );
   }
   return value;
 }
 
-function optionalText(form, name, maximum = 240) {
+function optionalText(form, name, maximum = 800) {
   const value = String(form.elements[name]?.value ?? "").trim();
   if (value.length > maximum) {
-    throw new RangeError(`Optional fields must be ${maximum} characters or fewer`);
+    throw new RangeError(
+      `Optional fields must be ${maximum} characters or fewer`,
+    );
   }
   return value;
 }
@@ -56,8 +60,8 @@ function buildArtifact(input) {
         },
         {
           step: "Demonstrate",
-          learner_action: "Inspect a worked example and name the relevant evidence.",
-          evidence: "The learner identifies what changed, what was observed, and what remains unverified.",
+          learner_action: input.demonstration,
+          evidence: input.observation,
         },
         {
           step: "Practice",
@@ -67,7 +71,8 @@ function buildArtifact(input) {
         {
           step: "Verify",
           learner_action: input.verification,
-          evidence: "A bounded response, artifact, or decision record that another person can review.",
+          evidence:
+            "A bounded response, artifact, or decision record that another person can review.",
         },
       ],
       assessment: {
@@ -156,6 +161,7 @@ function appendText(documentRef, parent, elementName, text, className) {
 
 function renderDraft(container, draft) {
   const documentRef = container.ownerDocument;
+  const { artifact } = draft;
   container.replaceChildren();
   const heading = appendText(
     documentRef,
@@ -171,9 +177,15 @@ function renderDraft(container, draft) {
     "p",
     `${draft.format} · ${draft.audience} · ${draft.status.replaceAll("_", " ")}`,
   );
+  appendText(documentRef, container, "h3", "Why this matters");
+  appendText(documentRef, container, "p", artifact.why_this_matters);
+  appendText(documentRef, container, "h3", "Observable objective");
+  appendText(documentRef, container, "p", artifact.observable_objective);
+  appendText(documentRef, container, "h3", "Prerequisites");
+  appendText(documentRef, container, "p", artifact.prerequisites);
   appendText(documentRef, container, "h3", "Learning sequence");
   const list = documentRef.createElement("ol");
-  draft.artifact.sequence.forEach((step) => {
+  artifact.sequence.forEach((step) => {
     const item = documentRef.createElement("li");
     appendText(documentRef, item, "strong", `${step.step}: `);
     appendText(documentRef, item, "span", step.learner_action);
@@ -181,17 +193,71 @@ function renderDraft(container, draft) {
     list.append(item);
   });
   container.append(list);
+  appendText(documentRef, container, "h3", "Source and provenance");
+  appendText(documentRef, container, "p", artifact.source_and_provenance);
+  appendText(documentRef, container, "h3", "Accessibility path");
+  appendText(documentRef, container, "p", artifact.accessibility_path);
   appendText(documentRef, container, "h3", "Assessment and boundaries");
-  appendText(documentRef, container, "p", `Positive case: ${draft.artifact.assessment.positive_case}`);
   appendText(
     documentRef,
     container,
     "p",
-    `Related but insufficient case: ${draft.artifact.assessment.related_but_insufficient_case}`,
+    `What counts as success: ${artifact.assessment.positive_case}`,
   );
-  appendText(documentRef, container, "p", `What this does not prove: ${draft.artifact.what_this_does_not_prove}`);
-  appendText(documentRef, container, "h3", "Accessibility path");
-  appendText(documentRef, container, "p", draft.artifact.accessibility_path);
+  appendText(
+    documentRef,
+    container,
+    "p",
+    `What looks successful but is insufficient: ${artifact.assessment.related_but_insufficient_case}`,
+  );
+  appendText(
+    documentRef,
+    container,
+    "p",
+    `What this does not prove: ${artifact.what_this_does_not_prove}`,
+  );
+  appendText(documentRef, container, "h3", "Trainer review gate");
+  const notes = documentRef.createElement("ul");
+  artifact.trainer_notes.forEach((note) =>
+    appendText(documentRef, notes, "li", note),
+  );
+  container.append(notes);
+  appendText(documentRef, container, "p", artifact.publication_gate);
+}
+
+function showBuilderStep(root, stepNumber) {
+  root.querySelectorAll("[data-builder-step]").forEach((step) => {
+    const isCurrent = step.dataset.builderStep === String(stepNumber);
+    step.hidden = !isCurrent;
+    step.classList.toggle("is-current", isCurrent);
+  });
+  root.querySelectorAll("[data-builder-progress]").forEach((step) => {
+    const isCurrent = step.dataset.builderProgress === String(stepNumber);
+    step.classList.toggle("is-current", isCurrent);
+    step.classList.toggle(
+      "is-complete",
+      Number(step.dataset.builderProgress) < stepNumber,
+    );
+  });
+  root.dataset.builderStep = String(stepNumber);
+  root
+    .querySelector(`[data-builder-step="${stepNumber}"]`)
+    ?.querySelector("input, select, textarea, button")
+    ?.focus();
+}
+
+function validateVisibleStep(form, root) {
+  const currentStep = root.dataset.builderStep || "1";
+  const fields = root.querySelectorAll(
+    `[data-builder-step="${currentStep}"] input, [data-builder-step="${currentStep}"] select, [data-builder-step="${currentStep}"] textarea`,
+  );
+  for (const field of fields) {
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      return false;
+    }
+  }
+  return true;
 }
 
 export { AUDIENCES, FORMATS, buildArtifact, toMarkdown };
@@ -202,24 +268,60 @@ if (root) {
   const result = root.querySelector("[data-training-result]");
   const status = root.querySelector("[data-training-status]");
   const copyButton = root.querySelector("[data-training-copy]");
+  const routeContext = root.querySelector("[data-training-route-context]");
+  const routeContextText = root.querySelector(
+    "[data-training-route-context-text]",
+  );
   let latestMarkdown = "";
+
+  const route = new URLSearchParams(window.location.search).get("route");
+  if (route === "training") {
+    routeContext.hidden = false;
+    routeContextText.textContent =
+      "Training or guided practice. Confirm the objective, evidence, and review boundary below.";
+  }
+
+  root.querySelectorAll("[data-builder-next]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (validateVisibleStep(form, root)) {
+        showBuilderStep(root, button.dataset.builderNext);
+      }
+    });
+  });
+
+  root.querySelectorAll("[data-builder-back]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showBuilderStep(root, button.dataset.builderBack);
+    });
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!validateVisibleStep(form, root)) return;
     try {
       const input = {
-        title: requiredText(form, "title", "Title"),
+        title: requiredText(form, "title", "Title", 240),
         why: requiredText(form, "why", "Why this matters"),
         objective: requiredText(form, "objective", "Objective"),
+        demonstration: requiredText(form, "demonstration", "Demonstration"),
+        observation: requiredText(form, "observation", "Observation"),
         practice: requiredText(form, "practice", "Practice activity"),
-        practice_evidence: requiredText(form, "practice_evidence", "Practice evidence"),
+        practice_evidence: requiredText(
+          form,
+          "practice_evidence",
+          "Practice evidence",
+        ),
         verification: requiredText(form, "verification", "Verification"),
-        positive_case: requiredText(form, "positive_case", "Positive case"),
-        negative_case: requiredText(form, "negative_case", "Related but insufficient case"),
+        positive_case: requiredText(form, "positive_case", "Success case"),
+        negative_case: requiredText(
+          form,
+          "negative_case",
+          "Insufficient case",
+        ),
         limits: requiredText(form, "limits", "What this does not prove"),
-        prerequisites: optionalText(form, "prerequisites"),
-        source: optionalText(form, "source"),
-        source_revision: optionalText(form, "source_revision", 120),
+        prerequisites: optionalText(form, "prerequisites", 600),
+        source: optionalText(form, "source", 600),
+        source_revision: optionalText(form, "source_revision", 160),
         accessibility: optionalText(form, "accessibility"),
         format: form.elements.format.value,
         audience: form.elements.audience.value,

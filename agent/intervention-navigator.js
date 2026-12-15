@@ -41,26 +41,26 @@ const ROUTES = Object.freeze({
 });
 
 const PERFORMANCE_GOALS = Object.freeze({
-  repeatable_behavior: "A repeatable behavior or capability must change.",
-  knowledge_gap: "People need to understand a concept or procedure.",
-  workflow_barrier: "The current workflow, tool, or process blocks the outcome.",
-  one_off_support: "A person needs help with one immediate situation.",
-  unclear: "The desired change is not yet clear.",
+  repeatable_behavior: "Change a repeatable behavior",
+  knowledge_gap: "Understand a concept or procedure",
+  workflow_barrier: "Remove a workflow or tool barrier",
+  one_off_support: "Support one immediate situation",
+  unclear: "Clarify the desired change",
 });
 
 const CONTEXTS = Object.freeze({
-  repeated_error: "The same issue appears across multiple attempts or people.",
-  changed_system: "A tool, policy, workflow, or product recently changed.",
-  high_stakes: "The decision has meaningful safety, access, customer, or operational consequences.",
-  isolated_case: "The signal currently comes from one case or one request.",
-  unknown: "The context is not yet known.",
+  repeated_error: "The issue repeats across attempts or people",
+  changed_system: "A tool, policy, or workflow recently changed",
+  high_stakes: "The decision has meaningful consequences",
+  isolated_case: "The signal comes from one case or request",
+  unknown: "The context is not yet known",
 });
 
 const EVIDENCE_STATUSES = Object.freeze({
-  observed_gap: "A representative performance gap has been observed.",
-  request_only: "The request is based mainly on a request or opinion.",
-  mixed: "There is some evidence, but important causes remain uncertain.",
-  none: "No usable evidence is available yet.",
+  observed_gap: "A representative gap was observed",
+  request_only: "The signal is mainly a request or opinion",
+  mixed: "Some evidence exists, but the cause is uncertain",
+  none: "No usable evidence is available yet",
 });
 
 function requireChoice(value, choices, label) {
@@ -237,26 +237,41 @@ function renderResult(container, response) {
     );
   });
   container.append(record);
-  appendText(documentRef, container, "h3", "Questions for review");
+  const review = documentRef.createElement("details");
+  const reviewSummary = appendText(
+    documentRef,
+    review,
+    "summary",
+    "Questions for human review",
+  );
+  reviewSummary.className = "intervention-result-summary";
   const questions = documentRef.createElement("ul");
   response.review_questions.forEach((question) =>
     appendText(documentRef, questions, "li", question),
   );
-  container.append(questions);
-  appendText(documentRef, container, "h3", "Training handoff");
+  review.append(questions);
+  container.append(review);
+  appendText(documentRef, container, "h3", "Next step");
   appendText(documentRef, container, "p", response.training_handoff.reason);
   if (response.training_handoff.available) {
     const link = documentRef.createElement("a");
-    link.href = response.training_handoff.href;
+    link.href = `${response.training_handoff.href}?route=training`;
     link.textContent = "Open the Training Builder ↗";
     container.append(link);
   }
-  appendText(documentRef, container, "h3", "Boundaries");
+  const boundaryDetails = documentRef.createElement("details");
+  appendText(
+    documentRef,
+    boundaryDetails,
+    "summary",
+    "Limits of this recommendation",
+  );
   const boundaries = documentRef.createElement("ul");
   response.boundaries.forEach((boundaryText) =>
     appendText(documentRef, boundaries, "li", boundaryText),
   );
-  container.append(boundaries);
+  boundaryDetails.append(boundaries);
+  container.append(boundaryDetails);
 }
 
 const root = document.querySelector("[data-intervention-form]");
