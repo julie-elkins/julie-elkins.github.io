@@ -129,6 +129,12 @@ Parameters:
     Type: String
     Default: NONE
     Description: Regional AWS-managed DynamoDB prefix-list ID used for least-privilege Lambda egress.
+  EdgeOriginVerifySecret:
+    Type: String
+    Default: NONE
+    NoEcho: true
+    AllowedPattern: "^(NONE|[A-Za-z0-9+/=_-]{32,128})$"
+    Description: Deployment-time secret required on the public learner route when traffic arrives through CloudFront.
 
 Conditions:
   HasBudgetEmail: !Not [!Equals [!Ref BudgetEmail, NONE]]
@@ -150,6 +156,7 @@ Conditions:
     - !Equals [!Ref LiveTrialAuthorized, "true"]
     - !Not [!Equals [!Ref BudgetLedgerTableName, NONE]]
   EnablePublicLearner: !Equals [!Ref PublicLearnerEnabled, "true"]
+  HasEdgeOriginVerifySecret: !Not [!Equals [!Ref EdgeOriginVerifySecret, NONE]]
 
 Resources:
   CoachLogsKey:
@@ -574,6 +581,7 @@ Resources:
           BEDROCK_MODEL_ID: !If [HasBedrockModel, !Ref BedrockModelId, ""]
           COACH_BEDROCK_AUTHORIZED_RESOURCE_ARNS: !Join [",", !Ref BedrockAuthorizedResourceArns]
           COACH_AUTH_MODE: !Ref AuthMode
+          COACH_EDGE_ORIGIN_VERIFY_SECRET: !If [HasEdgeOriginVerifySecret, !Ref EdgeOriginVerifySecret, ""]
           COACH_BEDROCK_IAM_AUTHORIZED: !If [EnableBedrockPermission, "true", "false"]
           COACH_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]
           COACH_PUBLIC_BUDGET_LEDGER_TABLE_NAME: !If [HasBudgetLedger, !Ref BudgetLedgerTableName, ""]

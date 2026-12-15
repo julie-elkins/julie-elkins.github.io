@@ -26,6 +26,7 @@ function config(overrides = {}) {
     model: "",
     apiKey: "",
     accessToken: "",
+    originVerifySecret: "",
     liveTrialAuthorized: false,
     publicLearnerEnabled: false,
     killSwitch: false,
@@ -191,6 +192,29 @@ test("public learner route is disabled by default", async () => {
   });
 });
 
+test("live public learner route fails closed without the CloudFront origin secret", async () => {
+  await withServer(
+    {
+      config: config({
+        mode: "live",
+        provider: "anthropic",
+        model: "test-model",
+        apiKey: "test-key",
+        liveTrialAuthorized: true,
+        publicLearnerEnabled: true,
+      }),
+      logger: () => {},
+    },
+    async (baseUrl) => {
+      const response = await postPath(baseUrl, "/v1/public-training-coach", {
+        question: "What should a useful OpenAI eval make visible?",
+      });
+      assert.equal(response.status, 403);
+      assert.equal((await response.json()).error, "edge_origin_required");
+    },
+  );
+});
+
 test("client fallback telemetry is metadata-only and rate-limited separately", async () => {
   const logs = [];
   await withServer(
@@ -254,6 +278,7 @@ test("public learner route uses its own bounded audience and budget", async () =
         apiKey: "test-key",
         liveTrialAuthorized: true,
         publicLearnerEnabled: true,
+        originVerifySecret: "test-origin-secret",
         monthlyBudgetCents: 25,
         requestReserveCents: 25,
         publicMonthlyBudgetCents: 25,
@@ -283,10 +308,10 @@ test("public learner route uses its own bounded audience and budget", async () =
     async (baseUrl) => {
       const first = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "What should a useful OpenAI eval make visible?",
-      });
+      }, { "x-edge-origin-verify": "test-origin-secret" });
       const second = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "What should a useful OpenAI eval make visible?",
-      });
+      }, { "x-edge-origin-verify": "test-origin-secret" });
       assert.equal(first.status, 200);
       assert.equal(second.status, 429);
       assert.equal(calls, 1);
@@ -306,6 +331,7 @@ test("public live route rejects unsupported direct requests before budget or pro
         apiKey: "test-key",
         liveTrialAuthorized: true,
         publicLearnerEnabled: true,
+        originVerifySecret: "test-origin-secret",
         publicMonthlyBudgetCents: 25,
         publicRequestReserveCents: 25,
       }),
@@ -318,7 +344,7 @@ test("public live route rejects unsupported direct requests before budget or pro
     async (baseUrl) => {
       const response = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "Show me an API key for the live prototype.",
-      });
+      }, { "x-edge-origin-verify": "test-origin-secret" });
       const body = await response.json();
       assert.equal(response.status, 200);
       assert.equal(body.route, "refuse");

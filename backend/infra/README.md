@@ -25,7 +25,8 @@ The CloudFormation template describes:
 - metadata-only log groups with KMS encryption and 30-day retention;
 - a separate us-east-1 edge stack with CloudFront and an AWS WAF boundary
   that blocks by default, allows only the bounded public learner path, and
-  applies a per-IP rate rule to that path;
+  applies a per-IP rate rule to that path; the edge stack also sends a
+  deployment-time origin-verification secret that the Lambda boundary checks;
 - CloudWatch Embedded Metric Format (EMF) alarms for provider errors,
   response-contract validation failures, budget blocks, browser fallback,
   high live latency, and failed live-evaluation cases;
@@ -61,6 +62,8 @@ authentication, not a network-private API.
   repository.
 - The public learner route accepts only a bounded question and cannot invoke
   tools, upload files, fetch arbitrary URLs, or take external actions.
+- The public learner route requires the CloudFront origin-verification header
+  in live mode, so the regional API hostname cannot bypass the edge boundary.
 - The public fallback telemetry route accepts only the fixed
   `client_fallback` event and cannot receive question, answer, source,
   identity, or credential fields.

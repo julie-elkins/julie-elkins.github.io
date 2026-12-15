@@ -24,6 +24,11 @@ Parameters:
     Default: 100
     MinValue: 100
     Description: Per-IP WAF rate threshold over five minutes.
+  EdgeOriginVerifySecret:
+    Type: String
+    NoEcho: true
+    AllowedPattern: "^[A-Za-z0-9+/=_-]{32,128}$"
+    Description: Deployment-time secret sent only from CloudFront to the API origin.
 
 Resources:
   EdgeWebAcl:
@@ -101,6 +106,9 @@ Resources:
               OriginProtocolPolicy: https-only
               OriginSSLProtocols:
                 - TLSv1.2
+            OriginCustomHeaders:
+              - HeaderName: x-edge-origin-verify
+                HeaderValue: !Ref EdgeOriginVerifySecret
         DefaultCacheBehavior:
           TargetOriginId: api-gateway-origin
           ViewerProtocolPolicy: redirect-to-https
