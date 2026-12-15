@@ -495,6 +495,29 @@
   border-bottom: 1px solid #d8dde2;
 }
 
+.cambridge-page .section-heading .eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 7px 11px;
+  border-left: 4px solid #2f7080;
+  color: #1d568c;
+  background: #eef7f6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+
+.cambridge-page .section-heading .career-path-eyebrow {
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border-left-width: 6px;
+  color: #172b4d;
+  background: #82d8ce;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+}
+
 .cambridge-page .section-heading .section-intro {
   max-width: 650px;
   margin-top: 16px;

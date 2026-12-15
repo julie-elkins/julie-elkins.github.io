@@ -3770,12 +3770,14 @@ h2 {
 
 .career-path-eyebrow {
   display: inline-block;
-  margin-bottom: 18px;
-  padding: 8px 12px;
-  border-left: 4px solid var(--teal);
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border-left: 6px solid var(--navy);
   color: var(--navy);
-  background: rgba(130, 216, 206, 0.16);
+  background: var(--teal-bright);
+  font-size: 0.82rem;
   font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
 .job-path-title {
