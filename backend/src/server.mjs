@@ -73,7 +73,7 @@ function edgeOriginVerified(request, config) {
     return config.mode !== "live";
   }
   const expected = Buffer.from(config.originVerifySecret);
-  const presented = Buffer.from(request.headers["x-edge-origin-verify"] ?? "");
+  const presented = Buffer.from(request.headers["x-coach-origin-verify"] ?? "");
   return (
     expected.length === presented.length &&
     timingSafeEqual(expected, presented)

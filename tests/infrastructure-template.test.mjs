@@ -50,7 +50,7 @@ test("edge stack keeps the public learner route behind CloudFront and WAF", asyn
   assert.match(template, /Name: allow-public-learner-paths/);
   assert.match(template, /ScopeDownStatement:/);
   assert.match(template, /OriginProtocolPolicy: https-only/);
-  assert.match(template, /HeaderName: x-edge-origin-verify/);
+  assert.match(template, /HeaderName: x-coach-origin-verify/);
   assert.match(template, /HeaderValue: !Ref EdgeOriginVerifySecret/);
   assert.match(template, /CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad/);
   assert.match(template, /OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac/);

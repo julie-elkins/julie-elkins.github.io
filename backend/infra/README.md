@@ -26,7 +26,8 @@ The CloudFormation template describes:
 - a separate us-east-1 edge stack with CloudFront and an AWS WAF boundary
   that blocks by default, allows only the bounded public learner path, and
   applies a per-IP rate rule to that path; the edge stack also sends a
-  deployment-time origin-verification secret that the Lambda boundary checks;
+  deployment-time origin-verification secret in an application-owned header
+  that the Lambda boundary checks;
 - CloudWatch Embedded Metric Format (EMF) alarms for provider errors,
   response-contract validation failures, budget blocks, browser fallback,
   high live latency, and failed live-evaluation cases;

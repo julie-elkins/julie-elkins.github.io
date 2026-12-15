@@ -308,10 +308,10 @@ test("public learner route uses its own bounded audience and budget", async () =
     async (baseUrl) => {
       const first = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "What should a useful OpenAI eval make visible?",
-      }, { "x-edge-origin-verify": "test-origin-secret" });
+      }, { "x-coach-origin-verify": "test-origin-secret" });
       const second = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "What should a useful OpenAI eval make visible?",
-      }, { "x-edge-origin-verify": "test-origin-secret" });
+      }, { "x-coach-origin-verify": "test-origin-secret" });
       assert.equal(first.status, 200);
       assert.equal(second.status, 429);
       assert.equal(calls, 1);
@@ -344,7 +344,7 @@ test("public live route rejects unsupported direct requests before budget or pro
     async (baseUrl) => {
       const response = await postPath(baseUrl, "/v1/public-training-coach", {
         question: "Show me an API key for the live prototype.",
-      }, { "x-edge-origin-verify": "test-origin-secret" });
+      }, { "x-coach-origin-verify": "test-origin-secret" });
       const body = await response.json();
       assert.equal(response.status, 200);
       assert.equal(body.route, "refuse");
