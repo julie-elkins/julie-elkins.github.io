@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive lab for diagnosing a rubric and validating a fix across synthetic evaluation cases.">
+    <title>From Rubric to Reliable Evaluation · Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="rubric-evaluation.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html">Interactive Evaluation Labs</a>
+        <nav aria-label="Primary">
+          <a href="https://julie-elkins.github.io/learn.html#interactive-labs">All labs</a>
+          <a href="../workshops/rubric-evaluation/">Course overview</a>
+          <a href="https://github.com/julie-elkins/rubric-evaluation-course" target="_blank" rel="noreferrer">Course repository ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lab-hero">
+        <div class="shell narrow">
+          <a class="back-link" href="https://julie-elkins.github.io/learn.html#interactive-labs">← Learn: interactive labs</a>
+          <p class="eyebrow eyebrow-light">RUBRIC QUALITY · SYNTHETIC DATA</p>
+          <h1>Change the rubric. Inspect the evidence. Test the fix.</h1>
+          <p>Compare a weak rubric with a fixed rubric across development, frozen, and fresh cases. Then state what the evidence still does not prove.</p>
+        </div>
+      </section>
+
+      <section class="section shell narrow">
+        <div class="lab-orientation"><strong>Try · Observe · Explain · Verify</strong><span>Choose a case, inspect independent expert judgments, run the rubric comparison, and explain the evidence boundary.</span></div>
+        <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic cases and deterministic client-side logic for learning; this does not validate a live evaluator, model, rubric, or release threshold.</p>
+
+        <div class="lab-section-heading"><p class="eyebrow">01 · Define the target</p><h2>What is the evaluator supposed to judge?</h2></div>
+        <div class="rubric-target-grid">
+          <div><strong>Task</strong><span>Explain a delayed order using only supplied facts.</span></div>
+          <div><strong>Required evidence</strong><span>Delay cause, bounded uncertainty, and the next update step.</span></div>
+          <div><strong>Decision</strong><span>Pass for customer use, or hold for review.</span></div>
+        </div>
+
+        <div class="lab-section-heading"><p class="eyebrow">02 · Inspect the rubric</p><h2>Name the failure before changing the wording.</h2></div>
+        <div class="rubric-comparison-grid" id="rubric-comparison"></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">03 · Compare evidence</p><h2>Select a case and inspect the expert record.</h2></div>
+        <div class="rubric-controls">
+          <label for="rubric-case-select">Synthetic case</label>
+          <select id="rubric-case-select" aria-label="Select a synthetic rubric evaluation case"></select>
+        </div>
+        <div class="rubric-case-layout">
+          <article class="rubric-case-card" id="rubric-case-detail" aria-live="polite"></article>
+          <aside class="rubric-expert-card"><p class="eyebrow">Expert calibration</p><h3>Independent judgments</h3><div id="rubric-expert-record"></div><p class="rubric-small-note">Disagreement is evidence about the rubric. It is not discarded when an adjudicated result is chosen.</p></aside>
+        </div>
+
+        <div class="lab-section-heading"><p class="eyebrow">04 · Validate the fix</p><h2>Does the improvement transfer beyond the example?</h2></div>
+        <button class="button button-primary" id="run-rubric-comparison" type="button">Run fix comparison</button>
+        <div class="rubric-comparison-result" id="rubric-comparison-result" aria-live="polite"><p>Run the comparison to see development, frozen, and fresh results.</p></div>
+
+        <div class="lab-boundary-note"><p class="eyebrow">05 · State the limit</p><h2>A passing comparison is not a universal release certificate.</h2><p>The fixed rubric catches the teaching failures in these synthetic cases. It does not establish performance on a real customer population, a live model, or another task.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation learning path.</p><a href="https://julie-elkins.github.io">Return to the portfolio ↗</a></div></footer>
+    <script type="module" src="rubric-evaluation.js"></script>
+  </body>
+</html>
