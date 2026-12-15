@@ -36,10 +36,13 @@ document.querySelectorAll(".site-nav").forEach((nav) => {
   agentsMenu.innerHTML = `
     <summary>Agents <span aria-hidden="true">⌄</span></summary>
     <div class="site-nav-dropdown" aria-label="Agents">
-      <a href="/agent/portfolio-guide.html">Ask Elkins</a>
-      <a href="/agent/learning-review-copy.html">Learning Guide</a>
-      <a href="/agent/training-coach.html">AI Training Coach</a>
-      <a href="/agent/site-navigator.html">Site Navigator</a>
+      <a class="site-nav-dropdown-overview" href="/agent/index.html"><strong>Agent overview</strong><span>Choose the right starting point</span></a>
+      <a href="/agent/portfolio-guide.html"><strong>Ask Elkins</strong><span>Review public evidence</span></a>
+      <a href="/agent/learning-review-copy.html"><strong>Learning Guide</strong><span>Build a learning path</span></a>
+      <a href="/agent/training-coach.html"><strong>AI Training Coach</strong><span>Explore cited AI guidance</span></a>
+      <a href="/agent/intervention-navigator.html"><strong>Intervention Navigator</strong><span>Choose training or another intervention</span></a>
+      <a href="/agent/training-builder.html"><strong>Training Builder</strong><span>Draft a lesson, lab, or workshop</span></a>
+      <a href="/agent/site-navigator.html"><strong>Site Navigator</strong><span>Find the right site resource</span></a>
     </div>
   `;
   nav.append(agentsMenu);
