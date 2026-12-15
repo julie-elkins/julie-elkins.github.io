@@ -3727,6 +3727,93 @@ h2 {
   color: var(--teal);
 }
 
+.job-path-card {
+  min-height: 0;
+  padding: 0;
+}
+
+.job-path-card > summary {
+  position: relative;
+  min-height: 230px;
+  padding: 26px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.job-path-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.job-path-card > summary::after {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--teal);
+  content: "+";
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.job-path-card[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.job-path-card[open] > summary::after {
+  content: "−";
+}
+
+.job-path-card > summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
+}
+
+.job-path-title {
+  display: block;
+  padding-right: 24px;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.job-path-description {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.job-path-action {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.job-path-content {
+  padding: 22px 26px 26px;
+  background: var(--paper-deep);
+}
+
+.job-path-content p {
+  margin: 0;
+}
+
+.job-path-content p + p {
+  margin-top: 14px;
+}
+
+.career-path-note {
+  margin-top: 28px;
+}
+
+.path-bridge {
+  margin-top: 28px;
+}
+
 .resource-list {
   border-top: 1px solid var(--line);
 }
