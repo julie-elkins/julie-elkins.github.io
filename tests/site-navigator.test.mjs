@@ -211,6 +211,10 @@ test("the agent overview explains each public tool", async () => {
   assert.match(source, /Training Builder/);
   assert.match(source, /Site Navigator/);
   assert.match(source, /Human review remains required/);
+  assert.match(source, /Feedback checkpoint/);
+  assert.match(source, /Clarity:.*Navigation:.*Accessibility:/is);
+  assert.match(source, /learner-feedback\.yml/);
+  assert.match(source, /before deciding whether a provider-connected/i);
 });
 
 test("public agent pages share the same return navigation", async () => {
