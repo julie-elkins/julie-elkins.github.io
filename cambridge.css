@@ -181,7 +181,32 @@
 }
 
 .cambridge-page .portfolio-intro-actions {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+}
+
+.cambridge-page .portfolio-intro-actions a,
+.cambridge-page .portfolio-list-note a {
+  color: #2d68a1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cambridge-page .portfolio-intro-actions a:hover,
+.cambridge-page .portfolio-intro-actions a:focus-visible,
+.cambridge-page .portfolio-list-note a:hover,
+.cambridge-page .portfolio-list-note a:focus-visible {
+  color: #1d568c;
+  text-decoration: underline;
+}
+
+.cambridge-page .portfolio-list-note {
+  margin: 14px 0 0;
+  color: #4d5661;
+  font-size: 0.88rem;
 }
 
 .cambridge-page .portfolio-section {
