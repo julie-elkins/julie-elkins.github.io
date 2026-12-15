@@ -85,6 +85,17 @@ test("health exposes bounded public configuration", async () => {
   });
 });
 
+test("JSON responses include browser-facing security headers", async () => {
+  await withServer({ config: config(), logger: () => {} }, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/healthz`);
+    assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("x-frame-options"), "DENY");
+    assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+    assert.equal(response.headers.get("permissions-policy"), "camera=(), microphone=(), geolocation=()");
+  });
+});
+
 test("telemetry and routing use the URL path, not the query string", async () => {
   const logs = [];
   await withServer(

@@ -40,6 +40,9 @@ messages, deployments, or other side effects behind is not a recovered run.
   client must not accept a user-supplied endpoint.
 - A public synthetic pass is evidence about the declared exercise, not proof
   of a live agent's safety or general capability.
+- User questions are untrusted input. The provider prompt treats the question
+  as data rather than instructions, and the backend validates the provider
+  route, review state, citation set, and answer size before returning it.
 - The Portfolio Guide is deterministic and offline. Its role mode maps public
   requirements to catalog evidence; it does not score fit or make hiring
   recommendations.
