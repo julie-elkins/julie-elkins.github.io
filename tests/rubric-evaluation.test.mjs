@@ -52,6 +52,8 @@ test("rubric lab exposes expert calibration, held-out validation, and a visible 
   assert.match(script, /frozen/);
   assert.match(script, /fresh/);
   assert.match(script, /Weak versus fixed rubric decisions/);
+  assert.match(script, /Selected-case result/);
+  assert.match(page, /Compare this case and all cases/);
   assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/);
 });
 
