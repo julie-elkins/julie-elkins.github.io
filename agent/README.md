@@ -153,3 +153,17 @@ learner must still check the provider's current page for content, accessibility,
 availability, prerequisites, time, and cost. A stale or unmatched record
 produces `no_course_selected`; course completion is not treated as proof of
 technical correctness, security, production readiness, or release approval.
+
+`intervention-navigator.html` and `intervention-navigator.js` are the public
+Learning Intervention Navigator. It accepts only structured planning signals
+and routes a need to training, a job aid, a workflow or tool change, coaching,
+or more evidence. It does not diagnose people, score performance, publish
+training, or replace human approval.
+
+`training-builder.html` and `training-builder.js` are the connected
+provider-free Training Builder. After a training route is reviewed, it drafts
+a lesson, lab, workshop, or guided-practice artifact with an observable
+objective, learner evidence, accessibility path, assessment cases, source
+provenance, and a limitation statement. It creates a draft in memory and does
+not publish, enroll, call a model, store learner data, or claim learning
+impact.
