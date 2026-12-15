@@ -1226,6 +1226,28 @@ main[data-portfolio-guide] .learning-submit-mark {
   flex: 0 0 auto;
 }
 
+main[data-portfolio-guide] .portfolio-guide-submit {
+  width: 54px;
+  min-width: 54px;
+  height: 54px;
+  min-height: 54px;
+  padding: 10px;
+  justify-content: center;
+  gap: 0;
+}
+
+main[data-portfolio-guide] .portfolio-guide-submit-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 main[data-learning-boundary="public-demo"] .learning-follow-up-submit {
   color: var(--ink);
   border-color: var(--line);
