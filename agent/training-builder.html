@@ -46,7 +46,7 @@
           <li data-builder-progress="3">03 <span>Review</span></li>
         </ol>
 
-        <form class="learning-prototype-form training-builder-form" data-training-form>
+        <form class="learning-prototype-form training-builder-form" data-training-form novalidate>
           <fieldset class="builder-step is-current" data-builder-step="1">
             <legend>01 · Define the learning need</legend>
             <p class="builder-step-intro">
@@ -87,7 +87,7 @@
             <textarea id="training-objective" name="objective" rows="3" maxlength="600" required></textarea>
             <div class="builder-actions">
               <span></span>
-              <button class="button button-primary" type="button" data-builder-next="2">Next: design the experience</button>
+              <button class="button button-primary" type="button" formnovalidate data-builder-next="2">Next: design the experience</button>
             </div>
           </fieldset>
 
@@ -109,7 +109,7 @@
             <textarea id="training-verification" name="verification" rows="3" maxlength="800" required></textarea>
             <div class="builder-actions">
               <button class="button button-secondary" type="button" data-builder-back="1">Back</button>
-              <button class="button button-primary" type="button" data-builder-next="3">Next: review the evidence</button>
+              <button class="button button-primary" type="button" formnovalidate data-builder-next="3">Next: review the evidence</button>
             </div>
           </fieldset>
 

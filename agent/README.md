@@ -167,3 +167,9 @@ objective, learner evidence, accessibility path, assessment cases, source
 provenance, and a limitation statement. It creates a draft in memory and does
 not publish, enroll, call a model, store learner data, or claim learning
 impact.
+
+The [Learning Intervention Navigator evaluation report](./intervention-navigator-evaluation.html)
+uses synthetic fixtures to check the training, workflow-change, coaching, and
+more-evidence routes, the training handoff, and the generated artifact's
+evidence and limitation fields. A passing fixture is a deterministic contract
+check, not evidence of learner impact or production quality.
