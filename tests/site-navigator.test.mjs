@@ -211,6 +211,13 @@ test("the agent overview explains each public tool", async () => {
   assert.match(source, /Training Builder/);
   assert.match(source, /Site Navigator/);
   assert.match(source, /Human review remains required/);
+  assert.match(source, /What are you trying to do\?/);
+  assert.match(source, /deterministic navigation/);
+  assert.match(source, /href="\.\/intervention-navigator\.html"/);
+  assert.match(source, /href="\.\/training-builder\.html"/);
+  assert.match(source, /href="\.\/learning-review-copy\.html"/);
+  assert.match(source, /href="\.\/training-coach\.html"/);
+  assert.match(source, /I’m not sure—help me choose/);
   assert.match(source, /Feedback checkpoint/);
   assert.match(source, /Clarity:.*Navigation:.*Accessibility:/is);
   assert.match(source, /learner-feedback\.yml/);
