@@ -1138,6 +1138,11 @@ h1 {
   margin-top: 2rem;
 }
 
+.intervention-submit {
+  justify-self: start;
+  width: fit-content;
+}
+
 .intervention-form select,
 .training-builder-form input,
 .training-builder-form select,
