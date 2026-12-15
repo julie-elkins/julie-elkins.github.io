@@ -39,6 +39,7 @@ export function readConfig(env = process.env) {
     apiKey: env.ANTHROPIC_API_KEY ?? "",
     accessToken,
     authMode,
+    originVerifySecret: env.COACH_EDGE_ORIGIN_VERIFY_SECRET ?? "",
     bedrockIamAuthorized: booleanFromEnv(env, "COACH_BEDROCK_IAM_AUTHORIZED"),
     budgetLedgerTableName: env.COACH_BUDGET_LEDGER_TABLE_NAME ?? "",
     publicBudgetLedgerTableName:

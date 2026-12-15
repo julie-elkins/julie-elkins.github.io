@@ -12,7 +12,7 @@
       id="main"
       class="section"
       data-training-coach
-      data-training-coach-live-endpoint="https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach"
+      data-training-coach-live-endpoint="https://d1t5wjogla0czb.cloudfront.net/v1/public-training-coach"
     >
       <div class="shell">
         <nav class="agent-page-nav" aria-label="AI Training Coach navigation">
@@ -150,11 +150,12 @@
         <div class="callout callout-warning">
           <p class="callout-label">Important boundary</p>
           <p>
-            This public page currently uses the deterministic offline coach.
-            Provider credentials, private prompts, raw transcripts, and
-            external actions stay out of the browser. A future live route
-            requires authorization, budget, rate-limit, evidence, and
-            human-review gates.
+            This public page uses a bounded live route only when the reviewed
+            release configuration enables it; otherwise it falls back to the
+            deterministic offline coach. Provider credentials, private
+            prompts, raw transcripts, and external actions stay out of the
+            browser. The live route remains subject to authorization, budget,
+            rate-limit, evidence, timeout, and human-review gates.
           </p>
           <p>
             Read the <a href="./PORTFOLIO_AGENT_SECURITY.md">agent security boundary</a>

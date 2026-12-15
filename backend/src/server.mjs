@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 
 import { readConfig, publicConfig } from "./config.mjs";
 import { createBudgetGuard } from "./budget.mjs";
@@ -55,12 +55,29 @@ function writeJson(response, statusCode, body) {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "content-length": Buffer.byteLength(payload),
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
   });
   response.end(payload);
 }
 
 function requestAddress(request) {
   return request.socket.remoteAddress ?? "unknown";
+}
+
+function edgeOriginVerified(request, config) {
+  if (!config.originVerifySecret) {
+    return config.mode !== "live";
+  }
+  const expected = Buffer.from(config.originVerifySecret);
+  const presented = Buffer.from(request.headers["x-coach-origin-verify"] ?? "");
+  return (
+    expected.length === presented.length &&
+    timingSafeEqual(expected, presented)
+  );
 }
 
 function authorized(request, config) {
@@ -232,6 +249,19 @@ export function createCoachServer({
         { error: "not_found", request_id: requestId },
         "rejected",
         "public_learner_disabled",
+      );
+      return;
+    }
+
+    if (
+      (isPublicEndpoint || isPublicTelemetryEndpoint) &&
+      !edgeOriginVerified(request, config)
+    ) {
+      finish(
+        403,
+        { error: "edge_origin_required", request_id: requestId },
+        "rejected",
+        "edge_origin_required",
       );
       return;
     }

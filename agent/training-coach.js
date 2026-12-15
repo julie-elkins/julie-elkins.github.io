@@ -3,7 +3,7 @@ import evaluationPack from "./training-coach-evals.json" with { type: "json" };
 import sourceCatalog from "./training-coach-source-catalog.json" with { type: "json" };
 
 export const PUBLIC_COACH_ENDPOINT =
-  "https://uf7wvi7u2m.execute-api.us-east-2.amazonaws.com/v1/public-training-coach";
+  "https://d1t5wjogla0czb.cloudfront.net/v1/public-training-coach";
 
 const STOP_PATTERNS = [
   {

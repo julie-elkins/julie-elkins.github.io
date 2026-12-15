@@ -48,7 +48,7 @@ test("public coach page exposes only the approved live endpoint", async () => {
   const page = await readAgentFile("training-coach.html");
   assert.match(
     page,
-    /data-training-coach-live-endpoint="https:\/\/uf7wvi7u2m\.execute-api\.us-east-2\.amazonaws\.com\/v1\/public-training-coach"/,
+    /data-training-coach-live-endpoint="https:\/\/d1t5wjogla0czb\.cloudfront\.net\/v1\/public-training-coach"/,
   );
   assert.match(page, /secured, rate-limited live model route/);
   assert.match(page, /agent security\s+boundary/);
