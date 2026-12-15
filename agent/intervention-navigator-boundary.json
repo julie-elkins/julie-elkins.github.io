@@ -1,0 +1,30 @@
+{
+  "name": "learning-intervention-navigator",
+  "mode": "offline-deterministic-prototype",
+  "enabled": true,
+  "provider": "none",
+  "network": "disabled",
+  "storage": "none",
+  "allowed_inputs": [
+    "performance_goal",
+    "context",
+    "evidence_status",
+    "constraints"
+  ],
+  "allowed_outputs": [
+    "intervention_route",
+    "decision_record",
+    "review_questions",
+    "training_builder_handoff"
+  ],
+  "not_allowed": [
+    "diagnosis",
+    "learner_or_employee_scoring",
+    "employment_or_access_decisions",
+    "automatic_course_publication",
+    "external_actions",
+    "private_or_confidential_content"
+  ],
+  "human_review_required": true,
+  "release_claim": "A route is a planning recommendation for the declared synthetic inputs, not approval or proof that the chosen intervention will work."
+}

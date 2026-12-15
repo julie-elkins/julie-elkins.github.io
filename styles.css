@@ -1120,6 +1120,122 @@ h1 {
   }
 }
 
+.learning-agent-page {
+  min-height: 100vh;
+}
+
+.learning-agent-lede {
+  max-width: 58rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.55;
+}
+
+.intervention-form,
+.training-builder-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin-top: 2rem;
+}
+
+.intervention-form select,
+.training-builder-form input,
+.training-builder-form select,
+.training-builder-form textarea {
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line, #b9c4d0);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.intervention-form select:focus-visible,
+.training-builder-form input:focus-visible,
+.training-builder-form select:focus-visible,
+.training-builder-form textarea:focus-visible {
+  outline: 3px solid #f2a7b9;
+  outline-offset: 2px;
+}
+
+.intervention-constraints {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.intervention-constraints label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.intervention-constraints input {
+  margin-top: 0.25rem;
+}
+
+.intervention-result,
+.training-draft-result {
+  max-width: 62rem;
+  margin-top: 2rem;
+}
+
+.intervention-result h2,
+.training-draft-result h2 {
+  margin-top: 0;
+}
+
+.intervention-result ul,
+.training-draft-result ol {
+  padding-left: 1.35rem;
+}
+
+.intervention-result li,
+.training-draft-result li {
+  margin: 0.8rem 0;
+}
+
+.intervention-route {
+  display: inline-block;
+  padding: 0.4rem 0.65rem;
+  border-left: 0.25rem solid #2f6b8a;
+  background: #dcecf3;
+  font-weight: 700;
+}
+
+.training-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.training-builder-help {
+  max-width: 55rem;
+  color: #52657c;
+  font-size: 0.95rem;
+}
+
+.training-draft-result p {
+  max-width: 58rem;
+}
+
+.training-draft-result h3 {
+  margin-top: 1.6rem;
+}
+
+[data-training-copy] {
+  margin-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .training-builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 [data-reviewer-form][hidden],
 [data-reviewer-sign-out][hidden] {
   display: none;

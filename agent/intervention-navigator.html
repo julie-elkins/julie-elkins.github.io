@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning Intervention Navigator — Ask Elkins</title>
+    <link rel="stylesheet" href="../styles.css?v=editorial-20261215a" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section learning-agent-page">
+      <div class="shell">
+        <nav class="agent-page-nav" aria-label="Learning intervention navigation">
+          <a class="agent-page-brand" href="../index.html">Ask Elkins</a>
+          <a class="button button-secondary" href="../learn.html">Learn</a>
+          <a class="button button-secondary" href="../trainer-hub.html">Trainer Hub</a>
+          <a class="button button-secondary" href="./training-builder.html">Build training</a>
+        </nav>
+
+        <p class="eyebrow">Performance consulting · beta</p>
+        <h1>Choose the intervention before you build the course.</h1>
+        <p class="learning-agent-lede">
+          This offline navigator turns a structured performance signal into a
+          reviewable route: training, a job aid, a workflow or tool change,
+          coaching, or more evidence.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Boundary</p>
+          <p>
+            Use synthetic or public information only. This prototype makes a
+            planning recommendation; it does not diagnose people, score
+            performance, publish training, or replace human approval.
+          </p>
+        </div>
+
+        <form class="learning-prototype-form intervention-form" data-intervention-form>
+          <div>
+            <label for="intervention-performance-goal">What needs to change?</label>
+            <select id="intervention-performance-goal" name="performance_goal" required></select>
+          </div>
+          <div>
+            <label for="intervention-context">What is the context?</label>
+            <select id="intervention-context" name="context" required></select>
+          </div>
+          <div>
+            <label for="intervention-evidence-status">What evidence do you have?</label>
+            <select id="intervention-evidence-status" name="evidence_status" required></select>
+          </div>
+          <fieldset class="learning-prototype-fieldset">
+            <legend>What constraints should the intervention respect?</legend>
+            <p>Choose only planning signals. Do not enter personal or confidential details.</p>
+            <div class="intervention-constraints">
+              <label><input type="checkbox" name="constraints" value="accessible-format" /> Accessible format or equivalent path</label>
+              <label><input type="checkbox" name="constraints" value="paced" /> Flexible pacing or short sessions</label>
+              <label><input type="checkbox" name="constraints" value="low-bandwidth" /> Low-bandwidth option</label>
+              <label><input type="checkbox" name="constraints" value="keyboard-first" /> Keyboard-first interaction</label>
+              <label><input type="checkbox" name="constraints" value="human-review" /> Explicit human review</label>
+            </div>
+          </fieldset>
+          <button class="button button-primary" type="submit">Route the intervention</button>
+        </form>
+
+        <p data-intervention-status role="status" aria-live="polite"></p>
+        <section class="callout intervention-result" data-intervention-result hidden aria-labelledby="intervention-result-title"></section>
+
+        <div class="callout callout-dark">
+          <p class="callout-label">Take this forward</p>
+          <p>
+            A course is one possible intervention. Start with the performance
+            decision, then generate only the smallest training artifact that
+            can produce and verify the needed evidence.
+          </p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./intervention-navigator.js?v=20261215a"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training Builder — Ask Elkins</title>
+    <link rel="stylesheet" href="../styles.css?v=editorial-20261215a" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section learning-agent-page" data-training-builder>
+      <div class="shell">
+        <nav class="agent-page-nav" aria-label="Training builder navigation">
+          <a class="agent-page-brand" href="../index.html">Ask Elkins</a>
+          <a class="button button-secondary" href="./intervention-navigator.html">Choose intervention</a>
+          <a class="button button-secondary" href="../learn.html">Learn</a>
+          <a class="button button-secondary" href="../trainer-hub.html">Trainer Hub</a>
+        </nav>
+
+        <p class="eyebrow">Training builder · beta</p>
+        <h1>Turn an approved training need into a reviewable draft.</h1>
+        <p class="learning-agent-lede">
+          This provider-free builder creates a small lesson, lab, workshop, or
+          guided-practice outline. It makes the objective, learner evidence,
+          accessibility path, assessment, and limits visible before a trainer
+          turns it into a finished artifact.
+        </p>
+        <div class="callout callout-warning">
+          <p class="callout-label">Use after intervention review</p>
+          <p>
+            Do not use this form to turn every request into a course. First
+            check the <a href="./intervention-navigator.html">Learning Intervention Navigator</a>.
+            Use synthetic or public information only.
+          </p>
+        </div>
+
+        <form class="learning-prototype-form training-builder-form" data-training-form>
+          <div class="training-builder-grid">
+            <div>
+              <label for="training-title">Working title</label>
+              <input id="training-title" name="title" maxlength="240" required />
+            </div>
+            <div>
+              <label for="training-format">Artifact type</label>
+              <select id="training-format" name="format" required>
+                <option value="lesson">Short lesson</option>
+                <option value="lab">Interactive or runnable lab</option>
+                <option value="workshop">Facilitated workshop</option>
+                <option value="guided_practice">Guided practice sequence</option>
+              </select>
+            </div>
+            <div>
+              <label for="training-audience">Audience</label>
+              <select id="training-audience" name="audience" required>
+                <option value="beginner">New to the topic</option>
+                <option value="practitioner">Practitioner with some experience</option>
+                <option value="trainer">Trainer or instructor</option>
+                <option value="mixed">Mixed audience</option>
+              </select>
+            </div>
+            <div>
+              <label for="training-prerequisites">Prerequisites</label>
+              <input id="training-prerequisites" name="prerequisites" maxlength="240" />
+            </div>
+          </div>
+
+          <label for="training-why">Why does this matter?</label>
+          <textarea id="training-why" name="why" rows="3" maxlength="240" required></textarea>
+          <label for="training-objective">What should the learner produce, demonstrate, or explain?</label>
+          <textarea id="training-objective" name="objective" rows="3" maxlength="240" required></textarea>
+          <label for="training-practice">What should the learner try?</label>
+          <textarea id="training-practice" name="practice" rows="3" maxlength="240" required></textarea>
+          <label for="training-practice-evidence">What evidence should the practice produce?</label>
+          <textarea id="training-practice-evidence" name="practice_evidence" rows="3" maxlength="240" required></textarea>
+          <label for="training-verification">How should the learner verify the result?</label>
+          <textarea id="training-verification" name="verification" rows="3" maxlength="240" required></textarea>
+
+          <div class="training-builder-grid">
+            <div>
+              <label for="training-positive">Positive case</label>
+              <textarea id="training-positive" name="positive_case" rows="3" maxlength="240" required></textarea>
+            </div>
+            <div>
+              <label for="training-negative">Related but insufficient case</label>
+              <textarea id="training-negative" name="negative_case" rows="3" maxlength="240" required></textarea>
+            </div>
+          </div>
+
+          <label for="training-source">Source or provenance</label>
+          <input id="training-source" name="source" maxlength="240" placeholder="Public URL, repository, paper, or course record" />
+          <label for="training-source-revision">Source revision or access date</label>
+          <input id="training-source-revision" name="source_revision" maxlength="120" placeholder="Revision, version, or date checked" />
+          <label for="training-accessibility">Accessibility path</label>
+          <textarea id="training-accessibility" name="accessibility" rows="3" maxlength="240" placeholder="Captions, transcript, keyboard path, equivalent activity, pacing, or other support"></textarea>
+          <label for="training-limits">What does this training artifact not prove?</label>
+          <textarea id="training-limits" name="limits" rows="3" maxlength="240" required></textarea>
+
+          <p class="training-builder-help">
+            Do not include private job descriptions, credentials, personal records,
+            confidential traces, unpublished exam content, or learner-identifying details.
+          </p>
+          <button class="button button-primary" type="submit">Draft the training artifact</button>
+        </form>
+
+        <p data-training-status role="status" aria-live="polite"></p>
+        <section class="callout training-draft-result" data-training-result hidden tabindex="-1" aria-labelledby="training-draft-heading"></section>
+        <button class="button button-secondary" data-training-copy hidden type="button">Copy Markdown draft</button>
+
+        <div class="callout callout-dark">
+          <p class="callout-label">Publication gate</p>
+          <p>
+            Human review is still required for technical accuracy, source
+            currency, learner fit, accessibility, assessment quality, and
+            whether the artifact addresses the actual performance need.
+          </p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./training-builder.js?v=20261215a"></script>
+  </body>
+</html>
