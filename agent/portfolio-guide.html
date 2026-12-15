@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask Elkins — Portfolio Guide</title>
+    <link rel="stylesheet" href="../styles.css?v=ask-elkins-portfolio-20261215b" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section" data-portfolio-guide data-portfolio-boundary="public-beta">
+      <div class="shell">
+        <nav class="agent-page-nav" aria-label="Ask Elkins navigation">
+          <a class="agent-page-brand" href="../index.html"><img class="agent-nav-mark" src="../assets/ask-elkins-mark.svg" alt="">Ask Elkins</a>
+          <a class="button button-secondary" href="../index.html">← Home</a>
+          <a class="button button-secondary" href="./learning-review-copy.html">Learning Guide</a>
+          <a class="button button-secondary" href="./portfolio-guide-evaluation.html">Evaluation</a>
+          <a class="button button-secondary" href="./site-navigator.html">Site Navigator</a>
+        </nav>
+
+        <p class="eyebrow">Portfolio guide · beta</p>
+        <h1>Ask Elkins — public evidence guide</h1>
+        <p>
+          Ask about public projects, interactive labs, learning paths, and
+          design guides. This offline guide cites a reviewed catalog and
+          separates what an artifact demonstrates from what it does not prove.
+        </p>
+        <form class="learning-prototype-form" data-portfolio-form>
+          <div>
+            <label for="portfolio-mode">What do you want to do?</label>
+            <select id="portfolio-mode" class="learning-prototype-select" data-portfolio-mode>
+              <option value="question">Find or understand a project</option>
+              <option value="role">Map a public role description to evidence</option>
+            </select>
+          </div>
+
+          <div data-portfolio-question-wrap>
+            <label for="portfolio-question">Ask about the public work</label>
+            <textarea
+              id="portfolio-question"
+              rows="4"
+              maxlength="500"
+              data-portfolio-question
+              placeholder="Which project should I review for AI assurance?"
+            ></textarea>
+          </div>
+
+          <div data-portfolio-role-wrap hidden>
+            <label for="portfolio-role">Paste a public role description</label>
+            <textarea
+              id="portfolio-role"
+              rows="8"
+              maxlength="6000"
+              data-portfolio-role
+              aria-describedby="portfolio-role-help"
+              placeholder="Paste only public, non-sensitive requirements."
+            ></textarea>
+            <p id="portfolio-role-help">
+              This maps evidence and gaps. It does not score fit, recommend
+              hiring, or prove private experience.
+            </p>
+          </div>
+
+          <button class="button button-primary" type="submit">
+            <img class="learning-submit-mark" src="../assets/ask-elkins-mark.svg" alt="" aria-hidden="true" />
+            <span>Review public evidence</span>
+          </button>
+        </form>
+
+        <p data-portfolio-status role="status" aria-live="polite"></p>
+        <section class="callout learning-prototype-results" data-portfolio-result hidden aria-live="polite"></section>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Boundary</p>
+          <p>
+            A public artifact is evidence about the declared exercise. It is
+            not proof of private production outcomes, general capability,
+            customer adoption, or a hiring decision.
+          </p>
+        </div>
+        <p class="analytics-notice">
+          Nothing is sent to a model or stored. Do not include private job
+          descriptions, credentials, personal records, confidential traces, or
+          unpublished work.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="./portfolio-guide.js?v=20261215a"></script>
+  </body>
+</html>

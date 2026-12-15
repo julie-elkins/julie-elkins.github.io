@@ -167,13 +167,13 @@ test("the shared Agents menu identifies Ask Elkins as a beta tool", async () => 
   const script = await readFile(path.join(root, "script.js"), "utf8");
   assert.match(
     script,
-    /href="\/agent\/learning-review-copy\.html">Ask Elkins/,
+    /href="\/agent\/portfolio-guide\.html">Ask Elkins/,
   );
 });
 
 test("site navigation exposes both portfolio agents", async () => {
   const script = await readFile(path.join(root, "script.js"), "utf8");
-  assert.match(script, /href="\/agent\/learning-review-copy\.html">Ask Elkins/);
+  assert.match(script, /href="\/agent\/portfolio-guide\.html">Ask Elkins/);
   assert.match(script, /href="\/agent\/training-coach\.html">AI Training Coach/);
 });
 
@@ -188,9 +188,10 @@ test("home page presents a bounded learning-agent entry point", async () => {
   assert.match(source, /AI Training Coach/);
 });
 
-test("the shared Agents menu exposes the three public agent destinations", async () => {
+test("the shared Agents menu exposes the public agent destinations", async () => {
   const script = await readFile(path.join(root, "script.js"), "utf8");
   assert.match(script, /Ask Elkins/);
+  assert.match(script, /Learning Guide/);
   assert.match(script, /AI Training Coach/);
   assert.match(script, /Site Navigator/);
 });

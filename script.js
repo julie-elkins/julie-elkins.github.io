@@ -36,7 +36,8 @@ document.querySelectorAll(".site-nav").forEach((nav) => {
   agentsMenu.innerHTML = `
     <summary>Agents <span aria-hidden="true">⌄</span></summary>
     <div class="site-nav-dropdown" aria-label="Agents">
-      <a href="/agent/learning-review-copy.html">Ask Elkins</a>
+      <a href="/agent/portfolio-guide.html">Ask Elkins</a>
+      <a href="/agent/learning-review-copy.html">Learning Guide</a>
       <a href="/agent/training-coach.html">AI Training Coach</a>
       <a href="/agent/site-navigator.html">Site Navigator</a>
     </div>

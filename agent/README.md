@@ -97,6 +97,14 @@ After a learning path is built, the guide offers an optional 240-character
 follow-up field. It uses the same provider-free site navigator locally; it does
 not send the question to a model or store the text.
 
+`portfolio-guide.html` is the public Portfolio Guide. It uses the reviewed
+`portfolio-catalog.json` metadata to answer bounded project questions and map
+a public role description to evidence and gaps. It is deterministic, offline,
+does not store questions or role descriptions, and does not score fit, make
+hiring decisions, or claim that a public artifact proves private production
+experience. `portfolio-guide-evaluation.html` exercises the response contract
+with synthetic cases.
+
 `site-navigator.html` is the public provider-free beta. It accepts a short
 question locally, routes it to a reviewed site pathway, and stops at medical,
 benefits, legal, employment-guarantee, and input-boundary cases. It does not
