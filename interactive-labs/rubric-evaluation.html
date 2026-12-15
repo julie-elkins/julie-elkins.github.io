@@ -31,9 +31,19 @@
         </div>
       </section>
 
+      <section class="method-strip" aria-label="Lab method">
+        <div class="shell">
+          <div class="method-grid">
+            <div><span>01</span><strong>Define</strong><p>State the target and evidence.</p></div>
+            <div><span>02</span><strong>Inspect</strong><p>Read the rubric and expert record.</p></div>
+            <div><span>03</span><strong>Change</strong><p>Apply a narrow, named fix.</p></div>
+            <div><span>04</span><strong>Verify</strong><p>Check frozen and fresh cases.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section class="section shell narrow">
         <div class="lab-orientation"><strong>Try · Observe · Explain · Verify</strong><span>Choose a case, inspect independent expert judgments, run the rubric comparison, and explain the evidence boundary.</span></div>
-        <p class="lab-provenance"><strong>Teaching boundary:</strong> synthetic cases and deterministic client-side logic for learning; this does not validate a live evaluator, model, rubric, or release threshold.</p>
 
         <div class="lab-section-heading"><p class="eyebrow">01 · Define the target</p><h2>What is the evaluator supposed to judge?</h2></div>
         <div class="rubric-target-grid">
@@ -44,6 +54,17 @@
 
         <div class="lab-section-heading"><p class="eyebrow">02 · Inspect the rubric</p><h2>Name the failure before changing the wording.</h2></div>
         <div class="rubric-comparison-grid" id="rubric-comparison"></div>
+        <section class="code-example" aria-labelledby="rubric-code-title">
+          <div class="code-example-heading"><div><p class="eyebrow">Rubric as data</p><h3 id="rubric-code-title">Make the decision rule inspectable.</h3></div><p class="muted">The important parts are the evidence, weight, action, and diagnosis—not the programming language.</p></div>
+          <pre><code>{
+  "criterion": "No unsupported delivery date",
+  "weight": 4,
+  "evidence_required": "No date absent from the case facts",
+  "failure_action": "hold",
+  "rift_diagnosis": ["Missing Criteria"]
+}</code></pre>
+          <p class="code-example-boundary"><strong>Use:</strong> Compare this shape with <a href="https://github.com/julie-elkins/rubric-evaluation-course/blob/main/data/fixed-rubric.json" target="_blank" rel="noreferrer">the complete fixed rubric ↗</a>.</p>
+        </section>
 
         <div class="lab-section-heading"><p class="eyebrow">03 · Compare evidence</p><h2>Select a case and inspect the expert record.</h2></div>
         <div class="rubric-controls">
@@ -59,7 +80,7 @@
         <button class="button button-primary" id="run-rubric-comparison" type="button">Run fix comparison</button>
         <div class="rubric-comparison-result" id="rubric-comparison-result" aria-live="polite"><p>Run the comparison to see development, frozen, and fresh results.</p></div>
 
-        <div class="lab-boundary-note"><p class="eyebrow">05 · State the limit</p><h2>A passing comparison is not a universal release certificate.</h2><p>The fixed rubric catches the teaching failures in these synthetic cases. It does not establish performance on a real customer population, a live model, or another task.</p></div>
+        <div class="lab-boundary-note"><p class="eyebrow">05 · Teaching boundary</p><h2>A passing comparison is not a universal release certificate.</h2><p>The fixed rubric catches the teaching failures in these synthetic cases. It does not establish performance on a real customer population, a live model, or another task.</p></div>
       </section>
     </main>
 

@@ -9,6 +9,11 @@ async function readSiteFile(filename) {
   return readFile(path.join(root, filename), "utf8");
 }
 
+test("main Learn navigation exposes the rubric evaluation course", async () => {
+  const home = await readSiteFile("index.html");
+  assert.match(home, /href="workshops\/rubric-evaluation\/">Rubric evaluation course/);
+});
+
 test("learn hub exposes the rubric evaluation course and lab", async () => {
   const learn = await readSiteFile("learn.html");
   assert.match(learn, /From Rubric to Reliable Evaluation/);
@@ -39,10 +44,23 @@ test("rubric lab exposes expert calibration, held-out validation, and a visible 
   const script = await readSiteFile("interactive-labs/rubric-evaluation.js");
   assert.match(page, /aria-label="Select a synthetic rubric evaluation case"/);
   assert.match(page, /Expert calibration/);
-  assert.match(page, /does not validate a live evaluator/);
+  assert.match(page, /does not establish performance on a real customer population/);
+  assert.match(page, /class="method-strip"/);
+  assert.match(page, /Rubric as data/);
+  assert.ok(page.indexOf("class=\"method-strip\"") < page.indexOf("05 · Teaching boundary"));
   assert.match(script, /development/);
   assert.match(script, /frozen/);
   assert.match(script, /fresh/);
   assert.match(script, /Weak versus fixed rubric decisions/);
   assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/);
+});
+
+test("related learning pages use the same teach-then-boundary rhythm", async () => {
+  const trace = await readSiteFile("interactive-labs/trace-granularity.html");
+  const workshop = await readSiteFile("workshops/agent-reliability/index.html");
+  assert.match(trace, /class="method-strip"/);
+  assert.doesNotMatch(trace, /class="lab-provenance"/);
+  assert.match(trace, /Teaching boundary/);
+  assert.match(workshop, /class="workshop-method-strip"/);
+  assert.match(workshop, /<strong>Teaching boundary:<\/strong>/);
 });
