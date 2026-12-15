@@ -23,8 +23,9 @@ The CloudFormation template describes:
   learner route;
 - a Cognito user pool with software-token MFA for named reviewers;
 - metadata-only log groups with KMS encryption and 30-day retention;
-- a separate us-east-1 edge stack with CloudFront and a minimal AWS WAF
-  rate-based rule for the bounded public learner route;
+- a separate us-east-1 edge stack with CloudFront and an AWS WAF boundary
+  that blocks by default, allows only the bounded public learner path, and
+  applies a per-IP rate rule to that path;
 - CloudWatch Embedded Metric Format (EMF) alarms for provider errors,
   response-contract validation failures, budget blocks, browser fallback,
   high live latency, and failed live-evaluation cases;
@@ -81,8 +82,9 @@ The regional runtime stack and edge stack are intentionally separate:
   KMS-encrypted log groups.
 - [`edge-template.yaml`](edge-template.yaml) is deployed in `us-east-1`, as
   required for a CloudFront-scope WAF web ACL. It owns the CloudFront
-  distribution and a single per-IP rate-based WAF rule. The distribution does
-  not cache learner requests or model responses.
+  distribution and the default-deny WAF boundary for the public learner path.
+  CloudFront uses AWS-managed policies for disabled caching and API Gateway
+  origin forwarding, so learner requests and model responses are not cached.
 
 The edge stack is an additional boundary, not a replacement for the existing
 API Gateway throttle, Lambda source-address limiter, input limits, budget

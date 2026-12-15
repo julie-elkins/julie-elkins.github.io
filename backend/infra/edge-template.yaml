@@ -33,7 +33,7 @@ Resources:
       Scope: CLOUDFRONT
       Description: Minimal edge rate control for the bounded public learner route.
       DefaultAction:
-        Allow: {}
+        Block: {}
       VisibilityConfig:
         CloudWatchMetricsEnabled: true
         MetricName: !Sub ${ProjectName}-edge
@@ -47,52 +47,41 @@ Resources:
             RateBasedStatement:
               Limit: !Ref WafRateLimitPerFiveMinutes
               AggregateKeyType: IP
+              ScopeDownStatement:
+                ByteMatchStatement:
+                  FieldToMatch:
+                    UriPath: {}
+                  PositionalConstraint: STARTS_WITH
+                  SearchString: /v1/public-training-coach
+                  TextTransformations:
+                    - Priority: 0
+                      Type: NONE
           VisibilityConfig:
             CloudWatchMetricsEnabled: true
             MetricName: !Sub ${ProjectName}-edge-rate
+            SampledRequestsEnabled: false
+        - Name: allow-public-learner-paths
+          Priority: 1
+          Action:
+            Allow: {}
+          Statement:
+            ByteMatchStatement:
+              FieldToMatch:
+                UriPath: {}
+              PositionalConstraint: STARTS_WITH
+              SearchString: /v1/public-training-coach
+              TextTransformations:
+                - Priority: 0
+                  Type: NONE
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: !Sub ${ProjectName}-edge-public-path
             SampledRequestsEnabled: false
       Tags:
         - Key: Name
           Value: !Sub ${ProjectName}-edge-waf
         - Key: DataClass
           Value: public-request-metadata
-
-  EdgeCachePolicy:
-    Type: AWS::CloudFront::CachePolicy
-    Properties:
-      CachePolicyConfig:
-        Name: !Sub ${ProjectName}-no-cache
-        Comment: Do not cache learner requests or model responses at the edge.
-        DefaultTTL: 0
-        MaxTTL: 0
-        MinTTL: 0
-        ParametersInCacheKeyAndForwardedToOrigin:
-          CookiesConfig:
-            CookieBehavior: none
-          EnableAcceptEncodingBrotli: false
-          EnableAcceptEncodingGzip: false
-          HeadersConfig:
-            HeaderBehavior: none
-          QueryStringsConfig:
-            QueryStringBehavior: none
-
-  EdgeOriginRequestPolicy:
-    Type: AWS::CloudFront::OriginRequestPolicy
-    Properties:
-      OriginRequestPolicyConfig:
-        Name: !Sub ${ProjectName}-learner-origin
-        Comment: Forward only request headers needed for API auth and CORS.
-        CookiesConfig:
-          CookieBehavior: none
-        HeadersConfig:
-          HeaderBehavior: whitelist
-          Headers:
-            - Authorization
-            - Origin
-            - Access-Control-Request-Headers
-            - Access-Control-Request-Method
-        QueryStringsConfig:
-          QueryStringBehavior: none
 
   EdgeDistribution:
     Type: AWS::CloudFront::Distribution
@@ -126,8 +115,8 @@ Resources:
           CachedMethods:
             - GET
             - HEAD
-          CachePolicyId: !Ref EdgeCachePolicy
-          OriginRequestPolicyId: !Ref EdgeOriginRequestPolicy
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
         ViewerCertificate:
           CloudFrontDefaultCertificate: true
         Restrictions:
