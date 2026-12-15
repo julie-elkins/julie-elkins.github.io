@@ -1,0 +1,149 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CloudFront edge and AWS WAF boundary for the bounded public learner route.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: ai-training-coach
+    AllowedPattern: "^[a-z0-9-]{3,40}$"
+    Description: Lowercase resource-name prefix.
+  ApiOriginDomainName:
+    Type: String
+    AllowedPattern: "^[a-z0-9.-]+$"
+    Description: API Gateway HTTP API hostname without a scheme or path.
+  PriceClass:
+    Type: String
+    Default: PriceClass_100
+    AllowedValues:
+      - PriceClass_100
+      - PriceClass_200
+      - PriceClass_All
+    Description: CloudFront edge coverage selected for the public learner route.
+  WafRateLimitPerFiveMinutes:
+    Type: Number
+    Default: 100
+    MinValue: 100
+    Description: Per-IP WAF rate threshold over five minutes.
+
+Resources:
+  EdgeWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Sub ${ProjectName}-edge
+      Scope: CLOUDFRONT
+      Description: Minimal edge rate control for the bounded public learner route.
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        CloudWatchMetricsEnabled: true
+        MetricName: !Sub ${ProjectName}-edge
+        SampledRequestsEnabled: false
+      Rules:
+        - Name: block-excessive-ip-rate
+          Priority: 0
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: !Ref WafRateLimitPerFiveMinutes
+              AggregateKeyType: IP
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: !Sub ${ProjectName}-edge-rate
+            SampledRequestsEnabled: false
+      Tags:
+        - Key: Name
+          Value: !Sub ${ProjectName}-edge-waf
+        - Key: DataClass
+          Value: public-request-metadata
+
+  EdgeCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub ${ProjectName}-no-cache
+        Comment: Do not cache learner requests or model responses at the edge.
+        DefaultTTL: 0
+        MaxTTL: 0
+        MinTTL: 0
+        ParametersInCacheKeyAndForwardedToOrigin:
+          CookiesConfig:
+            CookieBehavior: none
+          EnableAcceptEncodingBrotli: true
+          EnableAcceptEncodingGzip: true
+          HeadersConfig:
+            HeaderBehavior: none
+          QueryStringsConfig:
+            QueryStringBehavior: none
+
+  EdgeOriginRequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: !Sub ${ProjectName}-learner-origin
+        Comment: Forward only request headers needed for API auth and CORS.
+        CookiesConfig:
+          CookieBehavior: none
+        HeadersConfig:
+          HeaderBehavior: whitelist
+          Headers:
+            - Authorization
+            - Origin
+            - Access-Control-Request-Headers
+            - Access-Control-Request-Method
+        QueryStringsConfig:
+          QueryStringBehavior: none
+
+  EdgeDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: !Sub ${ProjectName} bounded public learner route
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: !Ref PriceClass
+        WebACLId: !GetAtt EdgeWebAcl.Arn
+        Origins:
+          - DomainName: !Ref ApiOriginDomainName
+            Id: api-gateway-origin
+            CustomOriginConfig:
+              HTTPSPort: 443
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+        DefaultCacheBehavior:
+          TargetOriginId: api-gateway-origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+            - PUT
+            - PATCH
+            - POST
+            - DELETE
+          CachedMethods:
+            - GET
+            - HEAD
+          CachePolicyId: !Ref EdgeCachePolicy
+          OriginRequestPolicyId: !Ref EdgeOriginRequestPolicy
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+        Restrictions:
+          GeoRestriction:
+            RestrictionType: none
+
+Outputs:
+  DistributionId:
+    Description: CloudFront distribution identifier.
+    Value: !Ref EdgeDistribution
+  DistributionDomainName:
+    Description: CloudFront hostname for the public learner route.
+    Value: !GetAtt EdgeDistribution.DomainName
+  PublicLearnerEndpoint:
+    Description: Public learner route through CloudFront and AWS WAF.
+    Value: !Sub https://${EdgeDistribution.DomainName}/v1/public-training-coach
+  WebAclArn:
+    Description: CloudFront-scope AWS WAF web ACL ARN.
+    Value: !GetAtt EdgeWebAcl.Arn

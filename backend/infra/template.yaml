@@ -152,6 +152,48 @@ Conditions:
   EnablePublicLearner: !Equals [!Ref PublicLearnerEnabled, "true"]
 
 Resources:
+  CoachLogsKey:
+    Type: AWS::KMS::Key
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Description: KMS key for metadata-only AI Training Coach log groups.
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: EnableAccountAdministration
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:root
+            Action: kms:*
+            Resource: "*"
+          - Sid: AllowRegionalCloudWatchLogs
+            Effect: Allow
+            Principal:
+              Service: !Sub logs.${AWS::Region}.amazonaws.com
+            Action:
+              - kms:Decrypt
+              - kms:DescribeKey
+              - kms:Encrypt
+              - kms:GenerateDataKey*
+              - kms:ReEncrypt*
+            Resource: "*"
+            Condition:
+              ArnLike:
+                kms:EncryptionContext:aws:logs:arn: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/*
+      Tags:
+        - Key: Name
+          Value: !Sub ${ProjectName}-logs-key
+        - Key: DataClass
+          Value: metadata-only
+
+  CoachLogsKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub alias/${ProjectName}-logs
+      TargetKeyId: !Ref CoachLogsKey
+
   CoachVpc:
     Type: AWS::EC2::VPC
     Properties:
@@ -429,7 +471,8 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       LogGroupName: !Sub /aws/lambda/${ProjectName}-coach
-      RetentionInDays: 14
+      KmsKeyId: !GetAtt CoachLogsKey.Arn
+      RetentionInDays: 30
 
   CoachFunctionRole:
     Type: AWS::IAM::Role
@@ -618,7 +661,8 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       LogGroupName: !Sub /aws/apigateway/${ProjectName}
-      RetentionInDays: 14
+      KmsKeyId: !GetAtt CoachLogsKey.Arn
+      RetentionInDays: 30
 
   CoachApiStage:
     Type: AWS::ApiGatewayV2::Stage
@@ -833,3 +877,7 @@ Outputs:
   BedrockEndpointId:
     Description: Private Bedrock runtime interface endpoint.
     Value: !Ref BedrockRuntimeEndpoint
+
+  LogsKeyArn:
+    Description: KMS key used for the metadata-only log groups.
+    Value: !GetAtt CoachLogsKey.Arn

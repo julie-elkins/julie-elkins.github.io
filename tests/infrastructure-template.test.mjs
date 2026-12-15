@@ -6,6 +6,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const templatePath = path.join(root, "backend", "infra", "template.yaml");
+const edgeTemplatePath = path.join(root, "backend", "infra", "edge-template.yaml");
 
 test("optional public routes are not explicit dependencies of the always-present API stage", async () => {
   const template = await readFile(templatePath, "utf8");
@@ -28,4 +29,25 @@ test("optional public routes are not explicit dependencies of the always-present
     template,
     /  PublicCoachTelemetryRoute:\n    Condition: EnablePublicLearner/
   );
+});
+
+test("runtime logs use a retained KMS boundary with extended retention", async () => {
+  const template = await readFile(templatePath, "utf8");
+
+  assert.match(template, /  CoachLogsKey:\n    Type: AWS::KMS::Key/);
+  assert.match(template, /EnableKeyRotation: true/);
+  assert.match(template, /LogGroupName: !Sub \/aws\/lambda\/\$\{ProjectName\}-coach\n      KmsKeyId: !GetAtt CoachLogsKey\.Arn\n      RetentionInDays: 30/);
+  assert.match(template, /LogGroupName: !Sub \/aws\/apigateway\/\$\{ProjectName\}\n      KmsKeyId: !GetAtt CoachLogsKey\.Arn\n      RetentionInDays: 30/);
+});
+
+test("edge stack keeps the public learner route behind CloudFront and WAF", async () => {
+  const template = await readFile(edgeTemplatePath, "utf8");
+
+  assert.match(template, /Scope: CLOUDFRONT/);
+  assert.match(template, /RateBasedStatement:/);
+  assert.match(template, /WebACLId: !GetAtt EdgeWebAcl\.Arn/);
+  assert.match(template, /OriginProtocolPolicy: https-only/);
+  assert.match(template, /DefaultTTL: 0/);
+  assert.match(template, /- Authorization/);
+  assert.match(template, /- Origin/);
 });

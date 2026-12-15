@@ -22,7 +22,9 @@ The CloudFormation template describes:
 - an API Gateway HTTP API with exact-origin CORS and a conditional public
   learner route;
 - a Cognito user pool with software-token MFA for named reviewers;
-- metadata-only log groups with 14-day retention;
+- metadata-only log groups with KMS encryption and 30-day retention;
+- a separate us-east-1 edge stack with CloudFront and a minimal AWS WAF
+  rate-based rule for the bounded public learner route;
 - CloudWatch Embedded Metric Format (EMF) alarms for provider errors,
   response-contract validation failures, budget blocks, browser fallback,
   high live latency, and failed live-evaluation cases;
@@ -71,6 +73,20 @@ the public-safe training-coach records from `agent/`. A root-level
 `backend/src/`; the Lambda handler is therefore `lambda.handler`. Keeping the
 application modules in their existing directory makes the package layout
 explicit without changing their relative imports.
+
+The regional runtime stack and edge stack are intentionally separate:
+
+- [`template.yaml`](template.yaml) is deployed in the API and Bedrock region.
+  It owns the API Gateway HTTP API, Lambda, VPC, budget ledger, alarms, and
+  KMS-encrypted log groups.
+- [`edge-template.yaml`](edge-template.yaml) is deployed in `us-east-1`, as
+  required for a CloudFront-scope WAF web ACL. It owns the CloudFront
+  distribution and a single per-IP rate-based WAF rule. The distribution does
+  not cache learner requests or model responses.
+
+The edge stack is an additional boundary, not a replacement for the existing
+API Gateway throttle, Lambda source-address limiter, input limits, budget
+ledger, and kill switch. Keep all of those controls enabled.
 
 Build the artifact with:
 
@@ -135,3 +151,9 @@ Use a CloudFormation change set and pre-deployment validation before creating
 anything. Do not deploy the template until the exact model, reviewer
 authentication flow, alarm recipient, budget recipient, and live-trial
 decision are recorded in the human checkpoint.
+
+For the edge stack, pass the regional API Gateway hostname without `https://`
+or a path, for example `uf7wvi7u2m.execute-api.us-east-2.amazonaws.com`. After
+the edge distribution is deployed, update the static learner page to use the
+`PublicLearnerEndpoint` output from the edge stack. Do not put credentials or
+private reviewer routes behind the public learner page.
