@@ -80,6 +80,44 @@ const cases = [
     verify: (result) => result.route === "coaching",
   },
   {
+    id: "knowledge_gap_route",
+    label: "A knowledge gap routes to training",
+    run: () => routeIntervention({
+      performance_goal: "knowledge_gap",
+      context: "repeated_error",
+      evidence_status: "mixed",
+    }),
+    verify: (result) =>
+      result.route === "training" &&
+      result.training_handoff.available === true &&
+      result.review_questions.some((question) => question.includes("human decision")),
+  },
+  {
+    id: "high_stakes_review",
+    label: "High-stakes training keeps safety review visible",
+    run: () => routeIntervention({
+      performance_goal: "repeatable_behavior",
+      context: "high_stakes",
+      evidence_status: "observed_gap",
+    }),
+    verify: (result) =>
+      result.route === "training" &&
+      result.review_questions.some((question) => question.includes("safety, accessibility")),
+  },
+  {
+    id: "delivery_constraints",
+    label: "Delivery constraints remain in the decision record",
+    run: () => routeIntervention({
+      performance_goal: "knowledge_gap",
+      context: "repeated_error",
+      evidence_status: "observed_gap",
+      constraints: ["keyboard_accessible", "low_bandwidth"],
+    }),
+    verify: (result) =>
+      result.route === "training" &&
+      result.decision_record.constraints.join(",") === "keyboard_accessible,low_bandwidth",
+  },
+  {
     id: "training_artifact",
     label: "Training draft preserves evidence and limits",
     run: () => {
