@@ -3768,12 +3768,23 @@ h2 {
   outline-offset: -3px;
 }
 
+.career-path-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--teal);
+  color: var(--navy);
+  background: rgba(130, 216, 206, 0.16);
+  font-weight: 800;
+}
+
 .job-path-title {
   display: block;
   padding-right: 24px;
   margin-bottom: 12px;
+  color: var(--navy);
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.25;
 }
 
