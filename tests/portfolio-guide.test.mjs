@@ -27,6 +27,8 @@ test("portfolio guide has an offline public boundary", async () => {
   assert.match(page, /Ask Elkins — public evidence guide/);
   assert.match(page, /data-portfolio-form/);
   assert.match(page, /maxlength="6000"/);
+  assert.match(page, /class="button button-primary portfolio-guide-submit"/);
+  assert.match(page, /aria-label="Review public evidence"/);
   assert.match(evaluation, /Portfolio Guide evaluation/);
 });
 
