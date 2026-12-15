@@ -86,6 +86,6 @@ test("homepage and shared navigation expose the portfolio guide", async () => {
   const home = await readFile(path.join(root, "index.html"), "utf8");
   const script = await readFile(path.join(root, "script.js"), "utf8");
   assert.match(home, /href="agent\/portfolio-guide\.html">Ask Elkins/);
-  assert.match(script, /href="\/agent\/portfolio-guide\.html">Ask Elkins/);
-  assert.match(script, /href="\/agent\/learning-review-copy\.html">Learning Guide/);
+  assert.match(script, /href="\/agent\/portfolio-guide\.html"><strong>Ask Elkins/);
+  assert.match(script, /href="\/agent\/learning-review-copy\.html"><strong>Learning Guide/);
 });

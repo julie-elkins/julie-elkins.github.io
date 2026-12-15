@@ -204,7 +204,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /AI Training Coach Prototype/);
   assert.match(page, /training-coach-mark\.svg/);
   assert.match(page, /aria-label="AI Training Coach navigation"/);
-  assert.match(page, /href="\.\.\/learn\.html">← Learner Hub/);
+  assert.match(page, /href="\.\.\/learn\.html">Learn/);
   assert.match(page, /href="\.\/training-coach-evaluation\.html">Evaluation/);
   assert.match(page, /class="coach-links-title">Dive deeper<\/h3>/);
   assert.match(page, /class="coach-deep-links"/);
@@ -269,7 +269,10 @@ test("coach supporting pages provide return and home navigation", async () => {
   ]) {
     const page = await readFile(path.join(root, "agent", filename), "utf8");
     assert.match(page, /aria-label="AI Training Coach navigation"/, filename);
-    assert.match(page, /href="\.\/training-coach\.html">← Coach/, filename);
+    assert.match(page, /href="\.\/training-coach\.html">Coach/, filename);
+    assert.match(page, /href="\.\/index\.html">← All agents/, filename);
+    assert.match(page, /href="\.\.\/learn\.html">Learn/, filename);
+    assert.match(page, /href="\.\.\/trainer-hub\.html">Trainer Hub/, filename);
     assert.match(page, /href="\.\.\/index\.html">Home/, filename);
   }
 });

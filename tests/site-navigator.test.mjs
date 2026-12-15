@@ -125,8 +125,11 @@ test("the shared Agents menu exposes the site navigator beta", async () => {
   const script = await readFile(path.join(root, "script.js"), "utf8");
   assert.match(
     script,
-    /href="\/agent\/site-navigator\.html">Site Navigator/,
+    /href="\/agent\/site-navigator\.html"><strong>Site Navigator/,
   );
+  assert.match(script, /href="\/agent\/index\.html"><strong>Agent overview/);
+  assert.match(script, /href="\/agent\/training-builder\.html"><strong>Training Builder/);
+  assert.match(script, /href="\/agent\/intervention-navigator\.html"><strong>Intervention Navigator/);
 
   for (const page of ["learn.html", "trainer-hub.html", "disability-ai.html"]) {
     const source = await readFile(path.join(root, page), "utf8");
@@ -167,14 +170,14 @@ test("the shared Agents menu identifies Ask Elkins as a beta tool", async () => 
   const script = await readFile(path.join(root, "script.js"), "utf8");
   assert.match(
     script,
-    /href="\/agent\/portfolio-guide\.html">Ask Elkins/,
+    /href="\/agent\/portfolio-guide\.html"><strong>Ask Elkins/,
   );
 });
 
 test("site navigation exposes both portfolio agents", async () => {
   const script = await readFile(path.join(root, "script.js"), "utf8");
-  assert.match(script, /href="\/agent\/portfolio-guide\.html">Ask Elkins/);
-  assert.match(script, /href="\/agent\/training-coach\.html">AI Training Coach/);
+  assert.match(script, /href="\/agent\/portfolio-guide\.html"><strong>Ask Elkins/);
+  assert.match(script, /href="\/agent\/training-coach\.html"><strong>AI Training Coach/);
 });
 
 test("top navigation keeps the shared Agents menu available", async () => {
@@ -194,6 +197,38 @@ test("the shared Agents menu exposes the public agent destinations", async () =>
   assert.match(script, /Learning Guide/);
   assert.match(script, /AI Training Coach/);
   assert.match(script, /Site Navigator/);
+  assert.match(script, /Training Builder/);
+  assert.match(script, /Intervention Navigator/);
+});
+
+test("the agent overview explains each public tool", async () => {
+  const source = await readFile(path.join(root, "agent", "index.html"), "utf8");
+  assert.match(source, /Choose the right bounded tool/);
+  assert.match(source, /Ask Elkins/);
+  assert.match(source, /Learning Guide/);
+  assert.match(source, /AI Training Coach/);
+  assert.match(source, /Intervention Navigator/);
+  assert.match(source, /Training Builder/);
+  assert.match(source, /Site Navigator/);
+  assert.match(source, /Human review remains required/);
+});
+
+test("public agent pages share the same return navigation", async () => {
+  const pages = [
+    "portfolio-guide.html",
+    "learning-review-copy.html",
+    "training-coach.html",
+    "intervention-navigator.html",
+    "training-builder.html",
+    "site-navigator.html",
+  ];
+  for (const page of pages) {
+    const source = await readFile(path.join(root, "agent", page), "utf8");
+    assert.match(source, /href="\.\/index\.html">← All agents<\/a>/, page);
+    assert.match(source, /href="\.\.\/index\.html">Home<\/a>/, page);
+    assert.match(source, /href="\.\.\/learn\.html">Learn<\/a>/, page);
+    assert.match(source, /href="\.\.\/trainer-hub\.html">Trainer Hub<\/a>/, page);
+  }
 });
 
 test("learning, trainer, and access pages present the agent as available", async () => {
@@ -239,11 +274,9 @@ test("Ask Elkins public pages provide return navigation", async () => {
 
   for (const source of [learningGuide, siteGuide]) {
     assert.match(source, /class="agent-page-nav"/);
-    assert.match(
-      source,
-      /<a class="agent-page-brand" href="\.\.\/index\.html"><img class="agent-nav-mark" src="\.\.\/assets\/ask-elkins-mark\.svg" alt="">Ask Elkins<\/a>/,
-    );
-    assert.match(source, /href="\.\.\/index\.html">← Home<\/a>/);
+    assert.match(source, /<a class="agent-page-brand" href="\.\/index\.html">Agents<\/a>/);
+    assert.match(source, /href="\.\/index\.html">← All agents<\/a>/);
+    assert.match(source, /href="\.\.\/index\.html">Home<\/a>/);
     assert.match(source, /href="\.\.\/learn\.html">Learn<\/a>/);
     assert.match(source, /href="\.\.\/trainer-hub\.html">Trainer Hub<\/a>/);
     assert.match(source, /assets\/ask-elkins-mark\.svg/);
