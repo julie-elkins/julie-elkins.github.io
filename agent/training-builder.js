@@ -241,17 +241,27 @@ function showBuilderStep(root, stepNumber) {
   });
   root.dataset.builderStep = String(stepNumber);
   root
-    .querySelector(`[data-builder-step="${stepNumber}"]`)
+    .querySelector(`fieldset[data-builder-step="${stepNumber}"]`)
     ?.querySelector("input, select, textarea, button")
     ?.focus();
 }
 
 function validateVisibleStep(form, root) {
   const currentStep = root.dataset.builderStep || "1";
-  const fields = root.querySelectorAll(
-    `[data-builder-step="${currentStep}"] input, [data-builder-step="${currentStep}"] select, [data-builder-step="${currentStep}"] textarea`,
+  const currentFieldset = root.querySelector(
+    `fieldset[data-builder-step="${currentStep}"]`,
   );
+  const fields = currentFieldset?.querySelectorAll(
+    "input, select, textarea",
+  ) ?? [];
   for (const field of fields) {
+    const value = typeof field.value === "string" ? field.value.trim() : "";
+    if (field.required && !value) {
+      field.setCustomValidity("Complete this field before continuing.");
+      field.reportValidity();
+      field.setCustomValidity("");
+      return false;
+    }
     if (!field.checkValidity()) {
       field.reportValidity();
       return false;
