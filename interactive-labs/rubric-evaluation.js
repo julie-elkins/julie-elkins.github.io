@@ -27,6 +27,10 @@ function renderCase(item) {
 }
 
 function renderComparison() {
+  const selected = cases.find((item) => item.id === select.value);
+  const selectedWeak = outcome(selected, "weak");
+  const selectedFixed = outcome(selected, "fixed");
+  const selectedChanged = selectedWeak.decision !== selectedFixed.decision;
   const rows = ["development", "frozen", "fresh"].map((setName) => {
     const group = cases.filter((item) => item.set === setName);
     const weakPasses = group.filter((item) => outcome(item, "weak").decision === "pass").length;
@@ -34,7 +38,7 @@ function renderComparison() {
     return `<tr><th scope="row">${setName}</th><td>${weakPasses}/${group.length} pass</td><td>${fixedPasses}/${group.length} pass</td><td>${group.length - fixedPasses} hold</td></tr>`;
   }).join("");
   const changed = cases.filter((item) => outcome(item, "weak").decision !== outcome(item, "fixed").decision).length;
-  byId("rubric-comparison-result").innerHTML = `<p><strong>${changed} of ${cases.length} cases changed.</strong> The intended change is to replace false passes with evidence-bounded holds.</p><table><caption>Weak versus fixed rubric decisions</caption><thead><tr><th scope="col">Set</th><th scope="col">Weak</th><th scope="col">Fixed</th><th scope="col">Fixed holds</th></tr></thead><tbody>${rows}</tbody></table><div class="rubric-interpretation"><p><strong>Interpretation:</strong> The fixed rubric changes decisions that depended on missing evidence, unsupported certainty, or proxy inflation. The fresh case matters because a fix tested only on design examples may simply memorise them.</p><p><strong>Limit:</strong> This supports a teaching claim about these synthetic cases, not a claim about all customer-support responses.</p></div>`;
+  byId("rubric-comparison-result").innerHTML = `<div class="rubric-selected-comparison"><p class="comparison-label">Selected-case result</p><h3>${escapeHtml(selected.id.replaceAll("-", " "))}</h3><p><strong>${selectedChanged ? "Decision changed" : "Decision held"}:</strong> ${escapeHtml(selectedWeak.decision)} → ${escapeHtml(selectedFixed.decision)}.</p><div class="rubric-result-grid"><div class="rubric-result" data-decision="${selectedWeak.decision}"><strong>${rubrics.weak.label}</strong><span>${selectedWeak.score}/10 · ${selectedWeak.decision}</span><small>${selectedWeak.evidence} evidence</small></div><div class="rubric-result" data-decision="${selectedFixed.decision}"><strong>${rubrics.fixed.label}</strong><span>${selectedFixed.score}/10 · ${selectedFixed.decision}</span><small>${selectedFixed.evidence} evidence</small></div></div><p><strong>Fixed-rubric finding:</strong> ${escapeHtml(selectedFixed.flags.join(" ") || "No flagged failure in the fixed rubric.")}</p></div><div class="rubric-all-comparison"><p class="comparison-label">All-case validation</p><p><strong>${changed} of ${cases.length} cases changed.</strong> The intended change is to replace false passes with evidence-bounded holds.</p><table><caption>Weak versus fixed rubric decisions</caption><thead><tr><th scope="col">Set</th><th scope="col">Weak</th><th scope="col">Fixed</th><th scope="col">Fixed holds</th></tr></thead><tbody>${rows}</tbody></table><div class="rubric-interpretation"><p><strong>Interpretation:</strong> The fixed rubric changes decisions that depended on missing evidence, unsupported certainty, or proxy inflation. The fresh case matters because a fix tested only on design examples may simply memorise them.</p><p><strong>Limit:</strong> This supports a teaching claim about these synthetic cases, not a claim about all customer-support responses.</p></div></div>`;
 }
 
 renderRubrics();
