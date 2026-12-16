@@ -38,9 +38,9 @@ const ROUTES = [
       "debugging",
     ],
     description:
-      "Try the offline AI Training Coach prototype for cited technical explanations, refusal behavior, and human-review escalation.",
+      "Try the bounded AI Training Coach for cited technical explanations, refusal behavior, and human-review escalation.",
     links: [
-      ["AI Training Coach Prototype", "./training-coach.html"],
+      ["AI Training Coach", "./training-coach.html"],
       ["Synthetic evaluation report", "./training-coach-evaluation.html"],
     ],
   },
@@ -248,7 +248,7 @@ export function classifySiteQuestion(question) {
       message:
         "I could not confidently choose one pathway. Start with learning, videos, trainer resources, accessibility, work pathways, portfolio projects, or research.",
       links: [
-        ["AI Training Coach Prototype", "./training-coach.html"],
+        ["AI Training Coach", "./training-coach.html"],
         ["Public learning guide", "./learning-review-copy.html"],
         ["Video library", "../videos.html"],
         ["Trainer hub", "../trainer-hub.html"],
