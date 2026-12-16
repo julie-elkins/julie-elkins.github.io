@@ -285,7 +285,7 @@ test("Ask Elkins public pages provide return navigation", async () => {
 
   for (const source of [learningGuide, siteGuide]) {
     assert.match(source, /class="agent-page-nav"/);
-    assert.match(source, /<a class="agent-page-brand" href="\.\/index\.html">Agents<\/a>/);
+    assert.match(source, /<a class="agent-page-brand" href="\.\/index\.html">[\s\S]*?Agents<\/a>/);
     assert.match(source, /href="\.\/index\.html">← All agents<\/a>/);
     assert.match(source, /href="\.\.\/index\.html">Home<\/a>/);
     assert.match(source, /href="\.\.\/learn\.html">Learn<\/a>/);
