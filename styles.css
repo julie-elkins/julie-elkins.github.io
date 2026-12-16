@@ -4441,36 +4441,38 @@ h2 {
   line-height: 1.45;
 }
 
-.about-trust-grid,
-.about-practice-grid {
+.about-page #trust-practice blockquote {
+  max-width: 660px;
+  margin: 18px 0 26px;
+  padding: 14px 0 14px 20px;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.about-editorial-list {
+  border-top: 1px solid var(--line);
+}
+
+.about-editorial-item {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--line);
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.about-trust-card,
-.about-practice-grid article {
-  min-height: 0;
-  padding: 20px;
-  background: var(--paper);
+.about-editorial-item .card-number {
+  margin: 2px 0 0;
 }
 
-.about-trust-card h3,
-.about-practice-grid h3 {
-  margin-bottom: 12px;
+.about-editorial-item h3 {
+  margin-bottom: 8px;
 }
 
-.about-trust-card p:last-child,
-.about-practice-grid p:last-child {
+.about-editorial-item p:last-child {
   margin-bottom: 0;
   color: var(--ink-soft);
-}
-
-.about-practice-grid article {
-  background: var(--paper);
 }
 
 .callout-warning {
@@ -4483,12 +4485,10 @@ h2 {
 }
 
 .about-boundary-agents {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 18px 0;
-  border: 1px solid var(--line);
-  background: var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0;
 }
 
 .about-boundary-agent {
@@ -4496,21 +4496,21 @@ h2 {
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
-  padding: 14px;
-  background: var(--paper);
+  padding: 4px 0;
+  background: transparent;
   color: var(--ink);
   text-decoration: none;
 }
 
 .about-boundary-agent:hover,
 .about-boundary-agent:focus-visible {
-  background: #ffffff;
+  background: transparent;
   color: var(--ink);
 }
 
 .about-boundary-agent img {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
 }
 
@@ -4693,9 +4693,9 @@ h2 {
     transform: rotate(1deg);
   }
 
-  .about-trust-grid,
-  .about-practice-grid {
-    grid-template-columns: 1fr;
+  .about-editorial-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .home-purpose-nav {
