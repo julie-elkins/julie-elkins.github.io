@@ -27,13 +27,35 @@
 
         <div class="callout callout-warning">
           <p class="callout-label">How to choose</p>
-          <p>
-            Need to find a resource? Use Site Navigator. Need a learning path?
-            Use Learning Guide. Need to decide whether training is appropriate?
-            Use Intervention Navigator first, then Training Builder if the route
-            is training. Need to inspect public work or role evidence? Use Ask
-            Elkins.
-          </p>
+          <div class="agent-choice-path" role="list" aria-label="Choose an agent by your goal">
+            <div class="agent-choice-step" role="listitem">
+              <p class="agent-choice-question">Need to find a resource?</p>
+              <a class="agent-choice-route" href="./site-navigator.html">
+                <span>Site Navigator</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="agent-choice-step" role="listitem">
+              <p class="agent-choice-question">Need a learning path?</p>
+              <a class="agent-choice-route" href="./learning-review-copy.html">
+                <span>Learning Guide</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="agent-choice-step" role="listitem">
+              <p class="agent-choice-question">Need to decide whether training is appropriate?</p>
+              <div class="agent-choice-route agent-choice-route-branch">
+                <a href="./intervention-navigator.html">Intervention Navigator</a>
+                <span aria-hidden="true">→</span>
+                <a href="./training-builder.html">Training Builder</a>
+              </div>
+              <p class="agent-choice-note">Use Training Builder when training is the selected route.</p>
+            </div>
+            <div class="agent-choice-step" role="listitem">
+              <p class="agent-choice-question">Need to inspect public work or role evidence?</p>
+              <a class="agent-choice-route" href="./portfolio-guide.html">
+                <span>Ask Elkins</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <section class="agent-entry" aria-labelledby="agent-entry-title">
