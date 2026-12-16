@@ -38,8 +38,8 @@ test("public learning guide has a bounded optional follow-up path", async () => 
 
   assert.match(source, /<title>Ask Elkins — Learning Guide<\/title>/);
   assert.match(source, /data-learning-boundary="public-demo"/);
-  assert.match(source, /<p class="eyebrow">Learning guide · beta<\/p>/);
-  assert.doesNotMatch(source, /agent-section-badge/);
+  assert.match(source, /<p class="eyebrow"><span class="agent-section-badge">/);
+  assert.match(source, /assets\/ask-elkins-mark\.svg/);
   assert.match(source, /data-learning-status[^>]+aria-live="polite"/);
   assert.match(source, /data-learning-follow-up-input/);
   assert.match(source, /maxlength="240"/);

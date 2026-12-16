@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Training Builder concept mark</title>
+  <desc id="desc">A lesson plan with structured lines, a practice pencil, and a review check.</desc>
+  <circle cx="64" cy="64" r="58" fill="#e7f3f0"/>
+  <path d="M64 12v12" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="64" cy="9" r="5" fill="#e58ca8"/>
+  <rect x="25" y="25" width="78" height="76" rx="12" fill="#102b4d"/>
+  <rect x="34" y="34" width="60" height="58" rx="6" fill="#fbf8f1"/>
+  <path d="M45 49h30M45 61h38M45 73h22" fill="none" stroke="#2f707b" stroke-linecap="round" stroke-width="5"/>
+  <path d="m75 78 19-19 8 8-19 19-12 4Z" fill="#e58ca8" stroke="#102b4d" stroke-linejoin="round" stroke-width="4"/>
+  <path d="m89 64 8 8" fill="none" stroke="#fbf8f1" stroke-width="4"/>
+  <path d="M35 101v10h58v-10" fill="#102b4d"/>
+  <path d="m52 100 7 7 17-20" fill="none" stroke="#82d8ce" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+</svg>
