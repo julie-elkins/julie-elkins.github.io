@@ -781,9 +781,14 @@
 
 /* Work catalog rhythm: each category should read as a separate section. */
 
-.work-page .hub-content-main > .section {
+.work-page .hub-hero-inner {
   padding-top: 30px;
-  padding-bottom: 34px;
+  padding-bottom: 16px;
+}
+
+.work-page .hub-content-main > .section {
+  padding-top: 22px;
+  padding-bottom: 26px;
 }
 
 .work-page .hub-content-main > .section + .section {
@@ -791,15 +796,15 @@
 }
 
 .work-page .hub-content-main > .section:first-child {
-  padding-top: 22px;
+  padding-top: 16px;
 }
 
 .work-page .hub-content-main > .section:last-child {
-  padding-bottom: 48px;
+  padding-bottom: 36px;
 }
 
 .work-page .section-heading {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .work-page .section-heading > div {
@@ -819,13 +824,13 @@
 .work-page .hub-path-card,
 .work-page .project-card,
 .work-page .project-card-featured {
-  padding-top: 18px;
-  padding-bottom: 19px;
+  padding-top: 14px;
+  padding-bottom: 15px;
 }
 
 .work-page .project-card + .project-card {
   margin-top: 0;
-  padding-top: 18px;
+  padding-top: 14px;
   border-top: 0;
 }
 
