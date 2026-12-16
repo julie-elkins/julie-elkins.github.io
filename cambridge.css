@@ -1827,8 +1827,9 @@
 }
 
 .work-page #start .hub-path-card {
-  padding-top: 14px;
-  padding-bottom: 15px;
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 11px;
 }
 
 /* Roles uses the same compact label-and-content rhythm as the Work catalog. */

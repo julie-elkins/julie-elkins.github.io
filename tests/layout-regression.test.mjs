@@ -43,7 +43,7 @@ test("Work and Roles pages keep their catalog grids to one readable column", asy
   );
   assert.match(
     styles,
-    /\.work-page #start \.hub-path-card\s*\{[\s\S]*?padding-top: 14px;[\s\S]*?padding-bottom: 15px;/,
+    /\.work-page #start \.hub-path-card\s*\{[\s\S]*?gap: 5px;[\s\S]*?padding-top: 10px;[\s\S]*?padding-bottom: 11px;/,
   );
   assert.match(
     styles,
