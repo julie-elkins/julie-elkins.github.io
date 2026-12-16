@@ -30,6 +30,20 @@ test("research page keeps agent delivery discussions as candidate sources", asyn
   assert.match(source, /class="resource-fact-list"/);
 });
 
+test("research page names the current review, RIFT boundary, and paper watch", async () => {
+  const source = await readFile(path.join(root, "research.html"), "utf8");
+  assert.match(source, /Latest review · December 16, 2026/);
+  assert.match(source, /RIFT v4 rubric diagnosis/);
+  assert.match(source, /not an externally validated benchmark/);
+  assert.match(source, /id="paper-watch"/);
+  assert.match(source, /Paper candidate inbox/);
+  assert.match(source, /does not copy abstracts/);
+  assert.match(
+    source,
+    /agent-systems-design-guide\/blob\/main\/reports\/paper-candidate-review\.md/,
+  );
+});
+
 test("trainer hub exposes learning-artifact and compiled-artifact workflows", async () => {
   const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
 
