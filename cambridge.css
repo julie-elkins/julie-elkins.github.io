@@ -476,7 +476,7 @@
 .cambridge-page .about-content-main > .section {
   width: auto;
   margin: 0;
-  padding: 18px 0 24px;
+  padding: 14px 0 18px;
   background: #ffffff;
   border: 0;
 }
@@ -569,6 +569,20 @@
 
 .cambridge-page .section-soft {
   background: #ffffff;
+}
+
+/* Give the About page's major evidence areas a quiet color cue so the page
+   does not read as one uninterrupted white column. */
+.cambridge-page .about-content-main > #professional-throughline {
+  background: #f3f6f8;
+}
+
+.cambridge-page .about-content-main > #what-i-build {
+  background: #eef7f6;
+}
+
+.cambridge-page .about-content-main > #boundaries {
+  background: #f8f1f4;
 }
 
 .cambridge-page .hub-path-grid,

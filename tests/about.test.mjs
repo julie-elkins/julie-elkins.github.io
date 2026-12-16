@@ -23,7 +23,15 @@ test("About page gives the portfolio a concise professional identity", async () 
   assert.match(source, /id="evidence"/);
   assert.match(source, /id="boundaries"/);
   assert.match(source, /Trust is earned by making the work inspectable/);
+  assert.match(source, /Evaluation, agent assurance, learning, and accessibility/);
   assert.match(source, /Ask Elkins/);
+  assert.match(source, /AI Training Coach/);
+  assert.match(source, /Learning Intervention Navigator/);
+  assert.match(source, /Training Builder/);
+  assert.match(source, /assets\/ask-elkins-mark\.svg/);
+  assert.match(source, /assets\/training-coach-mark\.svg/);
+  assert.match(source, /assets\/intervention-navigator-mark\.svg/);
+  assert.match(source, /assets\/training-builder-mark\.svg/);
   assert.match(source, /do not diagnose medical\s+conditions/);
   assert.doesNotMatch(source, /amazon\.sharepoint\.com|\/Users\/|private-prototype/);
 });
