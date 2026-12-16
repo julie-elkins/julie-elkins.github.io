@@ -19,6 +19,9 @@ test("learn hub exposes the rubric evaluation course and lab", async () => {
   assert.match(learn, /From Rubric to Reliable Evaluation/);
   assert.match(learn, /workshops\/rubric-evaluation\//);
   assert.match(learn, /https:\/\/github\.com\/julie-elkins\/rubric-evaluation-course/);
+  assert.match(learn, /ai-in-assessment-decisions\.md/);
+  assert.match(learn, /northwind-connect-ai/);
+  assert.match(learn, /nl2sql-eval/);
   assert.match(learn, /interactive-labs\/rubric-evaluation\.html/);
 });
 
