@@ -201,7 +201,7 @@ test("coach page uses only the bounded public backend", async () => {
   );
 
   assert.match(mark, /AI Training Coach concept mark/);
-  assert.match(page, /AI Training Coach Prototype/);
+  assert.match(page, /<title>AI Training Coach<\/title>/);
   assert.match(page, /training-coach-mark\.svg/);
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="\.\.\/learn\.html">Learn/);
@@ -215,7 +215,9 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /href="\.\.\/index\.html">Home/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
   assert.match(page, /deterministic offline coach/);
-  assert.match(page, /<p class="eyebrow">Public learner mode<\/p>/);
+  assert.match(page, /<p class="eyebrow">Bounded live learner mode<\/p>/);
+  assert.match(page, /What this demonstrates/);
+  assert.match(page, /href="\.\/PORTFOLIO_AGENT_SECURITY\.md">security boundary/);
   assert.match(page, /Try an agent fundamentals question/);
   assert.doesNotMatch(page, /agent-section-badge/);
   assert.match(
