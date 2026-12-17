@@ -1,0 +1,517 @@
+/* Shared visual system for interactive labs.
+   The lab-page class keeps this format scoped to labs, so the catalog and portfolio
+   pages can retain their own layouts. */
+
+.lab-page {
+  --lab-ink: #142847;
+  --lab-muted: #58708a;
+  --lab-line: #d4dce3;
+  --lab-accent: #326aa8;
+  --lab-accent-soft: #edf4f8;
+  --lab-teal: #2f707b;
+  background: #fff;
+  color: var(--lab-ink);
+  font-size: .96rem;
+}
+
+.lab-page .shell,
+.lab-page .shell.narrow {
+  width: min(1400px, calc(100% - 64px));
+}
+
+.lab-page .site-header {
+  background: #fff !important;
+  border-bottom: 1px solid var(--lab-line);
+  color: var(--lab-ink);
+}
+
+.lab-page .site-header .brand,
+.lab-page .site-header nav a {
+  color: var(--lab-ink);
+}
+
+.lab-page .site-header .brand {
+  font-size: .95rem;
+}
+
+.lab-page .lab-hero,
+.lab-page .hero {
+  padding: 48px 0 42px;
+  background: #fff !important;
+  border-bottom: 1px solid var(--lab-line);
+  color: var(--lab-ink) !important;
+}
+
+.lab-page .lab-hero h1,
+.lab-page .hero h1 {
+  max-width: 980px;
+  color: var(--lab-ink) !important;
+  font-size: clamp(2.15rem, 4.5vw, 3.9rem);
+  line-height: 1.05;
+}
+
+.lab-page .lab-hero p:not(.eyebrow):not(.back-link),
+.lab-page .hero .lede,
+.lab-page .hero p:not(.eyebrow) {
+  max-width: 820px;
+  color: var(--lab-muted) !important;
+  font-size: 1.05rem;
+}
+
+.lab-page .lab-hero .back-link,
+.lab-page .hero .back-link {
+  color: var(--lab-accent) !important;
+}
+
+.lab-page .eyebrow-light,
+.lab-page .lab-hero .eyebrow-light,
+.lab-page .hero .eyebrow-light {
+  color: var(--lab-teal) !important;
+}
+
+.lab-page .section,
+.lab-page .method-strip,
+.lab-page .section-dark,
+.lab-page .lab-takeaways,
+.lab-page .section-soft,
+.lab-page .site-footer {
+  background: #fff !important;
+  color: var(--lab-ink) !important;
+}
+
+.lab-page .section,
+.lab-page .section-dark {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.lab-page .section-dark {
+  border-top: 1px solid var(--lab-line);
+}
+
+.lab-page .section-dark p,
+.lab-page .section-dark .eyebrow-light {
+  color: var(--lab-muted) !important;
+}
+
+.lab-page h2 {
+  font-size: clamp(1.45rem, 2.65vw, 2.25rem);
+}
+
+.lab-page h3 {
+  font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+}
+
+.lab-page p,
+.lab-page li,
+.lab-page td,
+.lab-page th,
+.lab-page label,
+.lab-page select,
+.lab-page button {
+  font-size: .96rem;
+}
+
+.lab-page .lab-section-heading,
+.lab-page .section-heading,
+.lab-page .visual-heading {
+  margin-top: 28px;
+  margin-bottom: 18px;
+}
+
+/* A small tinted label identifies a new section without turning the whole section
+   into a colored panel. */
+.lab-page .lab-section-heading .eyebrow,
+.lab-page .section-heading .eyebrow,
+.lab-page .visual-heading .eyebrow,
+.lab-page .code-example-heading .eyebrow,
+.lab-page .fundamentals-method-intro .eyebrow,
+.lab-page .lab-boundary-note .eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  background: var(--lab-accent-soft) !important;
+  color: var(--lab-teal) !important;
+  font-size: .7rem;
+  letter-spacing: .13em;
+}
+
+.lab-page .lab-orientation,
+.lab-page .lab-provenance,
+.lab-page .fundamentals-instructions,
+.lab-page .boundary,
+.lab-page .lab-boundary-note {
+  background: #fff !important;
+  color: var(--lab-muted);
+}
+
+.lab-page .lab-orientation {
+  margin-bottom: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--lab-line);
+  border-right: 0;
+  border-bottom: 1px solid var(--lab-line);
+  border-left: 0;
+}
+
+.lab-page .lab-orientation strong,
+.lab-page .lab-provenance strong {
+  color: var(--lab-ink);
+}
+
+.lab-page .lab-provenance {
+  margin-bottom: 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--lab-line);
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.lab-page .method-strip {
+  border-top: 1px solid var(--lab-line);
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.lab-page .fundamentals-method-intro {
+  max-width: 900px;
+  padding: 28px 0 18px;
+  color: var(--lab-ink) !important;
+}
+
+.lab-page .fundamentals-method-intro h2,
+.lab-page .fundamentals-method-intro p:last-child {
+  color: var(--lab-ink) !important;
+}
+
+.lab-page .fundamentals-method-intro p:last-child {
+  color: var(--lab-muted) !important;
+}
+
+.lab-page .fundamentals-method-list {
+  margin: 0;
+  padding: 0;
+  background: #fff !important;
+  border-top: 1px solid var(--lab-line);
+  color: var(--lab-ink);
+}
+
+.lab-page .fundamentals-method-list li {
+  grid-template-columns: 52px minmax(190px, .38fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.lab-page .fundamentals-method-list li:last-child {
+  border-bottom: 0;
+}
+
+.lab-page .fundamentals-method-list strong {
+  color: var(--lab-ink);
+  font-size: .98rem;
+}
+
+.lab-page .fundamentals-method-list li > span:last-child {
+  color: var(--lab-muted);
+  font-size: .9rem;
+}
+
+.lab-page .method-number,
+.lab-page .fundamentals-method-list li::marker {
+  color: var(--lab-accent);
+}
+
+.lab-page .lab-workspace,
+.lab-page .fundamentals-workspace {
+  display: block;
+}
+
+.lab-page .controls,
+.lab-page .fundamentals-interaction,
+.lab-page .fundamentals-result-panel,
+.lab-page .result-panel,
+.lab-page .lab-visual,
+.lab-page .guidance-card,
+.lab-page .evidence-ledger,
+.lab-page .fundamentals-target-grid > div,
+.lab-page .target-card,
+.lab-page .comparison-panel,
+.lab-page .comparison-summary,
+.lab-page .section-note,
+.lab-page .code-example,
+.lab-page .fundamentals-code-example,
+.lab-page .decision-banner,
+.lab-page .fundamentals-check,
+.lab-page .fundamentals-control-card,
+.lab-page .fundamentals-interpretation,
+.lab-page .lab-boundary-note {
+  background: #fff !important;
+  color: var(--lab-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.lab-page .controls,
+.lab-page .result-panel,
+.lab-page .lab-visual,
+.lab-page .guidance-card,
+.lab-page .fundamentals-control-card,
+.lab-page .fundamentals-check,
+.lab-page .fundamentals-target-grid > div,
+.lab-page .target-card,
+.lab-page .comparison-panel,
+.lab-page .section-note {
+  border: 1px solid var(--lab-line);
+}
+
+.lab-page .controls,
+.lab-page .fundamentals-interaction,
+.lab-page .fundamentals-result-panel {
+  padding: 0;
+}
+
+.lab-page .controls,
+.lab-page .result-panel {
+  border-right: 0;
+  border-left: 0;
+}
+
+.lab-page .result-panel,
+.lab-page .lab-visual,
+.lab-page .guidance-card,
+.lab-page .comparison-panel,
+.lab-page .section-note {
+  padding: 20px;
+}
+
+.lab-page .lab-visual,
+.lab-page .evidence-ledger {
+  margin-top: 32px;
+}
+
+.lab-page .guidance-card {
+  border-top: 1px solid var(--lab-line);
+}
+
+.lab-page .guidance-card .eyebrow,
+.lab-page .lab-boundary-note .eyebrow {
+  color: var(--lab-teal) !important;
+}
+
+.lab-page .lab-takeaways {
+  border-top: 1px solid var(--lab-line);
+}
+
+.lab-page .lab-boundary-note {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lab-line);
+}
+
+.lab-page .lab-boundary-note p:last-child,
+.lab-page .fundamentals-note,
+.lab-page .code-note,
+.lab-page .visual-summary,
+.lab-page .muted,
+.lab-page .section-note p {
+  color: var(--lab-muted) !important;
+}
+
+.lab-page .code-example,
+.lab-page .fundamentals-code-example {
+  border: 1px solid var(--lab-line);
+}
+
+.lab-page .code-example-heading {
+  align-items: start;
+}
+
+.lab-page .code-example-heading .muted,
+.lab-page .code-example-boundary {
+  color: var(--lab-muted) !important;
+}
+
+.lab-page .code-example pre,
+.lab-page .fundamentals-code-example pre,
+.lab-page pre {
+  margin-top: 16px;
+  background: #fff !important;
+  border: 1px solid var(--lab-line) !important;
+  color: var(--lab-ink) !important;
+  font-size: .8rem;
+}
+
+.lab-page .fundamentals-code-example {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 20px 0;
+  border-right: 0;
+  border-left: 0;
+}
+
+.lab-page .fundamentals-code-example pre {
+  margin: 0;
+}
+
+.lab-page .fundamentals-instructions {
+  margin: 12px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--lab-line);
+  border-right: 0;
+  border-bottom: 1px solid var(--lab-line);
+  border-left: 0;
+}
+
+.lab-page .fundamentals-controls {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lab-page .fundamentals-control-card {
+  border-top: 2px solid var(--lab-accent);
+}
+
+.lab-page .fundamentals-control-card.changed-choice {
+  border-top-color: var(--lab-teal);
+}
+
+.lab-page .step-number {
+  min-height: 26px;
+  flex-basis: 26px;
+  border-radius: 0;
+  background: var(--lab-accent);
+}
+
+.lab-page .decision-banner {
+  padding: 14px 0;
+  border-top: 2px solid var(--lab-accent);
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.lab-page .decision-ready,
+.lab-page .decision-hold {
+  border-right: 0;
+  border-left: 0;
+  color: var(--lab-ink);
+}
+
+.lab-page .decision-ready { border-top-color: var(--lab-teal); }
+.lab-page .decision-hold { border-top-color: #9a6d2d; }
+
+.lab-page .fundamentals-check {
+  min-height: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--lab-line);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.lab-page .check-ready,
+.lab-page .check-hold {
+  border-left: 0;
+}
+
+.lab-page .fundamentals-interpretation {
+  padding: 14px 0;
+  border-top: 1px solid var(--lab-line);
+  border-right: 0;
+  border-bottom: 1px solid var(--lab-line);
+  border-left: 0;
+}
+
+/* Legacy visualizations keep their geometry and state labels, but no longer use
+   colored cards as the primary reading surface. */
+.lab-page .how-it-works,
+.lab-page .explain-verify details,
+.lab-page .flow-step,
+.lab-page .trajectory-step,
+.lab-page .gate-card,
+.lab-page .decision-check,
+.lab-page .decision-result,
+.lab-page .comparison-card,
+.lab-page .trace-view,
+.lab-page .trace-reading-check,
+.lab-page .trace-result,
+.lab-page .milestone-card,
+.lab-page .progress-meter,
+.lab-page .progress-rubric > div,
+.lab-page .trajectory-card,
+.lab-page .trajectory-progress,
+.lab-page .trajectory-look-for,
+.lab-page .example-card,
+.lab-page .rubric-target-grid > div,
+.lab-page .rubric-result,
+.lab-page .rubric-agreement,
+.lab-page .rubric-comparison-result .rubric-interpretation {
+  background: #fff !important;
+}
+
+.lab-page .flow-step[data-status],
+.lab-page .trajectory-step[data-status],
+.lab-page .gate-card[data-status],
+.lab-page .decision-result[data-status],
+.lab-page .comparison-card[data-status],
+.lab-page .trace-result[data-status] {
+  border-color: var(--lab-line);
+}
+
+.lab-page .score-track {
+  background: #fff !important;
+  border: 1px solid var(--lab-line);
+}
+
+.lab-page .site-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--lab-line);
+  color: var(--lab-muted) !important;
+}
+
+.lab-page .site-footer a,
+.lab-page .site-footer p,
+.lab-page .site-footer span {
+  color: var(--lab-muted) !important;
+}
+
+@media (max-width: 900px) {
+  .lab-page .fundamentals-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .lab-page .shell,
+  .lab-page .shell.narrow {
+    width: min(100% - 32px, 680px);
+  }
+
+  .lab-page .lab-hero,
+  .lab-page .hero {
+    padding: 36px 0 32px;
+  }
+
+  .lab-page .section,
+  .lab-page .section-dark {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .lab-page .fundamentals-method-list li {
+    grid-template-columns: 42px 1fr;
+    gap: 8px 12px;
+  }
+
+  .lab-page .fundamentals-method-list li > span:last-child {
+    grid-column: 2;
+  }
+
+  .lab-page .fundamentals-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-page .site-footer .shell,
+  .lab-page .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

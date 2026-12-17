@@ -1,0 +1,1016 @@
+.evaluation-fundamentals-page .lab-hero {
+  padding: 58px 0 52px;
+  color: var(--white);
+  background: linear-gradient(118deg, #102b4d 0%, #173e5b 100%) !important;
+}
+
+.evaluation-fundamentals-page .lab-hero h1 {
+  color: var(--white);
+}
+
+.evaluation-fundamentals-page .lab-hero p:not(.eyebrow):not(.back-link) {
+  color: rgba(255, 255, 255, .82);
+}
+
+.evaluation-fundamentals-page .lab-hero .back-link {
+  color: rgba(255, 255, 255, .84);
+}
+
+.evaluation-fundamentals-page .lab-hero .eyebrow-light {
+  color: #ffd5df;
+}
+
+.evaluation-fundamentals-page .section {
+  padding: 34px 0;
+}
+
+.evaluation-fundamentals-page .lab-section-heading {
+  margin: 20px 0 10px;
+}
+
+.fundamentals-method-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 8px 24px 8px 52px;
+  list-style: decimal-leading-zero;
+  color: var(--ink);
+  background: var(--paper-deep);
+}
+
+.fundamentals-method-intro {
+  max-width: 820px;
+  padding: 34px 0 22px;
+  color: var(--white);
+}
+
+.fundamentals-method-intro .eyebrow {
+  color: var(--rose);
+}
+
+.fundamentals-method-intro h2 {
+  margin: 0 0 12px;
+  color: var(--white);
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+}
+
+.fundamentals-method-intro p:last-child {
+  margin: 0;
+  color: rgba(255, 255, 255, .82);
+}
+
+.fundamentals-method-list li {
+  display: grid;
+  grid-template-columns: 48px 210px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fundamentals-method-list li::marker {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.fundamentals-method-list li:last-child {
+  border-bottom: 0;
+}
+
+.fundamentals-method-list strong {
+  font-size: 1rem;
+}
+
+.method-number {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.fundamentals-method-list li > span:last-child {
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+.fundamentals-target-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.fundamentals-target-grid > div {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.fundamentals-target-grid strong {
+  color: var(--blue);
+}
+
+.fundamentals-target-grid span {
+  color: var(--ink-soft);
+}
+
+.fundamentals-code-example {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.fundamentals-code-example h2 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+}
+
+.fundamentals-code-example pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 18px;
+  color: #edf6f3;
+  background: var(--navy);
+  font: .88rem/1.6 var(--mono);
+}
+
+.code-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+.fundamentals-instructions {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 11px 14px;
+  border-left: 4px solid var(--teal);
+  background: var(--paper-deep);
+}
+
+.fundamentals-instructions strong {
+  font-size: 1.02rem;
+}
+
+.fundamentals-instructions span {
+  color: var(--ink-soft);
+  font-size: .88rem;
+}
+
+.fundamentals-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fundamentals-control-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.fundamentals-control-card.ready-choice {
+  border-top: 4px solid var(--teal);
+}
+
+.fundamentals-control-card.changed-choice {
+  border-top: 4px solid #c99842;
+}
+
+.fundamentals-control-heading {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 9px;
+}
+
+.fundamentals-control-heading .eyebrow {
+  margin-bottom: 4px;
+}
+
+.fundamentals-control-heading h3 {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.2;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 29px;
+  min-height: 29px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 800;
+}
+
+.fundamentals-control-card label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.fundamentals-control-card select {
+  width: 100%;
+  color: var(--ink);
+  background: var(--white);
+  min-height: 38px;
+  padding: 6px 8px;
+  font-size: .78rem;
+  line-height: 1.25;
+}
+
+.fundamentals-result {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.decision-banner {
+  padding: 14px 16px;
+}
+
+.decision-banner h3 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+
+.decision-banner p {
+  margin-bottom: 0;
+}
+
+.decision-ready {
+  border: 1px solid #a9d7bd;
+  color: #164d3b;
+  background: #edf6f3;
+}
+
+.decision-ready .eyebrow {
+  color: var(--teal);
+}
+
+.decision-hold {
+  border: 1px solid #e7c28e;
+  color: #73430d;
+  background: #fff7e8;
+}
+
+.decision-hold .eyebrow {
+  color: #9a5a12;
+}
+
+.fundamentals-check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.fundamentals-check {
+  display: grid;
+  gap: 5px;
+  min-height: 112px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.fundamentals-check > span {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-weight: 800;
+}
+
+.fundamentals-check small {
+  font-weight: 800;
+}
+
+.fundamentals-check p {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.check-ready {
+  border-left: 4px solid var(--teal);
+}
+
+.check-ready small {
+  color: var(--teal);
+}
+
+.check-hold {
+  border-left: 4px solid #c99842;
+}
+
+.check-hold small {
+  color: #9a5a12;
+}
+
+.fundamentals-interpretation {
+  padding: 12px 14px;
+  border-left: 4px solid var(--blue);
+  background: var(--paper-deep);
+}
+
+.fundamentals-interpretation h3 {
+  margin-top: 0;
+}
+
+.fundamentals-interpretation li {
+  margin-bottom: 5px;
+  font-size: .86rem;
+}
+
+@media (max-width: 900px) {
+  .fundamentals-target-grid,
+  .fundamentals-check-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fundamentals-controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .fundamentals-method-list li {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .fundamentals-method-list li > span:last-child {
+    grid-column: 2;
+  }
+
+  .fundamentals-target-grid,
+  .fundamentals-controls,
+  .fundamentals-check-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Simplified teaching view: one reading order, one neutral surface, one accent. */
+.evaluation-fundamentals-page,
+.evaluation-fundamentals-page main,
+.evaluation-fundamentals-page .site-header,
+.evaluation-fundamentals-page .method-strip,
+.evaluation-fundamentals-page .section,
+.evaluation-fundamentals-page .fundamentals-method-list,
+.evaluation-fundamentals-page .site-footer {
+  background: #fff !important;
+}
+
+.evaluation-fundamentals-page .site-header {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .site-header nav a,
+.evaluation-fundamentals-page .brand {
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .lab-hero {
+  padding: 42px 0 36px;
+  color: var(--ink);
+  background: #fff !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .lab-hero h1 {
+  max-width: 1000px;
+  color: var(--ink);
+  font-size: clamp(2.1rem, 4.2vw, 4rem);
+}
+
+.evaluation-fundamentals-page .lab-hero p:not(.eyebrow):not(.back-link),
+.evaluation-fundamentals-page .lab-hero .back-link {
+  color: var(--ink-soft);
+}
+
+.evaluation-fundamentals-page .lab-hero .eyebrow-light,
+.evaluation-fundamentals-page .fundamentals-method-intro .eyebrow,
+.evaluation-fundamentals-page .eyebrow {
+  color: var(--blue);
+}
+
+.evaluation-fundamentals-page .method-strip,
+.evaluation-fundamentals-page .method-strip > .shell {
+  border: 0;
+}
+
+.evaluation-fundamentals-page .method-strip > .shell {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro {
+  padding: 24px 0 16px;
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro h2 {
+  max-width: 1100px;
+  font-size: clamp(1.55rem, 2.5vw, 2.6rem);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro p:last-child {
+  max-width: 960px;
+  font-size: .88rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-workspace {
+  display: block;
+  margin-top: 22px;
+  padding: 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-result-panel {
+  position: static;
+  margin-top: 34px;
+}
+
+.evaluation-fundamentals-page .lab-section-heading {
+  margin: 22px 0 10px;
+}
+
+.evaluation-fundamentals-page .lab-section-heading h2 {
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+}
+
+.evaluation-fundamentals-page .fundamentals-controls {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card {
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-heading h3 {
+  font-size: .9rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-heading .eyebrow,
+.evaluation-fundamentals-page .fundamentals-control-card label {
+  font-size: .62rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card select {
+  min-height: 34px;
+  padding: 4px 7px;
+  border-radius: 0;
+  background: #fff !important;
+  font-size: .72rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-instructions,
+.evaluation-fundamentals-page .fundamentals-code-example,
+.evaluation-fundamentals-page .fundamentals-interpretation,
+.evaluation-fundamentals-page .lab-boundary-note {
+  background: #fff !important;
+}
+
+.evaluation-fundamentals-page .fundamentals-code-example {
+  margin-top: 22px;
+  padding: 16px 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-code-example pre {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ink);
+  color: var(--ink);
+  background: #fff !important;
+  font-size: .76rem;
+}
+
+.evaluation-fundamentals-page .button-primary {
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--ink);
+}
+
+.evaluation-fundamentals-page .button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: .8rem;
+}
+
+.evaluation-fundamentals-page .decision-record-summary {
+  background: #fff !important;
+}
+
+.evaluation-fundamentals-page .decision-record-heading h3 {
+  font-size: 1.1rem;
+}
+
+.evaluation-fundamentals-page .decision-record-heading p,
+.evaluation-fundamentals-page .decision-record-check p {
+  font-size: .78rem;
+}
+
+.evaluation-fundamentals-page .decision-record-check small {
+  color: var(--ink-soft);
+}
+
+.evaluation-fundamentals-page .lab-boundary-note {
+  margin-top: 30px;
+  padding-top: 18px;
+}
+
+@media (max-width: 1000px) {
+  .evaluation-fundamentals-page .fundamentals-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .evaluation-fundamentals-page .fundamentals-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wide, compact workspace: keep controls and evidence visible together. */
+.evaluation-fundamentals-page .shell,
+.evaluation-fundamentals-page .shell.narrow {
+  width: min(1600px, calc(100% - 64px));
+  max-width: 1600px;
+}
+
+.evaluation-fundamentals-page .method-strip,
+.evaluation-fundamentals-page .method-strip > .shell,
+.evaluation-fundamentals-page .fundamentals-method-list,
+.evaluation-fundamentals-page main,
+.evaluation-fundamentals-page .section {
+  background: #fff !important;
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro h2 {
+  max-width: 1100px;
+  font-size: clamp(1.7rem, 2.8vw, 3rem);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro p:last-child {
+  max-width: 980px;
+  font-size: .92rem;
+}
+
+.evaluation-fundamentals-page .lab-section-heading {
+  margin: 24px 0 12px;
+}
+
+.evaluation-fundamentals-page .lab-section-heading h2 {
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+}
+
+.evaluation-fundamentals-page .fundamentals-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(400px, .92fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.evaluation-fundamentals-page .fundamentals-interaction,
+.evaluation-fundamentals-page .fundamentals-result-panel {
+  min-width: 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-result-panel {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+.evaluation-fundamentals-page .fundamentals-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-heading h3 {
+  font-size: .95rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-heading .eyebrow,
+.evaluation-fundamentals-page .fundamentals-control-card label {
+  font-size: .66rem;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card select {
+  min-height: 36px;
+  padding: 5px 8px;
+  font-size: .76rem;
+}
+
+.evaluation-fundamentals-page .button {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: .86rem;
+}
+
+.evaluation-fundamentals-page .decision-record-heading h3 {
+  font-size: 1.15rem;
+}
+
+.evaluation-fundamentals-page .decision-record-heading p,
+.evaluation-fundamentals-page .decision-record-check p {
+  font-size: .8rem;
+}
+
+@media (max-width: 1100px) {
+  .evaluation-fundamentals-page .fundamentals-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-fundamentals-page .fundamentals-result-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .evaluation-fundamentals-page .shell,
+  .evaluation-fundamentals-page .shell.narrow {
+    width: min(100% - 32px, 1600px);
+  }
+
+  .evaluation-fundamentals-page .fundamentals-workspace {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .evaluation-fundamentals-page .fundamentals-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Final layout pass: keep every content rule inside the same shell and use white as the page surface. */
+.evaluation-fundamentals-page,
+.evaluation-fundamentals-page main,
+.evaluation-fundamentals-page .section,
+.evaluation-fundamentals-page .method-strip {
+  background: #fff;
+}
+
+.evaluation-fundamentals-page .method-strip {
+  border: 0;
+}
+
+.evaluation-fundamentals-page .method-strip > .shell {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-target-grid > div,
+.evaluation-fundamentals-page .fundamentals-code-example,
+.evaluation-fundamentals-page .fundamentals-control-card,
+.evaluation-fundamentals-page .fundamentals-check,
+.evaluation-fundamentals-page .fundamentals-interpretation,
+.evaluation-fundamentals-page .decision-record-summary,
+.evaluation-fundamentals-page .lab-boundary-note {
+  background: #fff;
+}
+
+.evaluation-fundamentals-page .fundamentals-code-example pre {
+  color: var(--ink);
+  background: #f6f7f8;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card select {
+  background: #fff;
+}
+
+.evaluation-fundamentals-page .decision-record-summary {
+  padding: 16px 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .decision-record-summary .eyebrow {
+  margin-bottom: 8px;
+  color: var(--teal);
+}
+
+.evaluation-fundamentals-page .decision-record-heading {
+  display: grid;
+  grid-template-columns: minmax(220px, .55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+}
+
+.evaluation-fundamentals-page .decision-record-heading h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.evaluation-fundamentals-page .decision-record-heading p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.evaluation-fundamentals-page .decision-record-checks {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .decision-record-check {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .decision-record-check:last-child {
+  border-bottom: 0;
+}
+
+.evaluation-fundamentals-page .decision-record-number {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.evaluation-fundamentals-page .decision-record-check strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.evaluation-fundamentals-page .decision-record-check p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.evaluation-fundamentals-page .decision-record-check small {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.evaluation-fundamentals-page .decision-record-check.check-hold small {
+  color: #8a5a18;
+}
+
+@media (max-width: 760px) {
+  .evaluation-fundamentals-page .decision-record-heading {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .evaluation-fundamentals-page .decision-record-check {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+}
+
+/* Documentation-style visual pass: the lab should read like a field guide, not a card grid. */
+.evaluation-fundamentals-page .lab-hero {
+  padding: 46px 0 42px;
+  background: var(--navy) !important;
+}
+
+.evaluation-fundamentals-page .method-strip {
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro {
+  max-width: 860px;
+  padding: 30px 0 20px;
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro .eyebrow {
+  color: var(--teal);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro h2 {
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-intro p:last-child {
+  color: var(--ink-soft);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-list {
+  padding: 0;
+  background: transparent;
+  border-top: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-method-list li {
+  grid-template-columns: 48px minmax(190px, .42fr) minmax(0, 1fr);
+  padding: 14px 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-method-list li:last-child {
+  border-bottom: 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-target-grid {
+  gap: 0;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-target-grid > div {
+  padding: 15px 20px 15px 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+}
+
+.evaluation-fundamentals-page .fundamentals-target-grid > div:not(:first-child) {
+  padding-left: 20px;
+}
+
+.evaluation-fundamentals-page .fundamentals-target-grid > div:last-child {
+  border-right: 0;
+}
+
+.evaluation-fundamentals-page .fundamentals-code-example {
+  gap: 16px;
+  margin-top: 26px;
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.evaluation-fundamentals-page .fundamentals-code-example pre {
+  padding: 16px;
+  border-left: 3px solid var(--navy);
+  color: var(--ink);
+  background: #f3f1eb;
+}
+
+.evaluation-fundamentals-page .fundamentals-instructions {
+  margin: 12px 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.evaluation-fundamentals-page .fundamentals-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card.ready-choice,
+.evaluation-fundamentals-page .fundamentals-control-card.changed-choice {
+  border-top: 0;
+}
+
+.evaluation-fundamentals-page .step-number {
+  display: block;
+  min-height: 0;
+  color: var(--blue);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: .8rem;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.evaluation-fundamentals-page .fundamentals-control-card select {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.evaluation-fundamentals-page .decision-banner {
+  padding: 16px 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .decision-ready,
+.evaluation-fundamentals-page .decision-hold {
+  background: transparent;
+  color: var(--ink);
+}
+
+.evaluation-fundamentals-page .decision-ready .eyebrow,
+.evaluation-fundamentals-page .decision-hold .eyebrow {
+  color: var(--teal);
+}
+
+.evaluation-fundamentals-page .fundamentals-check-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.evaluation-fundamentals-page .fundamentals-check {
+  grid-template-columns: 42px 1fr auto;
+  column-gap: 10px;
+  min-height: 0;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.evaluation-fundamentals-page .fundamentals-check > span {
+  grid-row: 1 / span 2;
+  color: var(--blue);
+}
+
+.evaluation-fundamentals-page .fundamentals-check small {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--teal);
+}
+
+.evaluation-fundamentals-page .fundamentals-check p {
+  grid-column: 2 / span 2;
+  margin-top: 2px;
+}
+
+.evaluation-fundamentals-page .check-ready,
+.evaluation-fundamentals-page .check-hold {
+  border-left: 0;
+}
+
+.evaluation-fundamentals-page .check-hold small {
+  color: #8a5a18;
+}
+
+.evaluation-fundamentals-page .fundamentals-interpretation {
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+@media (max-width: 760px) {
+  .evaluation-fundamentals-page .fundamentals-method-list li {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .evaluation-fundamentals-page .fundamentals-method-list li > span:last-child {
+    grid-column: 2;
+  }
+
+  .evaluation-fundamentals-page .fundamentals-target-grid,
+  .evaluation-fundamentals-page .fundamentals-controls,
+  .evaluation-fundamentals-page .fundamentals-check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-fundamentals-page .fundamentals-target-grid > div,
+  .evaluation-fundamentals-page .fundamentals-target-grid > div:not(:first-child) {
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .evaluation-fundamentals-page .fundamentals-target-grid > div:last-child {
+    border-bottom: 0;
+  }
+}
