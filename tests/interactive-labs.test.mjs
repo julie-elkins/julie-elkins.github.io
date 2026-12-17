@@ -51,7 +51,8 @@ test("trace granularity lab compares trace detail and partial progress", async (
   assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/learn\.html#interactive-labs">← Learn: interactive labs/);
   assert.match(page, /Summary trace/);
   assert.match(page, /Evidence-rich trace/);
-  assert.match(page, /Four steps for making a trace reviewable/);
+  assert.match(page, /class="method-strip compact-method-strip"/);
+  assert.match(page, /Make the trace reviewable/);
   assert.match(page, /Name the completion claim/);
   assert.match(page, /Check the result against the target/);
   assert.match(page, /What should you inspect before accepting the summary/);

@@ -175,39 +175,50 @@
   border-bottom: 1px solid var(--lab-line);
 }
 
-.lab-page .trace-method-intro {
-  max-width: 820px;
-  padding: 22px 0 12px;
+.lab-page .compact-method-intro {
+  max-width: 900px;
+  padding: 18px 0 8px;
 }
 
-.lab-page .trace-method-intro .eyebrow {
+.lab-page .compact-method-intro .eyebrow {
   margin-bottom: 6px;
 }
 
-.lab-page .trace-method-intro h2 {
-  margin-bottom: 8px;
+.lab-page .compact-method-intro h2 {
+  margin-bottom: 6px;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
 }
 
-.lab-page .trace-method-intro p:last-child {
+.lab-page .compact-method-intro p:last-child {
   margin-bottom: 0;
   color: var(--lab-muted);
+  font-size: .92rem;
 }
 
-.lab-page .trace-method-strip .method-grid > div {
+.lab-page .compact-method-strip .method-grid > div {
   min-height: 0;
-  padding: 14px 18px 18px 0;
+  padding: 12px 18px 14px 0;
 }
 
-.lab-page .trace-method-strip .method-grid > div + div {
+.lab-page .compact-method-strip .method-grid > div + div {
   padding-left: 18px;
 }
 
-.lab-page .trace-method-strip .method-grid span {
+.lab-page .compact-method-strip .method-grid span {
   margin-bottom: 8px;
+  color: var(--lab-accent);
 }
 
-.lab-page .trace-method-strip .method-grid p {
+.lab-page .compact-method-strip .method-grid strong {
+  color: var(--lab-ink);
+  font-size: 1rem;
+}
+
+.lab-page .compact-method-strip .method-grid p {
   margin-bottom: 0;
+  color: var(--lab-muted);
+  font-size: .82rem;
+  line-height: 1.35;
 }
 
 .lab-page .fundamentals-method-intro {
