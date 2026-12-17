@@ -139,6 +139,7 @@
           <nav>
             <a href="#latest">Latest review</a>
             <a href="#sources">Selected sources</a>
+            <a href="#paper-watch">Paper watch</a>
             <a href="#candidate-sources">Candidate sources</a>
             <a href="#patterns">Reading-list patterns</a>
             <a href="#workflow">Review method</a>
@@ -151,13 +152,13 @@
       <section class="section shell" id="latest">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Latest review · December 6, 2026</p>
+            <p class="eyebrow">Latest review · December 16, 2026</p>
             <h2>One source, one bounded decision.</h2>
           </div>
           <p class="section-intro">
-            The current review starts with AI and information-seeking research
-            and asks whether it changes the evidence practices already taught
-            across the public course, labs, and design guides.
+            This refresh carries forward the AI and information-seeking review,
+            adds RIFT v4 as a teaching baseline for rubric diagnosis, and keeps
+            paper discovery separate from public adoption.
           </p>
         </div>
 
@@ -183,6 +184,28 @@
             <a href="https://bdlund.github.io/ai-information-seeking/" target="_blank" rel="noreferrer">Open the research site <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/AI_EVIDENCE_DISCOVERY_VALIDATION.md" target="_blank" rel="noreferrer">Read the evidence guide <span aria-hidden="true">↗</span></a>
             <a href="trainer-hub.html#resource-evidence-workflow">See it in the Trainer Hub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="provider-card">
+          <div class="provider-card-topline">
+            <span class="resource-type">Teaching baseline</span>
+            <span class="resource-status">Adopted</span>
+          </div>
+          <h3>RIFT v4 rubric diagnosis</h3>
+          <p>
+            RIFT v4 is a diagnostic vocabulary for naming rubric failure modes
+            such as missing criteria, non-atomic criteria, misalignment, and
+            miscalibrated weighting.
+          </p>
+          <dl class="resource-facts">
+            <div><dt>Observed</dt><dd>The course and lab use versioned RIFT labels to make rubric defects visible before changing wording or trusting a score.</dd></div>
+            <div><dt>Decision</dt><dd>Keep RIFT in the teaching path and connect it to evaluator review, fixed-rubric comparison, and evidence collection.</dd></div>
+            <div class="resource-fact-status"><dt>Boundary</dt><dd>RIFT is not an externally validated benchmark or a release certificate. A diagnosis tells us what to inspect; it does not prove readiness.</dd></div>
+          </dl>
+          <div class="provider-links">
+            <a href="workshops/rubric-evaluation/">Open the rubric evaluation course <span aria-hidden="true">↗</span></a>
+            <a href="interactive-labs/rubric-evaluation.html">Run the rubric evaluation lab <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </section>
@@ -271,6 +294,46 @@
             article is only adopted into a course, lab, or design guide after
             its scope and evidence have been checked.
           </p>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="paper-watch">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Paper watch</p>
+              <h2>Find candidates without auto-publishing them.</h2>
+            </div>
+            <p class="section-intro">
+              A scheduled metadata check searches fixed arXiv and OpenAlex
+              queries for papers that may matter to evaluation, agent safety,
+              information seeking, or rubric design. A changed report opens a
+              draft review PR; it never changes this page automatically.
+            </p>
+          </div>
+
+          <article class="provider-card provider-card-wide">
+            <div class="provider-card-topline">
+              <span class="resource-type">Automated metadata review</span>
+              <span class="resource-status">Report-only</span>
+            </div>
+            <h3>Paper candidate inbox</h3>
+            <p>
+              The inbox records paper titles, authors, dates, identifiers,
+              source links, and the fixed query that found each candidate. It
+              does not copy abstracts, rank papers with a model, or treat a
+              search match as evidence.
+            </p>
+            <dl class="resource-facts">
+              <div><dt>Observed</dt><dd>New or changed metadata is recorded in a versioned report and snapshot.</dd></div>
+              <div><dt>Decision</dt><dd>A human reviewer checks identity, method, scope, limitations, and transfer before deciding adopt, watch, no change, or needs review.</dd></div>
+              <div class="resource-fact-status"><dt>Boundary</dt><dd>The workflow cannot publish a paper, edit a course, or change this Research tab.</dd></div>
+            </dl>
+            <div class="provider-links">
+              <a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/reports/paper-candidate-review.md" target="_blank" rel="noreferrer">Open the candidate review report <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/julie-elkins/agent-systems-design-guide/blob/main/.github/workflows/weekly-paper-candidate-review.yml" target="_blank" rel="noreferrer">Inspect the weekly workflow <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </section>
 

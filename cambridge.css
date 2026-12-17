@@ -476,7 +476,7 @@
 .cambridge-page .about-content-main > .section {
   width: auto;
   margin: 0;
-  padding: 18px 0 24px;
+  padding: 14px 0 18px;
   background: #ffffff;
   border: 0;
 }
@@ -569,6 +569,94 @@
 
 .cambridge-page .section-soft {
   background: #ffffff;
+}
+
+/* Keep the About page's body neutral and use compact title bands to separate
+   major evidence areas without turning whole sections into colored boxes. */
+.cambridge-page .about-content-main > #professional-throughline {
+  background: #ffffff;
+}
+
+.cambridge-page .about-content-main > #what-i-build {
+  background: #ffffff;
+}
+
+.cambridge-page .about-content-main > #boundaries {
+  background: #ffffff;
+}
+
+.cambridge-page .about-section-title {
+  margin-bottom: 20px;
+  padding: 14px 16px 15px;
+  border-left: 4px solid #9bb1c5;
+  background: #f3f6f8;
+}
+
+.cambridge-page .about-section-title .section-kicker {
+  margin-bottom: 6px;
+}
+
+.cambridge-page .about-section-title h2 {
+  max-width: none;
+  margin-bottom: 0;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  line-height: 1.18;
+}
+
+.cambridge-page .about-section-title-work {
+  border-left-color: #2f7080;
+  background: #eef7f6;
+}
+
+.cambridge-page .about-section-title-identity {
+  border-left-color: #8b5870;
+  background: #f8f1f4;
+}
+
+.cambridge-page .about-contact-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 22px;
+  align-items: start;
+}
+
+.cambridge-page .about-contact-portrait {
+  width: 112px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #8b5870;
+  background: #ffffff;
+}
+
+.cambridge-page .about-section-title-practice {
+  border-left-color: #2f7080;
+  background: #eef7f6;
+}
+
+.cambridge-page .about-section-title-trust {
+  border-left-color: #8b5870;
+  background: #f8f1f4;
+}
+
+.cambridge-page .about-section-title-evidence {
+  border-left-color: #8b6a2f;
+  background: #f5f2ea;
+}
+
+.cambridge-page .about-section-title-boundaries {
+  border-left-color: #8b5870;
+  background: #f8f1f4;
+}
+
+.cambridge-page #trust-practice blockquote {
+  border-left-color: #8b5870;
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.cambridge-page #professional-throughline .section-kicker {
+  color: #173a5e;
 }
 
 .cambridge-page .hub-path-grid,
@@ -781,9 +869,14 @@
 
 /* Work catalog rhythm: each category should read as a separate section. */
 
-.work-page .hub-content-main > .section {
+.work-page .hub-hero-inner {
   padding-top: 30px;
-  padding-bottom: 34px;
+  padding-bottom: 16px;
+}
+
+.work-page .hub-content-main > .section {
+  padding-top: 22px;
+  padding-bottom: 26px;
 }
 
 .work-page .hub-content-main > .section + .section {
@@ -791,15 +884,15 @@
 }
 
 .work-page .hub-content-main > .section:first-child {
-  padding-top: 22px;
+  padding-top: 16px;
 }
 
 .work-page .hub-content-main > .section:last-child {
-  padding-bottom: 48px;
+  padding-bottom: 36px;
 }
 
 .work-page .section-heading {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .work-page .section-heading > div {
@@ -819,13 +912,13 @@
 .work-page .hub-path-card,
 .work-page .project-card,
 .work-page .project-card-featured {
-  padding-top: 18px;
-  padding-bottom: 19px;
+  padding-top: 14px;
+  padding-bottom: 15px;
 }
 
 .work-page .project-card + .project-card {
   margin-top: 0;
-  padding-top: 18px;
+  padding-top: 14px;
   border-top: 0;
 }
 
@@ -883,7 +976,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
-  margin-top: 14px;
+  margin: 14px 0 8px;
   color: #4d5661;
   font-size: 0.95rem;
 }
@@ -892,6 +985,10 @@
   margin-right: 18px;
   color: #9aa6b2;
   content: "·";
+}
+
+.cambridge-page .about-profile-actions {
+  margin-top: 0;
 }
 
 /* Portfolio-wide density pass: let content determine height instead of empty card space. */
@@ -1822,8 +1919,9 @@
 }
 
 .work-page #start .hub-path-card {
-  padding-top: 14px;
-  padding-bottom: 15px;
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 11px;
 }
 
 /* Roles uses the same compact label-and-content rhythm as the Work catalog. */

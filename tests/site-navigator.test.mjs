@@ -203,6 +203,7 @@ test("the shared Agents menu exposes the public agent destinations", async () =>
 
 test("the agent overview explains each public tool", async () => {
   const source = await readFile(path.join(root, "agent", "index.html"), "utf8");
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
   assert.match(source, /Choose the right bounded tool/);
   assert.match(source, /Ask Elkins/);
   assert.match(source, /Learning Guide/);
@@ -222,6 +223,12 @@ test("the agent overview explains each public tool", async () => {
   assert.match(source, /Clarity:.*Navigation:.*Accessibility:/is);
   assert.match(source, /learner-feedback\.yml/);
   assert.match(source, /before deciding whether a provider-connected/i);
+  assert.match(source, /class="agent-choice-path" role="list"/);
+  assert.equal((source.match(/class="agent-choice-step"/g) || []).length, 4);
+  assert.match(source, /Intervention Navigator[\s\S]*?Training Builder/);
+  assert.match(styles, /\.learning-agent-page > \.shell > h1[\s\S]*?font-size: clamp\(2\.35rem/);
+  assert.match(styles, /\.learning-agent-lede[\s\S]*?font-size: clamp\(1\.05rem/);
+  assert.match(styles, /\.agent-choice-step[\s\S]*?grid-template-columns/);
 });
 
 test("public agent pages share the same return navigation", async () => {
