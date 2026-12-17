@@ -6326,3 +6326,24 @@ main[data-release-learning-lab] .release-lab-evidence-section ul {
   }
 }
 
+/* Keep the remaining agent pages on the clean white lab surface. State is
+   still communicated by borders, labels, and text rather than beige fills. */
+main[data-release-learning-lab] .callout,
+main[data-release-learning-lab] .release-lab-result,
+main[data-release-learning-lab] .release-lab-result-direct,
+main[data-release-learning-lab] .release-lab-result-adjacent,
+main[data-release-learning-lab] .release-lab-result-growth,
+main[data-release-learning-lab] .release-lab-result-monitor,
+main[data-release-learning-lab] .release-lab-path > div,
+main[data-release-learning-lab] .release-lab-choice,
+main[data-release-learning-lab] .release-lab-evidence,
+main[data-intervention-evaluation] .callout,
+main[data-intervention-evaluation] .evaluation-list,
+main[data-intervention-evaluation] .evaluation-list > li {
+  background: var(--white) !important;
+}
+
+main[data-release-learning-lab] .release-lab-result {
+  box-shadow: none;
+}
+
