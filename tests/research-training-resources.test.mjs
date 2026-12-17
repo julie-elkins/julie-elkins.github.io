@@ -30,6 +30,16 @@ test("research page keeps agent delivery discussions as candidate sources", asyn
   assert.match(source, /class="resource-fact-list"/);
 });
 
+test("research page keeps grounded simulation separate from human evidence", async () => {
+  const source = await readFile(path.join(root, "research.html"), "utf8");
+
+  assert.match(source, /Grounding is not simulation/);
+  assert.match(source, /twin-litmus repository/);
+  assert.match(source, /no claim about representative human behavior is adopted/);
+  assert.match(source, /Matched passages versus the full transcript set/);
+  assert.match(source, /leading follow-up and repeated pushback/);
+});
+
 test("trainer hub exposes learning-artifact and compiled-artifact workflows", async () => {
   const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
 
