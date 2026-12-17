@@ -60,6 +60,34 @@ test("rubric lab exposes expert calibration, held-out validation, and a visible 
   assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest/);
 });
 
+test("evaluation fundamentals course and lab are discoverable", async () => {
+  const learn = await readSiteFile("learn.html");
+  const catalog = await readSiteFile("interactive-labs/index.html");
+  const workshop = await readSiteFile("workshops/rubric-evaluation/index.html");
+  assert.match(learn, /interactive-labs\/evaluation-fundamentals\.html/);
+  assert.match(learn, /Build the Evidence Before You Trust the Result/);
+  assert.match(catalog, /Evaluation Fundamentals: build the evidence first/);
+  assert.match(workshop, /id="fundamentals"/);
+  assert.match(workshop, /explicit maintenance step/);
+});
+
+test("evaluation fundamentals lab keeps the browser-only boundary and seven checks visible", async () => {
+  const page = await readSiteFile("interactive-labs/evaluation-fundamentals.html");
+  const script = await readSiteFile("interactive-labs/evaluation-fundamentals.js");
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /No live model, customer data, provider call, browser storage/);
+  assert.match(page, /<ol class="fundamentals-method-list">/);
+  assert.match(page, /Seven checks for deciding whether an evaluation is ready/);
+  assert.match(page, /what the evidence supports/);
+  assert.match(page, /State the decision, pass bar, blocking failures/);
+  assert.match(page, /representative, edge, adversarial, and fresh cases/);
+  assert.match(page, /<pre><code>/);
+  assert.doesNotMatch(page, /type="module" src="evaluation-fundamentals\.js"/);
+  assert.match(script, /Keep the evaluation current/);
+  assert.match(script, /Proceed to human release review/);
+  assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
+});
+
 test("related learning pages use the same teach-then-boundary rhythm", async () => {
   const trace = await readSiteFile("interactive-labs/trace-granularity.html");
   const workshop = await readSiteFile("workshops/agent-reliability/index.html");

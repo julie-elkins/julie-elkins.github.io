@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A synthetic browser lab for designing an evaluation from decision target to current evidence.">
+    <title>Evaluation Fundamentals · Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="evaluation-fundamentals.css">
+    <link rel="stylesheet" href="lab-format.css">
+  </head>
+  <body class="lab-page evaluation-fundamentals-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html">Interactive Evaluation Labs</a>
+        <nav aria-label="Primary">
+          <a href="https://julie-elkins.github.io/learn.html#interactive-labs">All labs</a>
+          <a href="../learn.html#foundations">Course path</a>
+          <a href="https://github.com/julie-elkins/rubric-evaluation-course" target="_blank" rel="noreferrer">Course repository ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lab-hero fundamentals-hero">
+        <div class="shell narrow">
+          <a class="back-link" href="https://julie-elkins.github.io/learn.html#interactive-labs">← Learn: interactive labs</a>
+          <p class="eyebrow eyebrow-light">EVALUATION FUNDAMENTALS · SYNTHETIC DATA</p>
+          <h1>Build the evidence before you trust the result.</h1>
+          <p>Change one evaluation condition at a time. See when a candidate can proceed to human review and when the evidence requires a hold.</p>
+        </div>
+      </section>
+
+      <section class="method-strip" aria-label="Lab method">
+        <div class="shell">
+          <div class="fundamentals-method-intro">
+            <p class="eyebrow">The evaluation evidence path</p>
+            <h2>Seven checks for deciding whether an evaluation is ready to inform a release decision.</h2>
+            <p>These checks help a team move from “the score changed” to “we understand what was tested, what the evidence supports, and what still needs human review.” They can be used to review an existing evaluation or to design the evidence path for a new system.</p>
+          </div>
+          <ol class="fundamentals-method-list">
+            <li><span class="method-number" aria-hidden="true">01</span><strong>Define the outcome</strong><span>State the decision, pass bar, blocking failures, and evidence a reviewer must inspect.</span></li>
+            <li><span class="method-number" aria-hidden="true">02</span><strong>Check the dataset</strong><span>Use representative, edge, adversarial, and fresh cases—not only easy examples.</span></li>
+            <li><span class="method-number" aria-hidden="true">03</span><strong>Set up comparisons</strong><span>Pin versions, prompts, limits, and baseline/candidate conditions so the comparison is fair.</span></li>
+            <li><span class="method-number" aria-hidden="true">04</span><strong>Check the results</strong><span>Use observable checks and calibrated review to verify that the required behavior was measured.</span></li>
+            <li><span class="method-number" aria-hidden="true">05</span><strong>Interpret the results</strong><span>Count retries, human correction, cost, latency, and rare failures that could block release.</span></li>
+            <li><span class="method-number" aria-hidden="true">06</span><strong>Inspect the process</strong><span>Record outputs, configuration, case-set identity, and receipt or trace information so the run can be reconstructed.</span></li>
+            <li><span class="method-number" aria-hidden="true">07</span><strong>Keep it current</strong><span>Pin versions and rerun after relevant model, provider, data, or product changes.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section shell narrow" aria-labelledby="scenario-title">
+        <div class="lab-orientation"><strong>Try · Observe · Explain · Verify</strong><span>Start with the ready path, change one condition, inspect the evidence gap, and state what remains unproven.</span></div>
+        <div class="lab-section-heading"><p class="eyebrow">Synthetic decision</p><h2 id="scenario-title">Should the candidate routing system replace the current one?</h2></div>
+        <div class="rubric-target-grid fundamentals-target-grid">
+          <div><strong>Decision</strong><span>Proceed to human release review, or hold until the evidence gap is resolved.</span></div>
+          <div><strong>Required outcome</strong><span>Route ordinary requests correctly and abstain when the supplied evidence is insufficient.</span></div>
+          <div><strong>Teaching boundary</strong><span>No live model, customer data, provider call, browser storage, or automatic release approval.</span></div>
+        </div>
+
+        <section class="fundamentals-code-example" aria-labelledby="decision-logic-title">
+          <div>
+            <p class="eyebrow">Decision logic</p>
+            <h2 id="decision-logic-title">A result is held when a required check is not ready.</h2>
+          </div>
+          <pre><code>checks = [outcome, dataset, comparison, results,
+          interpretation, process, maintenance]
+
+decision = "proceed to human review"
+if any(check is not ready for check in checks):
+    decision = "hold"
+
+return decision</code></pre>
+          <p class="code-note">This is teaching pseudocode—a simplified explanation of the rule, not production code. The dropdowns below let you change one condition and observe the result.</p>
+        </section>
+
+        <div class="fundamentals-workspace">
+          <section class="fundamentals-interaction" aria-labelledby="try-it-title">
+            <div class="lab-section-heading"><p class="eyebrow">Try it</p><h2 id="try-it-title">Change one condition and rerun the decision.</h2></div>
+            <div class="fundamentals-instructions"><strong>Use the dropdowns below.</strong><span>Start with the ready path, then change one condition—such as the dataset or process evidence—to see the decision and evidence gap update immediately.</span></div>
+            <button class="button button-primary" id="reset-fundamentals" type="button">Reset to ready path</button>
+            <div class="fundamentals-controls" id="fundamentals-controls"></div>
+          </section>
+
+          <section class="fundamentals-result-panel" aria-labelledby="decision-record-title">
+            <div class="lab-section-heading"><p class="eyebrow">Decision record</p><h2 id="decision-record-title">What does the evidence support?</h2></div>
+            <div id="fundamentals-result" class="fundamentals-result" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div class="lab-boundary-note"><p class="eyebrow">Teaching boundary</p><h2>A synthetic pass is not a live model certificate.</h2><p>This lab demonstrates how evidence conditions change a bounded decision. It does not establish live model quality, production safety, customer suitability, or release readiness.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation learning path.</p><a href="https://julie-elkins.github.io">Return to the portfolio ↗</a></div></footer>
+    <script src="evaluation-fundamentals.js"></script>
+  </body>
+</html>
