@@ -2748,3 +2748,501 @@
     width: 76px;
   }
 }
+
+/* Trainer Hub density: widen the catalog on desktop and give short supporting
+   sections a compact grid. The detailed resource catalog stays one column so
+   its descriptions and evidence boundaries remain easy to follow. */
+
+@media (min-width: 1101px) {
+  .trainer-page .hub-hero-inner {
+    width: min(100% - 40px, 1240px);
+    padding-right: 226px;
+  }
+
+  .trainer-page .hub-content-shell {
+    width: min(100% - 40px, 1240px);
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 36px;
+  }
+
+  .trainer-page .hub-content-main > .section {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .trainer-page .hub-content-main > .section .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .trainer-page .hub-path-card,
+  .trainer-page .resource-card,
+  .trainer-page .provider-card,
+  .trainer-page .workflow-card,
+  .trainer-page .change-card,
+  .trainer-page .development-card,
+  .trainer-page .planned-card {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .trainer-page .provider-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .trainer-page .workflow-grid,
+  .trainer-page .change-grid,
+  .trainer-page .development-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .trainer-page .planned-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .trainer-page .provider-grid > .provider-card,
+  .trainer-page .workflow-grid > .workflow-card,
+  .trainer-page .change-grid > .change-card,
+  .trainer-page .development-grid > .development-card,
+  .trainer-page .planned-grid > .planned-card {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .trainer-page .provider-grid > .provider-card > *,
+  .trainer-page .workflow-grid > .workflow-card > *,
+  .trainer-page .change-grid > .change-card > *,
+  .trainer-page .development-grid > .development-card > *,
+  .trainer-page .planned-grid > .planned-card > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .trainer-page .provider-grid > .provider-card.provider-card-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1100px) {
+  .trainer-page .hub-content-main > .section {
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+
+  .trainer-page .hub-path-card,
+  .trainer-page .resource-card,
+  .trainer-page .provider-card,
+  .trainer-page .workflow-card,
+  .trainer-page .change-card,
+  .trainer-page .development-card,
+  .trainer-page .planned-card {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Hub density: keep long resource pages compact without collapsing the
+   detailed rows that carry the evidence readers need. */
+
+@media (min-width: 1101px) {
+  .learner-page .hub-hero-inner,
+  .research-page .hub-hero-inner {
+    width: min(100% - 40px, 1240px);
+    padding-right: 226px;
+  }
+
+  .learner-page .hub-content-shell,
+  .research-page .hub-content-shell {
+    width: min(100% - 40px, 1240px);
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 36px;
+  }
+
+  .learner-page .hub-content-main > .section,
+  .research-page .hub-content-main > .section {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .learner-page .hub-content-main > .section .section-heading,
+  .research-page .hub-content-main > .section .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .learner-page .hub-index-list,
+  .learner-page .course-index-list,
+  .learner-page .pattern-index-list,
+  .research-page .provider-grid,
+  .research-page .change-grid {
+    margin-top: 14px;
+  }
+
+  .learner-page .hub-index-item,
+  .learner-page .course-index-item,
+  .learner-page .pattern-index-item,
+  .research-page .provider-card,
+  .research-page .change-card {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .research-page .provider-grid,
+  .research-page .change-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .research-page .provider-grid > .provider-card,
+  .research-page .change-grid > .change-card {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .research-page .provider-grid > .provider-card > *,
+  .research-page .change-grid > .change-card > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1100px) {
+  .learner-page .hub-content-main > .section,
+  .research-page .hub-content-main > .section {
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+
+  .learner-page .hub-index-item,
+  .learner-page .course-index-item,
+  .learner-page .pattern-index-item,
+  .research-page .provider-card,
+  .research-page .change-card {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Trainer Hub density: reduce the large support-panel padding that made the
+   earlier compact layout feel spacious again after the catalog was widened. */
+
+@media (min-width: 1101px) {
+  .trainer-page .delivery-panel,
+  .trainer-page .support-card,
+  .trainer-page .community-card,
+  .trainer-page .content-management-card {
+    padding: 20px;
+  }
+
+  .trainer-page .workflow-card,
+  .trainer-page .change-card,
+  .trainer-page .development-card,
+  .trainer-page .planned-card {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+/* Self-paced course pages: apply the same Cambridge document contract as the
+   public hubs. The workshop-specific styles load first, so these scoped rules
+   preserve their content while replacing the older oversized presentation. */
+
+.workshop-page .workshop-shell,
+.rubric-course-page .rubric-course-shell {
+  width: min(100% - 40px, 1080px);
+}
+
+.workshop-page .workshop-hero,
+.rubric-course-page .rubric-course-hero {
+  background: #ffffff;
+  color: #303944;
+  border-bottom: 1px solid #d8dde2;
+}
+
+.workshop-page .workshop-hero .workshop-shell,
+.rubric-course-page .rubric-course-hero .rubric-course-shell {
+  box-sizing: border-box;
+  padding: 42px 224px 24px 0;
+}
+
+.workshop-page .workshop-kicker,
+.workshop-page .workshop-eyebrow,
+.rubric-course-page .rubric-course-kicker,
+.rubric-course-page .rubric-course-eyebrow {
+  color: #1f5f91;
+  font-family: "DM Mono", monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.workshop-page .workshop-hero h1,
+.rubric-course-page .rubric-course-hero h1 {
+  max-width: 780px;
+  margin: 0 0 16px;
+  color: #303944;
+  font-size: clamp(2.35rem, 4.3vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.workshop-page .workshop-lede,
+.rubric-course-page .rubric-course-lede {
+  max-width: 780px;
+  margin: 0;
+  color: #4d5661;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.workshop-page .workshop-actions,
+.rubric-course-page .rubric-course-actions {
+  gap: 8px 22px;
+  margin-top: 18px;
+}
+
+.workshop-page .workshop-button,
+.rubric-course-page .rubric-course-button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2d68a1;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.workshop-page .workshop-button-light,
+.rubric-course-page .rubric-course-button-light {
+  color: #2d68a1;
+}
+
+.workshop-page .workshop-button:hover,
+.workshop-page .workshop-button:focus-visible,
+.rubric-course-page .rubric-course-button:hover,
+.rubric-course-page .rubric-course-button:focus-visible {
+  background: transparent;
+  color: #1d568c;
+  outline: 0;
+  text-decoration: underline;
+}
+
+.workshop-page .workshop-method-strip {
+  color: #303944;
+  background: #ffffff;
+  border-bottom: 1px solid #d8dde2;
+}
+
+.workshop-page .workshop-method-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.workshop-page .workshop-method-grid > div {
+  min-height: 0;
+  padding: 14px 18px 16px;
+  border-right: 1px solid #d8dde2;
+}
+
+.workshop-page .workshop-method-grid span {
+  margin-bottom: 6px;
+  color: #2d68a1;
+}
+
+.workshop-page .workshop-method-grid strong {
+  color: #303944;
+  font-size: 1rem;
+}
+
+.workshop-page .workshop-method-grid p {
+  color: #4d5661;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.workshop-page .workshop-layout,
+.rubric-course-page .rubric-course-layout {
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 44px;
+  padding-top: 0;
+  padding-bottom: 72px;
+}
+
+.workshop-page .workshop-sidebar,
+.rubric-course-page .rubric-course-sidebar {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 10px 0 0 16px;
+  border-left: 3px solid #d4e0ec;
+}
+
+.workshop-page .workshop-sidebar > p,
+.rubric-course-page .rubric-course-sidebar p {
+  margin-bottom: 10px;
+  color: #424b55;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.workshop-page .workshop-sidebar nav,
+.rubric-course-page .rubric-course-sidebar nav {
+  gap: 6px;
+}
+
+.workshop-page .workshop-sidebar a,
+.rubric-course-page .rubric-course-sidebar a {
+  color: #416f9e;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.workshop-page .workshop-content,
+.rubric-course-page .rubric-course-content {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.workshop-page .workshop-section,
+.rubric-course-page .rubric-course-section {
+  padding: 16px 0 20px;
+  margin: 0;
+  border-top: 1px solid #d8dde2;
+  border-bottom: 0;
+}
+
+.workshop-page .workshop-section-first,
+.rubric-course-page .rubric-course-section-first {
+  padding-top: 16px;
+  border-top: 0;
+}
+
+.workshop-page .workshop-section-last,
+.rubric-course-page .rubric-course-section-last {
+  padding-bottom: 0;
+}
+
+.workshop-page .workshop-section h2,
+.rubric-course-page .rubric-course-content h2 {
+  max-width: none;
+  margin: 0;
+  color: #303944;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.workshop-page .workshop-section > p:not(.workshop-eyebrow):not(.workshop-prompt):not(.workshop-limit),
+.rubric-course-page .rubric-course-content > p {
+  color: #4d5661;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.workshop-page .workshop-facts,
+.rubric-course-page .rubric-course-facts {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.workshop-page .workshop-facts div,
+.rubric-course-page .rubric-course-facts div {
+  padding: 12px;
+  background: #f3f6f8;
+}
+
+.workshop-page .workshop-callout,
+.rubric-course-page .rubric-course-callout {
+  margin-top: 18px;
+  padding: 14px 16px;
+}
+
+.workshop-page .decision-template,
+.rubric-course-page .rubric-course-decision-template {
+  margin-top: 18px;
+  padding: 16px 18px;
+}
+
+.workshop-page .continue-grid,
+.rubric-course-page .rubric-course-continue-grid {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.workshop-page .continue-grid a,
+.rubric-course-page .rubric-course-continue-grid a {
+  padding: 14px;
+}
+
+@media (max-width: 850px) {
+  .workshop-page .workshop-shell,
+  .rubric-course-page .rubric-course-shell {
+    width: min(100% - 32px, 760px);
+  }
+
+  .workshop-page .workshop-hero .workshop-shell,
+  .rubric-course-page .rubric-course-hero .rubric-course-shell {
+    padding-right: 190px;
+  }
+
+  .workshop-page .workshop-layout,
+  .rubric-course-page .rubric-course-layout {
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 680px) {
+  .workshop-page .workshop-shell,
+  .rubric-course-page .rubric-course-shell {
+    width: min(100% - 32px, 600px);
+  }
+
+  .workshop-page .workshop-hero .workshop-shell,
+  .rubric-course-page .rubric-course-hero .rubric-course-shell {
+    padding-right: 0;
+  }
+
+  .workshop-page .workshop-method-grid,
+  .workshop-page .workshop-layout,
+  .rubric-course-page .rubric-course-layout {
+    display: block;
+  }
+
+  .workshop-page .workshop-method-grid > div {
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid #d8dde2;
+  }
+
+  .workshop-page .workshop-method-grid > div:last-child {
+    border-bottom: 0;
+  }
+
+  .workshop-page .workshop-sidebar,
+  .rubric-course-page .rubric-course-sidebar {
+    position: static;
+    margin-bottom: 16px;
+    padding: 10px 0 16px;
+    border: 0;
+    border-bottom: 1px solid #d8dde2;
+  }
+
+  .workshop-page .workshop-sidebar nav,
+  .rubric-course-page .rubric-course-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .workshop-page .workshop-facts,
+  .workshop-page .continue-grid,
+  .rubric-course-page .rubric-course-facts,
+  .rubric-course-page .rubric-course-continue-grid {
+    grid-template-columns: 1fr;
+  }
+}
