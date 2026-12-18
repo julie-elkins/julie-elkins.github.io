@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title description">
+  <title id="title">Credly certifications</title>
+  <desc id="description">A navy certification shield with a teal check mark and the word Credly.</desc>
+  <rect width="240" height="160" rx="18" fill="#f8f1f4"/>
+  <path d="M48 24h66v48c0 31-16 49-33 59C64 121 48 103 48 72V24Z" fill="#173a5e"/>
+  <path d="m67 67 10 10 20-23" fill="none" stroke="#75c9c0" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="m63 119-6 19 24-12 24 12-6-19" fill="#2f7080"/>
+  <text x="132" y="67" fill="#173a5e" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1">CREDLY</text>
+  <text x="132" y="91" fill="#56616c" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="1.5">CERTIFICATIONS</text>
+  <text x="132" y="116" fill="#8b5870" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="1">VIEW CREDENTIALS ↗</text>
+</svg>

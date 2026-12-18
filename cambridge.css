@@ -629,6 +629,64 @@
   background: #ffffff;
 }
 
+.cambridge-page .credly-feature {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #d8c9d0;
+  border-left: 4px solid #8b5870;
+  background: #f8f1f4;
+  color: #303944;
+  text-decoration: none;
+}
+
+.cambridge-page .credly-feature:hover,
+.cambridge-page .credly-feature:focus-visible {
+  border-color: #8b5870;
+  background: #f5eaf0;
+  text-decoration: none;
+}
+
+.cambridge-page .credly-feature img {
+  display: block;
+  width: 104px;
+  height: auto;
+}
+
+.cambridge-page .credly-feature-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.cambridge-page .credly-feature-kicker {
+  color: #8b5870;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cambridge-page .credly-feature-copy strong {
+  color: #2d68a1;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.cambridge-page .credly-feature-copy span:last-child {
+  color: #56616c;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.cambridge-page .credly-feature-arrow {
+  color: #8b5870;
+  font-size: 1.2rem;
+}
+
 .cambridge-page .about-section-title-practice {
   border-left-color: #2f7080;
   background: #eef7f6;
@@ -2287,5 +2345,406 @@
   .research-page .resource-facts > div.resource-fact-status {
     padding-right: 8px;
     padding-left: 8px;
+  }
+}
+
+/* Public portfolio refinement: the Team Hub's visual discipline applied to
+   public content without changing the portfolio's information or routes. */
+
+.cambridge-page .site-header {
+  box-shadow: 0 1px 0 rgba(20, 47, 80, 0.12);
+}
+
+.cambridge-page .header-inner {
+  width: min(100% - 48px, 1280px);
+  min-height: 62px;
+  gap: 30px;
+}
+
+.cambridge-page .site-brand {
+  letter-spacing: 0.01em;
+}
+
+.cambridge-page .site-nav {
+  gap: 22px;
+  font-size: 0.8rem;
+}
+
+.cambridge-page .portfolio-layout,
+.cambridge-page .hub-content-shell,
+.cambridge-page .writing-content-shell,
+.cambridge-page .about-content-shell {
+  width: min(100% - 40px, 1080px);
+  gap: 44px;
+}
+
+.cambridge-page .portfolio-layout {
+  grid-template-columns: minmax(0, 1fr) 180px;
+  padding-top: 38px;
+  padding-bottom: 76px;
+}
+
+.cambridge-page .portfolio-intro {
+  padding-bottom: 28px;
+  border-bottom: 1px solid #cbd4dc;
+}
+
+.cambridge-page .portfolio-intro-kicker {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 10px;
+  border-left: 4px solid #2f7080;
+  color: #1d568c;
+  background: #eef7f6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cambridge-page .portfolio-intro h1 {
+  max-width: 820px;
+  margin-bottom: 14px;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+}
+
+.cambridge-page .portfolio-intro-lede {
+  max-width: 760px;
+  font-size: 1rem;
+}
+
+.cambridge-page .portfolio-intro-actions {
+  gap: 8px 10px;
+  margin-top: 20px;
+}
+
+.cambridge-page .portfolio-intro-actions a {
+  padding: 7px 10px;
+  border: 1px solid #cbd4dc;
+  color: #2d68a1;
+  background: #ffffff;
+}
+
+.cambridge-page .portfolio-intro-actions a:hover,
+.cambridge-page .portfolio-intro-actions a:focus-visible {
+  border-color: #2d68a1;
+  background: #eef3f8;
+  text-decoration: none;
+}
+
+.cambridge-page .portfolio-section {
+  padding: 30px 0 34px;
+}
+
+.cambridge-page .portfolio-section-heading {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #9bb1c5;
+}
+
+.cambridge-page .portfolio-section-kicker {
+  display: block;
+  margin: 0 0 7px;
+  color: #58718a;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.cambridge-page .portfolio-section-heading h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+}
+
+.cambridge-page .portfolio-section-copy {
+  max-width: 780px;
+  margin-bottom: 18px;
+}
+
+.cambridge-page .portfolio-note {
+  max-width: 780px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-left: 4px solid #9bb1c5;
+  background: #f3f6f8;
+}
+
+.cambridge-page .portfolio-list {
+  border-top: 1px solid #d8dde2;
+}
+
+.cambridge-page .portfolio-list-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 0 13px;
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 10px;
+  border-bottom: 1px solid #d8dde2;
+  color: #303944;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cambridge-page .portfolio-list-item::before {
+  display: none;
+}
+
+.cambridge-page .portfolio-list-item:hover,
+.cambridge-page .portfolio-list-item:focus-visible {
+  border-bottom-color: #9bb1c5;
+  background: #f8fafc;
+  text-decoration: none;
+}
+
+.cambridge-page .portfolio-list-item:focus-visible {
+  outline: 2px solid #2d68a1;
+  outline-offset: -2px;
+}
+
+.cambridge-page .portfolio-list-index {
+  display: block;
+  color: #58718a;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.cambridge-page .portfolio-list-title {
+  display: block;
+  margin: 0;
+  color: #2d68a1;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cambridge-page .portfolio-list-description {
+  display: block;
+  max-width: 760px;
+  color: #4d5661;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.cambridge-page .portfolio-list-description::before {
+  content: none;
+}
+
+.cambridge-page .portfolio-list-arrow {
+  display: block;
+  padding-top: 1px;
+  color: #58718a;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.cambridge-page .portfolio-sidebar {
+  padding-top: 8px;
+  border-left-color: #9bb1c5;
+}
+
+.cambridge-page .portfolio-sidebar nav {
+  gap: 7px;
+}
+
+.cambridge-page .hub-content-shell,
+.cambridge-page .writing-content-shell,
+.cambridge-page .about-content-shell {
+  grid-template-columns: minmax(0, 1fr) 180px;
+}
+
+.cambridge-page .hub-content-main > .section,
+.cambridge-page .writing-content-main > .section,
+.cambridge-page .about-content-main > .section {
+  padding-top: 22px;
+  padding-bottom: 26px;
+}
+
+@media (max-width: 850px) {
+  .cambridge-page .header-inner {
+    width: min(100% - 32px, 760px);
+    flex-wrap: wrap;
+    align-content: center;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .cambridge-page .site-nav {
+    flex: 1 1 100%;
+    gap: 10px 13px;
+    max-width: 100%;
+  }
+
+  .cambridge-page .portfolio-layout,
+  .cambridge-page .hub-content-shell,
+  .cambridge-page .writing-content-shell,
+  .cambridge-page .about-content-shell {
+    width: min(100% - 32px, 760px);
+    gap: 30px;
+  }
+
+  .cambridge-page .portfolio-layout,
+  .cambridge-page .hub-content-shell,
+  .cambridge-page .writing-content-shell,
+  .cambridge-page .about-content-shell {
+    grid-template-columns: minmax(0, 1fr) 160px;
+  }
+}
+
+@media (max-width: 680px) {
+  .cambridge-page .header-inner {
+    width: min(100% - 32px, 600px);
+    min-height: 88px;
+  }
+
+  .cambridge-page .site-nav {
+    gap: 7px 12px;
+    font-size: 0.74rem;
+  }
+
+  .cambridge-page .portfolio-layout,
+  .cambridge-page .hub-content-shell,
+  .cambridge-page .writing-content-shell,
+  .cambridge-page .about-content-shell {
+    width: min(100% - 32px, 600px);
+  }
+
+  .cambridge-page .portfolio-layout {
+    padding-top: 28px;
+    padding-bottom: 56px;
+  }
+
+  .cambridge-page .portfolio-intro-kicker {
+    font-size: 0.68rem;
+  }
+
+  .cambridge-page .portfolio-intro-actions a {
+    padding: 6px 8px;
+  }
+
+  .cambridge-page .portfolio-section {
+    padding: 24px 0 28px;
+  }
+
+  .cambridge-page .portfolio-list-item {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 0 9px;
+    padding: 12px 6px;
+  }
+
+  .cambridge-page .portfolio-list-title {
+    font-size: 0.96rem;
+  }
+
+  .cambridge-page .portfolio-list-description {
+    font-size: 0.9rem;
+  }
+}
+
+/* Match the live public header: natural-width tabs keep the navigation compact
+   without changing the layout or content inside any page. */
+
+.cambridge-page .site-nav {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: stretch;
+  gap: 22px;
+  justify-content: flex-start;
+  padding-right: 0;
+  width: auto;
+}
+
+.cambridge-page .site-nav > a,
+.cambridge-page .site-nav > .site-nav-menu {
+  display: flex;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.cambridge-page .site-nav > a {
+  padding: 7px 0;
+  line-height: 1.25;
+}
+
+.cambridge-page .site-nav-menu summary {
+  width: auto;
+  justify-content: flex-start;
+  padding: 7px 0;
+  text-align: left;
+  line-height: 1.25;
+}
+
+@media (max-width: 850px) {
+  .cambridge-page .site-nav {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 13px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .cambridge-page .site-nav {
+    gap: 7px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Keep hero copy aligned with the same readable content column used below it.
+   Without this, Home uses the first content column while the other pages let
+   their hero copy span a wider, differently positioned container. */
+
+.cambridge-page .hub-hero-inner,
+.cambridge-page .article-hero-inner,
+.cambridge-page .about-profile-hero-inner {
+  box-sizing: border-box;
+  width: min(100% - 40px, 1080px);
+  padding-right: 224px;
+  padding-left: 0;
+}
+
+@media (max-width: 850px) {
+  .cambridge-page .hub-hero-inner,
+  .cambridge-page .article-hero-inner,
+  .cambridge-page .about-profile-hero-inner {
+    width: min(100% - 32px, 760px);
+    padding-right: 190px;
+  }
+
+  .cambridge-page .credly-feature {
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+  }
+
+  .cambridge-page .credly-feature img {
+    width: 92px;
+  }
+}
+
+@media (max-width: 680px) {
+  .cambridge-page .hub-hero-inner,
+  .cambridge-page .article-hero-inner,
+  .cambridge-page .about-profile-hero-inner {
+    width: min(100% - 32px, 600px);
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .cambridge-page .credly-feature {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .cambridge-page .credly-feature img {
+    width: 76px;
   }
 }
