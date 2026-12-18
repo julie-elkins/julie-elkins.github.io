@@ -46,24 +46,24 @@ test("public pages request the current palette stylesheet version", async () => 
 
   for (const page of cambridgePages) {
     const source = await readFile(path.join(root, page), "utf8");
-    assert.match(source, /cambridge\.css\?v=cambridge-20261213d/, page);
+    assert.match(source, /cambridge\.css\?v=cambridge-20261218f/, page);
   }
 
   const trainerHub = await readFile(path.join(root, "trainer-hub.html"), "utf8");
-  assert.match(trainerHub, /cambridge\.css\?v=cambridge-20261218c/, "trainer-hub.html");
+  assert.match(trainerHub, /cambridge\.css\?v=cambridge-20261218f/, "trainer-hub.html");
 
   const learnerHub = await readFile(path.join(root, "learn.html"), "utf8");
-  assert.match(learnerHub, /cambridge\.css\?v=cambridge-20261218c/, "learn.html");
+  assert.match(learnerHub, /cambridge\.css\?v=cambridge-20261218f/, "learn.html");
 
   const researchHub = await readFile(path.join(root, "research.html"), "utf8");
-  assert.match(researchHub, /cambridge\.css\?v=cambridge-20261218c/, "research.html");
+  assert.match(researchHub, /cambridge\.css\?v=cambridge-20261218f/, "research.html");
 
   for (const page of [
     "workshops/agent-reliability/index.html",
     "workshops/rubric-evaluation/index.html",
   ]) {
     const source = await readFile(path.join(root, page), "utf8");
-    assert.match(source, /cambridge\.css\?v=cambridge-20261218c/, page);
+    assert.match(source, /cambridge\.css\?v=cambridge-20261218f/, page);
   }
 
   const siteNavigator = await readFile(

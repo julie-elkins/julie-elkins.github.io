@@ -417,7 +417,7 @@
   gap: 54px;
   width: min(100% - 48px, 980px);
   margin: 0 auto;
-  padding: 0 0 72px;
+  padding: 0 0 42px;
 }
 
 .cambridge-page .hub-content-main,
@@ -476,7 +476,7 @@
 .cambridge-page .about-content-main > .section {
   width: auto;
   margin: 0;
-  padding: 14px 0 18px;
+  padding: 12px 0 16px;
   background: #ffffff;
   border: 0;
 }
@@ -490,15 +490,15 @@
 
 .cambridge-page .section-heading {
   display: block;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
   border-bottom: 1px solid #d8dde2;
 }
 
 .cambridge-page .section-heading .eyebrow {
   display: inline-block;
-  margin: 0 0 12px;
-  padding: 7px 11px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
   border-left: 4px solid #2f7080;
   color: #1d568c;
   background: #eef7f6;
@@ -520,7 +520,7 @@
 
 .cambridge-page .section-heading .section-intro {
   max-width: 650px;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .cambridge-page #start .section-heading .section-intro {
@@ -832,7 +832,7 @@
 }
 
 .cambridge-page .interactive-lab-index-intro {
-  padding-top: 24px;
+  padding-top: 14px;
 }
 
 .cambridge-page .interactive-lab-index-intro h3 {
@@ -933,8 +933,8 @@
 }
 
 .work-page .hub-content-main > .section {
-  padding-top: 22px;
-  padding-bottom: 26px;
+  padding-top: 14px;
+  padding-bottom: 18px;
 }
 
 .work-page .hub-content-main > .section + .section {
@@ -942,11 +942,11 @@
 }
 
 .work-page .hub-content-main > .section:first-child {
-  padding-top: 16px;
+  padding-top: 12px;
 }
 
 .work-page .hub-content-main > .section:last-child {
-  padding-bottom: 36px;
+  padding-bottom: 24px;
 }
 
 .work-page .section-heading {
@@ -1100,7 +1100,7 @@
 .cambridge-page .hub-index-list,
 .cambridge-page .course-index-list {
   display: grid;
-  margin-top: 18px;
+  margin-top: 12px;
   border-top: 1px solid #d8dde2;
 }
 
@@ -1108,7 +1108,7 @@
 .cambridge-page .course-index-item {
   display: grid;
   gap: 6px 18px;
-  padding: 20px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #d8dde2;
   color: #303944;
   text-decoration: none;
@@ -1964,16 +1964,16 @@
 
 /* Keep the entry point compact so learners reach the catalog quickly. */
 .work-page #start {
-  padding-top: 16px;
-  padding-bottom: 26px;
+  padding-top: 12px;
+  padding-bottom: 18px;
 }
 
 .work-page #start .section-heading {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .work-page #start .hub-path-grid {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .work-page #start .hub-path-card {
@@ -2165,7 +2165,7 @@
 }
 
 .trainer-page .section-heading {
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .research-page #take-forward .hub-next h2 {
@@ -2561,8 +2561,8 @@
 .cambridge-page .hub-content-main > .section,
 .cambridge-page .writing-content-main > .section,
 .cambridge-page .about-content-main > .section {
-  padding-top: 22px;
-  padding-bottom: 26px;
+  padding-top: 14px;
+  padding-bottom: 18px;
 }
 
 @media (max-width: 850px) {
@@ -2766,8 +2766,8 @@
   }
 
   .trainer-page .hub-content-main > .section {
-    padding-top: 16px;
-    padding-bottom: 20px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
 
   .trainer-page .hub-content-main > .section .section-heading {
@@ -2827,8 +2827,8 @@
 
 @media (min-width: 681px) and (max-width: 1100px) {
   .trainer-page .hub-content-main > .section {
-    padding-top: 18px;
-    padding-bottom: 22px;
+    padding-top: 14px;
+    padding-bottom: 18px;
   }
 
   .trainer-page .hub-path-card,
@@ -2838,8 +2838,8 @@
   .trainer-page .change-card,
   .trainer-page .development-card,
   .trainer-page .planned-card {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }
 
@@ -2862,13 +2862,13 @@
 
   .learner-page .hub-content-main > .section,
   .research-page .hub-content-main > .section {
-    padding-top: 16px;
-    padding-bottom: 20px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
 
   .learner-page .hub-content-main > .section .section-heading,
   .research-page .hub-content-main > .section .section-heading {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .learner-page .hub-index-list,
@@ -2876,7 +2876,7 @@
   .learner-page .pattern-index-list,
   .research-page .provider-grid,
   .research-page .change-grid {
-    margin-top: 14px;
+    margin-top: 10px;
   }
 
   .learner-page .hub-index-item,
@@ -2884,8 +2884,8 @@
   .learner-page .pattern-index-item,
   .research-page .provider-card,
   .research-page .change-card {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .research-page .provider-grid,
@@ -2910,8 +2910,8 @@
 @media (min-width: 681px) and (max-width: 1100px) {
   .learner-page .hub-content-main > .section,
   .research-page .hub-content-main > .section {
-    padding-top: 18px;
-    padding-bottom: 22px;
+    padding-top: 14px;
+    padding-bottom: 18px;
   }
 
   .learner-page .hub-index-item,
@@ -2919,8 +2919,8 @@
   .learner-page .pattern-index-item,
   .research-page .provider-card,
   .research-page .change-card {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }
 
