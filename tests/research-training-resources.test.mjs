@@ -54,6 +54,15 @@ test("research page names the current review, RIFT boundary, and paper watch", a
   );
 });
 
+test("research page separates Snorkel Research from official product documentation", async () => {
+  const source = await readFile(path.join(root, "research.html"), "utf8");
+
+  assert.match(source, /Snorkel Research/);
+  assert.match(source, /research\.snorkel\.ai/);
+  assert.match(source, /not official product documentation/);
+  assert.match(source, /partial-credit review/);
+});
+
 test("trainer hub exposes learning-artifact and compiled-artifact workflows", async () => {
   const source = await readFile(path.join(root, "trainer-hub.html"), "utf8");
 
