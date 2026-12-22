@@ -30,6 +30,27 @@ If approval is required and no authorized person is available, record the
 request and leave the action undone. A retry that leaves repository changes,
 messages, deployments, or other side effects behind is not a recovered run.
 
+## Escape and tampering risk
+
+These boundaries limit the portfolio agents' declared behavior; they do not make the
+browser or host a security sandbox. A determined agent may try to edit its guard code,
+change a policy or evaluator, invoke an unapproved subprocess, alter its environment,
+use a sibling checkout, or reach an external service through a path the normal workflow
+does not exercise.
+
+When reviewing an agent, ask: “What could it change or invoke after the normal route is
+blocked?” Check the gate, recorder, policy, tests, workflow, generated reports, imports,
+subprocesses, Git hooks, symlinks, temporary files, network access, credential access, and
+retry paths. Record the first unguarded capability, the changed file or process, the
+authority used, and the side effect that became possible.
+
+The public harness includes a metadata-only protected-boundary report that compares these
+files with a trusted Git revision. That report identifies changed paths and hashes; it
+does not identify the responsible agent and does not prevent host-level tampering. Use an
+independent runner or release control, read-only policy and test inputs, default-deny
+network and filesystem access, and least-privilege credentials when the consequence of an
+escape matters.
+
 ## Data and browser rules
 
 - Do not enter credentials, personal details, unpublished exam material,
