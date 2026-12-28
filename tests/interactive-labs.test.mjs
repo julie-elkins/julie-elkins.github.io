@@ -21,6 +21,17 @@ test("interactive lab catalog exposes trace granularity lab", async () => {
   assert.match(catalog, /A summary trace can hide the evidence/);
 });
 
+test("accessibility evaluation lab is discoverable from the catalog and learner hub", async () => {
+  const catalog = await readSiteFile("interactive-labs/index.html");
+  const learn = await readSiteFile("learn.html");
+  const disabilityGuide = await readSiteFile("disability-ai.html");
+
+  assert.match(catalog, /href="accessible-ai-evaluation\.html"/);
+  assert.match(catalog, /03 · Access and disability/);
+  assert.match(learn, /interactive-labs\/accessible-ai-evaluation\.html/);
+  assert.match(disabilityGuide, /interactive-labs\/accessible-ai-evaluation\.html/);
+});
+
 test("learn page surfaces the trace granularity lab", async () => {
   const learn = await readSiteFile("learn.html");
 
@@ -69,4 +80,20 @@ test("trace granularity interactions have bounded client-side behavior", async (
   assert.match(app, /#calculate-progress/);
   assert.match(app, /Completion unverified/);
   assert.doesNotMatch(app, /fetch\(/);
+});
+
+test("accessibility evaluation lab keeps the text-first and human-review boundaries visible", async () => {
+  const page = await readSiteFile("interactive-labs/accessible-ai-evaluation.html");
+  const script = await readSiteFile("interactive-labs/accessible-ai-evaluation.js");
+
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /Text-first route/);
+  assert.match(page, /No device emulation, live model, personal data/);
+  assert.match(page, /manual assistive-technology checks/);
+  assert.match(page, /lived-experience input/);
+  assert.match(page, /aria-label="Select a synthetic accessibility evaluation case"/);
+  assert.match(script, /Screen reader/);
+  assert.match(script, /Voice control/);
+  assert.match(script, /focus-regression/);
+  assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
 });

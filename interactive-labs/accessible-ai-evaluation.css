@@ -1,0 +1,163 @@
+.accessible-ai-evaluation-page .accessibility-target-grid,
+.accessible-ai-evaluation-page .accessibility-boundary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.accessible-ai-evaluation-page .accessibility-target-grid > div,
+.accessible-ai-evaluation-page .accessibility-boundary-grid > div {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--lab-line);
+}
+
+.accessible-ai-evaluation-page .accessibility-target-grid strong,
+.accessible-ai-evaluation-page .accessibility-boundary-grid strong {
+  color: var(--lab-accent);
+}
+
+.accessible-ai-evaluation-page .accessibility-target-grid span,
+.accessible-ai-evaluation-page .accessibility-boundary-grid span,
+.accessible-ai-evaluation-page .text-first-route p,
+.accessible-ai-evaluation-page .text-first-route li {
+  color: var(--lab-muted);
+}
+
+.accessible-ai-evaluation-page .accessibility-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: end;
+  margin-top: 30px;
+  padding: 16px 0;
+  border-top: 1px solid var(--lab-line);
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.accessible-ai-evaluation-page .accessibility-controls label {
+  grid-column: 1 / -1;
+}
+
+.accessible-ai-evaluation-page .accessibility-controls select {
+  min-height: 42px;
+}
+
+.accessible-ai-evaluation-page .accessibility-case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr);
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.accessible-ai-evaluation-page .accessibility-case-card,
+.accessible-ai-evaluation-page .accessibility-evidence-card,
+.accessible-ai-evaluation-page .text-first-route {
+  padding: 22px 0;
+  border-top: 1px solid var(--lab-line);
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.accessible-ai-evaluation-page .accessibility-case-card h3,
+.accessible-ai-evaluation-page .accessibility-evidence-card h2,
+.accessible-ai-evaluation-page .text-first-route h3 {
+  margin-bottom: 12px;
+}
+
+.accessible-ai-evaluation-page .accessibility-case-card > p:not(.eyebrow),
+.accessible-ai-evaluation-page .accessibility-evidence-card > p:not(.eyebrow) {
+  color: var(--lab-muted);
+}
+
+.accessible-ai-evaluation-page .accessibility-decision {
+  display: grid;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--lab-teal);
+  background: var(--lab-accent-soft);
+}
+
+.accessible-ai-evaluation-page .accessibility-decision.decision-hold {
+  border-left-color: #b77724;
+  background: #fff7e8;
+}
+
+.accessible-ai-evaluation-page .accessibility-decision span,
+.accessible-ai-evaluation-page .accessibility-case-boundary {
+  color: var(--lab-muted);
+  font-size: .9rem;
+}
+
+.accessible-ai-evaluation-page .accessibility-case-boundary {
+  margin-bottom: 0;
+}
+
+.accessible-ai-evaluation-page .evidence-list {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accessible-ai-evaluation-page .evidence-list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--lab-line);
+}
+
+.accessible-ai-evaluation-page .evidence-list li span:first-child {
+  color: var(--lab-teal);
+  font-weight: 800;
+}
+
+.accessible-ai-evaluation-page .evidence-list .evidence-missing span:first-child,
+.accessible-ai-evaluation-page .evidence-list .evidence-missing strong {
+  color: #9a5c18;
+}
+
+.accessible-ai-evaluation-page .evidence-list strong {
+  color: var(--lab-teal);
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.accessible-ai-evaluation-page .text-first-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+  gap: 28px;
+}
+
+.accessible-ai-evaluation-page .text-first-route ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.accessible-ai-evaluation-page .text-first-route li + li {
+  margin-top: 9px;
+}
+
+@media (max-width: 760px) {
+  .accessible-ai-evaluation-page .accessibility-target-grid,
+  .accessible-ai-evaluation-page .accessibility-boundary-grid,
+  .accessible-ai-evaluation-page .accessibility-case-layout,
+  .accessible-ai-evaluation-page .text-first-route {
+    grid-template-columns: 1fr;
+  }
+
+  .accessible-ai-evaluation-page .accessibility-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .accessible-ai-evaluation-page .accessibility-controls label {
+    grid-column: auto;
+  }
+}

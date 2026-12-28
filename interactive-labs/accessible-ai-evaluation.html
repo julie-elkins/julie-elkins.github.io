@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A synthetic browser lab for evaluating accessibility paths without claiming universal accessibility.">
+    <title>Accessible AI Evaluation Lab · Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="accessible-ai-evaluation.css">
+    <link rel="stylesheet" href="lab-format.css">
+  </head>
+  <body class="lab-page accessible-ai-evaluation-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html">Interactive Evaluation Labs</a>
+        <nav aria-label="Primary">
+          <a href="https://julie-elkins.github.io/learn.html#interactive-labs">All labs</a>
+          <a href="../disability-ai.html">Accessibility guide</a>
+          <a href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Harness repository ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lab-hero">
+        <div class="shell narrow">
+          <a class="back-link" href="https://julie-elkins.github.io/learn.html#interactive-labs">← Learn: interactive labs</a>
+          <p class="eyebrow eyebrow-light">ACCESSIBLE AI EVALUATION · SYNTHETIC DATA</p>
+          <h1>Test the access path, not only the answer.</h1>
+          <p>Choose a synthetic review case, inspect the evidence a person would need, and decide whether the path is ready for human review or must be held.</p>
+        </div>
+      </section>
+
+      <section class="method-strip compact-method-strip" aria-labelledby="accessibility-method-title">
+        <div class="shell">
+          <div class="compact-method-intro">
+            <p class="eyebrow">Review sequence</p>
+            <h2 id="accessibility-method-title">Make accessibility evidence reviewable.</h2>
+            <p>Use the same bounded sequence for keyboard, screen-reader, voice-control, pacing, and alternate-input paths. The text-first route keeps the learning goal available without pretending to emulate a device.</p>
+          </div>
+          <div class="method-grid">
+            <div><span>01</span><strong>Choose</strong><p>Name the input method and interaction.</p></div>
+            <div><span>02</span><strong>Inspect</strong><p>Check labels, focus, status, and recovery.</p></div>
+            <div><span>03</span><strong>Compare</strong><p>Confirm an equivalent text-first route.</p></div>
+            <div><span>04</span><strong>Review</strong><p>Record barriers and invite lived experience.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell narrow" aria-labelledby="scenario-title">
+        <div class="lab-orientation"><strong>Choose · Inspect · Compare · Review</strong><span>Change one synthetic condition, inspect the evidence, and state what remains unproven.</span></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">01 · Choose a case</p><h2 id="scenario-title">What access path are you evaluating?</h2></div>
+        <div class="accessibility-target-grid">
+          <div><strong>Decision</strong><span>Proceed to human review, or hold because required access evidence is missing.</span></div>
+          <div><strong>Required outcome</strong><span>A person can reach the learning goal, understand status, recover from interruption, and use an equivalent route.</span></div>
+          <div><strong>Teaching boundary</strong><span>No device emulation, live model, personal data, participant trial, or automatic release approval.</span></div>
+        </div>
+
+        <div class="accessibility-controls">
+          <label for="accessibility-case-select">Synthetic accessibility case</label>
+          <select id="accessibility-case-select" aria-label="Select a synthetic accessibility evaluation case"></select>
+          <button class="button button-primary" id="reset-accessibility" type="button">Reset to ready path</button>
+        </div>
+
+        <section class="accessibility-case-layout" aria-labelledby="evidence-title">
+          <article class="accessibility-case-card" id="accessibility-case-detail" aria-live="polite"></article>
+          <aside class="accessibility-evidence-card">
+            <p class="eyebrow">Evidence check</p>
+            <h2 id="evidence-title">What must be observable?</h2>
+            <div id="accessibility-evidence" aria-live="polite"></div>
+          </aside>
+        </section>
+
+        <div class="lab-section-heading"><p class="eyebrow">02 · Use the equivalent route</p><h2>Keep the learning goal available in text first.</h2></div>
+        <div class="text-first-route">
+          <div>
+            <p class="eyebrow">Text-first route</p>
+            <h3>Read the case, choose the evidence, and record the boundary.</h3>
+            <p>This route does not prove that a screen reader, voice-control system, switch, or eye-tracking device will work. It gives every learner a keyboard-usable way to practice the evaluation logic.</p>
+          </div>
+          <ol>
+            <li>Name the input method and the user-visible goal.</li>
+            <li>Check focus, labels, status updates, pacing, and recovery.</li>
+            <li>Record the barrier without collecting a personal diagnosis or story.</li>
+            <li>Send the result to human review; do not call it universal evidence.</li>
+          </ol>
+        </div>
+
+        <div class="lab-section-heading"><p class="eyebrow">03 · Review the boundary</p><h2>What does a synthetic pass still not prove?</h2></div>
+        <div class="accessibility-boundary-grid">
+          <div><strong>Not universal</strong><span>One reviewer, tool, or input method cannot stand in for every person or device.</span></div>
+          <div><strong>Not automatic</strong><span>Passing cases can support a human review packet but cannot authorize release.</span></div>
+          <div><strong>Not personal advice</strong><span>Use fictional scenarios only; do not enter medical details, credentials, or private traces.</span></div>
+        </div>
+
+        <div class="lab-boundary-note"><p class="eyebrow">Teaching boundary</p><h2>A synthetic accessibility pass is not an accessibility certificate.</h2><p>This lab demonstrates how to structure a bounded evaluation. Real accessibility work still requires manual assistive-technology checks, keyboard and accessibility-tree review, lived-experience input, privacy safeguards, and a separate release decision.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation learning path.</p><a href="https://julie-elkins.github.io">Return to the portfolio ↗</a></div></footer>
+    <script src="accessible-ai-evaluation.js"></script>
+  </body>
+</html>
