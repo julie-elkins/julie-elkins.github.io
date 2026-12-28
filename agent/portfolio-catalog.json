@@ -1,6 +1,6 @@
 {
   "catalog_version": 1,
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-28",
   "review_policy": "Public metadata is reviewed evidence, not proof of private or production outcomes.",
   "artifacts": [
     {
@@ -13,6 +13,17 @@
       "demonstrates": "A public, provider-neutral approach to evidence contracts, abstention, reauthorization, and release controls for agentic systems.",
       "does_not_prove": "It does not prove production deployment, customer adoption, model quality, or safety outside the declared exercises.",
       "next_step": "Read the repository README and run the bounded showcase path."
+    },
+    {
+      "id": "fde-production-failure-lab",
+      "title": "FDE Production Failure Lab",
+      "url": "https://github.com/julie-elkins/agent-assurance-harness/tree/main/examples/fde-production-failure-lab",
+      "kind": "synthetic practice lab",
+      "keywords": ["FDE", "production debugging", "retrieval", "idempotency", "recovery", "evaluation regression"],
+      "audiences": ["AI engineering", "evaluation", "learners"],
+      "demonstrates": "Twelve offline failure scenarios that separate partial progress, terminal evidence, recovery, escalation, and human review.",
+      "does_not_prove": "It does not prove production experience, customer impact, live provider reliability, or employment readiness.",
+      "next_step": "Run the lab and complete one production-failure worksheet."
     },
     {
       "id": "production-ai-engineering-bridge-lab",
@@ -79,7 +90,7 @@
     {
       "id": "agent-engineering",
       "keywords": ["agent", "tool", "orchestration", "retrieval", "mcp", "workflow", "systems"],
-      "artifact_ids": ["agent-assurance-harness", "production-ai-engineering-bridge-lab", "agent-systems-design-guide"]
+      "artifact_ids": ["agent-assurance-harness", "fde-production-failure-lab", "production-ai-engineering-bridge-lab", "agent-systems-design-guide"]
     },
     {
       "id": "learning",
