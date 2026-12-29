@@ -1,0 +1,38 @@
+.workbook-page .workbook-boundary,
+.workbook-page .workbook-next { margin: 20px 0 28px; padding: 16px 0; border-top: 1px solid var(--lab-line); border-bottom: 1px solid var(--lab-line); color: var(--lab-muted); }
+.workbook-page .workbook-boundary { display: grid; gap: 5px; border-left: 4px solid var(--lab-teal); padding: 16px 18px; background: var(--lab-accent-soft); }
+.workbook-page .workbook-boundary strong { color: var(--lab-ink); }
+.workbook-page .workbook-form { display: grid; gap: 20px; }
+.workbook-page .workbook-field { display: grid; gap: 7px; }
+.workbook-page .workbook-field label { color: var(--lab-ink); font-weight: 700; }
+.workbook-page .workbook-field label span { color: var(--lab-muted); font-size: .82rem; font-weight: 400; }
+.workbook-page .field-help { margin: 0; color: var(--lab-muted); font-size: .88rem; }
+.workbook-page input,
+.workbook-page select,
+.workbook-page textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--lab-line); border-radius: 0; background: #fff; color: var(--lab-ink); font: inherit; padding: 11px 12px; }
+.workbook-page input:focus,
+.workbook-page select:focus,
+.workbook-page textarea:focus { outline: 3px solid rgba(50, 106, 168, .25); outline-offset: 2px; border-color: var(--lab-accent); }
+.workbook-page textarea { min-height: 110px; resize: vertical; }
+.workbook-page .workbook-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; border-top: 1px solid var(--lab-line); }
+.workbook-page .workbook-next h2 { margin-bottom: 8px; }
+.workbook-page .workbook-next p:last-child { margin-bottom: 0; }
+@media print {
+  .workbook-page { font-size: 11pt; }
+  .workbook-page .site-header,
+  .workbook-page .back-link,
+  .workbook-page .workbook-actions,
+  .workbook-page .site-footer { display: none; }
+  .workbook-page .lab-hero { padding: 0 0 18pt; border-bottom: 1pt solid #9aa9b5; }
+  .workbook-page .lab-hero h1 { font-size: 24pt; }
+  .workbook-page .section { padding: 18pt 0 0; }
+  .workbook-page .lab-section-heading { break-after: avoid; margin-top: 20pt; }
+  .workbook-page .workbook-field { break-inside: avoid; }
+  .workbook-page input,
+  .workbook-page select,
+  .workbook-page textarea { border-color: #687887; }
+  .workbook-page textarea { min-height: 100pt; }
+  .workbook-page .workbook-boundary,
+  .workbook-page .workbook-next,
+  .workbook-page .lab-boundary-note { break-inside: avoid; }
+}
