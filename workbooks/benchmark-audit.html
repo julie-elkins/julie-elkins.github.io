@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A printable, no-submit workbook for practising benchmark reliability analysis.">
+    <title>Benchmark Audit Workbook · Julie Elkins</title>
+    <link rel="stylesheet" href="../interactive-labs/styles.css">
+    <link rel="stylesheet" href="../interactive-labs/lab-format.css">
+    <link rel="stylesheet" href="benchmark-audit.css">
+  </head>
+  <body class="lab-page workbook-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="../index.html">Julie Elkins</a><nav aria-label="Primary"><a href="../learn.html#foundations">Foundations</a><a href="../learn.html#interactive-labs">Interactive labs</a><a href="../index.html#work">Work</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="../interactive-labs/benchmark-reliability.html">← Benchmark Reliability Lab</a><p class="eyebrow eyebrow-light">RESEARCH &amp; EVALUATION PRACTICE · PRINTABLE</p><h1>Benchmark Audit Workbook</h1><p>Use this page to turn a suspected measurement failure into a bounded research record. Print it or save your own copy; nothing on this page is saved or submitted.</p></div></section>
+      <section class="section shell narrow">
+        <div class="workbook-boundary"><strong>Before you start:</strong><span>Use synthetic or public-safe examples only. Do not enter private data, credentials, unpublished exam content, raw prompts, model responses, or personal information.</span></div>
+        <div class="lab-section-heading"><p class="eyebrow">01 · Define the decision</p><h2>What capability and decision are you evaluating?</h2></div>
+        <form id="benchmark-audit-form" class="workbook-form">
+          <div class="workbook-field"><label for="audit-title">Audit title <span>(optional)</span></label><input id="audit-title" name="audit-title" type="text" autocomplete="off"></div>
+          <div class="workbook-field"><label for="capability">Intended capability</label><p class="field-help">Name what the system should demonstrate, not the score you hope to see.</p><textarea id="capability" name="capability" rows="4"></textarea></div>
+          <div class="workbook-field"><label for="decision">Decision supported</label><p class="field-help">What decision would this evidence inform, and what would count as terminal success?</p><textarea id="decision" name="decision" rows="4"></textarea></div>
+
+          <div class="lab-section-heading"><p class="eyebrow">02 · Name the risk</p><h2>What could make the benchmark easier to pass than the real task?</h2></div>
+          <div class="workbook-field"><label for="failure-mode">Primary suspected failure mode</label><select id="failure-mode" name="failure-mode"><option value="">Choose one</option><option>Contamination or leakage</option><option>Shortcut features</option><option>Prompt or template memorization</option><option>Evaluator gaming</option><option>Distribution shift</option><option>Metric gaming</option></select></div>
+          <div class="workbook-field"><label for="risk">Why could this risk create a false pass?</label><textarea id="risk" name="risk" rows="5"></textarea></div>
+
+          <div class="lab-section-heading"><p class="eyebrow">03 · Inspect the evidence</p><h2>Separate what was required from what was observed.</h2></div>
+          <div class="workbook-field"><label for="required-evidence">Required evidence</label><p class="field-help">List the observable facts that must exist before the claim can proceed.</p><textarea id="required-evidence" name="required-evidence" rows="6"></textarea></div>
+          <div class="workbook-field"><label for="observed-evidence">Observed evidence</label><p class="field-help">Record identifiers, statuses, counts, or bounded observations—not raw content.</p><textarea id="observed-evidence" name="observed-evidence" rows="6"></textarea></div>
+          <div class="workbook-field"><label for="missing-evidence">Missing evidence or uncertainty</label><p class="field-help">If required evidence is missing, the decision should remain held.</p><textarea id="missing-evidence" name="missing-evidence" rows="5"></textarea></div>
+
+          <div class="lab-section-heading"><p class="eyebrow">04 · Design the next test</p><h2>What is the smallest useful follow-up?</h2></div>
+          <div class="workbook-field"><label for="next-test">Next test</label><p class="field-help">Change one assumption, compare the result, and preserve the case if it exposes a measurement failure.</p><textarea id="next-test" name="next-test" rows="6"></textarea></div>
+          <div class="workbook-field"><label for="claim-boundary">Claim boundary</label><p class="field-help">Write what this record supports—and what it does not prove.</p><textarea id="claim-boundary" name="claim-boundary" rows="6"></textarea></div>
+          <div class="workbook-field"><label for="handoff">Interview or reviewer handoff</label><p class="field-help">Summarize the reasoning in plain language for the next person.</p><textarea id="handoff" name="handoff" rows="5"></textarea></div>
+
+          <div class="workbook-actions"><button class="button button-primary" type="button" onclick="window.print()">Print or save a copy</button><button class="button button-secondary" type="reset">Clear this page</button></div>
+        </form>
+        <div class="workbook-next"><p class="eyebrow">Use the template elsewhere</p><h2>Prefer a local Markdown record?</h2><p><a href="benchmark-audit.md">Open the Markdown template ↗</a> and save your own copy in the workspace approved for your work.</p></div>
+        <div class="lab-boundary-note"><p class="eyebrow">Boundary</p><h2>Completing this workbook is practice, not certification.</h2><p>The record helps make reasoning reviewable. It does not prove research or evaluation competence, validate a live benchmark, authorize a release, or replace human review.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation learning path.</p><a href="../index.html">Return to the portfolio ↗</a></div></footer>
+  </body>
+</html>

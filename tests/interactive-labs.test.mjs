@@ -117,3 +117,33 @@ test("benchmark reliability lab is discoverable and keeps the synthetic boundary
   assert.match(script, /Metric gaming/);
   assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
 });
+
+test("benchmark audit workbook is printable, bounded, and discoverable", async () => {
+  const workbook = await readSiteFile("workbooks/benchmark-audit.html");
+  const template = await readSiteFile("workbooks/benchmark-audit.md");
+  const lab = await readSiteFile("interactive-labs/benchmark-reliability.html");
+  const catalog = await readSiteFile("interactive-labs/index.html");
+  const learn = await readSiteFile("learn.html");
+  const portfolio = await readSiteFile("index.html");
+
+  assert.match(workbook, /Benchmark Audit Workbook/);
+  assert.match(workbook, /nothing on this page is saved or submitted/);
+  assert.match(workbook, /Print or save a copy/);
+  assert.match(workbook, /type="reset"/);
+  assert.match(workbook, /id="capability"/);
+  assert.match(workbook, /id="required-evidence"/);
+  assert.match(workbook, /id="observed-evidence"/);
+  assert.match(workbook, /id="next-test"/);
+  assert.match(workbook, /id="claim-boundary"/);
+  assert.match(workbook, /Do not enter private data, credentials, unpublished exam content/);
+  assert.doesNotMatch(workbook, /action\s*=|method\s*=|fetch\s*\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest/);
+  assert.match(template, /## Intended capability/);
+  assert.match(template, /## Required evidence/);
+  assert.match(template, /## Observed evidence/);
+  assert.match(template, /## Next test/);
+  assert.match(template, /## Claim boundary/);
+  assert.match(lab, /workbooks\/benchmark-audit\.html/);
+  assert.match(catalog, /\.\.\/workbooks\/benchmark-audit\.html/);
+  assert.match(learn, /workbooks\/benchmark-audit\.html/);
+  assert.match(portfolio, /workbooks\/benchmark-audit\.html/);
+});
