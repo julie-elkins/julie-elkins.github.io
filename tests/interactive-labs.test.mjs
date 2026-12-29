@@ -147,7 +147,6 @@ test("benchmark audit workbook is printable, bounded, and discoverable", async (
   assert.match(learn, /workbooks\/benchmark-audit\.html/);
   assert.match(portfolio, /workbooks\/benchmark-audit\.html/);
 });
-
 test("agent runtime assurance lab is discoverable and bounded", async () => {
   const catalog = await readSiteFile("interactive-labs/index.html");
   const learn = await readSiteFile("learn.html");
