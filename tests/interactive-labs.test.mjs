@@ -97,3 +97,23 @@ test("accessibility evaluation lab keeps the text-first and human-review boundar
   assert.match(script, /focus-regression/);
   assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
 });
+
+test("benchmark reliability lab is discoverable and keeps the synthetic boundary visible", async () => {
+  const catalog = await readSiteFile("interactive-labs/index.html");
+  const learn = await readSiteFile("learn.html");
+  const portfolio = await readSiteFile("index.html");
+  const page = await readSiteFile("interactive-labs/benchmark-reliability.html");
+  const script = await readSiteFile("interactive-labs/benchmark-reliability.js");
+
+  assert.match(catalog, /href="benchmark-reliability\.html"/);
+  assert.match(learn, /interactive-labs\/benchmark-reliability\.html/);
+  assert.match(portfolio, /Benchmark Reliability Lab/);
+  assert.match(page, /Test the benchmark before trusting the score/);
+  assert.match(page, /No live model, benchmark tampering, private data, or release approval/);
+  assert.match(page, /A benchmark pass is not proof that the measurement is valid/);
+  assert.match(script, /Contamination or leakage/);
+  assert.match(script, /Evaluator gaming/);
+  assert.match(script, /Distribution shift/);
+  assert.match(script, /Metric gaming/);
+  assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
+});

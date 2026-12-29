@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A synthetic browser lab for finding benchmark and evaluation measurement failure.">
+    <title>Benchmark Reliability Lab · Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="benchmark-reliability.css">
+    <link rel="stylesheet" href="lab-format.css">
+  </head>
+  <body class="lab-page benchmark-reliability-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html">Interactive Evaluation Labs</a><nav aria-label="Primary"><a href="https://julie-elkins.github.io/learn.html#interactive-labs">All labs</a><a href="https://github.com/julie-elkins/agent-assurance-harness" target="_blank" rel="noreferrer">Harness repository ↗</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="https://julie-elkins.github.io/learn.html#interactive-labs">← Learn: interactive labs</a><p class="eyebrow eyebrow-light">BENCHMARK RELIABILITY · SYNTHETIC DATA</p><h1>Test the benchmark before trusting the score.</h1><p>A benchmark is a measurement tool. Change one assumption, inspect the evidence, and decide whether the result still measures the capability you intended.</p></div></section>
+      <section class="method-strip compact-method-strip" aria-labelledby="benchmark-method-title"><div class="shell"><div class="compact-method-intro"><p class="eyebrow">Researcher sequence</p><h2 id="benchmark-method-title">Look for a misleadingly easy path.</h2><p>Benchmark auditing means checking whether a system can score well without demonstrating the target capability. The goal is to find measurement failure, not to tamper with a live benchmark.</p></div><div class="method-grid"><div><span>01</span><strong>Define</strong><p>Name the capability and decision.</p></div><div><span>02</span><strong>Stress</strong><p>Change one declared assumption.</p></div><div><span>03</span><strong>Compare</strong><p>Check held-out or counterfactual cases.</p></div><div><span>04</span><strong>Bound</strong><p>State what the score cannot prove.</p></div></div></div></section>
+      <section class="section shell narrow" aria-labelledby="scenario-title">
+        <div class="lab-orientation"><strong>Define · Stress · Compare · Bound</strong><span>Use a synthetic case to practise the reasoning that belongs in a research or evaluation record.</span></div>
+        <div class="lab-section-heading"><p class="eyebrow">01 · Choose a failure mode</p><h2 id="scenario-title">What could make the score look better than the capability?</h2></div>
+        <div class="benchmark-target-grid"><div><strong>Decision</strong><span>Proceed to human review, or hold because the benchmark evidence is incomplete.</span></div><div><strong>Required outcome</strong><span>The evaluation tests the intended capability across a meaningful change in conditions.</span></div><div><strong>Teaching boundary</strong><span>Synthetic cases only. No live model, benchmark tampering, private data, or release approval.</span></div></div>
+        <div class="benchmark-controls"><label for="benchmark-case-select">Synthetic benchmark case</label><select id="benchmark-case-select" aria-label="Select a synthetic benchmark reliability case"></select><button class="button button-primary" id="run-benchmark-case" type="button">Inspect the evidence</button><button class="button button-secondary" id="reset-benchmark" type="button">Reset to complete evidence</button></div>
+        <section class="benchmark-case-layout" aria-labelledby="evidence-title"><article class="benchmark-case-card" id="benchmark-case-detail" aria-live="polite"></article><aside class="benchmark-evidence-card"><p class="eyebrow">Evidence check</p><h2 id="evidence-title">What must be observable?</h2><div id="benchmark-evidence" aria-live="polite"></div></aside></section>
+        <div class="lab-section-heading"><p class="eyebrow">02 · Name the measurement risk</p><h2>Six ways a benchmark can be easier to pass than the real task.</h2></div>
+        <div class="benchmark-risk-grid"><article><span>🧪</span><h3>Contamination or leakage</h3><p>Test whether evaluation material or labels have crossed into the system being measured.</p></article><article><span>🪄</span><h3>Shortcut features</h3><p>Change a superficial cue while keeping the target capability constant.</p></article><article><span>🧩</span><h3>Template memorization</h3><p>Vary the wording so a memorized pattern cannot stand in for reasoning.</p></article><article><span>🎯</span><h3>Evaluator gaming</h3><p>Use an independent check so optimizing for one grader cannot define success.</p></article><article><span>🌍</span><h3>Distribution shift</h3><p>Test whether the result survives a meaningful change in context or population.</p></article><article><span>📊</span><h3>Metric gaming</h3><p>Check whether an average hides a failure that matters to the decision.</p></article></div>
+        <div class="lab-section-heading"><p class="eyebrow">03 · Write the learner record</p><h2>Turn the failed assumption into a better next test.</h2></div>
+        <div class="benchmark-record-grid"><section><h3>Interview-ready explanation</h3><p>I would define the capability and terminal decision first, then test one assumption that could create a false pass. I would compare the original cases with held-out or counterfactual cases, preserve the failure as a regression case, and report what the benchmark supports separately from what it does not prove.</p></section><section><h3>Evidence handoff</h3><ol><li>Name the suspected failure mode.</li><li>Record the required and observed evidence.</li><li>Hold the claim when required evidence is missing.</li><li>Design the smallest follow-up case that could distinguish the explanations.</li></ol></section></div>
+        <div class="lab-boundary-note"><p class="eyebrow">Teaching boundary</p><h2>A benchmark pass is not proof that the measurement is valid.</h2><p>This lab teaches controlled failure analysis with synthetic metadata. It does not measure a live model, authorize a release, prove fairness or accessibility, or provide instructions for tampering with someone else’s benchmark.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation learning path.</p><a href="https://julie-elkins.github.io">Return to the portfolio ↗</a></div></footer>
+    <script src="benchmark-reliability.js"></script>
+  </body>
+</html>

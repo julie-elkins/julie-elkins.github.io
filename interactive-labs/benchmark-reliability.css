@@ -1,0 +1,45 @@
+.benchmark-reliability-page .benchmark-target-grid,
+.benchmark-reliability-page .benchmark-risk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.benchmark-reliability-page .benchmark-target-grid > div,
+.benchmark-reliability-page .benchmark-risk-grid article { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--lab-line); }
+.benchmark-reliability-page .benchmark-target-grid strong,
+.benchmark-reliability-page .benchmark-risk-grid span { color: var(--lab-accent); }
+.benchmark-reliability-page .benchmark-target-grid span,
+.benchmark-reliability-page .benchmark-risk-grid p,
+.benchmark-reliability-page .benchmark-record-grid p,
+.benchmark-reliability-page .benchmark-record-grid li { color: var(--lab-muted); }
+.benchmark-reliability-page .benchmark-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 16px; align-items: end; margin-top: 30px; padding: 16px 0; border-top: 1px solid var(--lab-line); border-bottom: 1px solid var(--lab-line); }
+.benchmark-reliability-page .benchmark-controls label { grid-column: 1 / -1; }
+.benchmark-reliability-page .benchmark-controls select { min-height: 42px; }
+.benchmark-reliability-page .benchmark-case-layout,
+.benchmark-reliability-page .benchmark-record-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); gap: 28px; margin-top: 28px; }
+.benchmark-reliability-page .benchmark-case-card,
+.benchmark-reliability-page .benchmark-evidence-card,
+.benchmark-reliability-page .benchmark-record-grid section { padding: 22px 0; border-top: 1px solid var(--lab-line); border-bottom: 1px solid var(--lab-line); }
+.benchmark-reliability-page .benchmark-case-card h3,
+.benchmark-reliability-page .benchmark-evidence-card h2,
+.benchmark-reliability-page .benchmark-record-grid h3 { margin-bottom: 12px; }
+.benchmark-reliability-page .benchmark-case-card > p:not(.eyebrow),
+.benchmark-reliability-page .benchmark-evidence-card > p:not(.eyebrow) { color: var(--lab-muted); }
+.benchmark-reliability-page .benchmark-decision { display: grid; gap: 5px; margin: 20px 0; padding: 14px 16px; border-left: 4px solid var(--lab-teal); background: var(--lab-accent-soft); }
+.benchmark-reliability-page .benchmark-decision.decision-hold { border-left-color: #b77724; background: #fff7e8; }
+.benchmark-reliability-page .benchmark-decision span,
+.benchmark-reliability-page .benchmark-case-boundary { color: var(--lab-muted); font-size: .9rem; }
+.benchmark-reliability-page .benchmark-evidence-list { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.benchmark-reliability-page .benchmark-evidence-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--lab-line); }
+.benchmark-reliability-page .benchmark-evidence-list li span:first-child { color: var(--lab-teal); font-weight: 800; }
+.benchmark-reliability-page .benchmark-evidence-list .evidence-missing span:first-child,
+.benchmark-reliability-page .benchmark-evidence-list .evidence-missing strong { color: #9a5c18; }
+.benchmark-reliability-page .benchmark-evidence-list strong { color: var(--lab-teal); font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; }
+.benchmark-reliability-page .benchmark-risk-grid article span { font-size: 1.35rem; }
+.benchmark-reliability-page .benchmark-risk-grid h3 { margin-bottom: 0; font-size: 1.05rem; }
+.benchmark-reliability-page .benchmark-record-grid ol { margin: 0; padding-left: 24px; }
+.benchmark-reliability-page .benchmark-record-grid li + li { margin-top: 9px; }
+@media (max-width: 760px) {
+  .benchmark-reliability-page .benchmark-target-grid,
+  .benchmark-reliability-page .benchmark-risk-grid,
+  .benchmark-reliability-page .benchmark-case-layout,
+  .benchmark-reliability-page .benchmark-record-grid { grid-template-columns: 1fr; }
+  .benchmark-reliability-page .benchmark-controls { grid-template-columns: 1fr; }
+  .benchmark-reliability-page .benchmark-controls label { grid-column: auto; }
+}
