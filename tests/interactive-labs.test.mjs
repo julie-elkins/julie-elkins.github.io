@@ -147,7 +147,6 @@ test("benchmark audit workbook is printable, bounded, and discoverable", async (
   assert.match(learn, /workbooks\/benchmark-audit\.html/);
   assert.match(portfolio, /workbooks\/benchmark-audit\.html/);
 });
-
 test("reliable agent systems workbook is printable and bounded", async () => {
   const workbook = await readSiteFile("workbooks/reliable-agent-systems.html");
   const template = await readSiteFile("workbooks/reliable-agent-systems.md");
@@ -169,7 +168,6 @@ test("reliable agent systems workbook is printable and bounded", async () => {
   assert.match(portfolio, /Building Reliable Agent Systems &amp; Infrastructure/);
   assert.match(work, /href="workbooks\/reliable-agent-systems\.html"/);
 });
-
 test("agent runtime assurance lab is discoverable and bounded", async () => {
   const catalog = await readSiteFile("interactive-labs/index.html");
   const learn = await readSiteFile("learn.html");
