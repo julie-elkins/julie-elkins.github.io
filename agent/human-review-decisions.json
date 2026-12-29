@@ -15,6 +15,13 @@
       "finding_codes": []
     }
   },
+  "review_evidence": {
+    "scope": "accessible_ai_evaluation_lab",
+    "outcome": "accept",
+    "methods": ["keyboard", "screen_reader"],
+    "finding_codes": [],
+    "release_authorized": false
+  },
   "human_gate": {
     "status": "review_complete",
     "participant_testing_authorized": false,

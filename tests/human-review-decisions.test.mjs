@@ -52,3 +52,20 @@ test("human review decisions cannot authorize release", async () => {
   assert.equal(decisions.human_gate.provider_connection_authorized, false);
   assert.equal(decisions.human_gate.release_authorized, false);
 });
+
+test("accessibility review evidence records the accepted methods without authorizing release", async () => {
+  const decisions = JSON.parse(
+    await readFile(
+      path.join(root, "agent", "human-review-decisions.json"),
+      "utf8",
+    ),
+  );
+
+  assert.deepEqual(decisions.review_evidence, {
+    scope: "accessible_ai_evaluation_lab",
+    outcome: "accept",
+    methods: ["keyboard", "screen_reader"],
+    finding_codes: [],
+    release_authorized: false,
+  });
+});
