@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A printable practice guide for building reliable agent systems and infrastructure with a bounded AWS control plane.">
+    <title>Building Reliable Agent Systems &amp; Infrastructure · Julie Elkins</title>
+    <link rel="stylesheet" href="../interactive-labs/styles.css">
+    <link rel="stylesheet" href="../interactive-labs/lab-format.css">
+    <link rel="stylesheet" href="benchmark-audit.css">
+  </head>
+  <body class="lab-page workbook-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell header-inner"><a class="brand" href="../index.html">Julie Elkins</a><nav aria-label="Primary"><a href="../learn.html#foundations">Foundations</a><a href="../learn.html#interactive-labs">Interactive labs</a><a href="../index.html#work">Work</a></nav></div></header>
+    <main id="main">
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="../learn.html#interactive-labs">← Learn: infrastructure practice</a><p class="eyebrow eyebrow-light">SYSTEMS PRACTICE · AWS · PRINTABLE</p><h1>Building Reliable Agent Systems &amp; Infrastructure</h1><p>Use a real, bounded AWS control plane to practise authentication, persistence, logs, change review, failure handling, and rollback while keeping the agent and provider boundary synthetic.</p></div></section>
+      <section class="section shell narrow">
+        <div class="workbook-boundary"><strong>Before you start:</strong><span>Use only the approved personal learning account and synthetic metadata. Do not send prompts, tool arguments, model output, credentials, private paths, unpublished exam content, or personal information.</span></div>
+        <div class="lab-section-heading"><p class="eyebrow">01 · Read the system</p><h2>Trace the request before you deploy it.</h2></div>
+        <div class="workbook-field"><label>System path</label><p class="field-help">Local synthetic harness → IAM-signed API request → API Gateway → Lambda evaluator → DynamoDB audit record → CloudWatch execution record.</p></div>
+        <div class="workbook-field"><label>Control plane</label><p class="field-help">The service that decides whether evidence remains valid. It is not the runtime that executes an agent or calls a model.</p></div>
+        <div class="workbook-field"><label>Required boundary</label><p class="field-help">The AWS service may receive identifiers, statuses, digests, timestamps, and bounded usage metadata only.</p></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">02 · Pass the local gate</p><h2>Prove the package is ready before touching AWS.</h2></div>
+        <div class="workbook-field"><label><input type="checkbox"> Repository tests pass</label><label><input type="checkbox"> Boundary and dependency checks pass</label><label><input type="checkbox"> SAM template validates and builds</label><label><input type="checkbox"> Synthetic hosted-control-plane smoke test passes</label></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">03 · Review the change</p><h2>Inspect the CloudFormation change set.</h2></div>
+        <div class="workbook-field"><label>Expected resources</label><p class="field-help">IAM-authenticated API Gateway REST API, Lambda evaluator, encrypted DynamoDB audit table, and the service-managed execution log.</p></div>
+        <div class="workbook-field"><label>Reject the change if it introduces</label><p class="field-help">A public unauthenticated route, provider credentials, model calls, raw content storage, EC2, GPUs, EKS, a NAT Gateway, or an unexpected permission.</p></div>
+        <div class="workbook-field"><label>Change-set observation</label><textarea rows="4" aria-label="Change-set observation"></textarea></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">04 · Run the evidence path</p><h2>Connect infrastructure behavior to the evaluation decision.</h2></div>
+        <div class="workbook-field"><label><input type="checkbox"> Current synthetic revisions return <code>reauthorized</code></label><label><input type="checkbox"> Changed revisions return <code>reauthorization_required</code></label><label><input type="checkbox"> Unsigned requests are rejected</label><label><input type="checkbox"> Audit records contain metadata only</label><label><input type="checkbox"> TTL, encryption, and recovery settings are verified from AWS</label><label><input type="checkbox"> Logs contain no raw request or response content</label></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">05 · Break and recover</p><h2>Failure evidence matters more than a green deployment.</h2></div>
+        <div class="workbook-field"><label>Failure case</label><select aria-label="Failure case"><option>Choose one</option><option>Changed revision</option><option>Incomplete evidence</option><option>Unauthorised request</option><option>Unavailable run</option><option>Known-good rollback</option></select></div>
+        <div class="workbook-field"><label>Observed state and decision</label><textarea rows="5" aria-label="Observed state and decision"></textarea></div>
+        <div class="workbook-field"><label>What this infrastructure evidence does not prove</label><textarea rows="5" aria-label="Claim boundary"></textarea></div>
+
+        <div class="lab-section-heading"><p class="eyebrow">06 · Explain the work</p><h2>Turn the deployment into an interview-ready story.</h2></div>
+        <div class="workbook-field"><label>What did you build?</label><textarea rows="4" aria-label="What did you build"></textarea></div>
+        <div class="workbook-field"><label>What could go wrong?</label><textarea rows="4" aria-label="What could go wrong"></textarea></div>
+        <div class="workbook-field"><label>How did you detect and contain it?</label><textarea rows="4" aria-label="How did you detect and contain it"></textarea></div>
+        <div class="workbook-field"><label>What remains unproven?</label><textarea rows="4" aria-label="What remains unproven"></textarea></div>
+
+        <div class="workbook-actions"><button class="button button-primary" type="button" onclick="window.print()">Print or save a copy</button><button class="button button-secondary" type="reset">Clear this page</button></div>
+        <div class="workbook-next"><p class="eyebrow">Repository guide</p><h2>Build the same path locally and in AWS.</h2><p><a href="https://github.com/julie-elkins/agent-assurance-harness/blob/main/docs/BUILDING_RELIABLE_AGENT_SYSTEMS.md" target="_blank" rel="noreferrer">Open the infrastructure guide ↗</a></p></div>
+        <div class="lab-boundary-note"><p class="eyebrow">Boundary</p><h2>Deployment evidence is not agent safety evidence.</h2><p>This practice path proves that a bounded AWS control plane can authenticate, evaluate, persist, and expose synthetic evidence. It does not prove live model quality, production agent safety, or readiness for private data.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell"><p>Part of Julie Elkins’s public AI evaluation and infrastructure learning path.</p><a href="../index.html">Return to the portfolio ↗</a></div></footer>
+  </body>
+</html>

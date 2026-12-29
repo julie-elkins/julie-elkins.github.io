@@ -148,6 +148,28 @@ test("benchmark audit workbook is printable, bounded, and discoverable", async (
   assert.match(portfolio, /workbooks\/benchmark-audit\.html/);
 });
 
+test("reliable agent systems workbook is printable and bounded", async () => {
+  const workbook = await readSiteFile("workbooks/reliable-agent-systems.html");
+  const template = await readSiteFile("workbooks/reliable-agent-systems.md");
+  const learn = await readSiteFile("learn.html");
+  const portfolio = await readSiteFile("index.html");
+  const work = await readSiteFile("work.html");
+
+  assert.match(workbook, /Building Reliable Agent Systems &amp; Infrastructure/);
+  assert.match(workbook, /Use only the approved personal learning account and synthetic metadata/);
+  assert.match(workbook, /IAM-signed API request/);
+  assert.match(workbook, /CloudFormation change set/);
+  assert.match(workbook, /Print or save a copy/);
+  assert.match(workbook, /type="reset"/);
+  assert.match(workbook, /Do not send prompts, tool arguments, model output, credentials/);
+  assert.doesNotMatch(workbook, /action\s*=|method\s*=|fetch\s*\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest/);
+  assert.match(template, /## 1\. Read the system/);
+  assert.match(template, /## 5\. Break and recover/);
+  assert.match(learn, /workbooks\/reliable-agent-systems\.html/);
+  assert.match(portfolio, /Building Reliable Agent Systems &amp; Infrastructure/);
+  assert.match(work, /href="workbooks\/reliable-agent-systems\.html"/);
+});
+
 test("agent runtime assurance lab is discoverable and bounded", async () => {
   const catalog = await readSiteFile("interactive-labs/index.html");
   const learn = await readSiteFile("learn.html");
