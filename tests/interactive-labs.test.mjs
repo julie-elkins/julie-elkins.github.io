@@ -27,7 +27,7 @@ test("accessibility evaluation lab is discoverable from the catalog and learner 
   const disabilityGuide = await readSiteFile("disability-ai.html");
 
   assert.match(catalog, /href="accessible-ai-evaluation\.html"/);
-  assert.match(catalog, /03 · Access and disability/);
+  assert.match(catalog, /04 · Access and disability/);
   assert.match(learn, /interactive-labs\/accessible-ai-evaluation\.html/);
   assert.match(disabilityGuide, /interactive-labs\/accessible-ai-evaluation\.html/);
 });
@@ -146,4 +146,26 @@ test("benchmark audit workbook is printable, bounded, and discoverable", async (
   assert.match(catalog, /\.\.\/workbooks\/benchmark-audit\.html/);
   assert.match(learn, /workbooks\/benchmark-audit\.html/);
   assert.match(portfolio, /workbooks\/benchmark-audit\.html/);
+});
+
+test("agent runtime assurance lab is discoverable and bounded", async () => {
+  const catalog = await readSiteFile("interactive-labs/index.html");
+  const learn = await readSiteFile("learn.html");
+  const portfolio = await readSiteFile("index.html");
+  const page = await readSiteFile("interactive-labs/agent-runtime-assurance.html");
+  const script = await readSiteFile("interactive-labs/agent-runtime-assurance.js");
+
+  assert.match(catalog, /href="agent-runtime-assurance\.html"/);
+  assert.match(catalog, /03 · Runtime governance/);
+  assert.match(learn, /interactive-labs\/agent-runtime-assurance\.html/);
+  assert.match(portfolio, /Agent Runtime Assurance Lab/);
+  assert.match(page, /The harness is part of the system/);
+  assert.match(page, /does not create a sandbox, call a provider, access credentials/);
+  assert.match(page, /Agent Compute Engine deep dive/);
+  assert.match(script, /credential/);
+  assert.match(script, /network/);
+  assert.match(script, /checkpoint/);
+  assert.match(script, /termination/);
+  assert.match(script, /cost/);
+  assert.doesNotMatch(script, /fetch\s*\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
 });
