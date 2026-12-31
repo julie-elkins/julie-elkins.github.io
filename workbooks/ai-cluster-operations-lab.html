@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A public-safe simulated lab for GPU-cluster health, scheduling, maintenance, and technical training.">
+    <meta name="description" content="A public-safe simulated course for GPU-cluster health, scheduling, degraded-fabric recovery, maintenance, and technical training.">
     <title>GPU Cluster Operations Lab · Julie Elkins</title>
     <link rel="stylesheet" href="../interactive-labs/styles.css">
     <link rel="stylesheet" href="../interactive-labs/lab-format.css">
@@ -13,7 +13,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><div class="shell header-inner"><a class="brand" href="../index.html">Julie Elkins</a><nav aria-label="Primary"><a href="../learn.html#foundations">Foundations</a><a href="../learn.html#interactive-labs">Interactive labs</a><a href="../index.html#work">Work</a></nav></div></header>
     <main id="main">
-      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="../work.html#infrastructure">← Infrastructure &amp; reliability</a><p class="eyebrow eyebrow-light">AI INFRASTRUCTURE · FULL COURSE · SYNTHETIC LAB</p><h1>GPU Cluster Operations Lab</h1><p>Learn how compute-system architecture, software-stack readiness, health, scheduling, distributed workloads, observability, maintenance, and trainer handoff fit together—without hardware, credentials, or paid cloud access.</p></div></section>
+      <section class="lab-hero"><div class="shell narrow"><a class="back-link" href="../work.html#infrastructure">← Infrastructure &amp; reliability</a><p class="eyebrow eyebrow-light">AI INFRASTRUCTURE · FULL COURSE · SYNTHETIC LAB</p><h1>GPU Cluster Operations Lab</h1><p>Learn how compute-system architecture, software-stack readiness, health, scheduling, distributed workloads, degraded-fabric recovery, observability, maintenance, and trainer handoff fit together—without hardware, credentials, or paid cloud access.</p></div></section>
       <section class="section shell narrow">
         <div class="workbook-boundary"><strong>Boundary:</strong><span>This is an independent synthetic lab. It demonstrates operational reasoning, evidence handling, and technical-training design. It does not prove physical NVIDIA hardware operations, firmware execution, production cluster experience, or certification.</span></div>
         <div class="lab-section-heading"><p class="eyebrow">01 · Read the decision</p><h2>Start with what could go wrong.</h2></div>
@@ -22,9 +22,9 @@
         <div class="workbook-field"><label>Why it matters</label><p class="field-help">A plausible inventory sample can still miss a readiness failure, a resource mismatch, a thermal condition, or an unsafe maintenance state.</p></div>
 
         <div class="lab-section-heading"><p class="eyebrow">02 · Run the lab</p><h2>Choose a scenario and inspect the evidence.</h2></div>
-        <div class="workbook-field"><label>Required path</label><p class="field-help">Run the healthy bring-up, Slurm drain, GPU health, and maintenance rollback scenarios. Then use the incomplete-evidence case to practise holding a decision.</p></div>
+        <div class="workbook-field"><label>Required path</label><p class="field-help">Run the healthy bring-up, Slurm drain, distributed readiness, and degraded-fabric recovery scenarios. Then use the incomplete-evidence case to practise holding a decision.</p></div>
         <div class="workbook-field"><label>Access path</label><p class="field-help">The lab runs offline with Python and synthetic fixtures. Static scenario cards provide a no-terminal fallback.</p></div>
-        <div class="workbook-field"><label>Extension path</label><p class="field-help">Compare the simplified model with official DCGM, NVSM, Slurm GRES, Run:ai, and Mission Control documentation.</p></div>
+        <div class="workbook-field"><label>Extension path</label><p class="field-help">Compare the simplified model with official DCGM, NVSM, NCCL, Slurm GRES, Run:ai, and Mission Control documentation.</p></div>
 
         <div class="lab-section-heading"><p class="eyebrow">03 · Record the handoff</p><h2>Make the result reviewable.</h2></div>
         <div class="workbook-field"><label for="observed">Observed evidence</label><textarea id="observed" rows="5" aria-label="Observed evidence"></textarea></div>
