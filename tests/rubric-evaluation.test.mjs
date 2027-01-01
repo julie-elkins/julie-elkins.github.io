@@ -73,6 +73,16 @@ test("evaluation fundamentals course and lab are discoverable", async () => {
   assert.match(workshop, /explicit maintenance step/);
 });
 
+test("learner hub exposes the short front door, evidence card, adapter lab, and customer simulation", async () => {
+  const learn = await readSiteFile("learn.html");
+  assert.match(learn, /AI Evaluation Engineer: first evidence card/);
+  assert.match(learn, /course\/START_HERE\.md/);
+  assert.match(learn, /course\/EVIDENCE_CARD\.md/);
+  assert.match(learn, /Framework Adapter Conformance/);
+  assert.match(learn, /FDE practice/);
+  assert.match(learn, /FDE_CUSTOMER_SCENARIO\.md/);
+});
+
 test("evaluation fundamentals lab keeps the browser-only boundary and seven checks visible", async () => {
   const page = await readSiteFile("interactive-labs/evaluation-fundamentals.html");
   const script = await readSiteFile("interactive-labs/evaluation-fundamentals.js");

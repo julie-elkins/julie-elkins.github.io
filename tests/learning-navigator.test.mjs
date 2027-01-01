@@ -21,8 +21,12 @@ test("learning navigator builds an ordered AI evaluation path", () => {
     response.possible_paths.map((path) => path.path_id),
     [
       "agent-evaluation-learning-path",
+      "ai-evaluation-engineer-start-here",
       "claude-evaluation-lab",
       "evaluation-engineer-capstone",
+      "evaluation-evidence-card",
+      "framework-adapter-conformance",
+      "fde-customer-simulation",
     ],
   );
   assert.ok(
@@ -92,9 +96,11 @@ test("trainer development path includes the progression and intake resources", (
     response.possible_paths.map((path) => path.path_id),
     [
       "accessibility-standard",
+      "ai-evaluation-engineer-start-here",
       "ai-teaching-strategies",
       "trainer-development-progression",
       "build-intake-worksheet",
+      "fde-customer-simulation",
     ],
   );
   assert.ok(

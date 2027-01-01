@@ -10,6 +10,88 @@
   ],
   "entries": [
     {
+      "resource_id": "ai-evaluation-engineer-start-here",
+      "title": "AI Evaluation Engineer: Start Here",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/START_HERE.md",
+      "focus_areas": [
+        "ai_evaluation",
+        "trainer_development"
+      ],
+      "sequence_order": 1,
+      "use_when": "The learner needs a short first path and a useful artifact before committing to the full course.",
+      "learning_outcome": "Name a decision, run a false-pass lab, add a negative control, and explain a bounded result.",
+      "prerequisites": [
+        "No technical prerequisite is asserted by this catalog."
+      ],
+      "practical_artifact": "An evaluation evidence card.",
+      "accessibility_notes": [
+        "Offer the evidence card as plain Markdown and allow paced, non-time-sensitive completion."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "evaluation-evidence-card",
+      "title": "Evaluation Evidence Card",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/EVIDENCE_CARD.md",
+      "focus_areas": [
+        "ai_evaluation",
+        "assurance"
+      ],
+      "sequence_order": 4,
+      "use_when": "The learner has completed a lab and needs to turn the result into a reviewable artifact.",
+      "learning_outcome": "Separate task outcome, evidence status, partial progress, uncertainty, and recommendation.",
+      "prerequisites": [
+        "One completed synthetic lab is recommended."
+      ],
+      "practical_artifact": "A completed evidence card with a limitation statement.",
+      "accessibility_notes": [
+        "The template is plain text and can be completed with any accessible editor."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "framework-adapter-conformance",
+      "title": "Framework Adapter Conformance",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/tree/main/labs/10-framework-adapter-conformance",
+      "focus_areas": [
+        "ai_evaluation",
+        "agent_systems",
+        "assurance"
+      ],
+      "sequence_order": 5,
+      "use_when": "The learner wants to compare framework-shaped records without changing the evidence meaning.",
+      "learning_outcome": "Map synthetic framework records to a shared contract and block missing terminal evidence.",
+      "prerequisites": [
+        "The first evaluation lab is recommended."
+      ],
+      "practical_artifact": "A metadata-only adapter conformance report.",
+      "accessibility_notes": [
+        "Provide the JSON output and the plain-language lab explanation as equivalent paths."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "fde-customer-simulation",
+      "title": "FDE Customer Simulation",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/FDE_CUSTOMER_SCENARIO.md",
+      "focus_areas": [
+        "cloud_architecture",
+        "ai_evaluation",
+        "trainer_development"
+      ],
+      "sequence_order": 6,
+      "use_when": "The learner needs to practise explaining evaluation evidence to a customer or stakeholder.",
+      "learning_outcome": "Produce discovery, evaluation, pilot, and handoff artifacts using synthetic data.",
+      "prerequisites": [
+        "One evaluation evidence card is recommended."
+      ],
+      "practical_artifact": "A discovery note, pilot recommendation, and handoff note.",
+      "accessibility_notes": [
+        "Break the simulation into four independent artifacts and allow equivalent written responses."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
       "resource_id": "agent-evaluation-learning-path",
       "title": "Agent Evaluation Learning Path",
       "url": "https://github.com/julie-elkins/agent-evaluation-learning-path",
