@@ -59,6 +59,24 @@ test("learning navigator keeps access and pacing constraints in metadata", () =>
   );
 });
 
+test("cloud architecture path connects first-party FDE practice to supplementary breadth", () => {
+  const response = buildLearningPath({
+    focus_area: "cloud_architecture",
+    starting_level: "new_to_topic",
+  });
+
+  assert.ok(
+    response.possible_paths.some(
+      (path) => path.path_id === "fde-learning-path",
+    ),
+  );
+  assert.ok(
+    response.possible_paths.some(
+      (path) => path.path_id === "external-ai-fde-learning",
+    ),
+  );
+});
+
 test("learning navigator rejects unsupported or free-text input fields", () => {
   assert.throws(
     () => buildLearningPath({ focus_area: "unknown" }),

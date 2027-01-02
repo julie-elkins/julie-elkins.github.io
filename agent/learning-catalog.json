@@ -92,6 +92,66 @@
       "review_status": "site_curated_pending_human_currency_review"
     },
     {
+      "resource_id": "fde-learning-path",
+      "title": "FDE Learning Path: Customer Question to Defensible Handoff",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/FDE_LEARNING_PATH.md",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems"
+      ],
+      "sequence_order": 3,
+      "use_when": "The learner needs a field-style sequence that connects customer framing, bounded workflow design, evaluation, controls, and handoff.",
+      "learning_outcome": "Compose an FDE practice path from an existing course, lab, harness, customer simulation, and portfolio artifact.",
+      "prerequisites": [
+        "No technical prerequisite is asserted; the customer simulation is recommended for practice."
+      ],
+      "practical_artifact": "A bounded customer decision packet with evidence, tradeoffs, regression case, and handoff.",
+      "accessibility_notes": [
+        "Complete each of the seven stages as a separate written artifact and use the plain-language path as an equivalent route."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "external-ai-fde-learning",
+      "title": "AI-FDE Learning (external supplementary path)",
+      "url": "https://github.com/arsiddiqui/AI-FDE-Learning",
+      "focus_areas": [
+        "cloud_architecture",
+        "agent_systems"
+      ],
+      "sequence_order": 4,
+      "use_when": "The learner wants additional implementation breadth after choosing the first-party path.",
+      "learning_outcome": "Explore a supplementary implementation curriculum without making it a prerequisite or source of assurance claims.",
+      "prerequisites": [
+        "The first-party FDE Learning Path is recommended."
+      ],
+      "practical_artifact": "A learner-selected implementation exercise with an explicit evidence and limitation note.",
+      "accessibility_notes": [
+        "Review the external repository's current materials and offer equivalent written or local practice where setup is a barrier."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
+      "resource_id": "confinement-covert-channel-lab",
+      "title": "Agent Confinement and Covert Channels",
+      "url": "https://github.com/julie-elkins/claude-evaluation-lab/tree/main/labs/11-confinement-and-covert-channels",
+      "focus_areas": [
+        "agent_systems",
+        "assurance"
+      ],
+      "sequence_order": 7,
+      "use_when": "The learner needs to separate sandbox execution boundaries from communication confinement and approval evidence.",
+      "learning_outcome": "Classify synthetic channels, distinguish detection from decoding, verify provenance, and preserve a regression case.",
+      "prerequisites": [
+        "The agent behavior and security-control labs are recommended."
+      ],
+      "practical_artifact": "A metadata-only confinement evidence record and mitigation plan.",
+      "accessibility_notes": [
+        "Use the browser interaction or the plain JSON course lab output as equivalent paths; no host inspection is required."
+      ],
+      "review_status": "site_curated_pending_human_currency_review"
+    },
+    {
       "resource_id": "agent-evaluation-learning-path",
       "title": "Agent Evaluation Learning Path",
       "url": "https://github.com/julie-elkins/agent-evaluation-learning-path",
